@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minijuego: Traductor Algebraico</title>
+    <style>
+        :root {
+            --bg: #2c3e50;
+            --card-bg: #ecf0f1;
+            --text: #2c3e50;
+            
+            /* Colores de Operaciones (Consistentes con ejemplos anteriores) */
+            --c-suma: #27ae60;
+            --c-resta: #c0392b;
+            --c-mult: #2980b9;
+            --c-div: #8e44ad;
+            --c-pot: #f39c12;
+            --c-igual: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+        }
+
+        .game-container {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        /* Marcadores */
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .score-val { color: #2c3e50; font-size: 1.2rem; }
+
+        /* Tarjeta de Pregunta */
+        .question-box {
+            background: white;
+            border: 4px solid #bdc3c7;
+            border-radius: 15px;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .word-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feedback-msg {
+            font-size: 1rem;
+            margin-top: 10px;
+            min-height: 24px; /* Para evitar saltos */
+            font-weight: 600;
+        }
+
+        /* Grilla de Botones */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (min-width: 500px) {
+            .options-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .opt-btn {
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.1s, opacity 0.2s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .opt-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Colores específicos de botones */
+        .btn-suma { background-color: var(--c-suma); }
+        .btn-resta { background-color: var(--c-resta); }
+        .btn-mult { background-color: var(--c-mult); }
+        .btn-div { background-color: var(--c-div); }
+        .btn-pot { background-color: var(--c-pot); }
+        .btn-igual { background-color: var(--c-igual); }
+
+        /* Animaciones de acierto/error */
+        .correct-anim {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724;
+        }
+
+        .wrong-anim {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <header class="score-board">
+            <div>Racha actual: <span id="current-streak" class="score-val">0</span></div>
+            <div>Mejor racha: <span id="best-streak" class="score-val">0</span></div>
+        </header>
+
+        <div id="card" class="question-box">
+            <div id="word" class="word-display">CARGANDO...</div>
+            <div id="feedback" class="feedback-msg">Selecciona la operación correcta</div>
+        </div>
+
+        <div class="options-grid">
+            <button class="opt-btn btn-suma" onclick="checkAnswer('suma')">+ Suma</button>
+            <button class="opt-btn btn-resta" onclick="checkAnswer('resta')">- Resta</button>
+            <button class="opt-btn btn-mult" onclick="checkAnswer('mult')">× Multiplicación</button>
+            <button class="opt-btn btn-div" onclick="checkAnswer('div')">÷ División</button>
+            <button class="opt-btn btn-pot" onclick="checkAnswer('pot')">x² Potencia</button>
+            <button class="opt-btn btn-igual" onclick="checkAnswer('igual')">= Igualdad</button>
+        </div>
+    </div>
+
+    <script>
+        // --- BASE DE DATOS DE PALABRAS ---
+        const dictionary = [
+            // Suma
+            { word: "Aumentado", type: "suma" },
+            { word: "Más", type: "suma" },
+            { word: "Sumado", type: "suma" },
+            { word: "Incrementado", type: "suma" },
+            { word: "Añadir", type: "suma" },
+            { word: "Exceder", type: "suma" },
+            
+            // Resta
+            { word: "Disminuido", type: "resta" },
+            { word: "Menos", type: "resta" },
+            { word: "Diferencia", type: "resta" },
+            { word: "Sustraer", type: "resta" },
+            { word: "Reducir", type: "resta" },
+            { word: "Perder", type: "resta" },
+
+            // Multiplicación
+            { word: "Producto", type: "mult" },
+            { word: "El doble", type: "mult" },
+            { word: "El triple", type: "mult" },
+            { word: "Veces", type: "mult" },
+            { word: "Multiplicado por", type: "mult" },
+            { word: "Factor", type: "mult" },
+
+            // División
+            { word: "Cociente", type: "div" },
+            { word: "Entre", type: "div" },
+            { word: "Dividido por", type: "div" },
+            { word: "La mitad", type: "div" },
+            { word: "Tercera parte", type: "div" },
+            { word: "Razón", type: "div" },
+
+            // Potencias
+            { word: "Al cuadrado", type: "pot" },
+            { word: "Al cubo", type: "pot" },
+            { word: "Elevado a", type: "pot" },
+
+            // Igualdad
+            { word: "Es igual a", type: "igual" },
+            { word: "Resulta", type: "igual" },
+            { word: "Equivale", type: "igual" },
+            { word: "Se obtiene", type: "igual" }
+        ];
+
+        // --- ESTADO DEL JUEGO ---
+        let currentItem = null;
+        let streak = 0;
+        let bestStreak = 0;
+        let isProcessing = false; // Para evitar doble clic
+
+        // Elementos DOM
+        const wordEl = document.getElementById('word');
+        const feedbackEl = document.getElementById('feedback');
+        const cardEl = document.getElementById('card');
+        const streakEl = document.getElementById('current-streak');
+        const bestStreakEl = document.getElementById('best-streak');
+
+        // Función para obtener palabra aleatoria
+        function nextQuestion() {
+            // Resetear estilos
+            cardEl.className = 'question-box';
+            feedbackEl.textContent = '¿A qué operación pertenece?';
+            feedbackEl.style.color = '#7f8c8d';
+            isProcessing = false;
+
+            // Elegir random
+            const randomIndex = Math.floor(Math.random() * dictionary.length);
+            currentItem = dictionary[randomIndex];
+            
+            wordEl.textContent = currentItem.word;
+        }
+
+        // Función principal de lógica
+        function checkAnswer(selectedType) {
+            if (isProcessing) return; // Evitar clicks múltiples mientras se muestra resultado
+            isProcessing = true;
+
+            if (selectedType === currentItem.type) {
+                // ACIERTO
+                streak++;
+                if (streak > bestStreak) bestStreak = streak;
+                
+                // Feedback visual
+                cardEl.classList.add('correct-anim');
+                feedbackEl.textContent = '¡Correcto!';
+                feedbackEl.style.color = '#155724';
+                
+            } else {
+                // ERROR
+                streak = 0;
+                
+                // Feedback visual
+                cardEl.classList.add('wrong-anim');
+                feedbackEl.textContent = `¡Ups! "${currentItem.word}" es de tipo: ${getTypeName(currentItem.type)}`;
+                feedbackEl.style.color = '#721c24';
+            }
+
+            updateScore();
+
+            // Esperar 1.5 segundos antes de la siguiente pregunta
+            setTimeout(nextQuestion, 1500);
+        }
+
+        function updateScore() {
+            streakEl.textContent = streak;
+            bestStreakEl.textContent = bestStreak;
+        }
+
+        // Helper para mostrar nombres bonitos en caso de error
+        function getTypeName(type) {
+            switch(type) {
+                case 'suma': return 'SUMA';
+                case 'resta': return 'RESTA';
+                case 'mult': return 'MULTIPLICACIÓN';
+                case 'div': return 'DIVISIÓN';
+                case 'pot': return 'POTENCIA';
+                case 'igual': return 'IGUALDAD';
+                default: return type;
+            }
+        }
+
+        // Iniciar juego
+        nextQuestion();
+
+    </script>
+</body>
+</html>

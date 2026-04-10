@@ -1,0 +1,506 @@
+/* Reset de márgenes/paddings en elementos clave */
+.swiper-wrapper, .swiper-slide, .columns, .column-text, .column-img {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Evita que las imágenes desborden */
+.column-img img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+:root {
+    --color-primary: #3a86ff;
+    --color-secondary: #8338ec;
+    --color-accent: #ff006e;
+    --color-dark: #1a1a2e;
+    --color-light: #f8f9fa;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-dark);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.swiper-container {
+    width: 100vw;
+    height: 100vh;
+}
+.swiper-pagination{
+    opacity: 20%
+}
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Estilo para la portada */
+.slide-portada {
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-dark));
+}
+
+.slide-portada .slide-content {
+    background: transparent;
+    color: white;
+}
+
+.slide-portada h1 {
+    font-family: var(--font-title);
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Estilo columnas para slides con imágenes */
+.columns {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.column-text {
+    flex: 1;
+    text-align: left;
+}
+
+.column-img {
+    flex: 1;
+}
+
+.column-img img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Timeline */
+.timeline {
+    list-style: none;
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-primary);
+}
+
+.timeline li {
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.timeline li::before {
+    content: "•";
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    position: absolute;
+    left: -0.5rem;
+}
+
+/* Botones */
+.btn-iniciar, .btn-repetir {
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 2rem;
+}
+
+.btn-iniciar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,0,110,0.4);
+}
+/* Slide: Tratado del Metro */
+.slide-tratado {
+    background-color: #f0f7ff;
+}
+
+.card-destacado {
+    background: var(--color-dark);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+/* Slide: Redefiniciones */
+.graphic-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.graphic-item {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1rem;
+    color: white;
+    font-size: 1.8rem;
+}
+
+.highlight-box {
+    background: #fff9e6;
+    border-left: 4px solid var(--color-accent);
+    padding: 1.5rem;
+    font-style: italic;
+}
+
+/* Slide: SI Actual */
+.unidades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.unidad {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 4px solid #3a86ff;
+}
+
+.unidad:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.unidad-nombre {
+    display: block;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+}
+
+.unidad-desc {
+    display: block;
+    color: #3a86ff;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.unidad-detalle {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+.checklist li {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checklist i {
+    color: var(--color-accent);
+}
+
+/* Slide: Curiosidades */
+.quiz-card {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.quiz-question {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quiz-answer {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: #f8f9fa;
+}
+
+.quiz-card.active .quiz-answer {
+    max-height: 100px;
+    padding: 1.5rem;
+}
+/* Estilos para el slide de notación científica */
+.slide-cientifica {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+}
+
+.card-definicion {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-left: 4px solid #3a86ff;
+}
+
+.formula-grande {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: #1a1a2e;
+}
+
+.definicion-list {
+    margin-left: 1.5rem;
+    color: #555;
+}
+
+.definicion-list li {
+    margin-bottom: 0.5rem;
+}
+
+.ejemplo {
+    background: rgba(255,255,255,0.8);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px dashed #3a86ff;
+}
+
+.numero {
+    font-family: monospace;
+    color: #666;
+}
+
+.transformado {
+    color: #ff006e;
+    font-weight: bold;
+}
+
+/* Conversor interactivo */
+.conversor {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+#numero-input {
+    padding: 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    width: 200px;
+    margin: 10px;
+    font-size: 1rem;
+}
+
+.btn-convertir {
+    background: #8338ec;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-convertir:hover {
+    background: #6a2fc1;
+}
+
+.resultado {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    font-weight: bold;
+    color: #1a1a2e;
+}
+/* Estilos específicos para el slide del conversor */
+.slide-conversor {
+    background: linear-gradient(to bottom, #ffffff, #f0f7ff);
+}
+
+.card-instrucciones {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 1rem auto 2rem;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid #8338ec;
+}
+
+.instrucciones-list {
+    margin-top: 1rem;
+    color: #555;
+}
+
+.instrucciones-list li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.instrucciones-list i {
+    color: #3a86ff;
+}
+
+/* Contenedor del conversor */
+.conversor-container {
+    max-width: 90%; /* Reducimos el ancho máximo */
+    margin: 0 auto;
+    padding: 1rem; /* Padding más pequeño en móviles */
+    box-sizing: border-box; /* Asegura que el padding no sume al ancho */
+    overflow: hidden; /* Evita desbordamientos */
+}
+
+.input-group {
+    flex-direction: column; /* Apila elementos en móviles */
+    gap: 10px;
+}
+
+
+.input-numero {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: border 0.3s;
+}
+.input-numero, .btn-convertir {
+    width: 100% !important; /* Ocupa todo el ancho */
+    box-sizing: border-box;
+}
+
+.input-numero:focus {
+    border-color: #3a86ff;
+    outline: none;
+}
+
+.btn-convertir {
+    background: #3a86ff;
+    color: white;
+    border: none;
+    padding: 0 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-convertir:hover {
+    background: #2a75eb;
+    transform: translateY(-2px);
+}
+
+/* Resultado */
+.resultado-container {
+    text-align: center;
+    margin-top: 1.5rem;
+    min-height: 100px;
+}
+
+.resultado-titulo {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+
+.resultado-texto {
+    font-size: 1.8rem;
+    color: #ff006e;
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+/* Animación */
+.animacion-conversion {
+    height: 4px;
+    background: linear-gradient(to right, #3a86ff, #8338ec);
+    width: 0;
+    margin: 1rem auto;
+    border-radius: 2px;
+    transition: width 0.5s;
+}
+
+/* Ejemplos rápidos */
+.ejemplos-rapidos {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.botones-ejemplos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.btn-ejemplo {
+    background: rgba(58, 134, 255, 0.1);
+    color: #3a86ff;
+    border: 1px solid #3a86ff;
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.btn-ejemplo:hover {
+    background: #3a86ff;
+    color: white;
+}
+/* Responsive */
+@media (max-width: 768px) {
+    .columns {
+        flex-direction: column;
+    }
+    .slide-content{
+        margin-top:auto;
+        margin-bottom: auto;
+    }
+    .slide-portada h1 {
+        font-size: 2.5rem;
+    }
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Rectángulos Proporcionales</title>
+    <style>
+        :root {
+            --primary: #0ea5e9; /* Azul cielo */
+            --secondary: #0284c7;
+            --bg: #f0f9ff;
+            --text: #0f172a;
+            --accent: #f59e0b;
+            --rect-color: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.1);
+            padding: 30px;
+            border-top: 6px solid var(--primary);
+        }
+
+        h1 { color: var(--primary); text-align: center; margin-top: 0; }
+        p.subtitle { text-align: center; color: #64748b; margin-bottom: 30px; }
+
+        /* Área de dibujo de los rectángulos */
+        .canvas-area {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            background: #f8fafc;
+            padding: 40px 20px 20px 20px;
+            border-radius: 10px;
+            border: 2px dashed #cbd5e1;
+            margin-bottom: 30px;
+            min-height: 200px;
+        }
+
+        .rect-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .rect {
+            background-color: var(--rect-color);
+            border: 2px solid #475569;
+            transition: all 0.5s ease;
+        }
+
+        .label-base {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .label-altura {
+            position: absolute;
+            left: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            color: #334155;
+            text-align: right;
+            width: 45px;
+        }
+
+        .incognita {
+            color: #dc2626;
+            font-weight: bold;
+            background: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px dashed #dc2626;
+        }
+
+        .encontrado {
+            color: #16a34a !important;
+            background: #dcfce7 !important;
+            border: 1px solid #16a34a !important;
+        }
+
+        /* Panel de explicación */
+        .explicacion-panel {
+            background: #e0f2fe;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            min-height: 120px;
+        }
+
+        .math {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: var(--secondary);
+            border: 1px solid #bae6fd;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover { background: var(--secondary); }
+        button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Figuras a Escala</h1>
+    <p class="subtitle">Descubre las medidas faltantes calculando el Factor de Proporcionalidad.</p>
+
+    <div class="canvas-area">
+        <div class="rect-wrapper">
+            <div class="label-altura">4 cm</div>
+            <div class="rect" style="width: 96px; height: 48px;" id="rect1"></div>
+            <div class="label-base">8 cm</div>
+        </div>
+
+        <div class="rect-wrapper">
+            <div class="label-altura" id="alt2"><span class="incognita">?</span></div>
+            <div class="rect" style="width: 120px; height: 48px;" id="rect2"></div>
+            <div class="label-base">10 cm</div>
+        </div>
+
+        <div class="rect-wrapper">
+            <div class="label-altura" id="alt3"><span class="incognita">?</span></div>
+            <div class="rect" style="width: 150px; height: 48px;" id="rect3"></div>
+            <div class="label-base">12.5 cm</div>
+        </div>
+    </div>
+
+    <div class="explicacion-panel" id="texto-explicacion">
+        <strong>El Reto:</strong> Tenemos un rectángulo original completo (8 cm de base y 4 cm de altura). Los otros dos crecieron proporcionalmente, pero perdimos el dato de su altura.<br><br>
+        ¿Cómo podemos averiguar cuánto miden sus alturas basándonos en sus bases?
+    </div>
+
+    <button id="btn-siguiente" onclick="siguientePaso()">Paso 1: Analizar el Rectángulo Medio</button>
+</div>
+
+<script>
+    let pasoActual = 0;
+    const btn = document.getElementById('btn-siguiente');
+    const explicacion = document.getElementById('texto-explicacion');
+
+    function siguientePaso() {
+        pasoActual++;
+
+        switch(pasoActual) {
+            case 1:
+                explicacion.innerHTML = `
+                    <strong>Paso 1: Calcular el factor del rectángulo medio</strong><br><br>
+                    Para saber cuánto creció la figura, dividimos la base nueva entre la base original:<br>
+                    <span class="math">Factor = 10 cm ÷ 8 cm = 1.25</span><br><br>
+                    Esto significa que el rectángulo medio es <strong>1.25 veces más grande</strong> que el original.
+                `;
+                document.getElementById('rect2').style.backgroundColor = "#bae6fd";
+                btn.innerText = "Paso 2: Aplicar el factor a la altura";
+                break;
+            
+            case 2:
+                explicacion.innerHTML = `
+                    <strong>Paso 2: Descubrir la primera altura</strong><br><br>
+                    Si la base creció 1.25 veces, la altura debe crecer exactamente lo mismo para no deformarse. Multiplicamos la altura original por el factor:<br>
+                    <span class="math">Altura = 4 cm × 1.25 = 5 cm</span>
+                `;
+                // Animamos el rectángulo para que tome su altura real (5cm * 12px = 60px)
+                document.getElementById('rect2').style.height = "60px";
+                document.getElementById('rect2').style.backgroundColor = "#94a3b8";
+                
+                const alt2 = document.getElementById('alt2');
+                alt2.innerHTML = `<span class="incognita encontrado">5 cm</span>`;
+                
+                btn.innerText = "Paso 3: Analizar el Rectángulo Grande";
+                break;
+
+            case 3:
+                explicacion.innerHTML = `
+                    <strong>Paso 3: Calcular el factor del rectángulo grande</strong><br><br>
+                    Repetimos el proceso. Dividimos la base más grande entre la base original:<br>
+                    <span class="math">Factor = 12.5 cm ÷ 8 cm = 1.5625</span><br><br>
+                    Esta figura es <strong>1.5625 veces más grande</strong>.
+                `;
+                document.getElementById('rect3').style.backgroundColor = "#bae6fd";
+                btn.innerText = "Paso 4: Aplicar el factor a la altura";
+                break;
+
+            case 4:
+                explicacion.innerHTML = `
+                    <strong>Paso 4: Descubrir la segunda altura</strong><br><br>
+                    Multiplicamos la altura original por este nuevo factor:<br>
+                    <span class="math">Altura = 4 cm × 1.5625 = 6.25 cm</span>
+                `;
+                // Animamos (6.25cm * 12px = 75px)
+                document.getElementById('rect3').style.height = "75px";
+                document.getElementById('rect3').style.backgroundColor = "#94a3b8";
+                
+                const alt3 = document.getElementById('alt3');
+                alt3.innerHTML = `<span class="incognita encontrado">6.25 cm</span>`;
+                
+                btn.innerText = "Ver el Método Alternativo (El Truco)";
+                break;
+
+            case 5:
+                explicacion.innerHTML = `
+                    <strong>¡El Truco Ninja de la Proporcionalidad Interna! 🥷</strong><br><br>
+                    En lugar de comparar figuras entre sí, podíamos analizar el <em>rectángulo original por dentro</em>:<br>
+                    Base = 8, Altura = 4. <strong>¡La altura siempre es exactamente la mitad de la base!</strong><br><br>
+                    Solo tenías que dividir las bases entre 2:<br>
+                    👉 10 ÷ 2 = <strong>5 cm</strong><br>
+                    👉 12.5 ÷ 2 = <strong>6.25 cm</strong><br><br>
+                    <em>Ambos métodos (factor externo y factor interno) son matemáticamente correctos.</em>
+                `;
+                btn.innerText = "¡Ejercicio Completado!";
+                btn.disabled = true;
+                break;
+        }
+    }
+</script>
+
+</body>
+</html>

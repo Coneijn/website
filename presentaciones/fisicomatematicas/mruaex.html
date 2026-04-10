@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Ejercicios: MRUA</title>
+
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. KaTeX (CSS y JS) para Fórmulas Matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-YiSSGkknmFqcZ/jz2LluL4PqW0a/jSgvK/a+D2EWUiQWpGQSJg11/o1m0xLMUv/p" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoIeI+K0Lk+M/SfrA1NFVga+HBrDk1J/KxjQ8iA/gT+RjaeYvUnJjSjS/aGgr4w" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-4SBlhIoaKnhMcuYJ0zVOPG/RSI+NPvLxeKGmyRUn+dnGgatGGMdbA/vfilfKiMe/S" crossorigin="anonymous"></script>
+
+    <!-- 3. Estilos personalizados -->
+    <style>
+        html, body {
+            font-family: "Inter", sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #111827; /* Gris oscuro */
+            color: #E5E7EB; /* Gris claro */
+        }
+        /* Ajuste de tamaño para KaTeX */
+        .katex {
+            font-size: 1.25rem !important;
+            text-shadow: none;
+        }
+        .katex-display {
+            margin: 1rem 0;
+        }
+        /* Estilo para el contenedor de la solución (oculto por defecto) */
+        .solution {
+            display: none;
+            border-left: 4px solid #4f46e5;
+            background-color: #1F2937;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body class="py-12 px-4 md:px-8">
+
+    <div class="max-w-3xl mx-auto">
+
+        <h1 class="text-4xl md:text-5xl font-bold text-center mb-4 text-white">Hoja de Ejercicios</h1>
+        <h2 class="text-2xl text-purple-400 text-center mb-12">Bloque 3: El Pedal del Movimiento (MRUA)</h2>
+
+        <!-- Ejercicio 1: El Tutorial -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-green-400">1. El Tutorial:</span> Aplicación Directa</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                Un auto de carreras parte del reposo y pisa el "pedal" (acelera) a $5 m/s^2$ durante 6 segundos. ¿Qué distancia total recorrió?
+            </p>
+            
+            <button onclick="toggleSolution('sol1')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución
+            </button>
+            
+            <div id="sol1" class="solution">
+                <p class="font-semibold mb-2">Datos ("Traducción"):</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li>Parte del reposo $\rightarrow$ $v_0 = 0 m/s$</li>
+                    <li>Aceleración $\rightarrow$ $a = 5 m/s^2$</li>
+                    <li>Tiempo $\rightarrow$ $t = 6 s$</li>
+                    <li>Incógnita $\rightarrow$ $d = ?$</li>
+                </ul>
+                <p class="font-semibold mb-2">Herramienta (La "Balanza"):</p>
+                <p>Usamos la "Fórmula Grande", ya que buscamos la distancia:</p>
+                $$d = v_0t + \frac{1}{2}at^2$$
+                <p class="font-semibold mt-4 mb-2">Resolución:</p>
+                <p>Sustituimos los valores en la balanza:</p>
+                $$d = (0 \cdot 6) + \frac{1}{2}(5)(6^2)$$
+                $$d = 0 + \frac{1}{2}(5)(36)$$
+                $$d = \frac{1}{2}(180)$$
+                <p class="font-bold text-lg text-green-300 mt-2">Respuesta: $d = 90 m$</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 2: El Reto -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-yellow-400">2. El Reto:</span> Despejando la Balanza</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                Una motocicleta parte del reposo ($v_0 = 0$) y acelera uniformemente a $4 m/s^2$. ¿Cuánto tiempo (en segundos) tardará en recorrer sus primeros 50 metros?
+            </p>
+            
+            <button onclick="toggleSolution('sol2')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución
+            </button>
+            
+            <div id="sol2" class="solution">
+                <p class="font-semibold mb-2">Datos ("Traducción"):</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li>Parte del reposo $\rightarrow$ $v_0 = 0 m/s$</li>
+                    <li>Aceleración $\rightarrow$ $a = 4 m/s^2$</li>
+                    <li>Distancia $\rightarrow$ $d = 50 m$</li>
+                    <li>Incógnita $\rightarrow$ $t = ?$</li>
+                </ul>
+                <p class="font-semibold mb-2">Herramienta (La "Balanza"):</p>
+                <p>De nuevo, usamos la "Fórmula Grande", pero esta vez nuestra incógnita es la $t$.</p>
+                $$d = v_0t + \frac{1}{2}at^2$$
+                <p class="font-semibold mt-4 mb-2">Resolución:</p>
+                <p>1. Sustituimos los valores:</p>
+                $$50 = (0 \cdot t) + \frac{1}{2}(4)(t^2)$$
+                <p>2. Simplificamos la "balanza":</p>
+                $$50 = 0 + 2t^2$$
+                $$50 = 2t^2$$
+                <p>3. "Despejamos" la $t$ (Álgebra):</p>
+                $$t^2 = \frac{50}{2}$$
+                $$t^2 = 25$$
+                $$t = \sqrt{25}$$
+                <p class="font-bold text-lg text-green-300 mt-2">Respuesta: $t = 5 s$</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 3: El Reto de Conversión -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-orange-400">3. El Reto:</span> "Peras y Manzanas" (Conversión)</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                Un tren viaja a 72 km/h y aplica los frenos, deteniéndose por completo en 10 segundos. ¿Cuál fue su aceleración (en $m/s^2$)?
+            </p>
+            
+            <button onclick="toggleSolution('sol3')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución
+            </button>
+            
+            <div id="sol3" class="solution">
+                <p class="font-semibold mb-2">¡Alerta de "Peras y Manzanas"!</p>
+                <p class="mb-4">Nos dan la velocidad en $km/h$ pero el tiempo en $s$ y piden la respuesta en $m/s^2$. ¡No podemos mezclar unidades! Debemos convertir la velocidad inicial a $m/s$ primero.</p>
+                <p>Conversión (El atajo $\div 3.6$):</p>
+                $$v_0 = 72 km/h \div 3.6 = 20 m/s$$
+                
+                <p class="font-semibold mt-4 mb-2">Datos ("Traducción"):</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li>Velocidad inicial $\rightarrow$ $v_0 = 20 m/s$</li>
+                    <li>Se detiene $\rightarrow$ $v_f = 0 m/s$</li>
+                    <li>Tiempo $\rightarrow$ $t = 10 s$</li>
+                    <li>Incógnita $\rightarrow$ $a = ?$</li>
+                </ul>
+                <p class="font-semibold mb-2">Herramienta (La "Balanza"):</p>
+                <p>Usamos la Herramienta 1, que relaciona velocidades, aceleración y tiempo:</p>
+                $$v_f = v_0 + at$$
+                <p class="font-semibold mt-4 mb-2">Resolución:</p>
+                <p>1. Sustituimos los valores:</p>
+                $$0 = 20 + a(10)$$
+                <p>2. "Despejamos" la $a$:</p>
+                $$-20 = 10a$$
+                $$a = \frac{-20}{10}$$
+                <p class="font-bold text-lg text-green-300 mt-2">Respuesta: $a = -2 m/s^2$</p>
+                <p class="mt-2">(El signo negativo es correcto, ¡significa que es un "pedal" de freno!)</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 4: El Desafío del Frenado -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-red-400">4. El Desafío:</span> El "Pedal" Negativo</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                Un conductor que va a $30 m/s$ ve un obstáculo y pisa el freno, aplicando una aceleración negativa (desaceleración) de $-6 m/s^2$. ¿Qué distancia (en metros) necesita para detenerse por completo?
+            </p>
+            
+            <button onclick="toggleSolution('sol4')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución
+            </button>
+            
+            <div id="sol4" class="solution">
+                <p class="font-semibold mb-2">Datos ("Traducción"):</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li>Velocidad inicial $\rightarrow$ $v_0 = 30 m/s$</li>
+                    <li>Aceleración (freno) $\rightarrow$ $a = -6 m/s^2$</li>
+                    <li>Se detiene $\rightarrow$ $v_f = 0 m/s$</li>
+                    <li>Incógnita $\rightarrow$ $d = ?$</li>
+                </ul>
+                <p class="font-semibold mb-2">Herramienta (La "Balanza"):</p>
+                <p>El problema no nos da (ni nos pide) el tiempo $t$. ¡Esta es la señal para usar la Herramienta 3, el "Atajo"!</p>
+                $$v_f^2 = v_0^2 + 2ad$$
+                <p class="font-semibold mt-4 mb-2">Resolución:</p>
+                <p>1. Sustituimos los valores:</p>
+                $$(0)^2 = (30)^2 + 2(-6)d$$
+                <p>2. Simplificamos la "balanza":</p>
+                $$0 = 900 - 12d$$
+                <p>3. "Despejamos" la $d$:</p>
+                $$12d = 900$$
+                $$d = \frac{900}{12}$$
+                <p class="font-bold text-lg text-green-300 mt-2">Respuesta: $d = 75 m$</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 5: El Jefe Final -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-purple-400">5. El "Jefe Final":</span> Pensamiento Crítico (Caída Libre)</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                (Este problema requiere pensamiento crítico: no te da todos los datos explícitamente).
+                <br/><br/>
+                Desde lo alto de un puente, dejas caer una piedra (no la lanzas). Tarda exactamente 3 segundos en golpear el agua. ¿Qué tan alto es el puente?
+                <br/>
+                <span class="text-sm text-gray-400">(Pista: El "pedal" de la gravedad es constante: $g \approx 9.8 m/s^2$)</span>
+            </p>
+            
+            <button onclick="toggleSolution('sol5')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución
+            </button>
+            
+            <div id="sol5" class="solution">
+                <p class="font-semibold mb-2">Datos Ocultos ("Traducción"):</p>
+                <p>El problema no te da la $v_0$ ni la $a$, ¡tienes que deducirlas del contexto!</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li>"Dejas caer" (no lanzas) $\rightarrow$ $v_0 = 0 m/s$</li>
+                    <li>Es caída libre $\rightarrow$ El "pedal" es la gravedad: $a = g \approx 9.8 m/s^2$</li>
+                    <li>Tiempo $\rightarrow$ $t = 3 s$</li>
+                    <li>Incógnita (Altura) $\rightarrow$ $d = ?$</li>
+                </ul>
+                <p class="font-semibold mb-2">Herramienta (La "Balanza"):</p>
+                <p>Es el mismo escenario que el Ejercicio 1, pero disfrazado de "Caída Libre". Usamos la "Fórmula Grande".</p>
+                $$d = v_0t + \frac{1}{2}at^2$$
+                <p class="font-semibold mt-4 mb-2">Resolución:</p>
+                <p>Sustituimos los valores que dedujimos:</p>
+                $$d = (0 \cdot 3) + \frac{1}{2}(9.8)(3^2)$$
+                $$d = 0 + \frac{1}{2}(9.8)(9)$$
+                $$d = \frac{1}{2}(88.2)$$
+                <p class="font-bold text-lg text-green-300 mt-2">Respuesta: $d = 44.1 m$</p>
+                <p class="mt-2">(¡El puente mide 44.1 metros de altura!)</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE DESAFÍOS CONCEPTUALES -->
+        <h2 class="text-3xl font-bold text-center mt-16 mb-8 text-white">Desafíos Conceptuales (Sin Cálculo)</h2>
+        <p class="text-lg text-center text-gray-400 mb-12">Estos problemas ponen a prueba tu intuición física y la "Metáfora del Pedal".</p>
+
+        <!-- Ejercicio 6: Desafío Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-cyan-400">6. Desafío Conceptual:</span> El Avión Crucero</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                Un avión vuela a una velocidad constante de 900 km/h. ¿Cuál es el valor de su velocidad y cuál es el valor de su aceleración?
+            </p>
+            
+            <button onclick="toggleSolution('sol6')" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución Conceptual
+            </button>
+            
+            <div id="sol6" class="solution" style="border-color: #06b6d4;">
+                <p class="font-semibold mb-2">Respuesta:</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li><b>Velocidad:</b> $v = 900 km/h$ (¡Muy alta!)</li>
+                    <li><b>Aceleración:</b> $a = 0 m/s^2$ (¡Cero!)</li>
+                </ul>
+                <p class="font-semibold mb-2">Explicación (La Metáfora del Pedal):</p>
+                <p>La aceleración no es velocidad. La aceleración es el *cambio* de velocidad (el "pedal").</p>
+                <p>Si la velocidad es <b>constante</b>, significa que el velocímetro no se mueve. Si el velocímetro no se mueve, es porque nadie está pisando el "pedal" de acelerar ni el de frenar.</p>
+                <p>Por lo tanto, la aceleración es CERO, aunque la velocidad sea altísima.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 7: Desafío Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-cyan-400">7. Desafío Conceptual:</span> El Signo del Pedal</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                Un cohete está despegando, aumentando su velocidad hacia arriba. Al mismo tiempo, un auto en la carretera frena para no pasarse un alto.
+                <br/><br/>
+                ¿Qué signo tiene la aceleración del cohete (eje vertical "y") y qué signo tiene la aceleración del auto (eje horizontal "x")?
+            </p>
+            
+            <button onclick="toggleSolution('sol7')" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución Conceptual
+            </button>
+            
+            <div id="sol7" class="solution" style="border-color: #06b6d4;">
+                <p class="font-semibold mb-2">Respuesta:</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li><b>Cohete:</b> Aceleración Positiva ($+a$).</li>
+                    <li><b>Auto:</b> Aceleración Negativa ($-a$).</li>
+                </ul>
+                <p class="font-semibold mb-2">Explicación (La Metáfora del Pedal):</p>
+                <p>El signo del "pedal" (aceleración) nos dice la *intención* del movimiento.</p>
+                <p>1. <b>El Cohete:</b> Se mueve hacia arriba (positivo) y va cada vez más rápido. Está pisando el "pedal" de acelerar en la dirección positiva. Su aceleración es <b>positiva</b>.</p>
+                <p>2. <b>El Auto:</b> Se mueve hacia adelante (positivo), pero va cada vez más lento. Está pisando el "pedal" de freno. Un freno es un "pedal" que empuja en la dirección *opuesta* al movimiento. Por lo tanto, su aceleración es <b>negativa</b>.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 8: Desafío Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-cyan-400">8. Desafío Conceptual:</span> La Pausa en el Aire</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                Lanzas una pelota directo hacia arriba. La pelota sube, se detiene por un instante en el punto más alto, y luego vuelve a caer.
+                <br/><br/>
+                En ese instante exacto en que la pelota está en su punto más alto, ¿cuáles son su velocidad y su aceleración?
+            </p>
+            
+            <button onclick="toggleSolution('sol8')" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución Conceptual
+            </button>
+            
+            <div id="sol8" class="solution" style="border-color: #06b6d4;">
+                <p class="font-semibold mb-2">¡Esta es la pregunta conceptual más importante!</p>
+                <p class="font-semibold mb-2">Respuesta:</p>
+                <ul class="list-disc list-inside mb-4">
+                    <li><b>Velocidad:</b> $v = 0 m/s$ (Se detuvo por un instante).</li>
+                    <li><b>Aceleración:</b> $a = -9.8 m/s^2$ (¡NO es cero!)</li>
+                </ul>
+                <p class="font-semibold mb-2">Explicación (El Pedal de la Gravedad):</p>
+                <p>La gravedad es un "pedal" que la Tierra pisa constantemente, siempre hacia abajo ($a = -9.8 m/s^2$). ¡Nunca lo suelta!</p>
+                <p>En el punto más alto, la velocidad de la pelota es cero, pero el "pedal" de la gravedad sigue pisado a fondo. Si la aceleración fuera cero en ese punto, la pelota simplemente se quedaría flotando allí. </p>
+                <p>La razón por la que la pelota vuelve a bajar es porque el "pedal" de la gravedad (aceleración) sigue activo, jalándola hacia abajo incluso cuando su velocidad es momentáneamente cero.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 9: Desafío Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-cyan-400">9. Desafío Conceptual:</span> El Pedal Constante</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                El MRUA (Movimiento Rectilíneo Uniformemente Acelerado) significa que la aceleración es *constante*.
+                <br/><br/>
+                Usando la metáfora del pedal, ¿qué significa esto en un viaje en auto?
+            </p>
+            
+            <button onclick="toggleSolution('sol9')" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución Conceptual
+            </button>
+            
+            <div id="sol9" class="solution" style="border-color: #06b6d4;">
+                <p class="font-semibold mb-2">Respuesta:</p>
+                <p>Significa que el conductor pisó el "pedal" (de acelerar o frenar) y lo mantiene <b>exactamente en la misma posición, sin moverlo</b>, durante todo el viaje.</p>
+                <p class="font-semibold mt-4 mb-2">Explicación:</p>
+                <p>En el MRUA, la aceleración ($a$) es un valor fijo (ej. $a=2 m/s^2$). Esto *no* significa que la velocidad sea constante (¡la velocidad cambia!).</p>
+                <p>Significa que la *tasa* a la que cambia la velocidad es constante. Cada segundo, ganas la misma cantidad de velocidad (en este ejemplo, ganas 2 m/s *cada segundo*).</p>
+                <p>En el mundo real, esto casi nunca pasa (los conductores ajustan el pedal), pero la gravedad ($g=9.8 m/s^2$) es el ejemplo perfecto de un "pedal" constante.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 10: Desafío Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-cyan-400">10. Desafío Conceptual:</span> La Conexión Maestra</h3>
+            <p class="text-lg leading-relaxed mb-4">
+                En el Bloque anterior (MRU) usábamos $d = v \cdot t$. Ahora, en MRUA, usamos la fórmula "grande": $d = v_0t + \frac{1}{2}at^2$.
+                <br/><br/>
+                ¿Por qué no podemos usar la fórmula "grande" para un problema de MRU? ¿O sí podemos?
+            </p>
+            
+            <button onclick="toggleSolution('sol10')" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded transition duration-300">
+                Ver Solución Conceptual
+            </button>
+            
+            <div id="sol10" class="solution" style="border-color: #06b6d4;">
+                <p class="font-semibold mb-2">Respuesta:</p>
+                <p><b>¡Sí podemos!</b> La fórmula de MRUA es la "Fórmula Maestra". La vieja fórmula de MRU es solo un caso especial de esta.</p>
+                
+                <p class="font-semibold mt-4 mb-2">Explicación (Destruyendo Silos):</p>
+                <p>Un problema de MRU es un problema donde la velocidad es constante. Según el Ejercicio 6, si la velocidad es constante, ¿cuánto vale la aceleración (el "pedal")?</p>
+                <p>Vale CERO. $a = 0$.</p>
+                <p>Ahora, pongamos $a=0$ en la "Fórmula Maestra" de MRUA:</p>
+                $$d = v_0t + \frac{1}{2}(0)t^2$$
+                $$d = v_0t + 0$$
+                $$d = v_0t$$
+                <p class="font-bold text-lg text-green-300 mt-2">¡Es la fórmula de MRU!</p>
+                <p class="mt-2">Esto demuestra que no son dos temas separados. El MRU es solo MRUA con el "pedal" en cero.</p>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        // 1. Función para mostrar/ocultar soluciones
+        function toggleSolution(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === "block") {
+                element.style.display = "none";
+            } else {
+                element.style.display = "block";
+            }
+        }
+
+        // 2. Inicializar KaTeX
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ],
+                throwOnError: false
+            });
+        });
+    </script>
+
+</body>
+</html>

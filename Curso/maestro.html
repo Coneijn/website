@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal del Maestro - CS sin Código</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1e293b; /* slate-800 */
+            color: #f1f5f9; /* slate-100 */
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid #475569;
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+            text-align: left;
+            white-space: pre-wrap; /* Mantiene el formato del texto */
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0f172a;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white">Portal del Maestro</h1>
+        <p class="text-xl text-slate-400 mt-2">CS sin Código: IA Generativa</p>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Columna de Materiales -->
+        <section class="lg:col-span-2">
+            <h2 class="text-3xl font-bold text-white mb-6">Materiales del Curso</h2>
+            <div id="class-cards-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Tarjetas de Clase generadas por JS -->
+            </div>
+        </section>
+
+        <!-- Columna de Herramientas -->
+        <aside class="lg:col-span-1">
+            <div class="sticky top-8 space-y-8">
+                <h2 class="text-3xl font-bold text-white">Herramientas de Clase</h2>
+                
+                <!-- Gestión de Sesión -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">Gestión de Sesión</h3>
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <label for="session-select" class="block mb-2 text-sm font-medium text-slate-300">Clase Actual:</label>
+                            <select id="session-select" class="w-full bg-slate-900/50 border border-slate-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                        </div>
+                        <button id="save-attendance-btn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">Guardar Asistencia de la Sesión</button>
+                    </div>
+                </div>
+
+                <!-- Pase de Lista -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">Pase de Lista</h3>
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="student-name-input" placeholder="Nombre del alumno..." class="flex-grow bg-slate-900/50 border border-slate-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button id="add-student-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Añadir</button>
+                    </div>
+                    <div id="student-list" class="space-y-2 max-h-64 overflow-y-auto pr-2"></div>
+                </div>
+
+                <!-- Herramientas Aleatorias -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">Sorteos</h3>
+                    <div class="flex flex-col gap-4">
+                        <button id="random-student-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">Elegir Alumno al Azar</button>
+                        <button id="random-order-btn" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">Generar Orden Aleatorio</button>
+                    </div>
+                </div>
+
+                <!-- Historial de Asistencia -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">Historial de Asistencia</h3>
+                    <div id="attendance-history" class="space-y-3 max-h-72 overflow-y-auto pr-2 text-sm"></div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        // --- DATOS DEL CURSO ---
+        const classData = [
+            { module: 1, title: '¿Qué hay dentro de la caja negra?', presentation: 'https://alexiscerda.com.mx/Curso/clase1.html' },
+            { module: 2, title: 'Conoce a tu copiloto, el LLM', presentation: 'https://alexiscerda.com.mx/Curso/clase2.html' },
+            { module: 3, title: 'Las Recetas del Universo: Algoritmos', presentation: 'https://alexiscerda.com.mx/Curso/clase3.html' },
+            { module: 4, title: 'Los Ingredientes: Datos', presentation: 'https://alexiscerda.com.mx/Curso/clase4.html' },
+            { module: 5, title: 'Lógica Computacional (If/Else)', presentation: '#' },
+            { module: 6, title: 'Secuencias y Repeticiones (Bucles)', presentation: '#' },
+            { module: 7, title: 'Estructuras de Datos I: Listas', presentation: '#' },
+            { module: 8, title: 'Estructuras de Datos II: Diccionarios', presentation: '#' },
+            { module: 9, title: 'Ciclo de Vida del Software', presentation: '#' },
+            { module: 10, title: 'Especificando Requisitos', presentation: '#' },
+            { module: 11, title: 'Diseño de Experiencia de Usuario', presentation: '#' },
+            { module: 12, title: 'Arquitectura de Software', presentation: '#' },
+            { module: 13, title: 'Pruebas Lógicas y Casos Borde', presentation: '#' },
+            { module: 14, title: 'Ética y Sesgos en IA', presentation: '#' },
+            { module: 15, title: 'Taller de Proyecto Final', presentation: '#' },
+            { module: 16, title: 'Futuro del Desarrollo y Cierre', presentation: '#' },
+        ];
+
+        const classPlans = {
+            '1': `# Plan de Clase: Sesión 1\n**Módulo:** 1 - ¿Qué es una Computadora?\n\n## Objetivos de Aprendizaje:\n- Diferenciar claramente entre hardware y software.\n- Explicar el principio de "abstracción".\n- Utilizar analogías para describir la función de la CPU, la RAM y el Sistema Operativo.\n\n## Cronograma (90 min)\n- **15 min:** Bienvenida y Rompehielos\n- **20 min:** Teoría (Hardware, Software y Abstracción)\n- **25 min:** Taller (La Analogía del Restaurante)\n- **15 min:** Teoría (Componentes Clave)\n- **20 min:** Discusión y Cierre`,
+            '2': `# Plan de Clase: Sesión 2\n**Módulo:** 2 - Introducción a los LLMs\n\n## Objetivos de Aprendizaje:\n- Explicar qué es un LLM.\n- Identificar los componentes de un prompt: Rol, Tarea y Formato.\n- Formular prompts para generar respuestas creativas.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (Conociendo a tu Copiloto)\n- **25 min:** Teoría (El Arte del Prompt)\n- **25 min:** Taller (El Helado Galáctico)\n- **10 min:** Discusión y Cierre`,
+            '3': `# Plan de Clase: Sesión 3\n**Módulo:** 3 - Algoritmos\n\n## Objetivos de Aprendizaje:\n- Definir qué es un algoritmo y sus propiedades.\n- Descomponer una tarea en una serie de pasos lógicos.\n- Colaborar con un LLM para generar un algoritmo.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (Las Recetas del Universo)\n- **25 min:** Taller (El Algoritmo del Café)\n- **20 min:** Teoría (Introducción al Pseudocódigo)\n- **15 min:** Taller (Traduciendo a Pseudocódigo)`,
+            '4': `# Plan de Clase: Sesión 4\n**Módulo:** 4 - Representación de Datos\n\n## Objetivos de Aprendizaje:\n- Diferenciar los tipos de datos básicos: String, Integer y Boolean.\n- Proporcionar ejemplos del mundo real para cada tipo.\n- Utilizar un LLM para clasificar información.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (El Idioma de las Máquinas)\n- **20 min:** Teoría (Las 3 Cajas Fundamentales)\n- **30 min:** Taller (El Clasificador de Datos)\n- **10 min:** Discusión y Aplicación Real`,
+            '5': `# Plan de Clase: Sesión 5\n**Módulo:** 5 - Lógica Computacional\n\n## Objetivos de Aprendizaje:\n- Explicar el concepto de lógica condicional (IF/ELSE).\n- Modificar un algoritmo para incluir condicionales.\n- Colaborar con un LLM para generar pseudocódigo con IF/ELSE.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (Bifurcaciones en el Camino)\n- **25 min:** Taller (Mejorando el Café)\n- **20 min:** Teoría (Condiciones Anidadas y ELSE IF)\n- **15 min:** Taller (El Asistente de Vestuario)`,
+            '6': `# Plan de Clase: Sesión 6\n**Módulo:** 6 - Bucles\n\n## Objetivos de Aprendizaje:\n- Explicar la diferencia entre bucles FOR y WHILE.\n- Identificar tareas repetitivas para automatizar.\n- Conceptualizar el peligro de un "bucle infinito".\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (La Fábrica de Tareas - FOR)\n- **20 min:** Taller (Enviando Invitaciones)\n- **15 min:** Teoría (Repetir hasta Nuevo Aviso - WHILE)\n- **15 min:** Taller (El Pac-Man Insaciable)`,
+            '7': `# Plan de Clase: Sesión 7\n**Módulo:** 7 - Listas y Arreglos\n\n## Objetivos de Aprendizaje:\n- Definir qué es una lista y por qué es útil.\n- Entender el concepto de "índice" (empezando desde cero).\n- Describir operaciones básicas: añadir, eliminar, buscar.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (Contenedores Ordenados)\n- **25 min:** Taller (La Lista del Súper)\n- **20 min:** Teoría (Manipulando Nuestra Lista)\n- **15 min:** Taller (Gestionando el Súper)`,
+            '8': `# Plan de Clase: Sesión 8\n**Módulo:** 8 - Diccionarios y Objetos\n\n## Objetivos de Aprendizaje:\n- Explicar la diferencia entre una lista y un diccionario.\n- Entender el concepto de par clave: valor.\n- Modelar una entidad simple usando un diccionario.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (Más Allá de los Números)\n- **25 min:** Taller (La Agenda de Contactos)\n- **20 min:** Teoría (Accediendo a la Información)\n- **15 min:** Taller (Describiendo un Coche)`,
+            '9': `# Plan de Clase: Sesión 9\n**Módulo:** 9 - Ciclo de Vida del Software\n\n## Objetivos de Aprendizaje:\n- Describir las fases del ciclo de vida del desarrollo (SDLC).\n- Usar la analogía de construir una casa para explicar cada fase.\n- Esquematizar las fases de un proyecto simple con un LLM.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **25 min:** Teoría (Construyendo Software como una Casa)\n- **20 min:** Taller (El Plano de la App de Tareas)\n- **20 min:** Discusión (¿Qué Pasa si Saltamos una Fase?)\n- **15 min:** Aplicación y Cierre`,
+            '10': `# Plan de Clase: Sesión 10\n**Módulo:** 10 - Especificando Requisitos\n\n## Objetivos de Aprendizaje:\n- Diferenciar entre requisitos funcionales y no funcionales.\n- Entender la estructura y propósito de una Historia de Usuario.\n- Generar Historias de Usuario con un LLM.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (¿Qué vs. Cómo?)\n- **20 min:** Teoría (Poniéndonos en los Zapatos del Usuario)\n- **25 min:** Taller (Historias de una App de Reservas)\n- **15 min:** Taller en Grupo (Creando Nuestras Propias Historias)`,
+            '11': `# Plan de Clase: Sesión 11\n**Módulo:** 11 - Diseño de Experiencia de Usuario (UX)\n\n## Objetivos de Aprendizaje:\n- Definir qué es un flujo de usuario (user flow).\n- Trazar un flujo de usuario para una historia específica.\n- Entender el concepto de "wireframe textual".\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (El Mapa del Tesoro del Usuario)\n- **25 min:** Taller (El Flujo de la Reserva)\n- **20 min:** Teoría (El Esqueleto de la Pantalla)\n- **15 min:** Taller (Describiendo el Login)`,
+            '12': `# Plan de Clase: Sesión 12\n**Módulo:** 12 - Arquitectura de Software\n\n## Objetivos de Aprendizaje:\n- Definir y diferenciar Frontend, Backend y Base de Datos.\n- Usar la analogía de un restaurante para explicar su interacción.\n- Desglosar una idea de app en sus componentes arquitectónicos.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **25 min:** Teoría (La Arquitectura del Restaurante)\n- **20 min:** Taller (La App de Delivery)\n- **20 min:** Discusión (Desglosando Instagram)\n- **15 min:** Aplicación al Proyecto Final`,
+            '13': `# Plan de Clase: Sesión 13\n**Módulo:** 13 - Pruebas Lógicas\n\n## Objetivos de Aprendizaje:\n- Definir qué es un caso de prueba.\n- Diferenciar entre "camino feliz" y "casos borde".\n- Idear casos de prueba para una funcionalidad.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (El Inspector de Calidad)\n- **25 min:** Taller (Probando el Login)\n- **20 min:** Teoría (Pensando en lo Inesperado)\n- **15 min:** Taller (Rompiendo el Login)`,
+            '14': `# Plan de Clase: Sesión 14\n**Módulo:** 14 - Ética y Sesgos en IA\n\n## Objetivos de Aprendizaje:\n- Explicar qué es un sesgo en IA y cómo se origina.\n- Definir qué es una "alucinación" de la IA.\n- Desarrollar un enfoque crítico y responsable al usar IA.\n\n## Cronograma (90 min)\n- **10 min:** Recap y Conexión\n- **20 min:** Teoría (El Espejo Sesgado)\n- **20 min:** Taller (¿Quién es un CEO?)\n- **20 min:** Teoría (Cuando la IA Miente)\n- **20 min:** Discusión (¿De Quién es la Idea?)`,
+            '15': `# Plan de Clase: Sesión 15\n**Módulo:** 15 - Taller de Proyecto Final\n\n## Objetivos de Aprendizaje:\n- Seleccionar y definir el problema que su app resolverá.\n- Generar un conjunto inicial de historias de usuario.\n- Diseñar las estructuras de datos principales para su proyecto.\n\n## Cronograma (90 min)\n- **10 min:** Introducción al Taller\n- **15 min:** Fase 1 (Lluvia de Ideas)\n- **25 min:** Fase 2 (Creando Historias de Usuario)\n- **25 min:** Fase 3 (Diseñando los Datos)\n- **15 min:** Compartir y Próximos Pasos`,
+            '16': `# Plan de Clase: Sesión 16\n**Módulo:** 16 - Futuro del Desarrollo y Cierre\n\n## Objetivos de Aprendizaje:\n- Presentar su proyecto final.\n- Reflexionar sobre su aprendizaje y habilidades adquiridas.\n- Discutir tendencias futuras en el desarrollo de software con IA.\n\n## Cronograma (90 min)\n- **10 min:** Bienvenida y Celebración\n- **30 min:** Presentación de Proyectos Finales\n- **15 min:** Teoría (¿Qué Sigue?)\n- **15 min:** Taller (El Desarrollador del 2030)\n- **20 min:** Reflexión Final y Cierre del Curso`,
+        };
+
+        // --- LÓGICA DE LA APLICACIÓN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const classCardsContainer = document.getElementById('class-cards-container');
+            const studentNameInput = document.getElementById('student-name-input');
+            const addStudentBtn = document.getElementById('add-student-btn');
+            const studentListDiv = document.getElementById('student-list');
+            const randomStudentBtn = document.getElementById('random-student-btn');
+            const randomOrderBtn = document.getElementById('random-order-btn');
+            const sessionSelect = document.getElementById('session-select');
+            const saveAttendanceBtn = document.getElementById('save-attendance-btn');
+            const attendanceHistoryDiv = document.getElementById('attendance-history');
+
+            let students = [
+                { name: 'La Güera', present: true },
+                { name: 'Alexis Cerda', present: true }
+            ];
+            let attendanceHistory = {};
+
+            // --- RENDERIZADO ---
+
+            function renderClassCards() {
+                classCardsContainer.innerHTML = '';
+                classData.forEach(cls => {
+                    const isFutureClass = cls.presentation === '#';
+                    const cardHTML = `
+                        <div class="glass-card p-6 rounded-xl flex flex-col">
+                            <h4 class="text-xl font-bold text-white">Clase ${cls.module}</h4>
+                            <p class="text-slate-300 mb-4 flex-grow">${cls.title}</p>
+                            <div class="flex gap-2 mt-auto">
+                                <button data-module="${cls.module}" class="view-plan-btn flex-1 text-center bg-slate-600 hover:bg-slate-700 text-white font-semibold py-2 px-3 rounded-lg transition-colors text-sm ${!classPlans[cls.module] ? 'opacity-50 pointer-events-none' : ''}">Ver Plan</button>
+                                <a href="${cls.presentation}" target="_blank" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-3 rounded-lg transition-colors text-sm ${isFutureClass ? 'opacity-50 pointer-events-none' : ''}">Ver Presentación</a>
+                            </div>
+                        </div>
+                    `;
+                    classCardsContainer.innerHTML += cardHTML;
+                });
+            }
+            
+            function renderStudentList() {
+                studentListDiv.innerHTML = '';
+                if (students.length === 0) {
+                    studentListDiv.innerHTML = '<p class="text-slate-500 text-center">Añade alumnos para empezar.</p>';
+                    return;
+                }
+                students.forEach((student, index) => {
+                    const studentEl = document.createElement('div');
+                    studentEl.className = 'flex items-center justify-between bg-slate-900/50 p-2 rounded-lg';
+                    studentEl.innerHTML = `
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" data-index="${index}" class="student-checkbox h-5 w-5 rounded bg-slate-700 border-slate-500 text-indigo-500 focus:ring-indigo-600" ${student.present ? 'checked' : ''}>
+                            <span class="text-slate-200">${student.name}</span>
+                        </label>
+                        <button data-index="${index}" class="delete-student-btn text-slate-500 hover:text-red-500 transition-colors">&times;</button>
+                    `;
+                    studentListDiv.appendChild(studentEl);
+                });
+            }
+
+            function renderSessionSelect() {
+                classData.forEach(cls => {
+                    const option = document.createElement('option');
+                    option.value = cls.module;
+                    option.textContent = `Clase ${cls.module}: ${cls.title}`;
+                    sessionSelect.appendChild(option);
+                });
+            }
+
+            function renderAttendanceHistory() {
+                attendanceHistoryDiv.innerHTML = '';
+                const savedClasses = Object.keys(attendanceHistory);
+                if (savedClasses.length === 0) {
+                    attendanceHistoryDiv.innerHTML = '<p class="text-slate-500 text-center">Aún no hay registros de asistencia.</p>';
+                    return;
+                }
+                savedClasses.sort((a, b) => a - b).forEach(classModule => {
+                    const attendees = attendanceHistory[classModule];
+                    const historyEl = document.createElement('div');
+                    historyEl.innerHTML = `
+                        <p class="font-bold text-slate-200">Clase ${classModule}:</p>
+                        <p class="text-slate-400 pl-2">${attendees.length > 0 ? attendees.join(', ') : 'Nadie asistió.'}</p>
+                    `;
+                    attendanceHistoryDiv.appendChild(historyEl);
+                });
+            }
+
+            // --- MANEJO DE EVENTOS ---
+            
+            addStudentBtn.addEventListener('click', addStudent);
+            studentNameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') addStudent();
+            });
+
+            studentListDiv.addEventListener('click', (e) => {
+                if (e.target.classList.contains('student-checkbox')) {
+                    togglePresence(e.target.dataset.index);
+                }
+                if (e.target.classList.contains('delete-student-btn')) {
+                    deleteStudent(e.target.dataset.index);
+                }
+            });
+
+            classCardsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('view-plan-btn')) {
+                    const module = e.target.dataset.module;
+                    const planContent = classPlans[module] || 'Plan no disponible.';
+                    showModal(`Plan de la Clase ${module}`, `<div class="modal-body"><pre>${planContent.trim()}</pre></div>`, module);
+                }
+            });
+            
+            saveAttendanceBtn.addEventListener('click', saveAttendance);
+            randomStudentBtn.addEventListener('click', selectRandomStudent);
+            randomOrderBtn.addEventListener('click', generateRandomOrder);
+
+            // --- FUNCIONES LÓGICAS ---
+
+            function addStudent() {
+                const name = studentNameInput.value.trim();
+                if (name) {
+                    students.push({ name, present: true });
+                    studentNameInput.value = '';
+                    renderStudentList();
+                }
+            }
+
+            function togglePresence(index) {
+                students[index].present = !students[index].present;
+            }
+
+            function deleteStudent(index) {
+                students.splice(index, 1);
+                renderStudentList();
+            }
+
+            function getPresentStudents() {
+                return students.filter(s => s.present);
+            }
+
+            function saveAttendance() {
+                const selectedModule = sessionSelect.value;
+                const presentStudents = getPresentStudents().map(s => s.name);
+                attendanceHistory[selectedModule] = presentStudents;
+                renderAttendanceHistory();
+                showModal('Asistencia Guardada', `<p class="text-slate-300">Se guardó la lista de asistencia para la <span class="font-bold text-white">Clase ${selectedModule}</span>.</p>`);
+            }
+
+            function selectRandomStudent() {
+                const presentStudents = getPresentStudents();
+                if (presentStudents.length === 0) {
+                    showModal('Ningún Alumno Presente', '<p class="text-slate-300">Marca la casilla de los alumnos que asistieron para poder realizar un sorteo.</p>');
+                    return;
+                }
+                const randomIndex = Math.floor(Math.random() * presentStudents.length);
+                const winner = presentStudents[randomIndex];
+                showModal('¡Alumno Seleccionado!', `<p class="text-4xl font-bold text-emerald-400 my-4">${winner.name}</p>`);
+            }
+
+            function generateRandomOrder() {
+                let presentStudents = getPresentStudents();
+                if (presentStudents.length === 0) {
+                    showModal('Ningún Alumno Presente', '<p class="text-slate-300">Marca la casilla de los alumnos que asistieron para generar un orden.</p>');
+                    return;
+                }
+                for (let i = presentStudents.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [presentStudents[i], presentStudents[j]] = [presentStudents[j], presentStudents[i]];
+                }
+                const orderList = presentStudents.map((s, i) => `<li class="text-left">${i + 1}. ${s.name}</li>`).join('');
+                showModal('Orden de Participación', `<ol class="text-lg text-slate-200 space-y-2 list-decimal list-inside">${orderList}</ol>`);
+            }
+
+            function showModal(title, content, module = null) {
+                const existingModal = document.querySelector('.modal-overlay');
+                if (existingModal) existingModal.remove();
+
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay';
+                overlay.style.opacity = '0';
+                
+                let pdfLink = '';
+                if (module) {
+                    pdfLink = `<a href="planeaciones/clase${module}.pdf" target="_blank" class="inline-block mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir PDF Completo</a>`;
+                }
+
+                overlay.innerHTML = `
+                    <div class="modal-content">
+                        <h3 class="text-2xl font-bold text-white mb-4">${title}</h3>
+                        ${content}
+                        <div class="mt-6 flex justify-center items-center gap-4">
+                            ${pdfLink}
+                            <button class="close-modal-btn bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Cerrar</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(overlay);
+                void overlay.offsetWidth;
+                overlay.style.opacity = '1';
+
+                overlay.querySelector('.close-modal-btn').addEventListener('click', () => {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => document.body.removeChild(overlay), 300);
+                });
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                         overlay.style.opacity = '0';
+                         setTimeout(() => document.body.removeChild(overlay), 300);
+                    }
+                });
+            }
+
+            // --- INICIALIZACIÓN ---
+            renderClassCards();
+            renderStudentList();
+            renderSessionSelect();
+            renderAttendanceHistory();
+        });
+    </script>
+
+</body>
+</html>

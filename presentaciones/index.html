@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección de Presentaciones | Alexis Cerda</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #a0a0a0;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #0a0a0a;
+            background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+        }
+
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(59, 130, 246, 0.15);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        .glass-effect {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        a .glass-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #f0f0f0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .project-link {
+            color: #3b82f6;
+            font-weight: 500;
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+    <div class="background-container">
+        <ul class="circles">
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
+    </div>
+
+    <div class="container mx-auto max-w-6xl p-4 sm:p-6 md:p-12">
+        <!-- Hero Section -->
+        <header class="text-center py-16 md:py-24">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">Colección de Presentaciones</h1>
+            <p class="text-lg md:text-xl font-light text-gray-300 max-w-3xl mx-auto">
+                Un archivo de presentaciones académicas, profesionales y de investigación desarrolladas en formato web interactivo.
+            </p>
+        </header>
+
+        <!-- Presentations Grid Section -->
+        <section id="presentaciones">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Defensa de Tesis -->
+                <a href="./tesis/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-graduation-cap fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Defensa de Tesis</h3>
+                        <p class="text-sm mb-4 flex-grow">Presentación final de la tesis de licenciatura sobre la "Academia de Pilotos Espaciales".</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Sesión de Institucionalización -->
+                <a href="./experimento/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-flask fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Sesión de Institucionalización</h3>
+                        <p class="text-sm mb-4 flex-grow">Análisis y formalización de conceptos tras el experimento "Misión: Órbita Cero".</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Método CAR (Bienes Raíces) -->
+                <a href="./CAR/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-chart-line fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Método CAR en Bienes Raíces</h3>
+                        <p class="text-sm mb-4 flex-grow">Estrategia de Comprensión, Análisis y Respuesta para la inversión inmobiliaria.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Wholesaling (Parte 1 y 2) -->
+                <a href="./wholesaling/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-file-signature fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Introducción al Wholesaling</h3>
+                        <p class="text-sm mb-4 flex-grow">Fundamentos del wholesaling inmobiliario (Parte 1).</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+                
+                <a href="./Wholesalingpresentation/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-file-signature fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Wholesaling Avanzado</h3>
+                        <p class="text-sm mb-4 flex-grow">Técnicas y estrategias avanzadas en wholesaling (Parte 2).</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+                 <!-- Double Closing -->
+                 <a href="./Double/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-exchange-alt fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Double Closing en Wholesaling</h3>
+                        <p class="text-sm mb-4 flex-grow">Análisis del proceso y ventajas del "Double Closing" en transacciones inmobiliarias.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Listas para Wholesaling -->
+                <a href="./lists/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-list-alt fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Listas para Wholesaling</h3>
+                        <p class="text-sm mb-4 flex-grow">Estrategias para la generación y gestión de listas de contactos para wholesaling.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+                
+                <!-- Fondos de Transacción -->
+                <a href="./fondos/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-money-check-alt fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Fondos de Transacción</h3>
+                        <p class="text-sm mb-4 flex-grow">Guía sobre el manejo y la obtención de fondos para transacciones inmobiliarias.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Estrategias Financieras (Henry) -->
+                <a href="./Henry/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-user-tie fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Estrategias Financieras</h3>
+                        <p class="text-sm mb-4 flex-grow">Presentación sobre estrategias financieras, en el contexto de la colaboración con Henry.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+                
+                <!-- Evento FP Global -->
+                <a href="./Evento/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-globe-americas fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Evento FP Global</h3>
+                        <p class="text-sm mb-4 flex-grow">Contenido y materiales para el evento de la comunidad FP Global.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Community FP Global -->
+                <a href="./Community/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-users fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Community FP Global</h3>
+                        <p class="text-sm mb-4 flex-grow">Presentación orientada a la construcción y gestión de la comunidad de FP Global.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+                
+                <!-- Cierre del Evento FP Global -->
+                <a href="./cierre/" target="_blank" class="block">
+                    <div class="glass-effect p-6 rounded-lg flex flex-col h-full">
+                        <div class="text-blue-400 mb-3"><i class="fas fa-flag-checkered fa-2x"></i></div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Cierre del Evento FP Global</h3>
+                        <p class="text-sm mb-4 flex-grow">Discurso y materiales de clausura para el evento de la comunidad FP Global.</p>
+                        <span class="project-link">Ver presentación &rarr;</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-16">
+            <a href="../index.html" class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-full hover:bg-blue-700 transition-colors">
+                &larr; Volver al Sitio Principal
+            </a>
+            <p class="text-xs mt-10 text-gray-600">&copy; 2025 Alexis Armando Vargas Cerda. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+</body>
+</html>

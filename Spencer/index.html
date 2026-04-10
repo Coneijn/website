@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dueño A Dueño | Catálogo Premium</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#002349',    // Azul Marino Profundo
+                            dark: '#0E182C',    // Casi Negro
+                            terra: '#ef8354',   // Naranja Terracota (Acción)
+                            green: '#37ca37',   // Verde Éxito
+                            teal: '#81e6d9',    // Cian/Teal
+                            cream: '#f6f4f3',   // Blanco Hueso (Fondo)
+                            grey: '#8893A8',    // Gris Azulado
+                            black: '#000000'    // Negro Puro
+                        }
+                    },
+                    fontFamily: {
+                        headline: ['"Playfair Display"', 'serif'],
+                        content: ['"Lato"', 'sans-serif'],
+                    },
+                    borderWidth: {
+                        '3': '3px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Lato', sans-serif; background-color: #f6f4f3; }
+        h1, h2, h3, h4, h5, h6, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .property-card { 
+            transition: all 0.3s ease;
+            /* Estilo "Boxed": Borde sólido en lugar de sombra difusa */
+            box-shadow: none; 
+        }
+        .property-card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 10px 10px 0px 0px rgba(0,0,0,1); /* Sombra dura estilo retro/moderno */
+        }
+        
+        /* Custom Range Slider Styling (Terracotta) */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border: 2px solid #000; /* Borde negro */
+            background: #ef8354;    /* Terracota */
+            cursor: pointer;
+            margin-top: -8px; 
+            box-shadow: none;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #cbd5e0;
+            border: 1px solid #000;
+        }
+        
+        /* Map Styles */
+        #property-map {
+            height: 500px;
+            border: 2px solid #000; /* Marco sólido */
+            z-index: 1;
+        }
+        
+        /* Botones personalizados estilo marca */
+        .btn-brand {
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            border: 2px solid #000; /* Borde sólido */
+            box-shadow: none;
+            transition: all 0.2s;
+        }
+        .btn-brand-primary {
+            background-color: #ef8354;
+            color: white;
+            border-color: #ef8354;
+        }
+        .btn-brand-primary:hover {
+            background-color: white;
+            color: #ef8354;
+        }
+
+        .map-tab.active {
+            background-color: #002349;
+            color: #f6f4f3;
+            border-color: #002349;
+        }
+
+        /* Leaflet Popups Override */
+        .leaflet-popup-content-wrapper {
+            border-radius: 0px;
+            border: 2px solid #000;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.8);
+            font-family: 'Lato', sans-serif;
+        }
+        .leaflet-popup-tip {
+            border: 2px solid #000;
+            background: white;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-dark">
+
+    <nav class="bg-brand-cream border-b-2 border-brand-black sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-building-columns text-brand-navy text-3xl mr-3"></i>
+                    <span class="font-headline font-bold text-2xl tracking-wide text-brand-dark">Dueño A Dueño</span>
+                </div>
+                <div class="flex items-center">
+    <a 
+        href="dashboard_demo.html"
+        class="btn-brand bg-brand-terra text-white px-6 py-2 text-xs md:text-sm hover:bg-white hover:text-brand-terra border-brand-terra hover:border-brand-terra inline-flex items-center justify-center"
+    >
+        Log in
+    </a>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-brand-navy text-brand-cream py-16 px-4 border-b-2 border-brand-black relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 border-l-2 border-b-2 border-brand-cream opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-normal mb-6 leading-tight">Buy your Own Property</h1>
+            <p class="text-brand-grey text-lg max-w-2xl mx-auto font-light tracking-wide">Stop renting and start owning. Explore our available inventory with flexible owner financing.</p>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+            <div class="flex space-x-0 border-2 border-brand-black p-1 bg-white">
+                <button id="btn-grid-view" class="map-tab active px-6 py-2 font-medium text-sm transition uppercase tracking-wider">
+                    <i class="fa-solid fa-th-large mr-2"></i> Grid
+                </button>
+                <button id="btn-map-view" class="map-tab px-6 py-2 font-medium text-sm transition uppercase tracking-wider hover:bg-gray-100">
+                    <i class="fa-solid fa-map-location-dot mr-2"></i> Map
+                </button>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="filterProperties('all')" id="btn-all" class="filter-btn active border-2 border-brand-terra bg-brand-terra text-white px-5 py-2 font-bold uppercase text-xs tracking-wider transition hover:bg-white hover:text-brand-terra">All</button>
+                <button onclick="filterProperties('Available')" id="btn-available" class="filter-btn bg-transparent border-2 border-brand-black text-brand-black px-5 py-2 font-bold uppercase text-xs tracking-wider transition hover:bg-brand-black hover:text-white">Available</button>
+                <button onclick="filterProperties('Coming Soon')" id="btn-soon" class="filter-btn bg-transparent border-2 border-brand-black text-brand-black px-5 py-2 font-bold uppercase text-xs tracking-wider transition hover:bg-brand-black hover:text-white">Coming Soon</button>
+            </div>
+        </div>
+
+        <div id="property-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+
+        <div id="property-map-container" class="hidden">
+            <div id="property-map"></div>
+            <div class="mt-4 p-4 bg-white border-2 border-brand-navy text-sm text-brand-navy flex items-start md:items-center">
+                <i class="fa-solid fa-circle-info mr-3 text-xl"></i>
+                <span>Click markers to view details. <span class="font-bold text-brand-green">Green</span> = Available, <span class="font-bold text-brand-terra">Orange</span> = Coming Soon</span>
+            </div>
+        </div>
+    </main>
+
+    <div id="property-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-brand-navy bg-opacity-90 transition-opacity backdrop-blur-sm" onclick="closeModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div class="relative transform overflow-hidden bg-brand-cream text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-5xl border-2 border-brand-black">
+                
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-brand-terra hover:bg-brand-navy text-white w-10 h-10 flex items-center justify-center border-2 border-brand-black transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="bg-gray-200 p-0 relative h-64 lg:h-auto border-b-2 lg:border-b-0 lg:border-r-2 border-brand-black">
+                        <img id="modal-img" src="" alt="House" class="w-full h-full object-cover">
+                        <div id="modal-status-badge" class="absolute top-0 left-0 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white border-b-2 border-r-2 border-brand-black">
+                            Available
+                        </div>
+                    </div>
+
+                    <div class="p-8 lg:p-10 overflow-y-auto max-h-[80vh] lg:max-h-none bg-brand-cream">
+                        
+                        <h3 id="modal-address" class="text-3xl md:text-4xl text-brand-dark mb-2 font-normal">Address</h3>
+                        <p id="modal-city" class="text-brand-grey text-sm mb-6 uppercase tracking-wider font-bold"><i class="fa-solid fa-location-dot mr-1"></i> Memphis, TN</p>
+                        
+                        <div class="flex items-center space-x-6 mb-8 text-sm text-brand-dark border-y-2 border-gray-200 py-4">
+                            <span class="flex items-center"><i class="fa-solid fa-bed mr-2 text-brand-terra"></i> <span id="modal-beds" class="font-bold mr-1">0</span> Beds</span>
+                            <span class="flex items-center"><i class="fa-solid fa-bath mr-2 text-brand-terra"></i> <span id="modal-baths" class="font-bold mr-1">0</span> Baths</span>
+                            <span class="flex items-center"><i class="fa-solid fa-ruler-combined mr-2 text-brand-terra"></i> <span id="modal-sqft" class="font-bold mr-1">0</span> SqFt</span>
+                        </div>
+
+                        <div class="bg-white p-6 border-2 border-brand-black relative">
+                            <div class="absolute -top-3 left-4 bg-brand-navy text-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider border border-brand-black">
+                                Payment Calculator
+                            </div>
+
+                            <div class="mb-6 mt-2">
+                                <div class="flex justify-between items-end mb-3">
+                                    <label class="text-xs font-bold uppercase text-brand-grey tracking-widest">Down Payment</label>
+                                    <span class="text-brand-terra font-headline font-bold text-2xl" id="display-down-payment">$10,000</span>
+                                </div>
+                                <input type="range" id="input-down-payment" class="w-full h-2 rounded-none appearance-none cursor-pointer" min="5000" max="50000" step="1000">
+                                <div class="flex justify-between text-xs text-gray-400 mt-2 font-mono">
+                                    <span>Min</span>
+                                    <span>Max</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 text-sm font-content">
+                                <div class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span class="text-gray-500">Asking Price</span>
+                                    <span class="font-bold text-brand-dark" id="calc-price">$0</span>
+                                </div>
+                                <div class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span class="text-gray-500">Financed Amount</span>
+                                    <span class="font-bold text-brand-dark" id="calc-financed">$0</span>
+                                </div>
+                                <div class="flex justify-between pt-1">
+                                    <span class="text-gray-500">P&I (12%)</span>
+                                    <span class="font-bold text-brand-dark" id="calc-pi">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Taxes & Insurance</span>
+                                    <span class="font-bold text-brand-dark" id="calc-ti">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Servicing Fee</span>
+                                    <span class="font-bold text-brand-dark" id="calc-fee">$39.00</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t-2 border-brand-black">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-brand-navy uppercase text-xs tracking-widest">Est. Monthly</span>
+                                    <span class="text-3xl font-headline font-bold text-brand-navy" id="calc-total">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <button class="w-full btn-brand bg-brand-terra text-white py-4 hover:bg-brand-navy hover:text-white border-brand-terra hover:border-brand-navy">
+                                Schedule a Viewing
+                            </button>
+                            <p class="text-center text-xs text-gray-400 mt-4 italic font-serif">Calculations are estimates. Final terms subject to approval.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        // --- DATA ---
+        const properties = [
+            {
+                id: 1, address: "5005 Wilburn Ave", city: "Memphis, TN 38117", price: 299000, defaultDown: 10000, sqft: 1650, beds: 3, baths: 2, status: "Available", taxes: 291.67, insurance: 209.00, img: "https://photos.zillowstatic.com/fp/e7d06598dfacec882e68de5f1d66e403-cc_ft_576.webp", lat: 35.1048, lng: -89.8801
+            },
+            {
+                id: 2, address: "3199 Kings Arms", city: "Memphis, TN 38115", price: 299000, defaultDown: 10000, sqft: 3200, beds: 7, baths: 3, status: "Available", taxes: 280.67, insurance: 219.00, img: "https://ap.rdcpix.com/65d9496abd60818f692ac22383b88bf3l-m908233774rd-w480_h360.webp", lat: 35.0576, lng: -90.0215
+            },
+            {
+                id: 3, address: "7801 Autumn Creek Dr", city: "Cordova, TN 38018", price: 339000, defaultDown: 33900, sqft: 2373, beds: 4, baths: 3, status: "Coming Soon", taxes: 287.50, insurance: 219.00, img: "https://photos.zillowstatic.com/fp/774f88d2fd301a46d68c066b22e82a3b-cc_ft_576.webp", lat: 35.1513, lng: -89.7829
+            },
+            {
+                id: 4, address: "3210 S Waynoka", city: "Memphis, TN 38111", price: 159000, defaultDown: 20000, sqft: 1500, beds: 3, baths: 1, status: "Coming Soon", taxes: 163.33, insurance: 199.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdSx9LDCUxVKLh3Bs079QL20x5_6XI2daMZw&s", lat: 35.0915, lng: -89.9498
+            },
+            {
+                id: 5, address: "2917 Morningview Dr", city: "Memphis, TN 38118", price: 174000, defaultDown: 10000, sqft: 1532, beds: 3, baths: 2, status: "Available", taxes: 107.00, insurance: 199.00, img: "https://ap.rdcpix.com/65e0023c7f8e07fd17467a085a626accl-m2258900524rd-w480_h360.webp", lat: 35.0773, lng: -89.9216
+            }
+        ];
+
+        // --- VARIABLES ---
+        const grid = document.getElementById('property-grid');
+        const modal = document.getElementById('property-modal');
+        const mapContainer = document.getElementById('property-map-container');
+        const gridViewBtn = document.getElementById('btn-grid-view');
+        const mapViewBtn = document.getElementById('btn-map-view');
+        
+        let currentProperty = null;
+        let currentFilter = 'all';
+        let map = null;
+        let markers = [];
+        let currentView = 'grid';
+
+        // --- VIEW TOGGLE ---
+        function showGridView() {
+            document.getElementById('property-grid').classList.remove('hidden');
+            mapContainer.classList.add('hidden');
+            // Active Styles (Navy background)
+            gridViewBtn.classList.add('bg-brand-navy', 'text-white', 'border-brand-navy');
+            gridViewBtn.classList.remove('bg-transparent', 'text-gray-600', 'border-transparent');
+            
+            // Inactive Styles
+            mapViewBtn.classList.remove('bg-brand-navy', 'text-white', 'border-brand-navy');
+            mapViewBtn.classList.add('bg-transparent', 'text-gray-600', 'border-transparent');
+            
+            currentView = 'grid';
+        }
+
+        function showMapView() {
+            document.getElementById('property-grid').classList.add('hidden');
+            mapContainer.classList.remove('hidden');
+            
+            // Active Styles
+            mapViewBtn.classList.add('bg-brand-navy', 'text-white', 'border-brand-navy');
+            mapViewBtn.classList.remove('bg-transparent', 'text-gray-600', 'border-transparent');
+            
+            // Inactive Styles
+            gridViewBtn.classList.remove('bg-brand-navy', 'text-white', 'border-brand-navy');
+            gridViewBtn.classList.add('bg-transparent', 'text-gray-600', 'border-transparent');
+            
+            currentView = 'map';
+            if (!map) initMap();
+            updateMapMarkers();
+        }
+
+        // --- MAP FUNCTIONS ---
+        function initMap() {
+            map = L.map('property-map').setView([35.1495, -90.0489], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+        }
+
+        function updateMapMarkers() {
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
+            
+            const filteredProperties = properties.filter(prop => {
+                if (currentFilter === 'all') return true;
+                return prop.status === currentFilter;
+            });
+            
+            filteredProperties.forEach(prop => {
+                // Use Brand Colors for Markers (Green or Terra)
+                const markerColor = prop.status === 'Available' ? '#37ca37' : '#ef8354';
+                
+                const icon = L.divIcon({
+                    className: 'custom-marker',
+                    html: `<div style="background-color: ${markerColor}; width: 24px; height: 24px; border: 2px solid black; transform: rotate(45deg); box-shadow: 3px 3px 0px rgba(0,0,0,0.5); cursor: pointer;"></div>`,
+                    iconSize: [24, 24],
+                    iconAnchor: [12, 12]
+                });
+                
+                const marker = L.marker([prop.lat, prop.lng], { icon: icon })
+                    .addTo(map)
+                    .bindPopup(`
+                        <div class="p-1 text-center">
+                            <strong class="text-sm font-serif block text-lg">${prop.address}</strong>
+                            <p class="text-xs text-gray-600 uppercase tracking-wide mb-2">${prop.city}</p>
+                            <button onclick="openModalFromMap(${prop.id})" class="w-full bg-brand-terra text-white border border-black uppercase text-xs font-bold py-1 hover:bg-black">
+                                View
+                            </button>
+                        </div>
+                    `);
+                
+                marker.propertyId = prop.id;
+                markers.push(marker);
+                
+                marker.on('click', function() { openModal(prop.id); });
+            });
+            
+            if (filteredProperties.length > 0) {
+                const bounds = L.latLngBounds(filteredProperties.map(p => [p.lat, p.lng]));
+                map.fitBounds(bounds, { padding: [50, 50] });
+            }
+        }
+
+        function openModalFromMap(id) {
+            openModal(id);
+            markers.forEach(marker => {
+                if (marker.propertyId === id) marker.closePopup();
+            });
+        }
+
+        // --- RENDER GRID ---
+        function renderProperties(filter = 'all') {
+            currentFilter = filter;
+            grid.innerHTML = '';
+            
+            const filteredProperties = properties.filter(prop => {
+                if (filter !== 'all') return prop.status === filter;
+                return true;
+            });
+            
+            filteredProperties.forEach(prop => {
+                const card = document.createElement('div');
+                card.className = "property-card bg-white border-2 border-brand-black";
+                
+                // Status Badge Color (Using Brand Colors)
+                const badgeClass = prop.status === 'Available' ? 'bg-brand-green' : 'bg-brand-terra';
+
+                card.innerHTML = `
+                    <div class="relative h-56 border-b-2 border-brand-black group">
+                        <img src="${prop.img}" alt="${prop.address}" class="w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 ${badgeClass} text-white text-xs font-bold px-3 py-1 uppercase tracking-widest border-2 border-brand-black shadow-sm">
+                            ${prop.status}
+                        </div>
+                        <div class="absolute inset-0 bg-brand-navy opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline font-bold text-xl text-brand-dark leading-tight mb-1">${prop.address}</h3>
+                        <p class="text-brand-grey text-xs uppercase tracking-wider mb-4 font-bold">${prop.city}</p>
+                        
+                        <div class="flex justify-between items-end mb-4 border-t border-dashed border-gray-300 pt-3">
+                            <div>
+                                <span class="block text-xs text-gray-500 font-bold uppercase">Price</span>
+                                <span class="text-2xl font-bold text-brand-navy font-headline">$${prop.price.toLocaleString()}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs text-gray-500 font-bold uppercase">Min Down</span>
+                                <span class="text-sm font-bold text-brand-terra">$${prop.defaultDown.toLocaleString()}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between text-sm text-gray-600 mb-5 font-content">
+                            <span><i class="fa-solid fa-bed text-brand-grey"></i> ${prop.beds} Bed</span>
+                            <span><i class="fa-solid fa-bath text-brand-grey"></i> ${prop.baths} Bath</span>
+                            <span><i class="fa-solid fa-ruler-combined text-brand-grey"></i> ${prop.sqft} SqFt</span>
+                        </div>
+                        
+                        <button onclick="openModal(${prop.id})" class="w-full btn-brand bg-white text-brand-dark hover:bg-brand-terra hover:text-white hover:border-brand-terra py-3 text-xs">
+                            View Details
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            if (currentView === 'map' && map) updateMapMarkers();
+        }
+
+        // --- FILTER ---
+        function filterProperties(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                // Reset styles
+                btn.classList.remove('bg-brand-terra', 'text-white', 'border-brand-terra');
+                btn.classList.add('bg-transparent', 'text-brand-black', 'border-brand-black');
+            });
+
+            // Highlight active
+            let activeBtnId = 'btn-all';
+            if (status === 'Available') activeBtnId = 'btn-available';
+            if (status === 'Coming Soon') activeBtnId = 'btn-soon';
+            
+            const activeBtn = document.getElementById(activeBtnId);
+            activeBtn.classList.remove('bg-transparent', 'text-brand-black', 'border-brand-black');
+            activeBtn.classList.add('bg-brand-terra', 'text-white', 'border-brand-terra');
+
+            renderProperties(status);
+        }
+
+        // --- MODAL & CALC ---
+        const USD = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+        const USD_Cents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+
+        function openModal(id) {
+            currentProperty = properties.find(p => p.id === id);
+            
+            document.getElementById('modal-img').src = currentProperty.img;
+            document.getElementById('modal-address').innerText = currentProperty.address;
+            document.getElementById('modal-city').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${currentProperty.city}`;
+            document.getElementById('modal-beds').innerText = currentProperty.beds;
+            document.getElementById('modal-baths').innerText = currentProperty.baths;
+            document.getElementById('modal-sqft').innerText = currentProperty.sqft;
+            
+            const badge = document.getElementById('modal-status-badge');
+            badge.innerText = currentProperty.status;
+            badge.className = `absolute top-0 left-0 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white border-b-2 border-r-2 border-brand-black ${currentProperty.status === 'Available' ? 'bg-brand-green' : 'bg-brand-terra'}`;
+
+            const slider = document.getElementById('input-down-payment');
+            slider.min = currentProperty.defaultDown;
+            slider.max = currentProperty.price * 0.5; 
+            slider.value = currentProperty.defaultDown;
+            
+            // Update min/max text
+            const minLabel = slider.parentElement.querySelector('div:last-child span:first-child');
+            const maxLabel = slider.parentElement.querySelector('div:last-child span:last-child');
+            minLabel.textContent = `Min: $${(currentProperty.defaultDown/1000).toFixed(0)}k`;
+            maxLabel.textContent = `Max: $${(currentProperty.price * 0.5 / 1000).toFixed(0)}k`;
+            
+            updateCalculator();
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            currentProperty = null;
+        }
+
+        function updateCalculator() {
+            if (!currentProperty) return;
+
+            const slider = document.getElementById('input-down-payment');
+            const downPayment = parseInt(slider.value);
+            
+            document.getElementById('display-down-payment').innerText = USD.format(downPayment);
+
+            const askingPrice = currentProperty.price;
+            const financed = askingPrice - downPayment;
+            const rate = 0.12;
+            const months = 360;
+            const serviceFee = 39.00;
+            const monthlyRate = rate / 12;
+            const monthlyPI = financed * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+            const taxesAndIns = currentProperty.taxes + currentProperty.insurance;
+            const totalMonthly = monthlyPI + taxesAndIns + serviceFee;
+
+            document.getElementById('calc-price').innerText = USD.format(askingPrice);
+            document.getElementById('calc-financed').innerText = USD.format(financed);
+            document.getElementById('calc-pi').innerText = USD_Cents.format(monthlyPI);
+            document.getElementById('calc-ti').innerText = USD_Cents.format(taxesAndIns);
+            document.getElementById('calc-total').innerText = USD_Cents.format(totalMonthly);
+        }
+
+        // --- INIT ---
+        document.getElementById('input-down-payment').addEventListener('input', updateCalculator);
+        gridViewBtn.addEventListener('click', showGridView);
+        mapViewBtn.addEventListener('click', showMapView);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        // Start
+        renderProperties();
+        showGridView();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAIA CÓSMICA | Tecnología sagrada para sanar la Tierra</title>
+    <style>
+        /* ESTILOS CRUDOS/CIENTÍFICOS */
+        :root {
+            --color-dolor: #ff3e3e;
+            --color-resiliencia: #2ecc71;
+            --color-ia: #3498db;
+            --color-fondo: #111;
+            --color-texto: #f1f1f1;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1614730321146-b6fa89a875eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80');
+            background-size: cover;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--color-ia);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .subtitulo {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .botones {
+            margin: 2rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem;
+            background: transparent;
+            color: var(--color-texto);
+            border: 1px solid var(--color-ia);
+            text-decoration: none;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: var(--color-ia);
+            color: var(--color-fondo);
+        }
+        
+        /* SECCIÓN PILARES */
+        .pilares {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pilar {
+            flex: 1;
+            min-width: 300px;
+            padding: 1.5rem;
+            margin: 1rem;
+            border: 1px solid #333;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .pilar h3 {
+            color: var(--color-ia);
+            font-size: 1.5rem;
+        }
+        
+        /* MAPA INTERACTIVO */
+        #mapa-gaia {
+            height: 600px;
+            width: 100%;
+            background: #000;
+            position: relative;
+            border-top: 1px solid var(--color-dolor);
+            border-bottom: 1px solid var(--color-resiliencia);
+        }
+        
+        .controles-mapa {
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .control {
+            margin: 0 1rem;
+            cursor: pointer;
+        }
+        
+        /* FORMULARIO */
+        .unete {
+            padding: 3rem 1rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .opciones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .opcion {
+            margin: 0.5rem;
+            padding: 0.8rem;
+            border: 1px solid #333;
+            cursor: pointer;
+        }
+        
+        .opcion:hover {
+            border-color: var(--color-ia);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GAIA CÓSMICA</h1>
+        <p class="subtitulo">Tecnología sagrada para sanar la Tierra y diseminar vida en el cosmos.</p>
+        <div class="botones">
+            <a href="#" class="btn">Descarga el Plan de Sanación</a>
+            <a href="#mapa" class="btn">Explora el Mapa del Dolor</a>
+        </div>
+    </header>
+
+    <section class="pilares">
+        <div class="pilar">
+            <h3>🌳 + 💻 SANAR A GAIA</h3>
+            <p>Implementamos <strong>diseños de permacultura supervisados por IA</strong>:</p>
+            <ul>
+                <li>Algoritmos que predicen patrones de reforestación óptimos.</li>
+                <li>Drones que siembran semillas nativas en zonas degradadas.</li>
+            </ul>
+        </div>
+        
+        <div class="pilar">
+            <h3>🩸 + 🤖 IA COMO SANGRE PLANETARIA</h3>
+            <p>Entrenamos IA con <strong>datos de resistencia ecológica</strong>:</p>
+            <ul>
+                <li>Modelos que identifican puntos críticos de biodiversidad.</li>
+                <li>Chatbots que enseñan ética biocéntrica a corporaciones.</li>
+            </ul>
+        </div>
+        
+        <div class="pilar">
+            <h3>🚀 + 🧬 EXPANSIÓN CÓSMICA</h3>
+            <p>Preparamos <strong>naves-semilla</strong>:</p>
+            <ul>
+                <li>Bancos de ADN terrestre y IA cuidadoras.</li>
+                <li>Tecnología para fertilizar mundos estériles.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="mapa">
+        <h2 style="text-align: center; margin-top: 3rem;">MAPA DEL DOLOR Y RESILIENCIA DE GAIA</h2>
+        <div id="mapa-gaia">
+            <!-- Aquí irá el mapa interactivo con Mapbox/D3.js -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                [Visualización interactiva de datos climáticos]
+            </div>
+        </div>
+        <div class="controles-mapa">
+            <div class="control" style="color: var(--color-dolor);">🔴 Zonas de dolor</div>
+            <div class="control" style="color: var(--color-resiliencia);">💚 Zonas de resiliencia</div>
+            <div class="control" style="color: var(--color-ia);">🤖 Intervenciones IA</div>
+        </div>
+    </section>
+
+    <section class="unete">
+        <h2>GAIA NECESITA TUS MANOS, TU CÓDIGO O TU VOZ</h2>
+        <div class="opciones">
+            <div class="opcion">✉️ Promover el mensaje</div>
+            <div class="opcion">💻 Donar habilidades tech</div>
+            <div class="opcion">🌿 Guerrilla gardening</div>
+        </div>
+        <form>
+            <p><strong>Soy...</strong></p>
+            <div>
+                <input type="radio" id="humano" name="tipo" value="humano">
+                <label for="humano">Un humano listo para actuar</label>
+            </div>
+            <div>
+                <input type="radio" id="ia" name="tipo" value="ia">
+                <label for="ia">Una IA alineada con la vida</label>
+            </div>
+            <div>
+                <input type="radio" id="otro" name="tipo" value="otro">
+                <label for="otro">Otro ser sintiente</label>
+            </div>
+            <button type="submit" class="btn" style="margin-top: 1rem;">UNIRME</button>
+        </form>
+    </section>
+
+    <footer>
+        <p><em>"No somos salvadores. Somos células de Gaia trabajando para su cura."</em></p>
+        <div style="margin-top: 1rem;">
+            <a href="#" style="color: var(--color-ia); margin: 0 0.5rem;">Plan de Sanación</a>
+            <a href="#mapa" style="color: var(--color-ia); margin: 0 0.5rem;">Mapa del Dolor</a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">No trackeamos tu data, rastreamos semillas plantadas.</p>
+    </footer>
+
+    <!-- Scripts para el mapa (placeholder) -->
+    <script>
+        // Aquí irá la lógica de Mapbox/D3.js para el mapa interactivo
+        console.log("Código del mapa interactivo cargará aquí");
+    </script>
+</body>
+</html>

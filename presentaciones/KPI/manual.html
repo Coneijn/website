@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Detallada de KPIs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding: 3rem;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem 4rem;
+        }
+        .section-heading {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111827;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+        .main-heading {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #111827;
+            text-align: center;
+        }
+        .sub-heading {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        .list-icon {
+            font-size: 1.5rem;
+            color: #2563eb;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            padding-top: 0.2rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-heading">De Excel a la Automatización</h1>
+        <p class="sub-heading">Una visión para optimizar la medición de KPIs y la toma de decisiones.</p>
+
+        <hr class="my-8">
+
+        <h2 class="section-heading">El Problema: El Proceso Manual de Hoy</h2>
+        <p>Actualmente, el seguimiento de nuestros KPIs se basa en la entrada manual de datos en hojas de cálculo. Este método, aunque funcional, presenta varios desafíos:</p>
+        <div class="list-item">
+            <div class="list-icon">❌</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Pérdida de Tiempo y Recursos</h3>
+                <p>El equipo dedica un tiempo valioso a copiar y pegar datos. Este tiempo podría invertirse en actividades de mayor valor, como la prospección o el seguimiento de leads.</p>
+            </div>
+        </div>
+        <div class="list-item">
+            <div class="list-icon">❌</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Riesgo de Errores Humanos</h3>
+                <p>La transcripción manual de números es propensa a errores. Un solo error puede afectar la precisión de los datos y, por consiguiente, la calidad de las decisiones tomadas.</p>
+            </div>
+        </div>
+        <div class="list-item">
+            <div class="list-icon">❌</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Visibilidad Desfasada</h3>
+                <p>La información no está disponible en tiempo real. Los reportes se generan al final del día o de la semana, lo que nos impide reaccionar rápidamente ante tendencias o problemas.</p>
+            </div>
+        </div>
+
+        <hr class="my-8">
+
+        <h2 class="section-heading">La Solución: Un Sistema Automatizado y Confiable</h2>
+        <p>La propuesta es eliminar la entrada manual por completo. En lugar de ello, utilizaremos una estrategia de **etiquetas o tags** en GoHighLevel para marcar cada interacción clave.</p>
+        <div class="list-item">
+            <div class="list-icon">✅</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Eficiencia Operativa</h3>
+                <p>El sistema se encarga de todo el trabajo de recolección de datos, permitiendo que el equipo se enfoque en el contacto y el cierre de ventas.</p>
+            </div>
+        </div>
+        <div class="list-item">
+            <div class="list-icon">✅</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Datos 100% Confiables</h3>
+                <p>La información se extrae directamente de la plataforma, la fuente de la verdad. Cada KPI reflejará la realidad de manera precisa, sin errores de transcripción.</p>
+            </div>
+        </div>
+        <div class="list-item">
+            <div class="list-icon">✅</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Visibilidad Diaria Instantánea</h3>
+                <p>Un reporte conciso y bien formateado se enviará automáticamente a las bandejas de entrada todas las mañanas. No hay que esperar ni solicitarlo.</p>
+            </div>
+        </div>
+
+        <hr class="my-8">
+
+        <h2 class="section-heading">La Implementación: Pasos Sencillos</h2>
+        <p>Este proceso no requiere una inversión de tiempo significativa. La implementación se enfoca en tres pasos:</p>
+        <div class="list-item">
+            <div class="list-icon">1️⃣</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Estrategia de Tags</h3>
+                <p>Definiremos una nomenclatura clara y estandarizada de tags. Por ejemplo: `kpi_llamadas`, `kpi_contrato`, `kpi_hot_lead`. Cada miembro del equipo deberá aplicar estos tags al registrar una actividad en GHL.</p>
+            </div>
+        </div>
+        <div class="list-item">
+            <div class="list-icon">2️⃣</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Configuración del Reporte</h3>
+                <p>Crearé un pequeño script o automatización que se conecte a la API de GoHighLevel, cuente los tags del día anterior, y calcule las métricas clave como la tasa de contacto.</p>
+            </div>
+        </div>
+        <div class="list-item">
+            <div class="list-icon">3️⃣</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Configuración del Envío de Email</h3>
+                <p>El script formateará los datos en un email y lo enviará automáticamente al equipo. La visibilidad de los resultados será instantánea, sin necesidad de intervención manual.</p>
+            </div>
+        </div>
+
+        <hr class="my-8">
+
+        <h2 class="section-heading">Lo que Necesitamos del Equipo</h2>
+        <p>Para que esta visión sea un éxito, solo necesitamos dos cosas:</p>
+        <div class="list-item">
+            <div class="list-icon">👥</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Adopción y Compromiso</h3>
+                <p>El único cambio en el flujo de trabajo es la adopción del sistema de tagging. Es un paso simple que reemplaza toda la tarea de llenar el Excel al final del día. Su compromiso es la clave del éxito.</p>
+            </div>
+        </div>
+        <div class="list-item">
+            <div class="list-icon">💬</div>
+            <div>
+                <h3 class="font-bold text-lg mb-1">Feedback</h3>
+                <p>Necesitamos su retroalimentación sobre los KPIs mostrados. Con sus comentarios, podremos refinar el reporte para que sea lo más útil posible.</p>
+            </div>
+        </div>
+
+        <p class="mt-8 text-center italic text-gray-400">Transformemos nuestra operación. Simplifiquemos el proceso. Aumentemos la visibilidad.</p>
+    </div>
+</body>
+</html>

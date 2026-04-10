@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades de las Potencias - Ejercicios</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #d3567e;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .intro {
+            background-color: #fff5f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .intro h2 {
+            color: #d3567e;
+            margin-bottom: 10px;
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .property-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .property-card h3 {
+            color: #d3567e;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ffd3d9;
+            padding-bottom: 5px;
+        }
+        
+        .property-formula {
+            font-family: 'Courier New', monospace;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .exercise-container {
+            margin-bottom: 30px;
+        }
+        
+        .exercise {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-3px);
+        }
+        
+        .exercise-number {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .problem {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            font-weight: 600;
+            color: #333;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        input[type="text"] {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 200px;
+            transition: border-color 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #ff6b6b;
+            outline: none;
+        }
+        
+        button {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        button:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .solution h3 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .step {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            border-left: 2px solid #ff6b6b;
+        }
+        
+        .result {
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .correct {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .controls button {
+            margin: 0 10px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #777;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .problem {
+                font-size: 1.1rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            input[type="text"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Propiedades de las Potencias</h1>
+            <p class="subtitle">Domina las reglas de los exponentes con estos ejercicios</p>
+        </header>
+        
+        <section class="intro">
+            <h2>Las Propiedades de las Potencias</h2>
+            <p>Las potencias siguen reglas específicas que nos permiten simplificar expresiones exponenciales. A continuación, las principales propiedades:</p>
+        </section>
+        
+        <section class="properties-grid">
+            <div class="property-card">
+                <h3>Multiplicación de Potencias</h3>
+                <p>Cuando multiplicamos potencias con la misma base, sumamos los exponentes.</p>
+                <div class="property-formula">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></div>
+                <p><strong>Ejemplo:</strong> 2<sup>3</sup> × 2<sup>4</sup> = 2<sup>3+4</sup> = 2<sup>7</sup> = 128</p>
+            </div>
+            
+            <div class="property-card">
+                <h3>División de Potencias</h3>
+                <p>Cuando dividimos potencias con la misma base, restamos los exponentes.</p>
+                <div class="property-formula">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m-n</sup></div>
+                <p><strong>Ejemplo:</strong> 5<sup>6</sup> ÷ 5<sup>2</sup> = 5<sup>6-2</sup> = 5<sup>4</sup> = 625</p>
+            </div>
+            
+            <div class="property-card">
+                <h3>Potencia de una Potencia</h3>
+                <p>Cuando elevamos una potencia a otra potencia, multiplicamos los exponentes.</p>
+                <div class="property-formula">(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup></div>
+                <p><strong>Ejemplo:</strong> (3<sup>2</sup>)<sup>3</sup> = 3<sup>2×3</sup> = 3<sup>6</sup> = 729</p>
+            </div>
+            
+            <div class="property-card">
+                <h3>Potencia de un Producto</h3>
+                <p>Cuando elevamos un producto a una potencia, elevamos cada factor a esa potencia.</p>
+                <div class="property-formula">(a × b)<sup>n</sup> = a<sup>n</sup> × b<sup>n</sup></div>
+                <p><strong>Ejemplo:</strong> (2 × 3)<sup>4</sup> = 2<sup>4</sup> × 3<sup>4</sup> = 16 × 81 = 1296</p>
+            </div>
+            
+            <div class="property-card">
+                <h3>Potencia de un Cociente</h3>
+                <p>Cuando elevamos un cociente a una potencia, elevamos numerador y denominador a esa potencia.</p>
+                <div class="property-formula">(a ÷ b)<sup>n</sup> = a<sup>n</sup> ÷ b<sup>n</sup></div>
+                <p><strong>Ejemplo:</strong> (6 ÷ 2)<sup>3</sup> = 6<sup>3</sup> ÷ 2<sup>3</sup> = 216 ÷ 8 = 27</p>
+            </div>
+            
+            <div class="property-card">
+                <h3>Exponente Cero</h3>
+                <p>Cualquier número (excepto cero) elevado a la potencia cero es igual a 1.</p>
+                <div class="property-formula">a<sup>0</sup> = 1 (a ≠ 0)</div>
+                <p><strong>Ejemplo:</strong> 7<sup>0</sup> = 1, (-5)<sup>0</sup> = 1, (½)<sup>0</sup> = 1</p>
+            </div>
+        </section>
+        
+        <div class="controls">
+            <button onclick="showAllSolutions()">Mostrar Todas las Soluciones</button>
+            <button onclick="hideAllSolutions()">Ocultar Todas las Soluciones</button>
+        </div>
+        
+        <section class="exercise-container" id="exercises">
+            <!-- Los ejercicios se generarán con JavaScript -->
+        </section>
+        
+        <footer>
+            <p>Ejercicios de Propiedades de las Potencias - Matemáticas</p>
+        </footer>
+    </div>
+
+    <script>
+        // Definición de ejercicios
+        const exercises = [
+            {
+                problem: "2³ × 2⁵",
+                steps: [
+                    "Aplicamos la propiedad de multiplicación de potencias con la misma base:",
+                    "2³ × 2⁵ = 2<sup>3+5</sup> = 2<sup>8</sup>",
+                    "Calculamos: 2<sup>8</sup> = 256"
+                ],
+                answer: "2^8",
+                simplified: "256"
+            },
+            {
+                problem: "5⁷ ÷ 5⁴",
+                steps: [
+                    "Aplicamos la propiedad de división de potencias con la misma base:",
+                    "5⁷ ÷ 5⁴ = 5<sup>7-4</sup> = 5<sup>3</sup>",
+                    "Calculamos: 5<sup>3</sup> = 125"
+                ],
+                answer: "5^3",
+                simplified: "125"
+            },
+            {
+                problem: "(3²)⁴",
+                steps: [
+                    "Aplicamos la propiedad de potencia de una potencia:",
+                    "(3²)⁴ = 3<sup>2×4</sup> = 3<sup>8</sup>",
+                    "Calculamos: 3<sup>8</sup> = 6561"
+                ],
+                answer: "3^8",
+                simplified: "6561"
+            },
+            {
+                problem: "7⁴ × 7² ÷ 7³",
+                steps: [
+                    "Aplicamos las propiedades paso a paso:",
+                    "Primero, multiplicamos: 7⁴ × 7² = 7<sup>4+2</sup> = 7<sup>6</sup>",
+                    "Luego, dividimos: 7⁶ ÷ 7³ = 7<sup>6-3</sup> = 7<sup>3</sup>",
+                    "Calculamos: 7<sup>3</sup> = 343"
+                ],
+                answer: "7^3",
+                simplified: "343"
+            },
+            {
+                problem: "(2 × 5)³",
+                steps: [
+                    "Aplicamos la propiedad de potencia de un producto:",
+                    "(2 × 5)³ = 2³ × 5³",
+                    "Calculamos: 2³ = 8, 5³ = 125",
+                    "Multiplicamos: 8 × 125 = 1000"
+                ],
+                answer: "2^3 * 5^3",
+                simplified: "1000"
+            },
+            {
+                problem: "4⁰ × 4⁵",
+                steps: [
+                    "Aplicamos la propiedad del exponente cero: 4⁰ = 1",
+                    "Entonces: 1 × 4⁵ = 4⁵",
+                    "Calculamos: 4⁵ = 1024"
+                ],
+                answer: "4^5",
+                simplified: "1024"
+            },
+            {
+                problem: "x⁸ ÷ x³ (x ≠ 0)",
+                steps: [
+                    "Aplicamos la propiedad de división de potencias con la misma base:",
+                    "x⁸ ÷ x³ = x<sup>8-3</sup> = x<sup>5</sup>"
+                ],
+                answer: "x^5",
+                simplified: "x^5"
+            },
+            {
+                problem: "(a² × a⁴) ÷ a³ (a ≠ 0)",
+                steps: [
+                    "Primero, resolvemos el paréntesis:",
+                    "a² × a⁴ = a<sup>2+4</sup> = a⁶",
+                    "Luego, dividimos: a⁶ ÷ a³ = a<sup>6-3</sup> = a³"
+                ],
+                answer: "a^3",
+                simplified: "a^3"
+            },
+            {
+                problem: "(y³)² × y⁴",
+                steps: [
+                    "Aplicamos la propiedad de potencia de una potencia:",
+                    "(y³)² = y<sup>3×2</sup> = y⁶",
+                    "Luego, multiplicamos: y⁶ × y⁴ = y<sup>6+4</sup> = y¹⁰"
+                ],
+                answer: "y^10",
+                simplified: "y^10"
+            },
+            {
+                problem: "(2³ × 3²)²",
+                steps: [
+                    "Aplicamos la propiedad de potencia de un producto:",
+                    "(2³ × 3²)² = (2³)² × (3²)²",
+                    "Aplicamos potencia de una potencia en cada factor:",
+                    "(2³)² = 2<sup>3×2</sup> = 2⁶",
+                    "(3²)² = 3<sup>2×2</sup> = 3⁴",
+                    "Multiplicamos: 2⁶ × 3⁴ = 64 × 81 = 5184"
+                ],
+                answer: "2^6 * 3^4",
+                simplified: "5184"
+            }
+        ];
+
+        // Función para generar los ejercicios
+        function generateExercises() {
+            const container = document.getElementById('exercises');
+            
+            exercises.forEach((exercise, index) => {
+                const exerciseElement = document.createElement('div');
+                exerciseElement.className = 'exercise';
+                
+                exerciseElement.innerHTML = `
+                    <div>
+                        <span class="exercise-number">${index + 1}</span>
+                        <span class="problem">${exercise.problem}</span>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="answer-${index}" placeholder="Respuesta (ej: 2^5)">
+                        <button onclick="checkAnswer(${index})">Verificar</button>
+                        <button onclick="showSolution(${index})">Ver Solución</button>
+                    </div>
+                    <div class="feedback" id="feedback-${index}"></div>
+                    <div class="solution" id="solution-${index}">
+                        <h3>Solución paso a paso:</h3>
+                        ${exercise.steps.map(step => `<div class="step">${step}</div>`).join('')}
+                        <div class="result">Expresión simplificada: ${exercise.answer}</div>
+                        ${exercise.simplified !== exercise.answer ? `<div class="result">Resultado numérico: ${exercise.simplified}</div>` : ''}
+                    </div>
+                `;
+                
+                container.appendChild(exerciseElement);
+            });
+        }
+
+        // Función para verificar la respuesta
+        function checkAnswer(index) {
+            const userAnswer = document.getElementById(`answer-${index}`).value.trim();
+            const correctAnswer = exercises[index].answer;
+            const feedbackElement = document.getElementById(`feedback-${index}`);
+            
+            if (!userAnswer) {
+                feedbackElement.innerHTML = '<span class="incorrect">Por favor, ingresa una respuesta</span>';
+                return;
+            }
+            
+            // Normalizar respuestas para comparación
+            const normalizedUser = userAnswer.replace(/\s+/g, '').toLowerCase();
+            const normalizedCorrect = correctAnswer.replace(/\s+/g, '').toLowerCase();
+            
+            if (normalizedUser === normalizedCorrect || normalizedUser === exercises[index].simplified.toLowerCase()) {
+                feedbackElement.innerHTML = '<span class="correct">¡Correcto! Bien hecho.</span>';
+            } else {
+                feedbackElement.innerHTML = `<span class="incorrect">Incorrecto. La respuesta simplificada es ${correctAnswer}.</span>`;
+            }
+        }
+
+        // Función para mostrar la solución
+        function showSolution(index) {
+            const solutionElement = document.getElementById(`solution-${index}`);
+            solutionElement.style.display = 'block';
+        }
+
+        // Función para mostrar todas las soluciones
+        function showAllSolutions() {
+            exercises.forEach((_, index) => {
+                const solutionElement = document.getElementById(`solution-${index}`);
+                solutionElement.style.display = 'block';
+            });
+        }
+
+        // Función para ocultar todas las soluciones
+        function hideAllSolutions() {
+            exercises.forEach((_, index) => {
+                const solutionElement = document.getElementById(`solution-${index}`);
+                solutionElement.style.display = 'none';
+            });
+        }
+
+        // Generar los ejercicios cuando se carga la página
+        window.onload = generateExercises;
+    </script>
+</body>
+</html>

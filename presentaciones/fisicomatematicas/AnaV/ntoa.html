@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios: Lenguaje Natural a Algebraico</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff6b6b;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #e2ebf0 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Contenedor de Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta del Ejercicio */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Variación de colores para las tarjetas (para hacerlo colorido) */
+        .card:nth-child(odd) { border-top-color: var(--primary-color); }
+        .card:nth-child(even) { border-top-color: var(--accent-color); }
+        .card:nth-child(3n) { border-top-color: var(--secondary-color); }
+
+        .problem-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Botón */
+        .btn-solve {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            align-self: flex-start;
+        }
+
+        .btn-solve:hover {
+            background-color: #4c0ca0;
+        }
+
+        /* Área de Solución */
+        .solution {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.5s;
+        }
+
+        .solution.show {
+            display: block;
+        }
+
+        .math-expression {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.4rem;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Traductor Algebraico</h1>
+        <p class="subtitle">Convierte el lenguaje natural a expresiones matemáticas</p>
+    </header>
+
+    <div class="grid-container" id="exercises-container">
+        </div>
+
+    <footer>
+        <p> Práctica de Álgebra</p>
+    </footer>
+
+    <script>
+        // --- DATOS DE LOS EJERCICIOS ---
+        const exercises = [
+            {
+                id: 1,
+                text: "Un número aumentado en 5",
+                solution: "x + 5"
+            },
+            {
+                id: 2,
+                text: "El doble de un número disminuido en 3",
+                solution: "2x - 3"
+            },
+            {
+                id: 3,
+                text: "La tercera parte de un número",
+                solution: "\\frac{x}{3} \\text{ o } x/3" // Representación simple
+            },
+            {
+                id: 4,
+                text: "El cuadrado de la suma de dos números",
+                solution: "(x + y)^2"
+            },
+            {
+                id: 5,
+                text: "La suma de los cuadrados de dos números",
+                solution: "x^2 + y^2"
+            },
+            {
+                id: 6,
+                text: "El anterior de un número cualquiera",
+                solution: "x - 1"
+            },
+            {
+                id: 7,
+                text: "El triple de un número más su mitad",
+                solution: "3x + \\frac{x}{2}"
+            },
+            {
+                id: 8,
+                text: "La diferencia de dos números multiplicada por 4",
+                solution: "4(x - y)"
+            },
+            {
+                id: 9,
+                text: "Un número es igual a la suma de otros dos",
+                solution: "x = y + z"
+            },
+            {
+                id: 10,
+                text: "La raíz cuadrada del producto de dos números",
+                solution: "\\sqrt{x \\cdot y}"
+            }
+        ];
+
+        // --- LÓGICA JAVASCRIPT ---
+        const container = document.getElementById('exercises-container');
+
+        // Función para renderizar fracciones y raíces simples visualmente
+        function formatMath(latex) {
+            // Reemplazo simple para visualización HTML sin librerías pesadas
+            let html = latex
+                .replace(/\\frac{(.+?)}{(.+?)}/g, '<sup>$1</sup>&frasl;<sub>$2</sub>')
+                .replace(/\\sqrt{(.+?)}/g, '&radic;<span style="text-decoration:overline">$1</span>')
+                .replace(/\\cdot/g, '&middot;')
+                .replace(/\\text{ o }/g, ' o ');
+            return html;
+        }
+
+        // Generar las tarjetas
+        exercises.forEach(ex => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const formattedSolution = formatMath(ex.solution);
+
+            card.innerHTML = `
+                <div>
+                    <div style="font-size:0.9rem; color:#888; margin-bottom:5px;">Ejercicio #${ex.id}</div>
+                    <div class="problem-text">${ex.text}</div>
+                </div>
+                <div>
+                    <button class="btn-solve" onclick="toggleSolution(${ex.id})">Ver Solución</button>
+                    <div class="solution" id="sol-${ex.id}">
+                        <div class="math-expression">${formattedSolution}</div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Función para mostrar/ocultar solución
+        function toggleSolution(id) {
+            const solutionDiv = document.getElementById(`sol-${id}`);
+            const btn = solutionDiv.previousElementSibling;
+            
+            if (solutionDiv.classList.contains('show')) {
+                solutionDiv.classList.remove('show');
+                btn.textContent = "Ver Solución";
+                btn.style.backgroundColor = "var(--primary-color)";
+            } else {
+                solutionDiv.classList.add('show');
+                btn.textContent = "Ocultar Solución";
+                btn.style.backgroundColor = "#444"; // Color gris oscuro al estar abierto
+            }
+        }
+    </script>
+</body>
+</html>

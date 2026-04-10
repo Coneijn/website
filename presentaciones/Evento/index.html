@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPNetwork Global | Presentación de Wholesaling</title>
+    <style>
+        /* --- FUENTE Y ESTILOS GENERALES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+
+        html {
+            scroll-behavior: smooth; /* Habilita el scroll suave */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0d244f; /* AZUL CORPORATIVO DEL LOGO */
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* --- FONDO ANIMADO (DIAPOSITIVAS OSCURAS) --- */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(212, 175, 55, 0.15); /* Acento dorado, igual que los nodos del logo */
+            animation: float 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .shape:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .shape:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .shape:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .shape:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .shape:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .shape:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .shape:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .shape:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .shape:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .shape:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* --- CONTENEDOR Y SECCIONES --- */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h1, h2 {
+            font-weight: 700;
+            color: #D4AF37; /* Acento dorado */
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+             font-size: 1.5rem;
+             font-weight: 600;
+             color: #D4AF37;
+             margin-top: 2rem;
+        }
+
+        p, li {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* --- ESTILOS ESPECÍFICOS DE SECCIONES --- */
+        
+        #bienvenida .speaker-name {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+        
+        #bienvenida .event-name {
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .light-bg {
+            background-color: #f8f9fa;
+            color: #333333;
+        }
+
+        .light-bg p {
+            color: #555555;
+        }
+
+        /* Formas geométricas para fondos claros (con animación fluida) */
+        .light-bg-shape {
+            position: absolute;
+            background-color: rgba(13, 36, 79, 0.05); /* Formas con el azul corporativo */
+            z-index: 0;
+            border-radius: 15px;
+            animation: fluid-drift 30s ease-in-out infinite;
+        }
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: -50px;
+            left: -50px;
+            --initial-rotate: 45deg;
+            transform: rotate(var(--initial-rotate));
+            animation-delay: 0s;
+        }
+        .shape-2 {
+            width: 250px;
+            height: 250px;
+            bottom: -80px;
+            right: -80px;
+            --initial-rotate: 30deg;
+            transform: rotate(var(--initial-rotate));
+            animation-delay: -7s;
+        }
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            bottom: 10%;
+            left: 5%;
+            --initial-rotate: 60deg;
+            transform: rotate(var(--initial-rotate));
+            animation-delay: -14s;
+        }
+         .shape-4 {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            right: 10%;
+            --initial-rotate: 15deg;
+            transform: rotate(var(--initial-rotate));
+            animation-delay: -21s;
+        }
+        
+        @keyframes fluid-drift {
+            0% { transform: translate(0, 0) rotate(var(--initial-rotate)); }
+            25% { transform: translate(20px, -30px) rotate(calc(var(--initial-rotate) + 10deg)); }
+            50% { transform: translate(-15px, 20px) rotate(calc(var(--initial-rotate) - 5deg)); }
+            75% { transform: translate(10px, 10px) rotate(calc(var(--initial-rotate) + 15deg)); }
+            100% { transform: translate(0, 0) rotate(var(--initial-rotate)); }
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 320px;
+            text-align: left;
+            border: 1px solid #eee;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #0d244f; /* Título de la tarjeta con azul corporativo */
+            border-left: 4px solid #0d244f; /* Borde con azul corporativo */
+            padding-left: 1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .card li {
+            font-size: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .card li::before {
+            content: '✓';
+            color: #0d244f; /* Checkmark con azul corporativo */
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        #quienes-somos .valores {
+            margin-top: 3rem;
+            max-width: 900px;
+        }
+        #quienes-somos .valor {
+            display: inline-block;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #D4AF37;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        #quienes-somos .valor:hover {
+            background-color: rgba(212, 175, 55, 0.2);
+        }
+
+        /* Estilos para el caso de estudio */
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .case-study-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #D4AF37;
+        }
+        
+        .case-study-card h3 {
+            margin-top: 0;
+            color: #D4AF37;
+        }
+        
+        .case-study-card ul {
+            padding-left: 1.5rem;
+        }
+        
+        .case-study-card li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Estilos para la sección de QR */
+        #oportunidad-qr {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        #oportunidad-qr h2 {
+            color: #0d244f;
+        }
+        
+        .qr-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .property-details {
+            text-align: left;
+            max-width: 500px;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .property-details h3 {
+            color: #0d244f;
+            margin-top: 0;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 0.5rem;
+        }
+        
+        .qr-code {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .qr-instructions {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #0d244f;
+        }
+        
+        @media (max-width: 768px) {
+            .case-study-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .qr-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg">
+        <ul class="shape-list">
+            <li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li>
+            <li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li>
+        </ul>
+    </div>
+
+    <section id="bienvenida">
+        <div class="container">
+            <h1 class="event-name">FPNetwork Global</h1>
+            <p>El punto de encuentro para la próxima generación de inversionistas latinos.</p>
+            <h1>¡Bienvenidos a todos!</h1>
+            <p class="speaker-name">
+                Soy Luis Ramírez, Fundador de FPNetwork, y es un honor tenerlos aquí.
+            </p>
+        </div>
+    </section>
+
+    <section id="wholesaling" class="light-bg">
+        <div class="light-bg-shape shape-1"></div>
+        <div class="light-bg-shape shape-2"></div>
+        <div class="container">
+            <h2>¿Qué es Wholesaling?</h2>
+            <p>
+                El wholesaling es una estrategia de inversión en bienes raíces que te permite entrar al mercado con poco o ningún capital. Consiste en encontrar propiedades con descuento, ponerlas bajo contrato y luego "vender" ese contrato a otro inversionista por un precio mayor. No vendes la casa, vendes el derecho a comprarla. Eres el puente que conecta a un vendedor motivado con un comprador final.
+            </p>
+        </div>
+    </section>
+    
+    <section id="caso-estudio">
+        <div class="container">
+            <h2>Caso de Estudio Real</h2>
+            <p><strong>669 Oak Grove Rd, Roxboro, NC 27574</strong></p>
+            
+            <div class="case-study-grid">
+                <div class="case-study-card">
+                    <h3>Detalles de la Transacción</h3>
+                    <ul>
+                        <li><strong>Adquisición (Wholesaler):</strong> Bajo contrato en $50,000</li>
+                        <li><strong>Venta a inversionista:</strong> $75,000 (Doble cierre, más costos de cierre)</li>
+                        <li><strong>Reparaciones estimadas:</strong> Aproximadamente $60,000</li>
+                        <li><strong>Precio de reventa en el mercado:</strong> $215,000 (ya bajo contrato)</li>
+                    </ul>
+                </div>
+                
+                <div class="case-study-card">
+                    <h3>Análisis Financiero</h3>
+                    <ul>
+                        <li><strong>Ganancia del Wholesaler:</strong> $25,000 (antes de costos de cierre)</li>
+                        <li><strong>Inversión total del comprador:</strong>
+                            <ul>
+                                <li>Compra: $75,000</li>
+                                <li>Reparaciones: $60,000</li>
+                                <li>Total: $135,000</li>
+                            </ul>
+                        </li>
+                        <li><strong>Venta en mercado:</strong> $215,000</li>
+                        <li><strong>Ganancia bruta inversionista:</strong> ~$80,000 (antes de costos de cierre, intereses y comisiones)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Resultado: $25,000 de ganancia para el wholesaler sin usar dinero propio</h3>
+        </div>
+    </section>
+
+    <section id="capitalizacion" class="light-bg">
+        <div class="light-bg-shape shape-3"></div>
+        <div class="light-bg-shape shape-4"></div>
+        <div class="container">
+            <h2>¿Cómo Puedes Capitalizarte?</h2>
+            <p>El wholesaling es la forma más rápida de generar capital para tus propias inversiones.</p>
+            <div class="card-container">
+                <div class="card">
+                    <h3>¿Qué Necesitas?</h3>
+                    <ul>
+                        <li>Educación (¡Estás aquí!)</li>
+                        <li>Una red de contactos (Networking)</li>
+                        <li>Determinación y consistencia</li>
+                        <li>Un teléfono y una laptop</li>
+                        <li>Hambre de éxito</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>¿Cuánto Puedes Ganar?</h3>
+                    <ul>
+                        <li>Ganancia Promedio: $5,000 - $30,000 por trato</li>
+                        <li>Tiempo Promedio: 14 - 45 días por trato</li>
+                        <li>Capital Inicial: $0 - $1,000 (para marketing)</li>
+                        <li>Potencial: Ilimitado. De 1 a 3+ tratos por mes.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="quienes-somos">
+        <div class="container">
+            <h2>¿Quiénes Somos?</h2>
+            <p>
+                Más que una red, FPNetwork es un movimiento. Somos una familia de profesionales, soñadores y emprendedores latinos unidos por un objetivo común: construir un futuro sólido y un patrimonio duradero a través de los bienes raíces.
+            </p>
+            <h3>Nuestra Misión</h3>
+            <p>
+                Empoderar a la comunidad latina proporcionando educación de alta calidad, herramientas prácticas y una red de contactos sólida y confiable, para que puedan tomar decisiones de inversión informadas y exitosas.
+            </p>
+            <h3>Nuestra Visión</h3>
+            <p>
+                Crear un futuro donde la comunidad latina sea una fuerza dominante y reconocida en el sector inmobiliario, cerrando la brecha de riqueza y construyendo un legado de prosperidad y liderazgo.
+            </p>
+            <div class="valores">
+                <span class="valor">Comunidad</span>
+                <span class="valor">Integridad</span>
+                <span class="valor">Educación</span>
+                <span class="valor">Colaboración</span>
+                <span class="valor">Empoderamiento</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nueva sección de oportunidad con QR -->
+    <section id="oportunidad-qr" class="light-bg">
+        <div class="container">
+            <h2>📊 Caso de Estudio – Oportunidad de Inversión</h2>
+            <p>Escanea el código QR para recibir información detallada de esta propiedad por email o SMS</p>
+            
+            <div class="qr-content">
+                <div class="property-details">
+                    <h3>124 Watson Rd, Norlina, NC 27563</h3>
+                    
+                    <h3>🔎 Detalles del Proyecto</h3>
+                    <ul>
+                        <li><strong>ARV (After Repair Value):</strong> $210,000</li>
+                        <li><strong>Reparaciones estimadas:</strong> $55,000</li>
+                        <li><strong>Precio de adquisición (nuestra oferta):</strong> $87,000</li>
+                    </ul>
+                    
+                    <h3>💡 Análisis Financiero</h3>
+                    <ul>
+                        <li><strong>Inversión total estimada (compra + reparaciones):</strong> $142,000</li>
+                        <li><strong>Valor de reventa proyectado:</strong> $210,000</li>
+                        <li><strong>Ganancia potencial bruta:</strong> $68,000 (antes de costos de cierre y comisiones)</li>
+                    </ul>
+                </div>
+                
+                <div class="qr-code">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Send%20property%20details%20for%20124%20Watson%20Rd%2C%20Norlina%2C%20NC%2027563%20to%20my%20email%20or%20phone" alt="Código QR para información de propiedad">
+                    <p class="qr-instructions">Escanea con tu teléfono para recibir información</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- NAVEGACIÓN CON TECLADO ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            let currentSectionIndex = 0;
+
+            // Detectar la sección actual al hacer scroll manual
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const index = Array.from(sections).indexOf(entry.target);
+                        currentSectionIndex = index;
+                    }
+                });
+            }, { threshold: 0.6 }); // Se activa cuando el 60% de la sección es visible
+
+            sections.forEach(section => observer.observe(section));
+
+            // Función para navegar a una sección
+            function navigateToSection(index) {
+                if (index >= 0 && index < sections.length) {
+                    sections[index].scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            // Event listener para las teclas
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault(); // Evitar el scroll por defecto del navegador
+                    if (currentSectionIndex < sections.length - 1) {
+                        navigateToSection(currentSectionIndex + 1);
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault(); // Evitar el scroll por defecto del navegador
+                    if (currentSectionIndex > 0) {
+                        navigateToSection(currentSectionIndex - 1);
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso: Fundamentos de Ciencias de la Computación con IA Generativa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .gradient-text {
+            background: -webkit-linear-gradient(45deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background-color: #ffffff;
+            background-image: radial-gradient(#dbeafe 5%, transparent 5%),
+            radial-gradient(#e0e7ff 5%, transparent 5%);
+            background-position: 0 0, 50px 50px;
+            background-size: 100px 100px;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.is-visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid #475569;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.is-visible .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-200">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M12 12v-2a4 4 0 0 0-4-4H4"/><path d="m18 16-4-4 4-4"/><path d="m6 16 4-4-4-4"/></svg>
+                <span class="font-bold text-xl text-slate-900">CS sin Código</span>
+            </div>
+            <button class="register-btn hidden md:inline-block bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                Inscríbete Gratis
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <span class="inline-block bg-blue-100 text-blue-700 text-sm font-semibold px-4 py-1 rounded-full mb-4">
+                    Un curso para la nueva era del desarrollo
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                    Aprende a <span class="gradient-text">Crear y Pensar</span> como un Programador, <br class="hidden md:block"> sin Escribir una Sola Línea de Código.
+                </h1>
+                <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-600 mb-10">
+                    Domina los fundamentos de la computación y el desarrollo de software utilizando la herramienta más poderosa de la década: la Inteligencia Artificial Generativa.
+                </p>
+                <div class="flex justify-center items-center gap-4">
+                    <button class="register-btn bg-blue-600 text-white font-bold px-8 py-4 rounded-lg hover:bg-blue-700 transition-transform duration-300 transform hover:scale-105">
+                        ¡Quiero empezar!
+                    </button>
+                    <a href="#temario" class="bg-white text-slate-700 font-semibold px-8 py-4 rounded-lg border border-slate-300 hover:bg-slate-100 transition-colors duration-300">
+                        Ver Temario
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Para quién es este curso (Sección Inclusiva) -->
+        <section class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Este curso es para todos los que tienen una idea.</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">La curiosidad es el único requisito. No importa tu profesión, si quieres aprender a estructurar tu pensamiento y dar vida a tus proyectos, estás en el lugar correcto.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-slate-100 p-6 rounded-lg">
+                        <h4 class="font-bold text-slate-800">Creativos y Artistas</h4>
+                        <p class="text-slate-600">Para traducir conceptos abstractos en procesos lógicos y crear obras interactivas.</p>
+                    </div>
+                    <div class="bg-slate-100 p-6 rounded-lg">
+                        <h4 class="font-bold text-slate-800">Estudiantes y Curiosos</h4>
+                        <p class="text-slate-600">Para construir una base sólida de pensamiento computacional que te servirá en cualquier carrera.</p>
+                    </div>
+                    <div class="bg-slate-100 p-6 rounded-lg">
+                        <h4 class="font-bold text-slate-800">Emprendedores y Visionarios</h4>
+                        <p class="text-slate-600">Para prototipar y validar tus ideas de negocio sin depender de un equipo técnico.</p>
+                    </div>
+                    <div class="bg-slate-100 p-6 rounded-lg">
+                        <h4 class="font-bold text-slate-800">Profesionales y Trabajadores</h4>
+                        <p class="text-slate-600">Para entender el lenguaje de la tecnología, colaborar mejor con equipos de desarrollo y automatizar tareas.</p>
+                    </div>
+                     <div class="bg-slate-100 p-6 rounded-lg">
+                        <h4 class="font-bold text-slate-800">Educadores y Servidores Públicos</h4>
+                        <p class="text-slate-600">Para diseñar soluciones innovadoras a problemas complejos en tu comunidad o en el aula.</p>
+                    </div>
+                     <div class="bg-slate-100 p-6 rounded-lg">
+                        <h4 class="font-bold text-slate-800">Cualquiera con una Idea</h4>
+                        <p class="text-slate-600">Si alguna vez has dicho "sería genial que existiera una app para...", este curso es para ti.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Temario del Curso -->
+        <section id="temario" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Un Viaje de 8 Semanas al Corazón de la Computación</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Desde los conceptos más básicos hasta el diseño de una aplicación completa, todo con IA.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 1: Introducción a la Computación y la IA<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Comprenderás qué es una computadora más allá del hardware y aprenderás el arte del "prompting" para comunicarte con los LLMs.</p>
+                    </details>
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 2: El Lenguaje de las Máquinas<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Descubrirás qué son los algoritmos y cómo se representa la información en el mundo digital, desde texto hasta números.</p>
+                    </details>
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 3: Lógica y Estructuras de Control<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Aprenderás a usar la lógica condicional (Si/Sino) y los bucles para crear procesos que toman decisiones y repiten tareas.</p>
+                    </details>
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 4: Organización de la Información<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Dominarás las estructuras de datos fundamentales como listas y diccionarios para organizar la información de forma eficiente.</p>
+                    </details>
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 5: El Proceso de Creación de Software<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Conocerás las fases estándar para desarrollar un producto de software, desde la idea hasta el mantenimiento.</p>
+                    </details>
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 6: Diseñando Aplicaciones sin Código<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Utilizarás LLMs para generar ideas sobre la interfaz y el flujo de navegación de un usuario.</p>
+                    </details>
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 7: Pruebas y Buenas Prácticas<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Aprenderás a identificar posibles fallos en un diseño y a reflexionar sobre el uso responsable y ético de la IA.</p>
+                    </details>
+                    <details class="group bg-slate-50 p-6 rounded-lg border border-slate-200 cursor-pointer">
+                        <summary class="flex justify-between items-center font-semibold text-slate-900">Semana 8: Proyecto Final y Futuro<svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
+                        <p class="mt-4 text-slate-600">Integrarás todo lo aprendido para diseñar una aplicación completa y discutiremos las próximas fronteras del desarrollo con IA.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section Gatuna -->
+        <section class="py-16 md:py-24 bg-amber-50">
+            <div class="container mx-auto px-6 text-center">
+                <img src="guera.png" alt="Foto de La Güera programando" class="w-24 h-24 rounded-full mx-auto mb-6 border-4 border-amber-200 shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/100x100/e2e8f0/334155?text=Gato';">
+                <blockquote class="max-w-3xl mx-auto">
+                    <p class="text-xl md:text-2xl font-medium text-slate-800">"Antes solo sabía cazar strings literales (¡los de lana!), pero con este curso ahora escribo scripts para automatizar mis siestas y ronroneos. Mi primer programa fue un 'If hungry THEN meow ELSE knockOverCup'. ¡Los humanos no son los únicos que pueden dominar la IA!"</p>
+                    <footer class="mt-6">
+                        <cite class="font-bold text-slate-900">La Güera</cite>
+                        <p class="text-slate-500">CTO (Chief Tummy Officer) en MiauTech</p>
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- CTA Final - Modelo Gratuito con Donativos -->
+        <section id="inscripcion" class="bg-indigo-600">
+            <div class="container mx-auto px-6 py-16 md:py-20 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Acceso Libre al Conocimiento del Futuro</h2>
+                <p class="text-indigo-200 text-lg max-w-3xl mx-auto mb-10">
+                    Creemos que la educación no debe ser una barrera. Este curso es 100% gratuito. Si te aporta valor, considera hacer un donativo para mantenerlo vivo y accesible para todos.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                    <button class="register-btn w-full md:w-auto bg-white text-indigo-600 font-bold px-8 py-4 rounded-lg hover:bg-indigo-100 transition-transform duration-300 transform hover:scale-105 inline-block">
+                        Inscríbete Gratis Ahora
+                    </button>
+                    <a href="https://link.mercadopago.com.mx/alexiscerda" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto bg-transparent text-white font-semibold px-8 py-4 rounded-lg border-2 border-indigo-400 hover:bg-indigo-500 hover:border-indigo-500 transition-colors duration-300">
+                        Hacer un Donativo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200">
+        <div class="container mx-auto px-6 py-8 text-center text-slate-500">
+            <p>&copy; 2025 CS sin Código. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Formulario de Contacto -->
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-content text-white">
+            <div id="modal-form-content">
+                <h3 class="text-2xl font-bold mb-2">¡Estás a un paso!</h3>
+                <p class="text-slate-300 mb-6">Déjanos tus datos para recibir toda la información del curso.</p>
+                <form id="contact-form">
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label for="name" class="block mb-1 text-sm font-medium text-slate-300">Nombre</label>
+                            <input type="text" id="name" name="name" required class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-1 text-sm font-medium text-slate-300">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-1 text-sm font-medium text-slate-300">¿Por qué te interesa el curso? (Opcional)</label>
+                            <textarea id="message" name="message" rows="3" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end items-center gap-4">
+                        <button type="button" id="close-modal-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Cancelar</button>
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Enviar</button>
+                    </div>
+                </form>
+            </div>
+            <div id="modal-feedback-content" class="hidden">
+                <!-- Contenido de feedback se insertará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('contact-modal');
+            const registerBtns = document.querySelectorAll('.register-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const contactForm = document.getElementById('contact-form');
+            const modalFormContent = document.getElementById('modal-form-content');
+            const modalFeedbackContent = document.getElementById('modal-feedback-content');
+
+            const openModal = () => modal.classList.add('is-visible');
+            const closeModal = () => modal.classList.remove('is-visible');
+
+            registerBtns.forEach(btn => btn.addEventListener('click', openModal));
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const submitButton = this.querySelector('button[type="submit"]');
+                submitButton.disabled = true;
+                submitButton.textContent = 'Enviando...';
+
+                fetch('guardar_contacto.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    modalFormContent.classList.add('hidden');
+                    modalFeedbackContent.classList.remove('hidden');
+                    
+                    if (data.status === 'success') {
+                        modalFeedbackContent.innerHTML = `
+                            <h3 class="text-2xl font-bold text-emerald-400 mb-2">¡Registro Exitoso!</h3>
+                            <p class="text-slate-300 mb-6">${data.message}</p>
+                            <button type="button" class="feedback-close-btn bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Cerrar</button>
+                        `;
+                    } else if (data.status === 'exists') {
+                        modalFeedbackContent.innerHTML = `
+                            <h3 class="text-2xl font-bold text-sky-400 mb-2">¡Ya Estás Registrado!</h3>
+                            <p class="text-slate-300 mb-6">${data.message}</p>
+                            <button type="button" class="feedback-close-btn bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Cerrar</button>
+                        `;
+                    } else {
+                        modalFeedbackContent.innerHTML = `
+                            <h3 class="text-2xl font-bold text-red-400 mb-2">Error</h3>
+                            <p class="text-slate-300 mb-6">${data.message || 'Ocurrió un problema.'}</p>
+                            <button type="button" class="feedback-close-btn bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Cerrar</button>
+                        `;
+                    }
+                    
+                    modalFeedbackContent.querySelector('.feedback-close-btn').addEventListener('click', () => {
+                        closeModal();
+                        // Reset form for next time
+                        setTimeout(() => {
+                             modalFormContent.classList.remove('hidden');
+                             modalFeedbackContent.classList.add('hidden');
+                             contactForm.reset();
+                             submitButton.disabled = false;
+                             submitButton.textContent = 'Enviar';
+                        }, 300);
+                    });
+                })
+                .catch(error => {
+                     modalFormContent.classList.add('hidden');
+                     modalFeedbackContent.classList.remove('hidden');
+                     modalFeedbackContent.innerHTML = `
+                        <h3 class="text-2xl font-bold text-red-400 mb-2">Error de Conexión</h3>
+                        <p class="text-slate-300 mb-6">No se pudo conectar con el servidor. Asegúrate de que el archivo 'guardar_contacto.php' exista y esté funcionando.</p>
+                        <button type="button" class="feedback-close-btn bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Cerrar</button>
+                    `;
+                    modalFeedbackContent.querySelector('.feedback-close-btn').addEventListener('click', closeModal);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Invitados - Evento</title>
+    <!-- Tailwind CSS CDN para estilos rápidos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Librería JS para mostrar el QR en el navegador -->
+    <script src="js/qrcode.min.js" defer></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .message-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            font-weight: bold;
+        }
+        .message-box.success { background-color: #d1fae5; color: #065f46; }
+        .message-box.error { background-color: #fee2e2; color: #991b1b; }
+        .logout-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: #ef4444;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: background-color 0.2s;
+        }
+        .logout-btn:hover {
+            background-color: #dc2626;
+        }
+        /* Estilo para el canvas de depuración */
+        #qrcodeCanvas {
+            background-color: #e0e0e0; /* Fondo gris claro para ver el QR */
+            border: 1px solid #ccc; /* Borde para delimitarlo */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative">
+    <button id="logoutBtn" class="logout-btn hidden">Cerrar Sesión</button>
+    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6" id="headerTitle">Registro de Invitados</h1>
+
+        <!-- Login Section -->
+        <div id="loginSection">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Iniciar Sesión</h2>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Usuario:</label>
+                    <input type="text" id="username" name="username" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña:</label>
+                    <input type="password" id="password" name="password" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <button type="submit"
+                        class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Ingresar
+                </button>
+            </form>
+            <div id="loginMessage" class="message-box mt-4 hidden"></div>
+        </div>
+
+        <!-- Registration Section -->
+        <div id="registrationSection" class="hidden">
+            <form id="registroForm" class="space-y-4">
+                <div>
+                    <label for="nombre_completo" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo:</label>
+                    <input type="text" id="nombre_completo" name="nombre_completo" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <button type="submit"
+                        class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Registrar y Generar Boleto
+                </button>
+            </form>
+
+            <div id="responseMessage" class="mt-6 p-3 rounded-md text-center hidden"></div>
+
+            <div id="invitadoInfo" class="mt-6 p-4 border border-gray-200 rounded-md bg-gray-50 hidden">
+                <h2 class="text-xl font-semibold text-gray-800 mb-3">Detalles del Invitado Registrado:</h2>
+                <p class="text-gray-700 mb-2"><strong>Folio:</strong> <span id="displayFolio"></span></p>
+                <p class="text-gray-700 mb-2"><strong>Nombre:</strong> <span id="displayNombre"></span></p>
+                <p class="text-gray-700 mb-4"><strong>Email:</strong> <span id="displayEmail"></span></p>
+                <p class="text-gray-700 mb-4"><strong>Link de Invitación:</strong> <a id="displayInvitationLink" href="#" target="_blank" class="text-blue-600 hover:underline break-all"></a></p>
+                <p class="text-gray-700 mb-4"><strong>Link del Boleto PDF:</strong> <a id="displayPdfLink" href="#" target="_blank" class="text-blue-600 hover:underline break-all"></a></p>
+                <!-- URL de depuración del QR -->
+                <p class="text-gray-700 mb-4" id="qrDebugLinkContainer" style="display: none;">
+                    <strong>QR Debug Link:</strong> <a id="qrDebugLink" href="#" target="_blank" class="text-purple-600 hover:underline break-all"></a>
+                </p>
+
+
+                <div class="flex flex-col items-center justify-center mb-4">
+                    <canvas id="qrcodeCanvas" width="128" height="128" class="border border-gray-300 rounded-md p-2"></canvas>
+                    <p class="text-sm text-gray-500 mt-2">Escanea este QR para ver la invitación.</p>
+                </div>
+
+                <div class="flex flex-col space-y-3">
+                    <a id="downloadPdfBtn" href="#" target="_blank"
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Descargar Boleto PDF
+                    </a>
+                    <p class="text-sm text-gray-600 mt-2">Usa el "Link del Boleto PDF" para enviarlo vía GHL.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // capturista.js
+        // Lógica para la interfaz del capturista
+
+        // Obtener referencias a elementos del DOM
+        const loginSection = document.getElementById('loginSection');
+        const registrationSection = document.getElementById('registrationSection');
+        const loginForm = document.getElementById('loginForm');
+        const loginMessage = document.getElementById('loginMessage');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const headerTitle = document.getElementById('headerTitle');
+
+        const registroForm = document.getElementById('registroForm'); // Este es el formulario de registro de invitados
+        const responseMessage = document.getElementById('responseMessage');
+        const invitadoInfo = document.getElementById('invitadoInfo');
+        const displayFolio = document.getElementById('displayFolio');
+        const displayNombre = document.getElementById('displayNombre');
+        const displayEmail = document.getElementById('displayEmail');
+        const displayInvitationLink = document.getElementById('displayInvitationLink');
+        const displayPdfLink = document.getElementById('displayPdfLink');
+        const qrDebugLinkContainer = document.getElementById('qrDebugLinkContainer');
+        const qrDebugLink = document.getElementById('qrDebugLink');
+        const qrcodeCanvas = document.getElementById('qrcodeCanvas');
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+
+        // URL de tu API PHP
+        const API_BASE_URL = 'api.php';
+        const API_URL_REGISTRO = `${API_BASE_URL}/registro_invitado`;
+
+        /**
+         * Muestra un mensaje en un elemento específico.
+         * @param {HTMLElement} element El elemento donde se mostrará el mensaje.
+         * @param {string} message El texto del mensaje.
+         * @param {string} typeClass La clase CSS para el tipo de mensaje (success, error).
+         */
+        function showMessage(element, message, typeClass) {
+            element.textContent = message;
+            element.className = `message-box mt-4 ${typeClass}`;
+            element.classList.remove('hidden');
+        }
+
+        /**
+         * Oculta un mensaje.
+         * @param {HTMLElement} element El elemento del mensaje a ocultar.
+         */
+        function hideMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        /**
+         * Maneja el inicio de sesión del capturista.
+         */
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessage(loginMessage);
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage(loginMessage, result.message, 'success');
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', result.user.username);
+                    localStorage.setItem('rol', result.user.rol);
+                    checkLoginStatus(); // Actualizar la interfaz
+                } else {
+                    showMessage(loginMessage, result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error en el login:', error);
+                showMessage(loginMessage, 'Error de conexión o del servidor.', 'error');
+            }
+        });
+
+        /**
+         * Maneja el cierre de sesión del capturista.
+         */
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/logout`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('rol');
+                    checkLoginStatus(); // Actualizar la interfaz
+                    showMessage(loginMessage, 'Sesión cerrada exitosamente.', 'success');
+                } else {
+                    showMessage(loginMessage, result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
+                showMessage(loginMessage, 'Error al intentar cerrar sesión.', 'error');
+            }
+        });
+
+        /**
+         * Verifica el estado de autenticación al cargar la página.
+         */
+        async function checkLoginStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/check_auth_status`);
+                const result = await response.json();
+
+                if (result.authenticated && (result.rol === 'capturista' || result.rol === 'admin')) {
+                    loginSection.classList.add('hidden');
+                    registrationSection.classList.remove('hidden');
+                    logoutBtn.classList.remove('hidden');
+                    headerTitle.textContent = `Registro de Invitados (${result.user})`;
+                } else {
+                    loginSection.classList.remove('hidden');
+                    registrationSection.classList.add('hidden');
+                    logoutBtn.classList.add('hidden');
+                    headerTitle.textContent = 'Registro de Invitados';
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('rol');
+                }
+            } catch (error) {
+                console.error('Error al verificar estado de autenticación:', error);
+                loginSection.classList.remove('hidden');
+                registrationSection.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                headerTitle.textContent = 'Registro de Invitados';
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                localStorage.removeItem('rol');
+                showMessage(loginMessage, 'No se pudo conectar al servidor para verificar la sesión.', 'error');
+            }
+        }
+
+        /**
+         * Genera y muestra el QR en el canvas.
+         * @param {string} qrText El texto o URL a codificar en el QR.
+         */
+        function generateAndDisplayQR(qrText) {
+            // Limpiar canvas antes de generar un nuevo QR
+            qrcodeCanvas.getContext('2d').clearRect(0, 0, qrcodeCanvas.width, qrcodeCanvas.height);
+
+            // Asegurar que el canvas tenga un contexto 2D
+            const ctx = qrcodeCanvas.getContext('2d');
+            if (!ctx) {
+                console.error("No se pudo obtener el contexto 2D del canvas.");
+                return;
+            }
+
+            // Intentar generar el QR.
+            try {
+                new QRCode(qrcodeCanvas, {
+                    text: qrText,
+                    width: 128,
+                    height: 128,
+                    colorDark : "#000000",
+                    colorLight : "#ffffff", // Color claro para los módulos, para que contraste con el fondo del canvas
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+                console.log("QRCode object used successfully.");
+                // Forzar un redibujo del canvas (a veces necesario)
+                qrcodeCanvas.style.display = 'none';
+                qrcodeCanvas.offsetHeight; // Trigger reflow
+                qrcodeCanvas.style.display = 'block';
+
+            } catch (e) {
+                console.error("Error al generar QR en canvas:", e);
+                showMessage(responseMessage, 'Error al mostrar el QR en la interfaz. Consulta la consola.', 'error');
+            }
+        }
+
+
+        // Event listener para el envío del formulario de registro de invitados
+        registroForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            responseMessage.classList.add('hidden');
+            invitadoInfo.classList.add('hidden');
+            qrDebugLinkContainer.style.display = 'none'; // Ocultar link de depuración al inicio
+
+            const nombre_completo = document.getElementById('nombre_completo').value;
+            const email = document.getElementById('email').value;
+
+            try {
+                const response = await fetch(API_URL_REGISTRO, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ nombre_completo, email })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage(responseMessage, result.message, 'success');
+
+                    displayFolio.textContent = result.folio;
+                    displayNombre.textContent = nombre_completo;
+                    displayEmail.textContent = email;
+                    displayInvitationLink.textContent = result.url_qr_personalizada;
+                    displayInvitationLink.href = result.url_qr_personalizada;
+                    displayPdfLink.textContent = result.pdf_public_url;
+                    displayPdfLink.href = result.pdf_public_url;
+                    downloadPdfBtn.href = result.pdf_public_url;
+
+                    // Mostrar link de depuración del QR si está disponible
+                    if (result.qr_debug_url) {
+                        qrDebugLink.textContent = result.qr_debug_url;
+                        qrDebugLink.href = result.qr_debug_url;
+                        qrDebugLinkContainer.style.display = 'block';
+                    }
+
+                    invitadoInfo.classList.remove('hidden');
+
+                    // Llamar a la función para generar y mostrar el QR
+                    generateAndDisplayQR(result.url_qr_personalizada);
+
+
+                    registroForm.reset();
+
+                } else {
+                    showMessage(responseMessage, result.message, 'error');
+                    // Si falla, mostrar el link de depuración del QR si el backend lo devuelve
+                    if (result.qr_debug_url) {
+                        qrDebugLink.textContent = result.qr_debug_url;
+                        qrDebugLink.href = result.qr_debug_url;
+                        qrDebugLinkContainer.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Error al registrar invitado:', error);
+                showMessage(responseMessage, 'Error de conexión o del servidor. Inténtalo de nuevo.', 'error');
+            }
+        });
+
+        // Ejecutar la verificación de estado de login al cargar la página
+        document.addEventListener('DOMContentLoaded', checkLoginStatus);
+    </script>
+</body>
+</html>

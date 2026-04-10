@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker de Eventos 1.73m</title>
+    <style>
+        :root { --bg: #0d0d0d; --card: #1a1a1a; --accent: #2979ff; --green: #00e676; --red: #ff1744; --gold: #ffd600; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #fff; margin: 0; display: flex; flex-direction: column; align-items: center; padding: 15px; }
+        
+        .container { width: 100%; max-width: 360px; }
+        .weight-header { background: var(--card); padding: 15px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border: 1px solid #222; }
+        input[type="number"] { background: #222; border: 1px solid #333; color: white; padding: 8px; border-radius: 8px; text-align: center; font-weight: bold; }
+
+        .card { background: var(--card); padding: 20px; border-radius: 24px; margin-bottom: 15px; text-align: center; border: 1px solid #222; }
+        
+        /* Stepper UI */
+        #main-btn { width: 100%; padding: 25px; border-radius: 18px; border: none; font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .subir { background: var(--green); color: #000; }
+        .bajar { background: var(--red); color: #fff; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+        /* Fuerza UI */
+        .force-row { display: flex; align-items: center; gap: 10px; margin-top: 15px; background: #222; padding: 12px; border-radius: 15px; }
+        .force-label { flex: 1; font-size: 0.8rem; color: var(--accent); font-weight: bold; text-transform: uppercase; }
+        .log-btn { background: var(--accent); border: none; color: white; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        .daily-total { font-size: 0.7rem; color: #555; margin-top: 10px; letter-spacing: 1px; }
+        .reset-link { color: #333; font-size: 0.6rem; cursor: pointer; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="weight-header">
+            <span style="font-size: 0.9rem; color: #888;">PESO ACTUAL</span>
+            <div><input type="number" id="w-input" value="100" style="width: 60px;"> kg</div>
+        </div>
+
+        <div class="card">
+            <div id="kcal-today" style="font-size: 2.5rem; font-weight: 800; color: var(--gold);">0</div>
+            <div style="font-size: 0.7rem; color: #666; margin-bottom: 15px;">KCAL ACUMULADAS HOY</div>
+            <button id="main-btn" class="subir" onclick="toggleStepper()">EMPEZAR ESCALADORA</button>
+            <div id="timer-display" style="margin-top: 10px; font-family: monospace; color: #555;">00:00</div>
+        </div>
+
+        <div class="card" style="text-align: left;">
+            <div style="font-size: 0.8rem; font-weight: bold; color: #555; margin-bottom: 10px;">REGISTRO DE FUERZA</div>
+            
+            <div class="force-row">
+                <span class="force-label">Lagartijas</span>
+                <input type="number" id="push-reps" placeholder="Reps" style="width: 50px;">
+                <button class="log-btn" onclick="logFuerza('Lagartijas')">LOG</button>
+            </div>
+
+            <div class="force-row">
+                <span class="force-label">Hombros</span>
+                <input type="number" id="lat-w" placeholder="kg" style="width: 45px;">
+                <input type="number" id="lat-r" placeholder="Reps" style="width: 45px;">
+                <button class="log-btn" onclick="logFuerza('Hombros')">LOG</button>
+            </div>
+        </div>
+        <div class="card" style="text-align: left;">
+    <div style="font-size: 0.8rem; font-weight: bold; color: #555; margin-bottom: 10px;">LOG DE NUTRICIÓN</div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+        <textarea id="food-input" placeholder="Ej: 3 rebanadas de pizza y una coca zero..." 
+                  style="background: #222; border: 1px solid #333; color: white; padding: 12px; border-radius: 12px; resize: none; font-family: sans-serif;"></textarea>
+        <button class="log-btn" style="background: var(--gold); color: black;" onclick="logComida()">REGISTRAR COMIDA</button>
+    </div>
+</div>
+        <center><span class="reset-link" onclick="resetDay()">Reiniciar contador visual de hoy</span></center>
+    </div>
+
+
+<script>
+// Añade esta función a tu sección de scripts
+function logComida() {
+    const weight = document.getElementById('w-input').value;
+    const comida = document.getElementById('food-input').value;
+
+    if (!comida) return alert("Describe qué comiste");
+
+    sendData({ 
+        tipo: 'Nutricion', 
+        weight: weight, 
+        comida: comida 
+    });
+
+    document.getElementById('food-input').value = ""; // Limpiar
+    alert("Comida registrada en el historial.");
+}
+</script>
+    <script>
+        let startTime, interval, isRunning = false;
+        
+        // Cargar preferencias
+        document.getElementById('w-input').value = localStorage.getItem('userWeight') || 100;
+        let dailyKcal = parseFloat(localStorage.getItem('dailyKcal')) || 0;
+        updateKcalDisplay();
+
+        function updateKcalDisplay() {
+            document.getElementById('kcal-today').innerText = Math.floor(dailyKcal);
+            localStorage.setItem('dailyKcal', dailyKcal);
+        }
+
+        // --- LÓGICA ESCALADORA ---
+        function toggleStepper() {
+            const btn = document.getElementById('main-btn');
+            const weight = document.getElementById('w-input').value;
+            localStorage.setItem('userWeight', weight);
+
+            if (!isRunning) {
+                startTime = Date.now();
+                isRunning = true;
+                btn.innerText = "BAJAR Y GUARDAR"; btn.className = "bajar";
+                interval = setInterval(() => {
+                    const sec = Math.floor((Date.now() - startTime) / 1000);
+                    document.getElementById('timer-display').innerText = new Date(sec * 1000).toISOString().substr(14, 5);
+                }, 1000);
+            } else {
+                const seconds = Math.floor((Date.now() - startTime) / 1000);
+                const kcal = (0.105 * weight * (seconds / 60)).toFixed(2);
+                
+                // Enviar a CSV
+                sendData({ tipo: 'Escaladora', weight, seconds, kcal });
+                
+                // Actualizar contador visual
+                dailyKcal += parseFloat(kcal);
+                updateKcalDisplay();
+
+                // Reset UI
+                isRunning = false; clearInterval(interval);
+                btn.innerText = "EMPEZAR ESCALADORA"; btn.className = "subir";
+                document.getElementById('timer-display').innerText = "00:00";
+            }
+        }
+
+        // --- LÓGICA FUERZA ---
+        function logFuerza(subtipo) {
+            const weight = document.getElementById('w-input').value;
+            let reps = 0, carga = 0;
+
+            if (subtipo === 'Lagartijas') {
+                reps = document.getElementById('push-reps').value;
+            } else {
+                carga = document.getElementById('lat-w').value;
+                reps = document.getElementById('lat-r').value;
+            }
+
+            if (!reps || reps == 0) return alert("Ingresa las repeticiones");
+
+            sendData({ tipo: 'Fuerza-' + subtipo, weight, reps, carga });
+            alert(subtipo + " registrado.");
+        }
+
+        function sendData(obj) {
+            const formData = new FormData();
+            for (let key in obj) formData.append(key, obj[key]);
+            
+            fetch('save.php', { method: 'POST', body: formData })
+            .then(r => r.text()).then(t => console.log(t));
+        }
+
+        function resetDay() {
+            if(confirm("¿Limpiar el contador de Kcal de la pantalla?")) {
+                dailyKcal = 0;
+                updateKcalDisplay();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karaoke: Woman - John Lennon</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .karaoke-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .lyrics-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .current-line {
+            font-size: 2.5em;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .next-line {
+            font-size: 1.5em;
+            color: #cccccc;
+            opacity: 0.7;
+            min-height: 40px;
+        }
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffd700;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+        .control-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+        .progress-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background: #ffd700;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        .title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2em;
+            color: #cccccc;
+            opacity: 0.8;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0;
+            animation: floatUp 6s ease-in-out infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100px) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+        .proposal-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            font-family: 'Georgia', serif;
+            pointer-events: none;
+            z-index: 150;
+            opacity: 0;
+            transition: opacity 3s ease-in-out;
+        }
+        .proposal-main {
+            font-size: 3.5em;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            margin-bottom: 20px;
+        }
+        .proposal-subtitle {
+            font-size: 1.5em;
+            color: #e6e6fa;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="heartsContainer"></div>
+    <div class="karaoke-container">
+        <div class="title">John Lennon - Woman</div>
+        <div class="lyrics-container">
+            <div class="current-line" id="currentLine">Presiona PLAY para comenzar</div>
+            <div class="next-line" id="nextLine"></div>
+        </div>
+        <div class="controls">
+            <button class="control-btn" id="playBtn">▶ PLAY</button>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <button class="control-btn" id="restartBtn">↺ Reiniciar</button>
+        </div>
+    </div>
+    <div class="proposal-text" id="proposalText">
+        <div class="proposal-main">¿Quieres ser mi esposa?</div>
+        <div class="proposal-subtitle">Mi universo sería completo contigo a mi lado</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // ================= CONFIGURACIÓN DEL KARAOKE =================
+        const lyrics = [
+            { time: 17, text: "Woman" },
+            { time: 21, text: "I can hardly express" },
+            { time: 24, text: "My mixed emotions and my thoughtlessness" },
+            { time: 32, text: "After all, I'm forever in your debt" },
+            { time: 36, text: "And woman" },
+            { time: 39, text: "I will try to express" },
+            { time: 42, text: "My inner feelings and thankfulness" },
+            { time: 49, text: "For showing me the meaning of success" },
+            { time: 60, text: "Ooh, well, ooh" },
+            { time: 83, text: "Woman" },
+            { time: 86, text: "I know you understand" },
+            { time: 90, text: "The little child inside the man" },
+            { time: 96, text: "Please remember, my life is in your hands" },
+            { time: 100, text: "And woman" },
+            { time: 104, text: "Hold me close to your heart" },
+            { time: 108, text: "However distant, don't keep us apart" },
+            { time: 114, text: "After all, it is written in the stars" },
+            { time: 116, text: " " },
+            { time: 146, text: " " },
+            // MOMENTO ESPECIAL - Aquí aparece la propuesta
+            { time: 148, text: "Woman" },
+            { time: 151, text: "Please let me explain" },
+            { time: 154, text: "I never meant to cause you sorrow or pain" },
+            { time: 160, text: "So let me tell you again and again and again" },
+            { time: 170, text: "I love you, yeah, yeah" },
+            { time: 178, text: "Now and forever" },
+            { time: 183, text: "I love you, yeah, yeah" },
+            { time: 190, text: "Now and forever" },
+            { time: 194, text: "I love you, yeah, yeah" }
+        ];
+
+        // ================= VARIABLES THREE.JS =================
+        let scene, camera, renderer;
+        let stars = [];
+        const starCount = 5000;
+        let clock = new THREE.Clock();
+        let audio, audioContext, analyser, dataArray;
+        let isPlaying = false;
+        let currentTime = 0;
+        let animationId;
+
+        // ================= INICIALIZACIÓN =================
+        async function init() {
+            initializeThreeJS();
+            createRomanticStars();
+            createFloatingHearts();
+            setupAudio();
+            setupEventListeners();
+            animate();
+        }
+
+        function initializeThreeJS() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 15;
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000);
+            document.body.appendChild(renderer.domElement);
+        }
+
+        function createRomanticStars() {
+            const starGeometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(starCount * 3);
+            const colors = new Float32Array(starCount * 3);
+            const sizes = new Float32Array(starCount);
+
+            for (let i = 0; i < starCount; i++) {
+                const radius = 20 + Math.random() * 80;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+
+                positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+                positions[i * 3 + 2] = radius * Math.cos(phi);
+
+                const colorChoice = Math.random();
+                if (colorChoice < 0.6) {
+                    colors[i * 3] = 1; colors[i * 3 + 1] = 1; colors[i * 3 + 2] = 1;
+                } else if (colorChoice < 0.75) {
+                    colors[i * 3] = 1; colors[i * 3 + 1] = 0.7; colors[i * 3 + 2] = 0.9;
+                } else if (colorChoice < 0.85) {
+                    colors[i * 3] = 1; colors[i * 3 + 1] = 0.9; colors[i * 3 + 2] = 0.4;
+                } else {
+                    colors[i * 3] = 0.6; colors[i * 3 + 1] = 0.8; colors[i * 3 + 2] = 1;
+                }
+
+                sizes[i] = Math.random() * 0.15 + 0.05;
+            }
+
+            starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            starGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            starGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const starMaterial = new THREE.PointsMaterial({
+                size: 0.1,
+                transparent: true,
+                opacity: 0.8,
+                vertexColors: true,
+                sizeAttenuation: true
+            });
+
+            const starField = new THREE.Points(starGeometry, starMaterial);
+            scene.add(starField);
+        }
+
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 8;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function setupAudio() {
+            audio = new Audio();
+            // El usuario deberá cargar su archivo MP3 de "Woman"
+            audio.src = 'woman.mp3'; // Cambia por la ruta correcta
+            
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioContext.createAnalyser();
+            const source = audioContext.createMediaElementSource(audio);
+            source.connect(analyser);
+            analyser.connect(audioContext.destination);
+            analyser.fftSize = 256;
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+        }
+
+        function setupEventListeners() {
+            document.getElementById('playBtn').addEventListener('click', togglePlay);
+            document.getElementById('restartBtn').addEventListener('click', restartSong);
+            
+            audio.addEventListener('timeupdate', updateProgress);
+            audio.addEventListener('ended', () => {
+                isPlaying = false;
+                document.getElementById('playBtn').textContent = '▶ PLAY';
+            });
+
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        // ================= CONTROLES DE AUDIO =================
+        function togglePlay() {
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            if (isPlaying) {
+                audio.pause();
+                document.getElementById('playBtn').textContent = '▶ PLAY';
+            } else {
+                audio.play();
+                document.getElementById('playBtn').textContent = '⏸ PAUSA';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function restartSong() {
+            audio.currentTime = 0;
+            if (!isPlaying) {
+                audio.play();
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸ PAUSA';
+            }
+        }
+
+        function updateProgress() {
+            currentTime = audio.currentTime;
+            const progress = (currentTime / audio.duration) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            
+            updateLyrics();
+            checkSpecialMoments();
+        }
+
+        function updateLyrics() {
+            let currentLine = "";
+            let nextLine = "";
+            
+            for (let i = 0; i < lyrics.length; i++) {
+                if (currentTime >= lyrics[i].time && 
+                    (i === lyrics.length - 1 || currentTime < lyrics[i + 1].time)) {
+                    currentLine = lyrics[i].text;
+                    nextLine = i < lyrics.length - 1 ? lyrics[i + 1].text : "";
+                    break;
+                }
+            }
+            
+            document.getElementById('currentLine').textContent = currentLine;
+            document.getElementById('nextLine').textContent = nextLine;
+        }
+
+        function checkSpecialMoments() {
+            // Momento especial en "After all, it is written in the stars" (segundo 113)
+            if (currentTime >= 123 && currentTime < 140) {
+                document.getElementById('proposalText').style.opacity = '1';
+                // Intensificar efectos visuales
+                scene.rotation.y += 0.001;
+                createHeartExplosion();
+            } else {
+                document.getElementById('proposalText').style.opacity = '0';
+            }
+        }
+
+        function createHeartExplosion() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animation = `floatUp 4s ease-out forwards`;
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        // ================= ANIMACIÓN THREE.JS =================
+        function animate() {
+            animationId = requestAnimationFrame(animate);
+            
+            const time = clock.getElapsedTime();
+            
+            // Rotación base muy suave
+            scene.rotation.y += 0.00003;
+            scene.rotation.x += 0.000015;
+            
+            // Efecto de pulso con la música si está reproduciéndose
+            if (isPlaying && analyser) {
+                analyser.getByteFrequencyData(dataArray);
+                const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
+                const scale = 1 + (average / 255) * 0.1;
+                scene.scale.set(scale, scale, scale);
+            }
+            
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // ================= INICIAR APLICACIÓN =================
+        init();
+
+        // Instrucciones para el usuario
+        console.log('INSTRUCCIONES:');
+        console.log('1. Coloca el archivo MP3 de "Woman - John Lennon" en la misma carpeta');
+        console.log('2. Nombra el archivo como "woman.mp3"');
+        console.log('3. La propuesta aparecerá en el momento exacto de "written in the stars"');
+        console.log('4. ¡Disfruta del momento especial!');
+    </script>
+</body>
+</html>

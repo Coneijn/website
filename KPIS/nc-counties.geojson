@@ -1,0 +1,506 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Alamance" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.19, 36.17 ], [ -79.62, 36.18 ], [ -79.62, 35.91 ], [ -79.19, 35.88 ], [ -79.19, 36.17 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Alexander" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.08, 35.97 ], [ -81.31, 35.98 ], [ -81.33, 35.83 ], [ -81.08, 35.78 ], [ -81.08, 35.97 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Alleghany" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.98, 36.57 ], [ -81.33, 36.56 ], [ -81.33, 36.37 ], [ -80.98, 36.38 ], [ -80.98, 36.57 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Anson" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.92, 35.12 ], [ -80.33, 35.13 ], [ -80.32, 34.82 ], [ -79.91, 34.82 ], [ -79.92, 35.12 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Ashe" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.33, 36.56 ], [ -81.70, 36.56 ], [ -81.69, 36.27 ], [ -81.33, 36.37 ], [ -81.33, 36.56 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Avery" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.87, 36.20 ], [ -82.11, 36.20 ], [ -82.10, 35.98 ], [ -81.87, 35.98 ], [ -81.87, 36.20 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Beaufort" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.62, 35.61 ], [ -77.10, 35.61 ], [ -77.10, 35.26 ], [ -76.62, 35.26 ], [ -76.62, 35.61 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Bertie" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.77, 36.29 ], [ -77.18, 36.29 ], [ -77.18, 35.88 ], [ -76.77, 35.88 ], [ -76.77, 36.29 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Bladen" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.33, 34.87 ], [ -78.89, 34.88 ], [ -78.89, 34.45 ], [ -78.33, 34.45 ], [ -78.33, 34.87 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Brunswick" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.92, 34.27 ], [ -78.55, 34.27 ], [ -78.55, 33.87 ], [ -77.92, 33.87 ], [ -77.92, 34.27 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Buncombe" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.26, 35.76 ], [ -82.78, 35.76 ], [ -82.78, 35.41 ], [ -82.26, 35.41 ], [ -82.26, 35.76 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Burke" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.52, 35.88 ], [ -81.99, 35.88 ], [ -81.99, 35.58 ], [ -81.52, 35.58 ], [ -81.52, 35.88 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Cabarrus" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.39, 35.52 ], [ -80.73, 35.52 ], [ -80.73, 35.21 ], [ -80.39, 35.21 ], [ -80.39, 35.52 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Caldwell" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.39, 36.12 ], [ -81.72, 36.12 ], [ -81.72, 35.83 ], [ -81.39, 35.83 ], [ -81.39, 36.12 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Camden" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.08, 36.55 ], [ -76.35, 36.55 ], [ -76.35, 36.21 ], [ -76.08, 36.21 ], [ -76.08, 36.55 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Carteret" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.43, 35.08 ], [ -77.16, 35.08 ], [ -77.16, 34.61 ], [ -76.43, 34.61 ], [ -76.43, 35.08 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Caswell" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.16, 36.54 ], [ -79.52, 36.54 ], [ -79.52, 36.21 ], [ -79.16, 36.21 ], [ -79.16, 36.54 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Catawba" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.08, 35.78 ], [ -81.44, 35.78 ], [ -81.44, 35.48 ], [ -81.08, 35.48 ], [ -81.08, 35.78 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Chatham" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.96, 35.88 ], [ -79.43, 35.88 ], [ -79.43, 35.50 ], [ -78.96, 35.50 ], [ -78.96, 35.88 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Cherokee" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -83.82, 35.32 ], [ -84.31, 35.32 ], [ -84.31, 35.01 ], [ -83.82, 35.01 ], [ -83.82, 35.32 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Chowan" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.44, 36.29 ], [ -76.74, 36.29 ], [ -76.74, 35.98 ], [ -76.44, 35.98 ], [ -76.44, 36.29 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Clay" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -83.58, 35.12 ], [ -83.94, 35.12 ], [ -83.94, 34.98 ], [ -83.58, 34.98 ], [ -83.58, 35.12 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Cleveland" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.39, 35.48 ], [ -81.79, 35.48 ], [ -81.79, 35.15 ], [ -81.39, 35.15 ], [ -81.39, 35.48 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Columbus" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.33, 34.45 ], [ -78.96, 34.45 ], [ -78.96, 34.02 ], [ -78.33, 34.02 ], [ -78.33, 34.45 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Craven" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.84, 35.33 ], [ -77.38, 35.33 ], [ -77.38, 34.91 ], [ -76.84, 34.91 ], [ -76.84, 35.33 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Cumberland" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.61, 35.25 ], [ -79.13, 35.25 ], [ -79.13, 34.82 ], [ -78.61, 34.82 ], [ -78.61, 35.25 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Currituck" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -75.81, 36.55 ], [ -76.15, 36.55 ], [ -76.15, 36.14 ], [ -75.81, 36.14 ], [ -75.81, 36.55 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Dare" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -75.48, 36.00 ], [ -76.13, 36.00 ], [ -76.13, 35.21 ], [ -75.48, 35.21 ], [ -75.48, 36.00 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Davidson" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.01, 35.97 ], [ -80.44, 35.97 ], [ -80.44, 35.61 ], [ -80.01, 35.61 ], [ -80.01, 35.97 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Davie" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.40, 35.98 ], [ -80.68, 35.98 ], [ -80.68, 35.78 ], [ -80.40, 35.78 ], [ -80.40, 35.98 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Duplin" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.74, 35.12 ], [ -78.20, 35.12 ], [ -78.20, 34.72 ], [ -77.74, 34.72 ], [ -77.74, 35.12 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Durham" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.78, 36.17 ], [ -79.10, 36.17 ], [ -79.10, 35.85 ], [ -78.78, 35.85 ], [ -78.78, 36.17 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Edgecombe" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.47, 36.07 ], [ -77.89, 36.07 ], [ -77.89, 35.74 ], [ -77.47, 35.74 ], [ -77.47, 36.07 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Forsyth" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.08, 36.24 ], [ -80.46, 36.24 ], [ -80.46, 35.96 ], [ -80.08, 35.96 ], [ -80.08, 36.24 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Franklin" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.17, 36.18 ], [ -78.58, 36.18 ], [ -78.58, 35.86 ], [ -78.17, 35.86 ], [ -78.17, 36.18 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Gaston" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.01, 35.44 ], [ -81.39, 35.44 ], [ -81.39, 35.15 ], [ -81.01, 35.15 ], [ -81.01, 35.44 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Gates" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.50, 36.55 ], [ -76.90, 36.55 ], [ -76.90, 36.31 ], [ -76.50, 36.31 ], [ -76.50, 36.55 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Graham" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -83.58, 35.49 ], [ -84.05, 35.49 ], [ -84.05, 35.21 ], [ -83.58, 35.21 ], [ -83.58, 35.49 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Granville" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.47, 36.54 ], [ -78.91, 36.54 ], [ -78.91, 36.12 ], [ -78.47, 36.12 ], [ -78.47, 36.54 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Greene" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.58, 35.65 ], [ -77.83, 35.65 ], [ -77.83, 35.41 ], [ -77.58, 35.41 ], [ -77.58, 35.65 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Guilford" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.59, 36.21 ], [ -80.05, 36.21 ], [ -80.05, 35.85 ], [ -79.59, 35.85 ], [ -79.59, 36.21 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Halifax" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.40, 36.40 ], [ -77.93, 36.40 ], [ -77.93, 36.07 ], [ -77.40, 36.07 ], [ -77.40, 36.40 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Harnett" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.61, 35.50 ], [ -79.13, 35.50 ], [ -79.13, 35.20 ], [ -78.61, 35.20 ], [ -78.61, 35.50 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Haywood" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.78, 35.72 ], [ -83.22, 35.72 ], [ -83.22, 35.41 ], [ -82.78, 35.41 ], [ -82.78, 35.72 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Henderson" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.26, 35.41 ], [ -82.60, 35.41 ], [ -82.60, 35.18 ], [ -82.26, 35.18 ], [ -82.26, 35.41 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Hertford" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.84, 36.55 ], [ -77.21, 36.55 ], [ -77.21, 36.25 ], [ -76.84, 36.25 ], [ -76.84, 36.55 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Hoke" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.13, 35.18 ], [ -79.49, 35.18 ], [ -79.49, 34.90 ], [ -79.13, 34.90 ], [ -79.13, 35.18 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Hyde" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -75.92, 35.58 ], [ -76.60, 35.58 ], [ -76.60, 35.12 ], [ -75.92, 35.12 ], [ -75.92, 35.58 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Iredell" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.68, 35.98 ], [ -81.08, 35.98 ], [ -81.08, 35.58 ], [ -80.68, 35.58 ], [ -80.68, 35.98 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Jackson" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.90, 35.41 ], [ -83.33, 35.41 ], [ -83.33, 35.08 ], [ -82.90, 35.08 ], [ -82.90, 35.41 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Johnston" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.17, 35.75 ], [ -78.61, 35.75 ], [ -78.61, 35.29 ], [ -78.17, 35.29 ], [ -78.17, 35.75 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Jones" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.27, 35.15 ], [ -77.67, 35.15 ], [ -77.67, 34.88 ], [ -77.27, 34.88 ], [ -77.27, 35.15 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Lee" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.03, 35.59 ], [ -79.31, 35.59 ], [ -79.31, 35.35 ], [ -79.03, 35.35 ], [ -79.03, 35.59 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Lenoir" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.47, 35.41 ], [ -77.83, 35.41 ], [ -77.83, 35.11 ], [ -77.47, 35.11 ], [ -77.47, 35.41 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Lincoln" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.08, 35.58 ], [ -81.44, 35.58 ], [ -81.44, 35.31 ], [ -81.08, 35.31 ], [ -81.08, 35.58 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Macon" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -83.19, 35.29 ], [ -83.67, 35.29 ], [ -83.67, 35.01 ], [ -83.19, 35.01 ], [ -83.19, 35.29 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Madison" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.50, 35.98 ], [ -82.93, 35.98 ], [ -82.93, 35.72 ], [ -82.50, 35.72 ], [ -82.50, 35.98 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Martin" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.99, 36.01 ], [ -77.37, 36.01 ], [ -77.37, 35.70 ], [ -76.99, 35.70 ], [ -76.99, 36.01 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "McDowell" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.85, 35.79 ], [ -82.26, 35.79 ], [ -82.26, 35.52 ], [ -81.85, 35.52 ], [ -81.85, 35.79 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Mecklenburg" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.64, 35.44 ], [ -81.01, 35.44 ], [ -81.01, 35.04 ], [ -80.64, 35.04 ], [ -80.64, 35.44 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Mitchell" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.02, 36.14 ], [ -82.32, 36.14 ], [ -82.32, 35.93 ], [ -82.02, 35.93 ], [ -82.02, 36.14 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Montgomery" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.74, 35.47 ], [ -80.11, 35.47 ], [ -80.11, 35.21 ], [ -79.74, 35.21 ], [ -79.74, 35.47 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Moore" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.23, 35.47 ], [ -79.74, 35.47 ], [ -79.74, 35.15 ], [ -79.23, 35.15 ], [ -79.23, 35.47 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Nash" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.78, 36.13 ], [ -78.21, 36.13 ], [ -78.21, 35.79 ], [ -77.78, 35.79 ], [ -77.78, 36.13 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "New Hanover" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.73, 34.36 ], [ -78.02, 34.36 ], [ -78.02, 33.95 ], [ -77.73, 33.95 ], [ -77.73, 34.36 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Northampton" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.10, 36.55 ], [ -77.65, 36.55 ], [ -77.65, 36.26 ], [ -77.10, 36.26 ], [ -77.10, 36.55 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Onslow" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.18, 34.90 ], [ -77.69, 34.90 ], [ -77.69, 34.48 ], [ -77.18, 34.48 ], [ -77.18, 34.90 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Orange" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.96, 36.17 ], [ -79.28, 36.17 ], [ -79.28, 35.88 ], [ -78.96, 35.88 ], [ -78.96, 36.17 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Pamlico" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.59, 35.27 ], [ -76.99, 35.27 ], [ -76.99, 34.98 ], [ -76.59, 34.98 ], [ -76.59, 35.27 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Pasquotank" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.12, 36.38 ], [ -76.43, 36.38 ], [ -76.43, 36.14 ], [ -76.12, 36.14 ], [ -76.12, 36.38 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Pender" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.62, 34.72 ], [ -78.14, 34.72 ], [ -78.14, 34.33 ], [ -77.62, 34.33 ], [ -77.62, 34.72 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Perquimans" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.26, 36.29 ], [ -76.58, 36.29 ], [ -76.58, 36.03 ], [ -76.26, 36.03 ], [ -76.26, 36.29 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Person" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.80, 36.54 ], [ -79.16, 36.54 ], [ -79.16, 36.22 ], [ -78.80, 36.22 ], [ -78.80, 36.54 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Pitt" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.16, 35.75 ], [ -77.62, 35.75 ], [ -77.62, 35.40 ], [ -77.16, 35.40 ], [ -77.16, 35.75 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Polk" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.04, 35.33 ], [ -82.38, 35.33 ], [ -82.38, 35.15 ], [ -82.04, 35.15 ], [ -82.04, 35.33 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Randolph" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.59, 35.85 ], [ -80.01, 35.85 ], [ -80.01, 35.50 ], [ -79.59, 35.50 ], [ -79.59, 35.85 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Richmond" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.57, 35.15 ], [ -79.92, 35.15 ], [ -79.92, 34.82 ], [ -79.57, 34.82 ], [ -79.57, 35.15 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Robeson" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.89, 34.88 ], [ -79.39, 34.88 ], [ -79.39, 34.45 ], [ -78.89, 34.45 ], [ -78.89, 34.88 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Rockingham" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.52, 36.54 ], [ -79.97, 36.54 ], [ -79.97, 36.21 ], [ -79.52, 36.21 ], [ -79.52, 36.54 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Rowan" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.30, 35.78 ], [ -80.73, 35.78 ], [ -80.73, 35.48 ], [ -80.30, 35.48 ], [ -80.30, 35.78 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Rutherford" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.70, 35.58 ], [ -82.16, 35.58 ], [ -82.16, 35.27 ], [ -81.70, 35.27 ], [ -81.70, 35.58 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Sampson" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.14, 35.29 ], [ -78.69, 35.29 ], [ -78.69, 34.72 ], [ -78.14, 34.72 ], [ -78.14, 35.29 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Scotland" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -79.31, 34.97 ], [ -79.67, 34.97 ], [ -79.67, 34.69 ], [ -79.31, 34.69 ], [ -79.31, 34.97 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Stanly" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.05, 35.47 ], [ -80.46, 35.47 ], [ -80.46, 35.18 ], [ -80.05, 35.18 ], [ -80.05, 35.47 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Stokes" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.08, 36.54 ], [ -80.46, 36.54 ], [ -80.46, 36.24 ], [ -80.08, 36.24 ], [ -80.08, 36.54 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Surry" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.51, 36.54 ], [ -80.98, 36.54 ], [ -80.98, 36.25 ], [ -80.51, 36.25 ], [ -80.51, 36.54 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Swain" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -83.22, 35.65 ], [ -83.79, 35.65 ], [ -83.79, 35.29 ], [ -83.22, 35.29 ], [ -83.22, 35.65 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Transylvania" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.60, 35.32 ], [ -83.07, 35.32 ], [ -83.07, 35.03 ], [ -82.60, 35.03 ], [ -82.60, 35.32 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Tyrrell" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.02, 35.98 ], [ -76.38, 35.98 ], [ -76.38, 35.66 ], [ -76.02, 35.66 ], [ -76.02, 35.98 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Union" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.33, 35.18 ], [ -80.73, 35.18 ], [ -80.73, 34.82 ], [ -80.33, 34.82 ], [ -80.33, 35.18 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Vance" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.30, 36.46 ], [ -78.65, 36.46 ], [ -78.65, 36.18 ], [ -78.30, 36.18 ], [ -78.30, 36.46 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Wake" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -78.47, 35.99 ], [ -79.05, 35.99 ], [ -79.05, 35.53 ], [ -78.47, 35.53 ], [ -78.47, 35.99 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Warren" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.85, 36.55 ], [ -78.36, 36.55 ], [ -78.36, 36.21 ], [ -77.85, 36.21 ], [ -77.85, 36.55 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Washington" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.43, 35.98 ], [ -76.85, 35.98 ], [ -76.85, 35.64 ], [ -76.43, 35.64 ], [ -76.43, 35.98 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Watauga" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -81.49, 36.35 ], [ -81.87, 36.35 ], [ -81.87, 36.08 ], [ -81.49, 36.08 ], [ -81.49, 36.35 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Wayne" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.83, 35.56 ], [ -78.29, 35.56 ], [ -78.29, 35.19 ], [ -77.83, 35.19 ], [ -77.83, 35.56 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Wilkes" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.98, 36.38 ], [ -81.49, 36.38 ], [ -81.49, 36.05 ], [ -80.98, 36.05 ], [ -80.98, 36.38 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Wilson" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -77.78, 35.84 ], [ -78.08, 35.84 ], [ -78.08, 35.56 ], [ -77.78, 35.56 ], [ -77.78, 35.84 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Yadkin" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -80.51, 36.25 ], [ -80.85, 36.25 ], [ -80.85, 36.02 ], [ -80.51, 36.02 ], [ -80.51, 36.25 ] ] ] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Yancey" },
+      "geometry": { "type": "Polygon", "coordinates": [ [ [ -82.16, 35.98 ], [ -82.49, 35.98 ], [ -82.49, 35.73 ], [ -82.16, 35.73 ], [ -82.16, 35.98 ] ] ] }
+    }
+  ]
+}
+

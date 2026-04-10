@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrucciones - El Gran Desafío Multiplicativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .instruction-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+        .instruction-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0c4a6e; /* Dark Blue */
+            background-color: #e0f2fe; /* Light Blue */
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid #bae6fd;
+        }
+        .instruction-card .content {
+            padding: 1.5rem;
+            line-height: 1.75;
+            color: #1e293b; /* Slate 800 */
+        }
+        .instruction-card li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.75rem;
+            position: relative;
+        }
+        .instruction-card li::before {
+            content: '�';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #38bdf8; /* Sky Blue */
+        }
+        .highlight {
+            background-color: #fefce8; /* Yellow 50 */
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #713f12; /* Amber 900 */
+        }
+    </style>
+</head>
+<body class="bg-slate-100 p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <img src="logo.png" alt="Logo Saber en Piezas" class="h-32 mx-auto mb-4">
+            <h1 class="text-4xl font-bold text-slate-800">El Gran Desafío Multiplicativo</h1>
+            <p class="text-xl text-slate-600 mt-2">Manual de Instrucciones (Modo Conquista)</p>
+        </header>
+
+        <!-- Welcome Card -->
+        <div class="instruction-card">
+            <h2>¡Bienvenidos, estrategas!</h2>
+            <div class="content">
+                <p>Estás a punto de jugar la versión definitiva del Tablero Multiplicativo. Un juego donde compites por puntos y por el valioso espacio de tu tablero. Cada ficha que usas es una decisión estratégica que afecta los recursos disponibles para todos. ¡Que gane el mejor conquistador multiplicativo!</p>
+            </div>
+        </div>
+
+        <!-- Components Card -->
+        <div class="instruction-card">
+            <h2>Componentes del Juego</h2>
+            <div class="content">
+                <ul>
+                    <li>**2 a 4 Tableros Multiplicativos** de 8x8.</li>
+                    <li>**1 Set de 175 Fichas de Doble Cara Aleatorias:** Cada ficha es una combinación única.</li>
+                    <li>**30 Tarjetas de Desafío.**</li>
+                    <li>**Papel y lápiz** para llevar la puntuación de cada jugador.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Preparation Card -->
+        <div class="instruction-card">
+            <h2>Preparación del Material</h2>
+            <div class="content">
+                <p class="mb-4">Para crear tu juego, necesitarás imprimir los materiales. Las fichas son especiales, ya que se generan de forma aleatoria para que cada juego sea único.</p>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li>Imprime los **Tableros** y las **Tarjetas de Desafío** del archivo `imprimibles_tablero.html`. Se recomienda imprimir las tarjetas a doble cara para que tengan el logo en el reverso.</li>
+                    <li>Abre el archivo <span class="highlight">imprimibles_aleatorio.html</span>. Este archivo generará las 5 hojas de anverso y las 5 de reverso con combinaciones aleatorias.</li>
+                    <li>Imprime la página "Anverso 1".</li>
+                    <li>Vuelve a colocar esa misma hoja en tu impresora e imprime en la otra cara la página "Reverso 1".</li>
+                    <li>Repite este proceso para los 5 pares de hojas.</li>
+                    <li>¡Recorta todas las fichas y ya estás listo para jugar!</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- How to Play Card -->
+        <div class="instruction-card">
+            <h2>Cómo Jugar</h2>
+            <div class="content">
+                <p class="mb-4 font-bold">El juego se desarrolla por turnos, comenzando por el jugador más joven.</p>
+                
+                <h3 class="font-bold text-lg mb-2 text-sky-700">En tu turno:</h3>
+                <ol class="list-decimal list-inside space-y-4">
+                    <li><strong>Tomar un Desafío:</strong> Saca la primera tarjeta del mazo y léela en voz alta para todos.</li>
+                    <li><strong>Resolver el Desafío:</strong> Busca en el suministro central las fichas que necesitas. Al tomar una ficha, debes <span class="highlight">decidir qué lado vas a usar</span>. Colócala en un espacio vacío de tu tablero con la cara elegida hacia arriba.</li>
+                    <li><strong>¡Regla Clave!</strong> Una vez que colocas una ficha, esta es permanente. <span class="highlight">No puede ser movida ni volteada</span>. Al usar una cara de la ficha, la otra cara queda "consumida" y ya no está disponible para nadie.</li>
+                    <li><strong>Verificación y Puntuación:</strong> Si completas el desafío correctamente, ganas <span class="highlight">1 punto por cada ficha</span> que usaste. ¡Anótalos!</li>
+                    <li><strong>Fin del Turno:</strong> Coloca la tarjeta de desafío usada en una pila de descarte. El turno pasa al siguiente jugador.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- End Game Card -->
+        <div class="instruction-card">
+            <h2>Fin del Juego y Ganador</h2>
+            <div class="content">
+                <p class="mb-4">El juego termina cuando ocurre una de estas dos cosas:</p>
+                <ul>
+                    <li>Se acaban todas las tarjetas del mazo de desafíos.</li>
+                    <li>Durante una ronda completa, ningún jugador ha podido realizar su jugada (por falta de fichas o de espacio).</li>
+                </ul>
+                <p class="mt-4">Cuando el juego termina, todos los jugadores cuentan sus puntos. <strong class="text-xl text-sky-700">¡El jugador con la puntuación más alta es el ganador!</strong></p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

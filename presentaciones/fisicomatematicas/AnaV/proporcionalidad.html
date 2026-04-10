@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Proporcionalidad Directa</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #f97316; /* Naranja dinámico */
+            --secondary: #ea580c;
+            --bg: #fff7ed;
+            --text: #431407;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: var(--card);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.1);
+            padding: 30px;
+            border-top: 6px solid var(--primary);
+        }
+
+        h1 { color: var(--primary); text-align: center; margin-top: 0; }
+        p.subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+
+        .regla-tres-container {
+            background: #ffedd5;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .columna {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .etiqueta { font-weight: bold; color: var(--text); }
+
+        input {
+            width: 80px;
+            padding: 10px;
+            font-size: 1.2rem;
+            border: 2px solid #fdba74;
+            border-radius: 8px;
+            text-align: center;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        .flecha {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .incognita {
+            width: 80px;
+            padding: 10px;
+            font-size: 1.2rem;
+            background: #fed7aa;
+            border: 2px dashed var(--secondary);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 20px;
+        }
+
+        button:hover { background: var(--secondary); }
+
+        .resultados {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 20px;
+            display: none;
+            font-size: 1.1rem;
+        }
+
+        .math-step {
+            font-family: 'Courier New', monospace;
+            background: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>La Máquina de Proporciones</h1>
+    <p class="subtitle">Calculadora gráfica de Regla de Tres Directa</p>
+
+    <div class="regla-tres-container">
+        <div class="columna">
+            <span class="etiqueta">Magnitud 1 (Ej. Kilos)</span>
+            <input type="number" id="valA" placeholder="A" value="2">
+            <input type="number" id="valC" placeholder="C" value="5">
+        </div>
+        
+        <div class="columna">
+            <span class="flecha">→</span>
+            <span class="flecha">→</span>
+        </div>
+
+        <div class="columna">
+            <span class="etiqueta">Magnitud 2 (Ej. Precio $)</span>
+            <input type="number" id="valB" placeholder="B" value="10">
+            <div class="incognita" id="valX">X</div>
+        </div>
+    </div>
+
+    <button onclick="calcularYGraficar()">Calcular y Graficar</button>
+
+    <div class="resultados" id="paso-a-paso">
+        </div>
+
+    <div class="chart-container" id="grafica-box">
+        <canvas id="proporcionChart"></canvas>
+    </div>
+</div>
+
+<script>
+    let miGrafica = null;
+
+    function calcularYGraficar() {
+        const A = parseFloat(document.getElementById('valA').value);
+        const B = parseFloat(document.getElementById('valB').value);
+        const C = parseFloat(document.getElementById('valC').value);
+
+        if (isNaN(A) || isNaN(B) || isNaN(C) || A === 0) {
+            alert("Por favor ingresa números válidos. El valor 'A' no puede ser cero.");
+            return;
+        }
+
+        // 1. Cálculo de la regla de tres: X = (C * B) / A
+        const X = (C * B) / A;
+        
+        // Mostrar resultado en la caja de incógnita
+        document.getElementById('valX').innerText = X.toFixed(2);
+
+        // 2. Constante de proporcionalidad (k = y/x)
+        const k = B / A;
+
+        // 3. Mostrar el paso a paso
+        const divPasos = document.getElementById('paso-a-paso');
+        divPasos.style.display = "block";
+        divPasos.innerHTML = `
+            <h3>Procedimiento:</h3>
+            <ol>
+                <li>Multiplicamos cruzado los valores conocidos: <span class="math-step">${C} × ${B} = ${C * B}</span></li>
+                <li>Dividimos entre el valor restante: <span class="math-step">${C * B} ÷ ${A} = ${X.toFixed(2)}</span></li>
+            </ol>
+            <p><strong>El valor de X es: ${X.toFixed(2)}</strong></p>
+            <hr style="border:0; border-top:1px solid #ccc; margin:15px 0;">
+            <p>💡 <em>Dato extra:</em> La constante de proporcionalidad (k) es <strong>${k.toFixed(2)}</strong>. Esto significa que por cada unidad de la Magnitud 1, la Magnitud 2 aumenta ${k.toFixed(2)}.</p>
+        `;
+
+        // 4. Graficar con Chart.js
+        document.getElementById('grafica-box').style.display = "block";
+        const ctx = document.getElementById('proporcionChart').getContext('2d');
+
+        if (miGrafica) {
+            miGrafica.destroy(); // Destruir gráfica anterior si existe
+        }
+
+        // Ordenamos los puntos de menor a mayor para que la línea se dibuje bien
+        let puntos = [
+            {x: 0, y: 0},
+            {x: A, y: B},
+            {x: C, y: X}
+        ];
+        puntos.sort((a, b) => a.x - b.x);
+
+        // Generamos un punto extra más adelante para proyectar la línea
+        const maxValX = Math.max(A, C) * 1.5;
+        puntos.push({x: maxValX, y: maxValX * k});
+
+        miGrafica = new Chart(ctx, {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Línea de Proporción',
+                    data: puntos,
+                    borderColor: '#ea580c',
+                    backgroundColor: '#ea580c',
+                    borderWidth: 3,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    fill: false,
+                    tension: 0 // Línea completamente recta
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        type: 'linear',
+                        position: 'bottom',
+                        title: { display: true, text: 'Magnitud 1', font: { weight: 'bold' } },
+                        min: 0
+                    },
+                    y: {
+                        title: { display: true, text: 'Magnitud 2', font: { weight: 'bold' } },
+                        min: 0
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `(${context.parsed.x}, ${context.parsed.y.toFixed(2)})`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ecuaciones - Aprende con JavaScript</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .section {
+            flex: 1;
+            min-width: 300px;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin: 15px 0 10px 0;
+        }
+        
+        .equation-input {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .equation-input input {
+            width: 70px;
+            padding: 10px;
+            margin: 0 5px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .equation-input input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .equation-input span {
+            font-size: 1.2em;
+            margin: 0 8px;
+            font-weight: 500;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            margin: 10px 5px 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+        }
+        
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+        
+        .btn-success {
+            background: #2ecc71;
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4fc;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .code-display {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            margin: 15px 0;
+            white-space: pre-wrap;
+        }
+        
+        .highlight {
+            color: #f39c12;
+        }
+        
+        .comment {
+            color: #7f8c8d;
+        }
+        
+        .string {
+            color: #2ecc71;
+        }
+        
+        .number {
+            color: #9b59b6;
+        }
+        
+        .exercise {
+            background: #e8f6f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .exercise h3 {
+            color: #16a085;
+            margin-bottom: 10px;
+        }
+        
+        .guide {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #f1c40f;
+        }
+        
+        .guide-item {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .playground {
+            margin-top: 20px;
+        }
+        
+        .playground textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+        
+        .output {
+            padding: 12px;
+            background: #fefefe;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            min-height: 60px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        
+        .step {
+            margin: 12px 0;
+            padding-left: 10px;
+            border-left: 3px solid #9b59b6;
+        }
+        
+        .solution {
+            background: #d5f4e6;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .dynamic-eq {
+            font-size: 1.2em;
+            margin: 10px 0;
+            padding: 10px;
+            background: #fff;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .section {
+                margin: 10px 0;
+            }
+            
+            .equation-input input {
+                width: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Ecuaciones 2×2</h1>
+            <p>Aprende a resolver sistemas de ecuaciones con JavaScript</p>
+        </header>
+        
+        <div class="content">
+            <!-- Sección 1: Resolver sistema -->
+            <div class="section">
+                <h2>Resuelve tu sistema de ecuaciones</h2>
+                <p>Ingresa los coeficientes de las dos ecuaciones:</p>
+                
+                <div class="equation-input">
+                    <input type="number" id="a1" value="6">
+                    <span>X</span> <span>+</span>
+                    <input type="number" id="b1" value="-5">
+                    <span>Y</span> <span>=</span>
+                    <input type="number" id="c1" value="27">
+                </div>
+                
+                <div class="equation-input">
+                    <input type="number" id="a2" value="1">
+                    <span>X</span> <span>+</span>
+                    <input type="number" id="b2" value="2">
+                    <span>Y</span> <span>=</span>
+                    <input type="number" id="c2" value="-4">
+                </div>
+                
+                <button class="btn" onclick="resolverSistema()">Resolver Sistema</button>
+                <button class="btn btn-secondary" onclick="generarEjemplo()">Generar ejemplo aleatorio</button>
+                
+                <div class="result" id="resultado">
+                    <strong>Solución:</strong> La solución aparecerá aquí
+                </div>
+                
+                <h3>Código JavaScript ejecutado:</h3>
+                <div class="code-display" id="codigoResolucion">
+// Función para resolver sistema 2x2 usando Regla de Cramer
+function resolverSistema2x2(a1, b1, c1, a2, b2, c2) {
+    // Calculamos el determinante principal
+    const D = a1 * b2 - a2 * b1;
+    
+    if (D === 0) {
+        return "El sistema no tiene solución única";
+    }
+    
+    // Calculamos los determinantes para x e y
+    const Dx = c1 * b2 - c2 * b1;
+    const Dy = a1 * c2 - a2 * c1;
+    
+    // Encontramos x e y
+    const x = Dx / D;
+    const y = Dy / D;
+    
+    return { x, y };
+}
+                </div>
+            </div>
+            
+            <!-- Sección 2: Explicación y ejercicios -->
+            <div class="section">
+                <h2>¿Cómo funciona?</h2>
+                
+                <div class="step">
+                    <p><strong>Paso 1:</strong> Tomamos las ecuaciones en forma general:</p>
+                    <p>a₁X + b₁Y = c₁</p>
+                    <p>a₂X + b₂Y = c₂</p>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Paso 2:</strong> Calculamos el determinante principal (D):</p>
+                    <p>D = a₁·b₂ - a₂·b₁</p>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Paso 3:</strong> Si D ≠ 0, usamos la Regla de Cramer:</p>
+                    <p>X = (c₁·b₂ - c₂·b₁) / D</p>
+                    <p>Y = (a₁·c₂ - a₂·c₁) / D</p>
+                </div>
+                
+                <div class="exercise">
+                    <h3>Ejercicio de práctica dinámico</h3>
+                    <p>Resuelve este sistema generado aleatoriamente:</p>
+                    
+                    <div class="dynamic-eq" id="ejercicioEcuacion1">
+                        3x + 2y = 7
+                    </div>
+                    <div class="dynamic-eq" id="ejercicioEcuacion2">
+                        x - y = 1
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="generarNuevoEjercicio()">
+                        Generar nuevo ejercicio
+                    </button>
+                    <button class="btn btn-secondary" onclick="mostrarSolucion()">
+                        Ver solución
+                    </button>
+                    
+                    <div class="solution" id="solucionEjercicio">
+                        La solución aparecerá aquí
+                    </div>
+                    
+                    <p style="margin-top: 15px;">Ingresa tu solución para verificar:</p>
+                    
+                    <div class="equation-input">
+                        <span>X =</span>
+                        <input type="number" id="solX" placeholder="0">
+                        <span>Y =</span>
+                        <input type="number" id="solY" placeholder="0">
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="verificarSolucion()">Verificar mi solución</button>
+                    <div id="verificacionResultado" style="margin-top:10px;"></div>
+                </div>
+                
+                <div class="guide">
+                    <h3>📚 Guía rápida de JavaScript</h3>
+                    
+                    <div class="guide-item">
+                        <strong>1. Declarar variables:</strong>
+                        <div class="code-display" style="margin:5px 0; font-size:0.9em;">
+<span class="highlight">let</span> x = <span class="number">5</span>;       <span class="comment">// Variable que puede cambiar</span>
+<span class="highlight">const</span> y = <span class="number">10</span>;      <span class="comment">// Constante (no cambia)</span>
+<span class="highlight">var</span> z = <span class="number">3</span>;        <span class="comment">// Forma antigua (evitar)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <strong>2. Operaciones matemáticas:</strong>
+                        <div class="code-display" style="margin:5px 0; font-size:0.9em;">
+<span class="highlight">let</span> suma = x + y;      <span class="comment">// 5 + 10 = 15</span>
+<span class="highlight">let</span> resta = x - y;     <span class="comment">// 5 - 10 = -5</span>
+<span class="highlight">let</span> multiplicacion = x * y;  <span class="comment">// 5 * 10 = 50</span>
+<span class="highlight">let</span> division = y / x;   <span class="comment">// 10 / 5 = 2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <strong>3. Imprimir en consola:</strong>
+                        <div class="code-display" style="margin:5px 0; font-size:0.9em;">
+console.<span class="highlight">log</span>(<span class="string">"Hola Mundo"</span>);          <span class="comment">// Texto simple</span>
+console.<span class="highlight">log</span>(<span class="string">"El valor de x es:"</span>, x); <span class="comment">// Múltiples valores</span>
+console.<span class="highlight">log</span>(<span class="string">`x = ${x}, y = ${y}`</span>);    <span class="comment">// Template strings</span>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <strong>4. Crear funciones:</strong>
+                        <div class="code-display" style="margin:5px 0; font-size:0.9em;">
+<span class="highlight">function</span> sumar(a, b) {
+    <span class="highlight">return</span> a + b;
+}
+
+<span class="comment">// Función flecha (moderna)</span>
+<span class="highlight">const</span> multiplicar = (a, b) => {
+    <span class="highlight">return</span> a * b;
+};
+                        </div>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <strong>5. Condicionales:</strong>
+                        <div class="code-display" style="margin:5px 0; font-size:0.9em;">
+<span class="highlight">if</span> (x > <span class="number">0</span>) {
+    console.<span class="highlight">log</span>(<span class="string">"x es positivo"</span>);
+} <span class="highlight">else if</span> (x < <span class="number">0</span>) {
+    console.<span class="highlight">log</span>(<span class="string">"x es negativo"</span>);
+} <span class="highlight">else</span> {
+    console.<span class="highlight">log</span>(<span class="string">"x es cero"</span>);
+}
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Playground de JavaScript</h2>
+                <p>Escribe código JavaScript para resolver sistemas de ecuaciones:</p>
+                
+                <div class="playground">
+                    <textarea id="codeInput">
+// EJEMPLO: Resolver sistema 2x2 paso a paso
+// Sistema: 2x + 3y = 7
+//           x - y = 1
+
+console.log("=== Resolviendo sistema de ecuaciones ===");
+
+// Paso 1: Definir coeficientes
+const a1 = 2, b1 = 3, c1 = 7;
+const a2 = 1, b2 = -1, c2 = 1;
+
+console.log(`Ecuación 1: ${a1}x + ${b1}y = ${c1}`);
+console.log(`Ecuación 2: ${a2}x + ${b2}y = ${c2}`);
+
+// Paso 2: Calcular determinante
+const D = a1 * b2 - a2 * b1;
+console.log(`\nDeterminante D = ${a1}*${b2} - ${a2}*${b1} = ${D}`);
+
+// Paso 3: Verificar si tiene solución única
+if (D === 0) {
+    console.log("El sistema no tiene solución única");
+} else {
+    // Paso 4: Calcular Dx y Dy
+    const Dx = c1 * b2 - c2 * b1;
+    const Dy = a1 * c2 - a2 * c1;
+    
+    console.log(`Dx = ${c1}*${b2} - ${c2}*${b1} = ${Dx}`);
+    console.log(`Dy = ${a1}*${c2} - ${a2}*${c1} = ${Dy}`);
+    
+    // Paso 5: Calcular x e y
+    const x = Dx / D;
+    const y = Dy / D;
+    
+    console.log(`\nSolución:`);
+    console.log(`x = Dx / D = ${Dx} / ${D} = ${x}`);
+    console.log(`y = Dy / D = ${Dy} / ${D} = ${y}`);
+    
+    // Paso 6: Verificar solución
+    console.log(`\nVerificación:`);
+    console.log(`Ecuación 1: ${a1}*${x} + ${b1}*${y} = ${a1*x + b1*y} (debe ser ${c1})`);
+    console.log(`Ecuación 2: ${a2}*${x} + ${b2}*${y} = ${a2*x + b2*y} (debe ser ${c2})`);
+}</textarea>
+                    
+                    <button class="btn playground-btn" onclick="ejecutarCodigo()">Ejecutar código</button>
+                    
+                    <h4>Resultado:</h4>
+                    <div class="output" id="codeOutput">
+                        El resultado aparecerá aquí
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Herramienta educativa para aprender sistemas de ecuaciones con programación</p>
+        </footer>
+    </div>
+
+    <script>
+        // Variables para el ejercicio dinámico
+        let ejercicioActual = {
+            a1: 3, b1: 2, c1: 7,
+            a2: 1, b2: -1, c2: 1,
+            solX: 1.8, solY: 0.8
+        };
+        
+        // Función para resolver sistema de ecuaciones
+        function resolverSistema2x2(a1, b1, c1, a2, b2, c2) {
+            // Calculamos el determinante principal
+            const D = a1 * b2 - a2 * b1;
+            
+            if (Math.abs(D) < 0.0001) {
+                return "El sistema no tiene solución única (puede ser incompatible o tener infinitas soluciones)";
+            }
+            
+            // Calculamos los determinantes para x e y
+            const Dx = c1 * b2 - c2 * b1;
+            const Dy = a1 * c2 - a2 * c1;
+            
+            // Encontramos x e y
+            const x = Dx / D;
+            const y = Dy / D;
+            
+            return { x, y };
+        }
+        
+        // Función principal que se llama al hacer clic en "Resolver Sistema"
+        function resolverSistema() {
+            // Obtener valores de los inputs
+            const a1 = parseFloat(document.getElementById('a1').value);
+            const b1 = parseFloat(document.getElementById('b1').value);
+            const c1 = parseFloat(document.getElementById('c1').value);
+            const a2 = parseFloat(document.getElementById('a2').value);
+            const b2 = parseFloat(document.getElementById('b2').value);
+            const c2 = parseFloat(document.getElementById('c2').value);
+            
+            // Resolver el sistema
+            const resultado = resolverSistema2x2(a1, b1, c1, a2, b2, c2);
+            
+            // Mostrar resultado
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (typeof resultado === 'string') {
+                resultadoDiv.innerHTML = `<strong>Solución:</strong> ${resultado}`;
+            } else {
+                resultadoDiv.innerHTML = `
+                    <strong>Solución encontrada:</strong><br>
+                    X = <strong>${resultado.x.toFixed(2)}</strong><br>
+                    Y = <strong>${resultado.y.toFixed(2)}</strong>
+                    <div style="margin-top:10px; font-size:0.9em; color:#666;">
+                    <strong>Comprobación:</strong><br>
+                    Ecuación 1: ${a1}·(${resultado.x.toFixed(2)}) + ${b1}·(${resultado.y.toFixed(2)}) = ${(a1*resultado.x + b1*resultado.y).toFixed(2)} (debe ser ${c1})<br>
+                    Ecuación 2: ${a2}·(${resultado.x.toFixed(2)}) + ${b2}·(${resultado.y.toFixed(2)}) = ${(a2*resultado.x + b2*resultado.y).toFixed(2)} (debe ser ${c2})
+                    </div>
+                `;
+            }
+            
+            // Actualizar el código mostrado con los valores actuales
+            actualizarCodigoMostrado(a1, b1, c1, a2, b2, c2);
+        }
+        
+        // Actualizar el código mostrado con los valores actuales
+        function actualizarCodigoMostrado(a1, b1, c1, a2, b2, c2) {
+            const codigoDiv = document.getElementById('codigoResolucion');
+            
+            // Calcular valores
+            const D = a1 * b2 - a2 * b1;
+            const Dx = c1 * b2 - c2 * b1;
+            const Dy = a1 * c2 - a2 * c1;
+            const x = D !== 0 ? Dx / D : 0;
+            const y = D !== 0 ? Dy / D : 0;
+            
+            codigoDiv.innerHTML = `<span class="comment">// Usando la función resolverSistema2x2 con los valores ingresados</span>
+<span class="highlight">const</span> a1 = <span class="number">${a1}</span>;
+<span class="highlight">const</span> b1 = <span class="number">${b1}</span>;
+<span class="highlight">const</span> c1 = <span class="number">${c1}</span>;
+<span class="highlight">const</span> a2 = <span class="number">${a2}</span>;
+<span class="highlight">const</span> b2 = <span class="number">${b2}</span>;
+<span class="highlight">const</span> c2 = <span class="number">${c2}</span>;
+
+<span class="comment">// Calculamos el determinante principal</span>
+<span class="highlight">const</span> D = a1 * b2 - a2 * b1;
+<span class="comment">// D = ${a1} × ${b2} - ${a2} × ${b1} = ${D.toFixed(2)}</span>
+
+<span class="highlight">if</span> (D === <span class="number">0</span>) {
+    <span class="highlight">return</span> <span class="string">"El sistema no tiene solución única"</span>;
+}
+
+<span class="comment">// Calculamos determinantes para X e Y</span>
+<span class="highlight">const</span> Dx = c1 * b2 - c2 * b1;
+<span class="comment">// Dx = ${c1} × ${b2} - ${c2} × ${b1} = ${Dx.toFixed(2)}</span>
+
+<span class="highlight">const</span> Dy = a1 * c2 - a2 * c1;
+<span class="comment">// Dy = ${a1} × ${c2} - ${a2} × ${c1} = ${Dy.toFixed(2)}</span>
+
+<span class="comment">// Calculamos X e Y</span>
+<span class="highlight">const</span> x = Dx / D;
+<span class="comment">// x = ${Dx.toFixed(2)} / ${D.toFixed(2)} = ${x.toFixed(2)}</span>
+
+<span class="highlight">const</span> y = Dy / D;
+<span class="comment">// y = ${Dy.toFixed(2)} / ${D.toFixed(2)} = ${y.toFixed(2)}</span>
+
+<span class="highlight">return</span> { <span class="highlight">x</span>: x, <span class="highlight">y</span>: y };`;
+        }
+        
+        // Generar un ejemplo aleatorio
+        function generarEjemplo() {
+            // Generar coeficientes enteros pequeños (-5 a 5, evitando 0 en algunos)
+            const a1 = Math.floor(Math.random() * 9) - 4; // -4 a 4
+            const b1 = Math.floor(Math.random() * 9) - 4;
+            const a2 = Math.floor(Math.random() * 9) - 4;
+            const b2 = Math.floor(Math.random() * 9) - 4;
+            
+            // Elegir soluciones enteras simples
+            const x = Math.floor(Math.random() * 5) - 2; // -2 a 2
+            const y = Math.floor(Math.random() * 5) - 2;
+            
+            // Calcular c1 y c2
+            const c1 = a1 * x + b1 * y;
+            const c2 = a2 * x + b2 * y;
+            
+            // Actualizar inputs
+            document.getElementById('a1').value = a1;
+            document.getElementById('b1').value = b1;
+            document.getElementById('c1').value = c1;
+            document.getElementById('a2').value = a2;
+            document.getElementById('b2').value = b2;
+            document.getElementById('c2').value = c2;
+            
+            // Resolver automáticamente
+            resolverSistema();
+        }
+        
+        // Generar nuevo ejercicio dinámico
+        function generarNuevoEjercicio() {
+            // Generar coeficientes enteros pequeños (-4 a 4, evitando 0 en a1, a2)
+            do {
+                ejercicioActual.a1 = Math.floor(Math.random() * 9) - 4;
+                ejercicioActual.a2 = Math.floor(Math.random() * 9) - 4;
+            } while (ejercicioActual.a1 === 0 || ejercicioActual.a2 === 0);
+            
+            ejercicioActual.b1 = Math.floor(Math.random() * 9) - 4;
+            ejercicioActual.b2 = Math.floor(Math.random() * 9) - 4;
+            
+            // Elegir soluciones enteras simples (-3 a 3)
+            ejercicioActual.solX = Math.floor(Math.random() * 7) - 3;
+            ejercicioActual.solY = Math.floor(Math.random() * 7) - 3;
+            
+            // Calcular c1 y c2
+            ejercicioActual.c1 = ejercicioActual.a1 * ejercicioActual.solX + ejercicioActual.b1 * ejercicioActual.solY;
+            ejercicioActual.c2 = ejercicioActual.a2 * ejercicioActual.solX + ejercicioActual.b2 * ejercicioActual.solY;
+            
+            // Actualizar visualización de ecuaciones
+            document.getElementById('ejercicioEcuacion1').textContent = 
+                `${formatearTermino(ejercicioActual.a1)}x ${formatearTermino(ejercicioActual.b1, true)}y = ${ejercicioActual.c1}`;
+            
+            document.getElementById('ejercicioEcuacion2').textContent = 
+                `${formatearTermino(ejercicioActual.a2)}x ${formatearTermino(ejercicioActual.b2, true)}y = ${ejercicioActual.c2}`;
+            
+            // Limpiar campos y resultados anteriores
+            document.getElementById('solX').value = '';
+            document.getElementById('solY').value = '';
+            document.getElementById('verificacionResultado').innerHTML = '';
+            document.getElementById('solucionEjercicio').style.display = 'none';
+        }
+        
+        // Función auxiliar para formatear términos (manejar signos)
+        function formatearTermino(coef, conSigno = false) {
+            if (coef === 0) return '';
+            
+            let signo = coef > 0 ? '+' : '-';
+            let valor = Math.abs(coef);
+            
+            if (conSigno) {
+                return `${signo} ${valor === 1 ? '' : valor}`;
+            } else {
+                return `${coef === 1 ? '' : coef === -1 ? '-' : coef}`;
+            }
+        }
+        
+        // Mostrar solución del ejercicio dinámico
+        function mostrarSolucion() {
+            const solDiv = document.getElementById('solucionEjercicio');
+            
+            const resultado = resolverSistema2x2(
+                ejercicioActual.a1, ejercicioActual.b1, ejercicioActual.c1,
+                ejercicioActual.a2, ejercicioActual.b2, ejercicioActual.c2
+            );
+            
+            solDiv.innerHTML = `
+                <strong>Solución paso a paso:</strong><br>
+                1. Determinante D = ${ejercicioActual.a1}·${ejercicioActual.b2} - ${ejercicioActual.a2}·${ejercicioActual.b1} = 
+                ${(ejercicioActual.a1 * ejercicioActual.b2 - ejercicioActual.a2 * ejercicioActual.b1)}<br>
+                2. Dx = ${ejercicioActual.c1}·${ejercicioActual.b2} - ${ejercicioActual.c2}·${ejercicioActual.b1} = 
+                ${(ejercicioActual.c1 * ejercicioActual.b2 - ejercicioActual.c2 * ejercicioActual.b1)}<br>
+                3. Dy = ${ejercicioActual.a1}·${ejercicioActual.c2} - ${ejercicioActual.a2}·${ejercicioActual.c1} = 
+                ${(ejercicioActual.a1 * ejercicioActual.c2 - ejercicioActual.a2 * ejercicioActual.c1)}<br>
+                4. x = Dx/D = ${(ejercicioActual.c1 * ejercicioActual.b2 - ejercicioActual.c2 * ejercicioActual.b1)} / 
+                ${(ejercicioActual.a1 * ejercicioActual.b2 - ejercicioActual.a2 * ejercicioActual.b1)} = 
+                <strong>${typeof resultado === 'object' ? resultado.x.toFixed(2) : 'N/A'}</strong><br>
+                5. y = Dy/D = ${(ejercicioActual.a1 * ejercicioActual.c2 - ejercicioActual.a2 * ejercicioActual.c1)} / 
+                ${(ejercicioActual.a1 * ejercicioActual.b2 - ejercicioActual.a2 * ejercicioActual.b1)} = 
+                <strong>${typeof resultado === 'object' ? resultado.y.toFixed(2) : 'N/A'}</strong>
+            `;
+            solDiv.style.display = 'block';
+        }
+        
+        // Verificar solución del ejercicio dinámico
+        function verificarSolucion() {
+            const x = parseFloat(document.getElementById('solX').value);
+            const y = parseFloat(document.getElementById('solY').value);
+            
+            const resultadoDiv = document.getElementById('verificacionResultado');
+            
+            if (isNaN(x) || isNaN(y)) {
+                resultadoDiv.innerHTML = '<span style="color:#e74c3c;">Por favor, ingresa valores numéricos para X e Y</span>';
+                return;
+            }
+            
+            // Usar tolerancia para comparaciones de punto flotante
+            const tolerancia = 0.01;
+            const difX = Math.abs(x - ejercicioActual.solX);
+            const difY = Math.abs(y - ejercicioActual.solY);
+            
+            if (difX < tolerancia && difY < tolerancia) {
+                resultadoDiv.innerHTML = `
+                    <span style="color:#27ae60; font-weight:bold;">✅ ¡Correcto! 
+                    La solución es X = ${ejercicioActual.solX}, Y = ${ejercicioActual.solY}</span>
+                    <br><small>Tu respuesta: X = ${x}, Y = ${y}</small>
+                `;
+            } else {
+                resultadoDiv.innerHTML = `
+                    <span style="color:#e74c3c;">❌ Incorrecto. 
+                    La solución correcta es X = ${ejercicioActual.solX}, Y = ${ejercicioActual.solY}</span>
+                    <br><small>Tu respuesta: X = ${x}, Y = ${y}</small>
+                    <br><br><strong>Comprobación:</strong>
+                    <br>Ecuación 1: ${ejercicioActual.a1}·${ejercicioActual.solX} + ${ejercicioActual.b1}·${ejercicioActual.solY} = 
+                    ${ejercicioActual.a1*ejercicioActual.solX + ejercicioActual.b1*ejercicioActual.solY} (debe ser ${ejercicioActual.c1})
+                    <br>Ecuación 2: ${ejercicioActual.a2}·${ejercicioActual.solX} + ${ejercicioActual.b2}·${ejercicioActual.solY} = 
+                    ${ejercicioActual.a2*ejercicioActual.solX + ejercicioActual.b2*ejercicioActual.solY} (debe ser ${ejercicioActual.c2})
+                `;
+            }
+        }
+        
+        // Ejecutar código del playground
+        function ejecutarCodigo() {
+            const codeInput = document.getElementById('codeInput').value;
+            const outputDiv = document.getElementById('codeOutput');
+            
+            try {
+                // Redirigir console.log para mostrar en la página
+                const originalLog = console.log;
+                let output = "";
+                
+                console.log = function(...args) {
+                    const line = args.map(arg => {
+                        if (typeof arg === 'object') {
+                            return JSON.stringify(arg, null, 2);
+                        }
+                        return String(arg);
+                    }).join(' ');
+                    
+                    output += line + '\n';
+                    originalLog.apply(console, args);
+                };
+                
+                // Ejecutar el código
+                eval(codeInput);
+                
+                // Restaurar console.log
+                console.log = originalLog;
+                
+                // Mostrar resultado
+                outputDiv.innerHTML = output || "✅ Código ejecutado (sin salida por consola)";
+                outputDiv.style.color = "#333";
+                
+            } catch (error) {
+                outputDiv.innerHTML = `<span style="color:#e74c3c">❌ Error: ${error.message}</span>`;
+            }
+        }
+        
+        // Inicializar
+        window.onload = function() {
+            resolverSistema();
+            generarNuevoEjercicio();
+        };
+    </script>
+</body>
+</html>

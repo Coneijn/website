@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío 7 Días: Sistemas 2x2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+            options: { skipHtmlTags: ['script', 'style'] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #111827; color: #E5E7EB; }
+        .answer-block { background: rgba(4, 120, 87, 0.1); border: 1px solid #047857; }
+        .pending-block { background: rgba(30, 64, 175, 0.1); border: 1px solid #1e40af; }
+    </style>
+</head>
+<body class="min-h-screen antialiased p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-white mb-2">Desafío de 7 Días: Sistemas</h1>
+            <p class="text-xl text-purple-400">Dominando "La Doble Balanza"</p>
+            <!-- Muestra el día actual calculado para referencia del usuario -->
+            <p id="current-day-display" class="text-sm text-gray-500 mt-2 font-mono"></p>
+        </header>
+
+        <main id="exercise-container" class="space-y-6"></main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // =================================================================
+            // ⚙️ CONFIGURACIÓN DE FECHA
+            // =================================================================
+            
+            // CAMBIA ESTA FECHA por el día que quieres que inicie el desafío (Año, Mes-1, Día)
+            // Nota: Los meses en JavaScript van de 0 (Enero) a 11 (Diciembre).
+            // Ejemplo: Para el 20 de Noviembre de 2025 usas (2025, 10, 20)
+            const START_DATE = new Date(2025, 10, 22); // 1 de Noviembre, 2025
+
+            // =================================================================
+
+            // Función para calcular en qué día del desafío estamos (1, 2, 3...)
+            function getCurrentChallengeDay(start) {
+                const now = new Date();
+                // Normalizamos las fechas para ignorar horas/minutos y solo comparar días
+                const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                
+                const oneDayMs = 1000 * 60 * 60 * 24;
+                const diffTime = today - startDay;
+                const diffDays = Math.floor(diffTime / oneDayMs);
+                
+                return diffDays + 1; // +1 porque si la diferencia es 0, es el Día 1
+            }
+
+            const currentDayNumber = getCurrentChallengeDay(START_DATE);
+            
+            // Mostrar info de debug en la cabecera (Opcional, útil para el alumno)
+            const displayEl = document.getElementById('current-day-display');
+            if(currentDayNumber < 1) {
+                displayEl.textContent = `El desafío comienza el ${START_DATE.toLocaleDateString()}`;
+            } else if (currentDayNumber > 7) {
+                displayEl.textContent = "Desafío completado.";
+            } else {
+                displayEl.textContent = `Día actual: ${currentDayNumber} de 7`;
+            }
+
+            // BASE DE DATOS DE EJERCICIOS
+            const allExerciseData = [
+                {
+                    day: 1,
+                    title: "Día 1: Reemplazo Simple (El Disfraz Listo)",
+                    exercises: [
+                        { q: "Resuelve: $\\begin{cases} x + y = 10 \\\\ x = 4 \\end{cases}$", h: "¡El disfraz ya es la respuesta! Reemplaza x por 4 en la primera.", a: "$$4 + y = 10 \\rightarrow y = 6$$" },
+                        { q: "Resuelve: $\\begin{cases} 2x + y = 12 \\\\ y = x \\end{cases}$", h: "Reemplaza la y por x en la primera ecuación.", a: "$$2x + (x) = 12 \\rightarrow 3x = 12 \\rightarrow x = 4, y = 4$$" }
+                    ]
+                },
+                {
+                    day: 2,
+                    title: "Día 2: Reemplazo Avanzado (Creando el Disfraz)",
+                    exercises: [
+                        { q: "Resuelve: $\\begin{cases} x + y = 8 \\\\ 2x + y = 10 \\end{cases}$", h: "Despeja y en la primera ($y = 8 - x$) y reemplaza en la segunda.", a: "$$2x + (8-x) = 10 \\rightarrow x + 8 = 10 \\rightarrow x = 2$$ $$y = 8 - 2 = 6$$" },
+                        { q: "¿Cuál es el primer paso para usar sustitución en $\\begin{cases} a + b = 20 \\\\ 4a + 2b = 50 \\end{cases}$?", h: "Busca la letra más fácil de dejar sola.", a: "Despejar 'a' o 'b' de la primera ecuación (ej. $a = 20 - b$)." }
+                    ]
+                },
+                {
+                    day: 3,
+                    title: "Día 3: El Arte de la Fusión (Suma)",
+                    exercises: [
+                        { q: "Suma estas dos ecuaciones para eliminar la y: $\\begin{cases} 2x + y = 10 \\\\ x - y = 5 \\end{cases}$", h: "$y$ y $-y$ se cancelan al sumar.", a: "$$(2x+x) + (y-y) = 15 \\rightarrow 3x = 15 \\rightarrow x = 5$$ $$5 - y = 5 \\rightarrow y = 0$$" },
+                        { q: "¿Por qué podemos sumar dos ecuaciones?", h: "Piensa en balanzas.", a: "Si A pesa lo mismo que B, y C pesa lo mismo que D, entonces A+C pesa lo mismo que B+D." }
+                    ]
+                },
+                {
+                    day: 4,
+                    title: "Día 4: Fusión con Multiplicación",
+                    exercises: [
+                        { q: "Para eliminar la x en $\\begin{cases} x + y = 5 \\\\ 2x + 3y = 12 \\end{cases}$, ¿por qué número multiplicarías la primera ec?", h: "Necesitas un $-2x$ para cancelar el $2x$.", a: "Multiplicar la primera ecuación por $-2$. Quedaría: $-2x - 2y = -10$." }
+                    ]
+                },
+                {
+                    day: 5,
+                    title: "Día 5: Traducción (Del Español al Math)",
+                    exercises: [
+                        { q: "Traduce: 'La suma de dos números es 15 y su resta es 3'.", h: "Usa x e y.", a: "$$\\begin{cases} x + y = 15 \\\\ x - y = 3 \\end{cases}$$" },
+                        { q: "Traduce: 'En un corral hay conejos (c) y patos (p). Hay 10 cabezas y 28 patas'.", h: "Conejos tienen 4 patas, patos 2.", a: "$$\\begin{cases} c + p = 10 \\\\ 4c + 2p = 28 \\end{cases}$$" }
+                    ]
+                },
+                {
+                    day: 6,
+                    title: "Día 6: Desafío Conceptual (Gráficas)",
+                    exercises: [
+                        { q: "Si dibujas las dos ecuaciones como líneas en un plano, ¿qué representa la solución (x, y)?", h: "Piensa en dónde coinciden.", a: "Es el **Punto de Intersección** (donde las dos líneas se cruzan)." }
+                    ]
+                },
+                {
+                    day: 7,
+                    title: "Día 7: El Jefe Final (Física)",
+                    exercises: [
+                        { q: "Un auto sale a 60km/h ($d=60t$). Otro sale 1 hora después a 90km/h ($d=90(t-1)$). Encuentra $t$ cuando se cruzan.", h: "Iguala las distancias: $60t = 90(t-1)$.", a: "$$60t = 90t - 90$$ $$90 = 30t \\rightarrow t = 3$$ <p>Se encuentran a las 3 horas.</p>" }
+                    ]
+                }
+            ];
+
+            const container = document.getElementById('exercise-container');
+            
+            allExerciseData.forEach(data => {
+                const isUnlocked = data.day <= currentDayNumber;
+                
+                // Las respuestas solo se muestran si el día YA PASÓ. 
+                // Si es HOY (data.day === currentDayNumber), no mostramos respuesta para que lo intenten.
+                const showAnswer = data.day < currentDayNumber; 
+
+                // Si el desafío ya terminó (ej. vamos en el día 10), mostramos todo
+                const programFinished = currentDayNumber > 7;
+                const finalShowAnswer = programFinished ? true : showAnswer;
+
+                let content = '';
+                if (!isUnlocked) {
+                    content = `<div class="p-6 text-center text-gray-500 italic border-2 border-dashed border-gray-700 rounded-xl mb-6">
+                        <span class="text-2xl font-bold block mb-1">Día ${data.day}</span>
+                        Bloqueado hasta su fecha
+                    </div>`;
+                } else {
+                    let exercisesHtml = data.exercises.map(ex => `
+                        <div class="bg-gray-700/50 p-4 rounded-lg mb-4">
+                            <p class="text-lg text-gray-200 mb-2">${ex.q}</p>
+                            <p class="text-sm text-gray-400 italic mb-3">${ex.h}</p>
+                            ${finalShowAnswer ? 
+                                `<div class="answer-block p-3 rounded text-gray-300 border border-green-700/50 bg-green-900/10">
+                                    <b class="text-green-400">Respuesta:</b> ${ex.a}
+                                </div>` : 
+                                `<div class="pending-block p-3 rounded text-blue-300 italic border border-blue-700/50 bg-blue-900/10">
+                                    La respuesta estará disponible mañana. ¡Inténtalo tú primero!
+                                </div>`
+                            }
+                        </div>
+                    `).join('');
+
+                    content = `
+                        <section class="bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-700">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="text-2xl font-bold text-purple-400">${data.title}</h2>
+                                <span class="bg-gray-700 text-xs text-gray-300 px-2 py-1 rounded">Día ${data.day}</span>
+                            </div>
+                            ${exercisesHtml}
+                            <div class="mt-4 text-center pt-4 border-t border-gray-700">
+                                <a href="http://alexiscerda.com.mx/asesorias/" target="_blank" class="inline-block bg-purple-600 text-white font-bold py-2 px-5 rounded hover:bg-purple-700 transition">
+                                    Enviar mis resultados
+                                </a>
+                            </div>
+                        </section>
+                    `;
+                }
+                container.innerHTML += content;
+            });
+
+            if (window.MathJax) window.MathJax.typesetPromise();
+        });
+    </script>
+</body>
+</html>

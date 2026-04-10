@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Retos de Triángulos y Semejanza</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0fdf4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #166534;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #15803d;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .ejercicio-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid #16a34a;
+        }
+        .enunciado {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .btn-respuesta {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        .btn-respuesta:hover {
+            background-color: #15803d;
+        }
+        .respuesta {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .tipo-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .semejanza-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .no-semejanza-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Práctica: Análisis de Triángulos</h1>
+    <p class="subtitle">Clasificación y Criterios de Semejanza (AA, LLL, LAL)</p>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>1.</strong> El triángulo A tiene lados de 3, 4 y 5 cm. El triángulo B tiene lados de 6, 8 y 10 cm. <br>
+            ¿Qué tipo de triángulos son y son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp1', this)">Ver respuesta</button>
+        <div id="resp1" class="respuesta">
+            <span class="tipo-badge">Escalenos Rectángulos</span>
+            <span class="semejanza-badge">Sí son semejantes (LLL)</span>
+            <p><strong>Explicación:</strong> Ambos son escalenos porque tienen 3 lados diferentes. Son rectángulos porque cumplen el Teorema de Pitágoras (3² + 4² = 5²). Son semejantes por el criterio LLL (Lado-Lado-Lado) ya que todos los lados del triángulo B son exactamente el doble que los del A (razón k = 2).</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>2.</strong> El triángulo A tiene ángulos de 50° y 60°. El triángulo B tiene ángulos de 60° y 70°. <br>
+            ¿Qué tipo de triángulos son y son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp2', this)">Ver respuesta</button>
+        <div id="resp2" class="respuesta">
+            <span class="tipo-badge">Acutángulos Escalenos</span>
+            <span class="semejanza-badge">Sí son semejantes (AA)</span>
+            <p><strong>Explicación:</strong> La suma de los ángulos internos siempre es 180°. En el A, el ángulo faltante es 180° - 50° - 60° = 70°. En el B, el ángulo faltante es 180° - 60° - 70° = 50°. Ambos tienen los mismos tres ángulos (50°, 60°, 70°). Al ser todos menores de 90° y diferentes, son acutángulos escalenos.</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>3.</strong> El triángulo A tiene dos lados de 5 cm que forman un ángulo de 40°. El triángulo B tiene dos lados de 15 cm que forman un ángulo de 40°. <br>
+            ¿Qué tipo de triángulos son y son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp3', this)">Ver respuesta</button>
+        <div id="resp3" class="respuesta">
+            <span class="tipo-badge">Isósceles</span>
+            <span class="semejanza-badge">Sí son semejantes (LAL)</span>
+            <p><strong>Explicación:</strong> Son isósceles al tener dos lados iguales. Son semejantes por el criterio LAL (Lado-Ángulo-Lado): los lados son proporcionales (15/5 = 3) y el ángulo comprendido entre ellos es exactamente el mismo (40°).</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>4.</strong> El triángulo A tiene lados de 4, 6 y 8. El triángulo B tiene lados de 6, 9 y 11. <br>
+            ¿Son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp4', this)">Ver respuesta</button>
+        <div id="resp4" class="respuesta">
+            <span class="tipo-badge">Escalenos</span>
+            <span class="no-semejanza-badge">No son semejantes</span>
+            <p><strong>Explicación:</strong> Verificamos la proporción LLL: 6/4 = 1.5. Luego 9/6 = 1.5. ¡Parece que sí! Pero revisamos el último: 11/8 = 1.375. Como la última razón falla, no tienen la misma forma.</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>5.</strong> Un triángulo A tiene un lado de 10 cm. Un triángulo B tiene un lado de 2 cm. Ambos son triángulos equiláteros. <br>
+            ¿Son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp5', this)">Ver respuesta</button>
+        <div id="resp5" class="respuesta">
+            <span class="tipo-badge">Equiláteros Acutángulos</span>
+            <span class="semejanza-badge">Sí son semejantes</span>
+            <p><strong>Explicación:</strong> <strong>¡Regla de oro!</strong> Todos los triángulos equiláteros del universo son semejantes entre sí. Como sus tres lados son iguales, sus tres ángulos siempre son 60°. Cumplen el criterio AA automáticamente.</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>6.</strong> El triángulo A es rectángulo y tiene un ángulo agudo de 30°. El triángulo B es rectángulo y tiene un ángulo agudo de 60°. <br>
+            ¿Son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp6', this)">Ver respuesta</button>
+        <div id="resp6" class="respuesta">
+            <span class="tipo-badge">Rectángulos Escalenos</span>
+            <span class="semejanza-badge">Sí son semejantes (AA)</span>
+            <p><strong>Explicación:</strong> Al ser rectángulos, ambos ya tienen un ángulo asegurado de 90°. El triángulo A tiene 90° y 30° (el tercero debe ser 60°). El triángulo B tiene 90° y 60° (el tercero debe ser 30°). Ambos tienen ángulos de 90°, 60° y 30°.</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>7.</strong> El triángulo A tiene lados de 6 y 8, con un ángulo entre ellos de 50°. El triángulo B tiene lados de 12 y 16, con un ángulo entre ellos de 60°. <br>
+            ¿Son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp7', this)">Ver respuesta</button>
+        <div id="resp7" class="respuesta">
+            <span class="tipo-badge">Escalenos</span>
+            <span class="no-semejanza-badge">No son semejantes</span>
+            <p><strong>Explicación:</strong> Tienen trampa. Sus lados sí son proporcionales (12/6 = 2 y 16/8 = 2), pero el ángulo comprendido entre ellos es diferente (50° vs 60°). Falla el criterio LAL. El triángulo B está más "abierto".</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>8.</strong> El triángulo A tiene lados de 7, 8 y 9. El triángulo B es semejante al A, pero su lado más pequeño mide 21. <br>
+            ¿Cuánto miden los otros dos lados del triángulo B?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp8', this)">Ver respuesta</button>
+        <div id="resp8" class="respuesta">
+            <span class="tipo-badge">Escalenos Acutángulos</span>
+            <p><strong>Explicación:</strong> Si son semejantes, mantienen una proporción. El lado más pequeño de A es 7. El lado más pequeño de B es 21. La razón de semejanza es k = 21 / 7 = 3. Por lo tanto, multiplicamos los demás lados por 3. <br>Lado mediano: 8 * 3 = 24. <br>Lado mayor: 9 * 3 = 27.</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>9.</strong> El triángulo A es isósceles y su ángulo principal (el diferente) mide 100°. El triángulo B es isósceles y uno de sus ángulos de la base mide 40°. <br>
+            ¿Son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp9', this)">Ver respuesta</button>
+        <div id="resp9" class="respuesta">
+            <span class="tipo-badge">Isósceles Obtusángulos</span>
+            <span class="semejanza-badge">Sí son semejantes (AA)</span>
+            <p><strong>Explicación:</strong> Hay que deducir los ángulos faltantes. <br>En A: Faltan 80° para llegar a 180°, y como los ángulos de la base son iguales, cada base mide 40°. Sus ángulos son (100°, 40°, 40°). <br>En B: Las dos bases miden 40° (suman 80°). El ángulo principal debe ser 100°. Sus ángulos son (100°, 40°, 40°). Son semejantes.</p>
+        </div>
+    </div>
+
+    <div class="ejercicio-card">
+        <div class="enunciado">
+            <strong>10.</strong> Dos triángulos rectángulos tienen sus hipotenusas de 10 y 5 respectivamente. Uno de los catetos del triángulo grande mide 8. Uno de los catetos del triángulo pequeño mide 4. <br>
+            ¿Son semejantes?
+        </div>
+        <button class="btn-respuesta" onclick="toggleRespuesta('resp10', this)">Ver respuesta</button>
+        <div id="resp10" class="respuesta">
+            <span class="tipo-badge">Rectángulos Escalenos</span>
+            <span class="semejanza-badge">Sí son semejantes</span>
+            <p><strong>Explicación:</strong> Se puede resolver de dos formas. <br>1. Usando Pitágoras para hallar los catetos faltantes (el grande es 6, el pequeño es 3) y comprobando LLL (10/5 = 2, 8/4 = 2, 6/3 = 2). <br>2. Criterio LAL: como son rectángulos, el ángulo de 90° está entre los catetos. Al calcular el otro cateto de ambos con Pitágoras (6 y 3), vemos que los catetos son proporcionales (8/4=2, 6/3=2) y abrazan al ángulo de 90°.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleRespuesta(id, btn) {
+        var respuesta = document.getElementById(id);
+        if (respuesta.style.display === "block") {
+            respuesta.style.display = "none";
+            btn.innerHTML = "Ver respuesta";
+            btn.style.backgroundColor = "#16a34a";
+        } else {
+            respuesta.style.display = "block";
+            btn.innerHTML = "Ocultar respuesta";
+            btn.style.backgroundColor = "#dc2626"; // Cambia a rojo
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suma de Múltiples Vectores (4 y 5 pasos)</title>
+    <style>
+        :root {
+            --primary: #0891b2; /* Cyan oscuro */
+            --secondary: #0e7490;
+            --accent: #e11d48; /* Rojo rosado para resultante */
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { color: var(--secondary); margin-bottom: 5px; }
+        p { color: #64748b; margin-top: 0; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .exercise-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h3 { margin-top: 0; color: var(--primary); font-size: 1.1rem; margin-bottom: 10px; text-align: center;}
+
+        canvas {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin: 10px 0;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .vector-list {
+            width: 100%;
+            background: #ecfeff;
+            border-left: 4px solid var(--primary);
+            padding: 10px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.85em;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .vector-item { margin-bottom: 3px; font-family: monospace; color: #164e63; }
+
+        .btn-solve {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: auto;
+            transition: 0.2s;
+        }
+
+        .btn-solve:hover { background-color: var(--secondary); }
+        .btn-solve:disabled { background-color: #94a3b8; cursor: not-allowed; opacity: 0.7; }
+
+        .solution-box {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff1f2; /* Fondo rojizo suave */
+            border: 1px solid #fecdd3;
+            border-radius: 6px;
+            width: 100%;
+            display: none;
+            font-size: 0.9em;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        
+        .visible { display: block; animation: popIn 0.3s ease-out; }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cadenas de Vectores</h1>
+    <p>Ejercicios complejos (4 a 5 vectores) usando el Método del Polígono</p>
+</header>
+
+<div class="container" id="exercises-container"></div>
+
+<script>
+    // --- NUEVOS EJERCICIOS DE 4 Y 5 VECTORES ---
+    const exercises = [
+        {
+            title: "1. La Espiral Cuadrada",
+            vectors: [
+                { mag: 50, angle: 0, label: "A", desc: "50u Este" },
+                { mag: 40, angle: 90, label: "B", desc: "40u Norte" },
+                { mag: 30, angle: 180, label: "C", desc: "30u Oeste" },
+                { mag: 20, angle: 270, label: "D", desc: "20u Sur" }
+            ]
+        },
+        {
+            title: "2. La Escalera",
+            vectors: [
+                { mag: 20, angle: 0, label: "V1", desc: "20u derecha" },
+                { mag: 20, angle: 90, label: "V2", desc: "20u arriba" },
+                { mag: 20, angle: 0, label: "V3", desc: "20u derecha" },
+                { mag: 20, angle: 90, label: "V4", desc: "20u arriba" },
+                { mag: 20, angle: 0, label: "V5", desc: "20u derecha" }
+            ]
+        },
+        {
+            title: "3. Camino Zig-Zag (W)",
+            vectors: [
+                { mag: 40, angle: 45, label: "A", desc: "45°" },
+                { mag: 40, angle: 315, label: "B", desc: "315° (-45°)" },
+                { mag: 40, angle: 45, label: "C", desc: "45°" },
+                { mag: 40, angle: 315, label: "D", desc: "315° (-45°)" }
+            ]
+        },
+        {
+            title: "4. Vuelta a la Manzana",
+            vectors: [
+                { mag: 60, angle: 0, label: "N", desc: "60m Este" },
+                { mag: 40, angle: 90, label: "O", desc: "40m Norte" },
+                { mag: 60, angle: 180, label: "P", desc: "60m Oeste" },
+                { mag: 10, angle: 270, label: "Q", desc: "10m Sur" } // No cierra por completo
+            ]
+        },
+        {
+            title: "5. Navegación Caótica",
+            vectors: [
+                { mag: 50, angle: 30, label: "A", desc: "50u a 30°" },
+                { mag: 40, angle: 120, label: "B", desc: "40u a 120°" },
+                { mag: 30, angle: 240, label: "C", desc: "30u a 240°" },
+                { mag: 20, angle: 330, label: "D", desc: "20u a 330°" }
+            ]
+        },
+        {
+            title: "6. Polígono Abierto (Hexágono)",
+            vectors: [
+                { mag: 30, angle: 0, label: "L1", desc: "0°" },
+                { mag: 30, angle: 60, label: "L2", desc: "60°" },
+                { mag: 30, angle: 120, label: "L3", desc: "120°" },
+                { mag: 30, angle: 180, label: "L4", desc: "180°" },
+                { mag: 30, angle: 240, label: "L5", desc: "240°" }
+            ]
+        },
+        {
+            title: "7. Ida y Vuelta Compleja",
+            vectors: [
+                { mag: 50, angle: 45, label: "Go1", desc: "50u NE" },
+                { mag: 50, angle: 0, label: "Go2", desc: "50u E" },
+                { mag: 20, angle: 225, label: "Back1", desc: "20u SO" },
+                { mag: 80, angle: 180, label: "Back2", desc: "80u O" }
+            ]
+        },
+        {
+            title: "8. La Onda Cuadrada",
+            vectors: [
+                { mag: 30, angle: 90, label: "U1", desc: "Arriba" },
+                { mag: 30, angle: 0, label: "R1", desc: "Derecha" },
+                { mag: 30, angle: 270, label: "D1", desc: "Abajo" },
+                { mag: 30, angle: 0, label: "R2", desc: "Derecha" },
+                { mag: 30, angle: 90, label: "U2", desc: "Arriba" }
+            ]
+        }
+    ];
+
+    const container = document.getElementById('exercises-container');
+
+    exercises.forEach((ex, index) => {
+        createCard(ex, index);
+        drawPolySystem(index, false); 
+    });
+
+    function createCard(ex, index) {
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        const vectorsHtml = ex.vectors.map(v => `<div class="vector-item">➤ <strong>${v.label}:</strong> ${v.desc}</div>`).join('');
+        card.innerHTML = `
+            <h3>${ex.title}</h3>
+            <div class="vector-list">${vectorsHtml}</div>
+            <canvas id="canvas-${index}" width="300" height="300"></canvas>
+            <button class="btn-solve" onclick="solvePoly(${index})">Trazar Resultante</button>
+            <div id="sol-${index}" class="solution-box"></div>
+        `;
+        container.appendChild(card);
+    }
+
+    function degToRad(deg) { return deg * Math.PI / 180; }
+    function radToDeg(rad) { return rad * 180 / Math.PI; }
+
+    function drawPolySystem(index, showResultant) {
+        const canvas = document.getElementById(`canvas-${index}`);
+        const ctx = canvas.getContext('2d');
+        const data = exercises[index].vectors;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+
+        // Cuadrícula de fondo (Ejes sutiles)
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy);
+        ctx.moveTo(cx, 0); ctx.lineTo(cx, canvas.height);
+        ctx.stroke();
+
+        // 1. SIMULACIÓN DE RUTA PARA ESCALA
+        // Necesitamos saber qué tan lejos se aleja la "serpiente" del centro
+        let simX = 0, simY = 0;
+        let maxDistX = 0, maxDistY = 0;
+        
+        // Empezamos asumiendo que el camino parte de 0,0
+        // Guardamos los puntos del camino
+        let pathPoints = [{x:0, y:0}];
+        
+        data.forEach(v => {
+            const r = degToRad(v.angle);
+            simX += v.mag * Math.cos(r);
+            simY += v.mag * Math.sin(r); // En matemáticas Y sube
+            pathPoints.push({x: simX, y: simY});
+        });
+
+        // Encontrar el bounding box del camino
+        let minX = 0, maxX = 0, minY = 0, maxY = 0;
+        pathPoints.forEach(p => {
+            if(p.x < minX) minX = p.x;
+            if(p.x > maxX) maxX = p.x;
+            if(p.y < minY) minY = p.y;
+            if(p.y > maxY) maxY = p.y;
+        });
+
+        // El ancho y alto total del dibujo
+        const drawingWidth = maxX - minX;
+        const drawingHeight = maxY - minY;
+        const maxDimension = Math.max(drawingWidth, drawingHeight);
+
+        // Escala: Ajustar al 80% del canvas
+        const scale = (canvas.width * 0.8) / (maxDimension || 1);
+
+        // Centrado Dinámico:
+        // Calculamos el centro geométrico del dibujo para ponerlo en el centro del canvas
+        const drawingCenterX = (minX + maxX) / 2;
+        const drawingCenterY = (minY + maxY) / 2;
+        
+        // El punto de inicio (0,0) debe desplazarse para que el centro del dibujo coincida con el centro del canvas (cx, cy)
+        // startDrawX = cx - (drawingCenterX * scale)
+        const startDrawX = cx - (drawingCenterX * scale);
+        const startDrawY = cy + (drawingCenterY * scale); // + porque en canvas Y está invertido
+
+        // 2. DIBUJAR VECTORES
+        let currentX = startDrawX;
+        let currentY = startDrawY; // Y invertido para canvas
+
+        // Guardar inicio absoluto para la resultante
+        const originX = currentX;
+        const originY = currentY;
+
+        data.forEach((v, i) => {
+            const r = degToRad(v.angle);
+            const vecX = v.mag * Math.cos(r);
+            const vecY = v.mag * Math.sin(r);
+
+            const endX = currentX + (vecX * scale);
+            const endY = currentY - (vecY * scale); // Menos Y porque canvas va hacia abajo
+
+            drawArrow(ctx, currentX, currentY, endX, endY, '#0891b2', (i+1).toString()); // Etiqueta es numero de paso
+            
+            // Puntos guía pequeños en las uniones
+            ctx.fillStyle = "#0e7490";
+            ctx.beginPath(); ctx.arc(endX, endY, 2, 0, Math.PI*2); ctx.fill();
+
+            currentX = endX;
+            currentY = endY;
+        });
+
+        // 3. RESULTANTE
+        if (showResultant) {
+            drawArrow(ctx, originX, originY, currentX, currentY, '#e11d48', 'R', 3, true);
+        } else {
+            // Dibujar punto de inicio si no hay resultante aun
+            ctx.fillStyle = "#000";
+            ctx.beginPath(); ctx.arc(originX, originY, 4, 0, Math.PI*2); ctx.fill();
+            ctx.fillText("Inicio", originX + 5, originY + 15);
+        }
+    }
+
+    function drawArrow(ctx, fromX, fromY, toX, toY, color, label, lineWidth = 2, isResultant = false) {
+        ctx.beginPath();
+        ctx.moveTo(fromX, fromY);
+        ctx.lineTo(toX, toY);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        if (isResultant) ctx.setLineDash([6, 4]);
+        else ctx.setLineDash([]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Flecha
+        const headLen = isResultant ? 12 : 8;
+        const angle = Math.atan2(toY - fromY, toX - fromX);
+        ctx.beginPath();
+        ctx.moveTo(toX, toY);
+        ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI / 6), toY - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI / 6), toY - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.fillStyle = color;
+        ctx.fill();
+
+        // Etiqueta
+        // Si es vector normal, poner numero cerca de la flecha. Si es resultante, en el medio.
+        const labelX = isResultant ? (fromX + toX)/2 : (fromX + toX)/2; 
+        const labelY = isResultant ? (fromY + toY)/2 : (fromY + toY)/2;
+        
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.fillRect(labelX - 5, labelY - 8, 15, 15);
+        ctx.font = isResultant ? "bold 14px Arial" : "11px Arial";
+        ctx.fillStyle = color;
+        ctx.fillText(label, labelX, labelY + 4);
+    }
+
+    window.solvePoly = function(index) {
+        const data = exercises[index].vectors;
+        const solutionDiv = document.getElementById(`sol-${index}`);
+        const btn = document.querySelector(`button[onclick="solvePoly(${index})"]`);
+
+        let Rx = 0, Ry = 0;
+        data.forEach(v => {
+            Rx += v.mag * Math.cos(degToRad(v.angle));
+            Ry += v.mag * Math.sin(degToRad(v.angle));
+        });
+
+        const Rmag = Math.sqrt(Rx*Rx + Ry*Ry);
+        let RangleDeg = radToDeg(Math.atan2(Ry, Rx));
+        let angleText = `${RangleDeg.toFixed(1)}°`;
+        if (RangleDeg < 0) angleText += ` (360° - ${Math.abs(RangleDeg).toFixed(1)}° = ${(360+RangleDeg).toFixed(1)}°)`;
+
+        const html = `
+            <strong>RESULTANTE FINAL (R)</strong><br>
+            Desplazamiento Total: <strong>${Rmag.toFixed(2)} u</strong><br>
+            Ángulo Neto: <strong>${angleText}</strong><br>
+            <span style="font-size:0.8em; color:#666">Coordenadas: (${Rx.toFixed(1)}, ${Ry.toFixed(1)})</span>
+        `;
+
+        solutionDiv.innerHTML = html;
+        solutionDiv.classList.add('visible');
+        btn.disabled = true;
+        
+        drawPolySystem(index, true);
+    }
+</script>
+
+</body>
+</html>

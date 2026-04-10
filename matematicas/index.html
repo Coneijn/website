@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enseñanza Inspiradora | [Tu Nombre o Institución]</title>
+    <style>
+        :root {
+            --color-primary: #2c3e50;
+            --color-secondary: #3498db;
+            --text-light: #ecf0f1;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end; /* Alinea el contenido abajo */
+            justify-content: flex-start; /* Alinea el contenido a la izquierda */
+            text-align: left;
+            background-color: var(--color-primary);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 600px;
+            padding: 3rem;
+            margin: 0;
+        }
+        
+        #video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1;
+            opacity: 0.9;
+            object-fit: cover;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%);
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn svg {
+            width: 1.2rem;
+            height: 1.2rem;
+            margin-right: 0.5rem;
+            fill: currentColor;
+        }
+        
+        .video-caption {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            text-align: right;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            z-index: 3;
+        }
+        
+        .video-caption a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+        }
+        
+        .video-caption a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Estado cuando el audio está activo */
+        .audio-active #video-background {
+            opacity: 1;
+        }
+        
+        .audio-active .overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 2rem;
+                max-width: 90%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <!-- Video de fondo -->
+        <iframe id="video-background" 
+            src="https://www.youtube.com/embed/7DEWW1yUN74?start=3207&end=3289&autoplay=1&mute=1&loop=1&playlist=7DEWW1yUN74&controls=0&modestbranding=1&rel=0&enablejsapi=1" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+        
+        <div class="overlay"></div>
+        
+        <div class="hero-content">
+            <h1>El Arte de Enseñar Matemáticas</h1>
+            <p class="subtitle">Inspirado por las conversaciones entre Neil deGrasse Tyson, Chuck Nice y 3Blue1Brown sobre la belleza de la comprensión matemática</p>
+            
+            <button id="playButton" class="btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                Activar Audio
+            </button>
+        </div>
+        
+        <div class="video-caption">
+            Fragmento de <a href="https://www.youtube.com/watch?v=7DEWW1yUN74&t=3207s" target="_blank" rel="noopener">StarTalk Podcast</a>
+        </div>
+    </section>
+
+    <script>
+        // 1. Cargar la API de YouTube
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        
+        // 2. Variables globales
+        var player;
+        var startTime = 3207;
+        var isAudioActive = false;
+        
+        // 3. Cuando la API esté lista
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('video-background', {
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+        
+        // 4. Cuando el reproductor esté listo
+        function onPlayerReady(event) {
+            // El video ya está reproduciéndose automáticamente (silenciado)
+            updateButtonText();
+        }
+        
+        // 5. Manejar cambios de estado
+        function onPlayerStateChange(event) {
+            if (event.data == YT.PlayerState.ENDED) {
+                player.seekTo(startTime);
+                player.playVideo();
+            }
+        }
+        
+        // 6. Botón para activar audio
+        document.getElementById('playButton').addEventListener('click', function() {
+            if (!isAudioActive) {
+                // Activar audio y reiniciar desde el punto correcto
+                player.unMute();
+                player.seekTo(startTime);
+                player.playVideo();
+                isAudioActive = true;
+                document.body.classList.add('audio-active');
+            } else {
+                // Desactivar audio
+                player.mute();
+                isAudioActive = false;
+                document.body.classList.remove('audio-active');
+            }
+            updateButtonText();
+        });
+        
+        // 7. Actualizar texto del botón
+        function updateButtonText() {
+            var button = document.getElementById('playButton');
+            if (isAudioActive) {
+                button.innerHTML = `
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                    Audio Activado
+                `;
+            } else {
+                button.innerHTML = `
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    Activar Audio
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

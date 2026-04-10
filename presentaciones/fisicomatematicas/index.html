@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Recursos - Julia</title>
+    <!-- Cargar Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Cargar la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Cargar MathJax (necesario para títulos matemáticos) -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    
+    <style>
+        /* Aplicar la fuente Inter a todo el cuerpo */
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        
+        /* Estilo para las tarjetas */
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%; /* Asegura que las tarjetas en el grid tengan la misma altura */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Ocultar la barra de scroll pero permitir scrollear */
+        ::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen antialiased p-4 sm:p-8">
+    
+    <!-- Contenedor principal -->
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Cabecera Personalizada -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">La Aventura de Aprendizaje de Julia</h1>
+            <p class="text-xl text-indigo-400">Tu camino de misiones de Matemáticas y Física</p>
+        </header>
+
+        <!-- Contenedor del Camino de Aprendizaje -->
+        <main class="relative">
+            
+            <!-- La línea vertical del camino -->
+            <!-- Se extiende automáticamente por la altura del contenedor -->
+            <div class="absolute left-0 sm:left-9 top-0 h-full w-1 bg-gray-700" style="margin-left: 1.125rem;"></div>
+
+            <!-- NIVEL 1: ÁLGEBRA -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-teal-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Libro -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.747 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-teal-700 pb-2">
+                        Nivel 1: La Base de Álgebra
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 1.1: disfraz.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Guía: El Juego de los Disfraces</h3>
+                                <p class="text-gray-400 mb-4 text-sm">La guía principal para entender el álgebra como un 'disfraz' y dominar los 7 temas clave.</p>
+                            </div>
+                            <a href="disfraz.html" class="mt-4 bg-teal-600 hover:bg-teal-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Guía</a>
+                        </div>
+                        
+                        <!-- Card 1.2: ejercicios_traduccion.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Práctica: Traducción Extra</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Ejercicios adicionales para reforzar la 'traducción' de frases a ecuaciones.</p>
+                            </div>
+                            <a href="ejercicios_traduccion.html" class="mt-4 bg-teal-600 hover:bg-teal-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Práctica</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 2: POTENCIAS -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-purple-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Rayo -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-purple-700 pb-2">
+                        Nivel 2: Dominando las Potencias
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 2.1: examen1.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Revisión: Problemas de tu Examen</h3>
+                                <p class="text-gray-400 mb-4 text-sm">La revisión paso a paso de los 5 problemas de tu examen de matemáticas.</p>
+                            </div>
+                            <a href="examen1.html" class="mt-4 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Revisión</a>
+                        </div>
+                        
+                        <!-- Card 2.2: potencia0.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Concepto: ¿Por qué $x^0 = 1$?</h3>
+                                <p class="text-gray-400 mb-4 text-sm">La explicación con 3 métodos diferentes para esa regla especial.</p>
+                            </div>
+                            <a href="potencia0.html" class="mt-4 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Ver Explicación</a>
+                        </div>
+                        
+                        <!-- Card 2.3: ejercicios_potencias.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Desafío: 7 Días de Potencias</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Reto interactivo diario para practicar las reglas de los exponentes.</p>
+                            </div>
+                            <a href="ejercicios_potencias.html" class="mt-4 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Desafío</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 3: FÍSICA MRU (Básico) -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-indigo-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Cohete -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-indigo-700 pb-2">
+                        Nivel 3: Física - Velocidad Constante (MRU)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 3.1: MRU.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Presentación: MRU</h3>
+                                <p class="text-gray-400 mb-4 text-sm">La guía con teoría y simulaciones sobre el Movimiento Rectilíneo Uniforme.</p>
+                            </div>
+                            <a href="MRU.html" class="mt-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Guía</a>
+                        </div>
+                        
+                        <!-- Card 3.2: factorconversion.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Herramienta: Conversión</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Entiende el factor 3.6 para convertir entre km/h y m/s.</p>
+                            </div>
+                            <a href="factorconversion.html" class="mt-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Herramienta</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 4: MISIÓN FINAL -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-amber-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Trofeo -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-amber-700 pb-2">
+                        Nivel 4: La Misión de la Audición
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 9.1: mision_audicion.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Juego: Misión Audición</h3>
+                                <p class="text-gray-400 mb-4 text-sm">¡Tu desafío final! Aplica MRU y lógica contra reloj para llegar a tiempo.</p>
+                            </div>
+                            <a href="mision_audicion.html" class="mt-4 bg-amber-600 hover:bg-amber-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Juego</a>
+                        </div>
+                        
+                        <!-- Card 9.2: mision_audicion_paso.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Solución: Misión Audición</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Explicación detallada de *por qué* una opción era más rápida.</p>
+                            </div>
+                            <a href="mision_audicion_paso.html" class="mt-4 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Ver Solución</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 5: FÍSICA MRUA (Aceleración) -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-cyan-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Velocímetro/Dashboard -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-cyan-700 pb-2">
+                        Nivel 5: Física - Aceleración (MRUA)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 5.1: MRUA.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Presentación: El Pedal</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Entiende la aceleración con la metáfora del "pedal" y las 3 fórmulas maestras.</p>
+                            </div>
+                            <a href="MRUA.html" class="mt-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Presentación</a>
+                        </div>
+
+                        <!-- Card 5.2: mruaex.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Práctica: Hoja de Ejercicios</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Ejercicios resueltos paso a paso para dominar distancias, tiempos y frenados.</p>
+                            </div>
+                            <a href="mruaex.html" class="mt-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Práctica</a>
+                        </div>
+                        
+                        <!-- Card 5.3: desafio2.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Desafío: 7 Días de MRUA</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Tu entrenamiento diario para no olvidar nunca cómo calcular la aceleración.</p>
+                            </div>
+                            <a href="desafio2.html" class="mt-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Desafío</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 6: CAÍDA LIBRE Y TIRO VERTICAL -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-red-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Caída Libre -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-red-700 pb-2">
+                        Nivel 6: Caída Libre y Tiro Vertical
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 6.1: caidalibre.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Práctica: Caída Libre y Tiro Vertical</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Ejercicios resueltos sobre objetos en caída y lanzamientos verticales.</p>
+                            </div>
+                            <a href="caidalibre.html" class="mt-4 bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Práctica</a>
+                        </div>
+
+                        <!-- Card 6.2: desafio4.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Desafío: 7 Días de Caída Libre</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Reto diario para dominar el movimiento vertical con gravedad.</p>
+                            </div>
+                            <a href="desafio4.html" class="mt-4 bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Desafío</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 7: TIRO PARABÓLICO - ACTUALIZADO -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-orange-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Proyectil/Arco -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-orange-700 pb-2">
+                        Nivel 7: Física - Tiro Parabólico
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 7.1: tiro_parabolico.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Presentación: Tiro Parabólico</h3>
+                                <p class="text-gray-400 mb-4 text-sm">La combinación de MRU y MRUA: el movimiento de proyectiles.</p>
+                            </div>
+                            <a href="tiro_parabolico.html" class="mt-4 bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Presentación</a>
+                        </div>
+
+                        <!-- Card 7.2: tiroej.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Práctica: Ejercicios de Tiro</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Problemas resueltos sobre alcance, altura máxima y tiempo de vuelo.</p>
+                            </div>
+                            <a href="tiroej.html" class="mt-4 bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Práctica</a>
+                        </div>
+
+                        <!-- NUEVO: Card 7.3: desafio5.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Desafío: 7 Días de Tiro Parabólico</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Reto diario interactivo para dominar proyectiles y trayectorias.</p>
+                            </div>
+                            <a href="desafio5.html" class="mt-4 bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Desafío</a>
+                        </div>
+
+                        <!-- NUEVO: Card 7.4: descomposicion.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Explicación: Descomposición Trigonométrica</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Aprende a separar velocidades usando seno y coseno.</p>
+                            </div>
+                            <a href="descomposicion.html" class="mt-4 bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Ver Explicación</a>
+                        </div>
+
+                        <!-- NUEVO: Card 7.5: simulador_tiro.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Simulador: Tiro Parabólico Interactivo</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Experimenta con velocidad, ángulo y gravedad en tiempo real.</p>
+                            </div>
+                            <a href="simulador_tiro.html" class="mt-4 bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Simulador</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NIVEL 8: SISTEMAS 2x2 -->
+            <section class="mb-16 relative">
+                <!-- Icono del Nivel -->
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-pink-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <!-- Icono de Balanza / Ajuste -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+                </div>
+                
+                <!-- Contenido del Nivel -->
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-pink-700 pb-2">
+                        Nivel 8: Sistemas 2x2 (Doble Balanza)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 8.1: doble_balanza.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Presentación: Doble Balanza</h3>
+                                <p class="text-gray-400 mb-4 text-sm">¿Dos incógnitas? Descubre cómo usar el "Reemplazo" y la "Fusión" para resolverlo.</p>
+                            </div>
+                            <a href="doble_balanza.html" class="mt-4 bg-pink-600 hover:bg-pink-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Presentación</a>
+                        </div>
+
+                        <!-- Card 8.2: ejercicios2x2.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Práctica: Sistemas 2x2</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Entrenamiento práctico: Método de sustitución, eliminación y problemas reales.</p>
+                            </div>
+                            <a href="ejercicios2x2.html" class="mt-4 bg-pink-600 hover:bg-pink-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Práctica</a>
+                        </div>
+                        
+                        <!-- Card 8.3: desafio3.html -->
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Desafío: 7 Días de Sistemas</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Reto diario avanzado para dominar las dos variables y los problemas de cruces.</p>
+                            </div>
+                            <a href="desafio3.html" class="mt-4 bg-pink-600 hover:bg-pink-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Desafío</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="mb-16 relative">
+                <div class="absolute left-0 sm:left-9 flex items-center justify-center w-10 h-10 bg-slate-600 rounded-full z-10" style="margin-left: -0.125rem;">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-7-7 7-7M22 12H21M17 12H16M12 12H11M7 12H6M2 12H1M12 2v1M12 7v1M12 12v1M12 17v1M12 22v1"></path></svg>
+                </div>
+                
+                <div class="ml-16 sm:ml-24 pl-4">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-slate-700 pb-2">
+                        Nivel 9: Suma de Vectores
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Lección: Método del Paralelogramo</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Aprende paso a paso cómo sumar dos vectores que parten de un mismo origen de forma gráfica.</p>
+                            </div>
+                            <a href="metodoparalelogramo.html" class="mt-4 bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Lección</a>
+                        </div>
+
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Práctica: 10 Retos de Vectores</h3>
+                                <p class="text-gray-400 mb-4 text-sm">Resuelve ejercicios con diferentes ángulos y magnitudes y verifica tus resultados con el simulador.</p>
+                            </div>
+                            <a href="ejerciciosparalelogramosuma.html" class="mt-4 bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Práctica</a>
+                        </div>
+                        <div class="card bg-gray-800 rounded-xl shadow-lg p-6">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Suma de vectores</h3>
+                                <p class="text-gray-400 mb-4 text-sm">usa el sumador para resolver tus ejercicios.</p>
+                            </div>
+                            <a href="sumavectorial.html" class="mt-4 bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-4 rounded-lg text-center transition duration-300">Abrir Práctica</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Pie de página -->
+        <footer class="text-center text-gray-500 mt-12 border-t border-gray-700 pt-6">
+            <p>¡Felicidades por completar todos los niveles! Sigue así.</p>
+        </footer>
+        
+    </div>
+</body>
+</html>

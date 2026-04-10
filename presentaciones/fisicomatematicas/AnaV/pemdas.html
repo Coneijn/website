@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de PEMDAS con Potencias</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2575fc;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #6a11cb;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .intro {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #2575fc;
+        }
+        
+        .intro h2 {
+            color: #2575fc;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-container {
+            margin-bottom: 30px;
+        }
+        
+        .exercise {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-5px);
+        }
+        
+        .exercise-number {
+            display: inline-block;
+            background-color: #6a11cb;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .problem {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            gap: 10px;
+        }
+        
+        input[type="number"] {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 150px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            border-color: #2575fc;
+            outline: none;
+        }
+        
+        button {
+            background-color: #2575fc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        button:hover {
+            background-color: #1a68e8;
+            transform: translateY(-2px);
+        }
+        
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .solution h3 {
+            color: #6a11cb;
+            margin-bottom: 10px;
+        }
+        
+        .step {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            border-left: 2px solid #2575fc;
+        }
+        
+        .result {
+            font-weight: bold;
+            color: #2575fc;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .correct {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .power-note {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #777;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .problem {
+                font-size: 1.1rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ejercicios de PEMDAS con Potencias</h1>
+            <p class="subtitle">Practica el orden de operaciones y domina las potencias</p>
+        </header>
+        
+        <section class="intro">
+            <h2>¿Qué es PEMDAS?</h2>
+            <p>PEMDAS es un acrónimo que representa el orden de las operaciones matemáticas:</p>
+            <ul>
+                <li><strong>P</strong> - Paréntesis</li>
+                <li><strong>E</strong> - Exponentes (Potencias)</li>
+                <li><strong>M</strong> - Multiplicación</li>
+                <li><strong>D</strong> - División</li>
+                <li><strong>A</strong> - Adición (Suma)</li>
+                <li><strong>S</strong> - Sustracción (Resta)</li>
+            </ul>
+            <p>Recuerda: La multiplicación y división tienen la misma prioridad, al igual que la suma y resta. Se resuelven de izquierda a derecha.</p>
+        </section>
+        
+        <section class="exercise-container" id="exercises">
+            <!-- Los ejercicios se generarán con JavaScript -->
+        </section>
+        
+        <div class="power-note">
+            <p><strong>Nota:</strong> Los últimos ejercicios incluyen potencias altas para practicar el manejo de exponentes grandes.</p>
+        </div>
+        
+        <footer>
+            <p>Ejercicios de matemáticas - PEMDAS con potencias</p>
+        </footer>
+    </div>
+
+    <script>
+        // Definición de ejercicios
+        const exercises = [
+            {
+                problem: "5 + 3 × 2",
+                steps: [
+                    "Primero, realizamos la multiplicación: 3 × 2 = 6",
+                    "Luego, realizamos la suma: 5 + 6 = 11"
+                ],
+                answer: 11
+            },
+            {
+                problem: "(4 + 6) × 3",
+                steps: [
+                    "Primero, resolvemos el paréntesis: 4 + 6 = 10",
+                    "Luego, realizamos la multiplicación: 10 × 3 = 30"
+                ],
+                answer: 30
+            },
+            {
+                problem: "8 ÷ 2 × (2 + 2)",
+                steps: [
+                    "Primero, resolvemos el paréntesis: 2 + 2 = 4",
+                    "Luego, realizamos las operaciones de izquierda a derecha:",
+                    "8 ÷ 2 = 4",
+                    "4 × 4 = 16"
+                ],
+                answer: 16
+            },
+            {
+                problem: "10 - 3² + 5",
+                steps: [
+                    "Primero, resolvemos el exponente: 3² = 9",
+                    "Luego, realizamos las operaciones de izquierda a derecha:",
+                    "10 - 9 = 1",
+                    "1 + 5 = 6"
+                ],
+                answer: 6
+            },
+            {
+                problem: "2 × (3 + 4²) - 10",
+                steps: [
+                    "Primero, resolvemos el paréntesis:",
+                    "Dentro del paréntesis, primero el exponente: 4² = 16",
+                    "Luego la suma: 3 + 16 = 19",
+                    "Ahora la multiplicación: 2 × 19 = 38",
+                    "Finalmente la resta: 38 - 10 = 28"
+                ],
+                answer: 28
+            },
+            {
+                problem: "15 ÷ 3 + 2 × 4",
+                steps: [
+                    "Realizamos división y multiplicación (misma prioridad, de izquierda a derecha):",
+                    "15 ÷ 3 = 5",
+                    "2 × 4 = 8",
+                    "Luego la suma: 5 + 8 = 13"
+                ],
+                answer: 13
+            },
+            {
+                problem: "(5² - 3²) ÷ 4",
+                steps: [
+                    "Primero, resolvemos los exponentes dentro del paréntesis:",
+                    "5² = 25, 3² = 9",
+                    "Luego la resta dentro del paréntesis: 25 - 9 = 16",
+                    "Finalmente la división: 16 ÷ 4 = 4"
+                ],
+                answer: 4
+            },
+            {
+                problem: "2³ × 3²",
+                steps: [
+                    "Primero, resolvemos los exponentes:",
+                    "2³ = 8, 3² = 9",
+                    "Luego la multiplicación: 8 × 9 = 72"
+                ],
+                answer: 72
+            },
+            {
+                problem: "5⁴ ÷ 5² + 10",
+                steps: [
+                    "Primero, resolvemos los exponentes:",
+                    "5⁴ = 625, 5² = 25",
+                    "Luego la división: 625 ÷ 25 = 25",
+                    "Finalmente la suma: 25 + 10 = 35"
+                ],
+                answer: 35
+            },
+            {
+                problem: "2⁵ × 3³ - 4²",
+                steps: [
+                    "Primero, resolvemos todos los exponentes:",
+                    "2⁵ = 32, 3³ = 27, 4² = 16",
+                    "Luego la multiplicación: 32 × 27 = 864",
+                    "Finalmente la resta: 864 - 16 = 848"
+                ],
+                answer: 848
+            }
+        ];
+
+        // Función para generar los ejercicios
+        function generateExercises() {
+            const container = document.getElementById('exercises');
+            
+            exercises.forEach((exercise, index) => {
+                const exerciseElement = document.createElement('div');
+                exerciseElement.className = 'exercise';
+                
+                exerciseElement.innerHTML = `
+                    <div>
+                        <span class="exercise-number">${index + 1}</span>
+                        <span class="problem">${exercise.problem}</span>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="answer-${index}" placeholder="Tu respuesta">
+                        <button onclick="checkAnswer(${index})">Verificar</button>
+                        <button onclick="showSolution(${index})">Ver Solución</button>
+                    </div>
+                    <div class="feedback" id="feedback-${index}"></div>
+                    <div class="solution" id="solution-${index}">
+                        <h3>Solución paso a paso:</h3>
+                        ${exercise.steps.map(step => `<div class="step">${step}</div>`).join('')}
+                        <div class="result">Resultado final: ${exercise.answer}</div>
+                    </div>
+                `;
+                
+                container.appendChild(exerciseElement);
+            });
+        }
+
+        // Función para verificar la respuesta
+        function checkAnswer(index) {
+            const userAnswer = parseFloat(document.getElementById(`answer-${index}`).value);
+            const correctAnswer = exercises[index].answer;
+            const feedbackElement = document.getElementById(`feedback-${index}`);
+            
+            if (isNaN(userAnswer)) {
+                feedbackElement.innerHTML = '<span class="incorrect">Por favor, ingresa un número válido</span>';
+                return;
+            }
+            
+            if (userAnswer === correctAnswer) {
+                feedbackElement.innerHTML = '<span class="correct">¡Correcto! Bien hecho.</span>';
+            } else {
+                feedbackElement.innerHTML = `<span class="incorrect">Incorrecto. La respuesta es ${correctAnswer}.</span>`;
+            }
+        }
+
+        // Función para mostrar la solución
+        function showSolution(index) {
+            const solutionElement = document.getElementById(`solution-${index}`);
+            solutionElement.style.display = 'block';
+        }
+
+        // Generar los ejercicios cuando se carga la página
+        window.onload = generateExercises;
+    </script>
+</body>
+</html>

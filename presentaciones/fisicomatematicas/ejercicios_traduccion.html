@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Extra de Traducción</title>
+    <!-- 1. CONFIGURACIÓN DE MATHJAX -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <!-- 2. SCRIPT DE MATHJAX -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        header {
+            background-color: #c93a3a; /* Un rojo para "extra" */
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        .topic-block {
+            padding: 30px;
+        }
+        .narrative {
+            background-color: #fffaf0; /* Un amarillo pálido */
+            border-left: 5px solid #f6ad55; /* Naranja */
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        h2 {
+            font-size: 1.6em;
+            color: #c53030; /* Rojo oscuro */
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .exercise {
+            background-color: #fff;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .exercise-prompt {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        .solution-btn {
+            display: inline-block;
+            background-color: #3182ce;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+        .solution-btn:hover {
+            background-color: #2b6cb0;
+        }
+        .solution-content {
+            display: none;
+            margin-top: 15px;
+            background-color: #fdfaf6;
+            border: 1px solid #fae1af;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .solution-content .math-step {
+            display: block;
+            margin: 5px 0;
+        }
+        .math-step .distinction {
+            font-weight: bold;
+            color: #c53030;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Ejercicios Extra: Traducción</h1>
+        </header>
+
+        <div class="topic-block">
+            <h2>Desafiando las Confusiones Comunes</h2>
+            <div class="narrative">
+                <p>Estos 5 ejercicios están diseñados para atacar las confusiones más comunes: "doble" vs. "cuadrado", "aumentado" vs. "elevado".</p>
+                <p>La clave es recordar las "familias" de palabras:</p>
+                <ul>
+                    <li><strong>Familia de SUMA (+):</strong> "más", "aumentado", "incrementado".</li>
+                    <li><strong>Familia de MULTIPLICACIÓN (2x):</strong> "doble", "triple", "producto".</li>
+                    <li><strong>Familia de POTENCIA (x²):</strong> "cuadrado", "cubo", "elevado a".</li>
+                </ul>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">1. "El doble de un número, aumentado en cinco"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol1')">Ver Solución</button>
+                <div class="solution-content" id="sol1">
+                    <span class="math-step">"El doble de un número": $2x$</span>
+                    <span class="math-step">"aumentado en cinco": $+ 5$</span>
+                    <hr>
+                    <span class="math-step"><b>Respuesta: $2x + 5$</b></span>
+                    <span class="math-step"><span class="distinction">Distinción clave:</span> "Doble" es $2x$. "Cuadrado" es $x^2$.</span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">2. "Un número elevado al cuadrado, más tres"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol2')">Ver Solución</button>
+                <div class="solution-content" id="sol2">
+                    <span class="math-step">"Un número elevado al cuadrado": $x^2$</span>
+                    <span class="math-step">"más tres": $+ 3$</span>
+                    <hr>
+                    <span class="math-step"><b>Respuesta: $x^2 + 3$</b></span>
+                    <span class="math-step"><span class="distinction">Distinción clave:</span> "Elevado al cuadrado" ($x^2$) es diferente de "aumentado en 2" ($x+2$) o "el doble" ($2x$).</span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">3. "El cuadrado de la suma de un número y cuatro"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol3')">Ver Solución</button>
+                <div class="solution-content" id="sol3">
+                    <span class="math-step">Aquí, el orden importa. Primero hacemos "la suma de un número y cuatro": $(x + 4)$</span>
+                    <span class="math-step">Luego, tomamos "el cuadrado" de TODA esa suma.</span>
+                    <hr>
+                    <span class="math-step"><b>Respuesta: $(x + 4)^2$</b></span>
+                    <span class="math-step"><span class="distinction">Distinción clave:</span> Esto no es $x^2 + 4$. Es $(x + 4) \times (x + 4)$.</span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">4. "La suma del cuadrado de un número y el triple de otro número"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol4')">Ver Solución</button>
+                <div class="solution-content" id="sol4">
+                    <span class="math-step">Esto necesita dos disfraces (dos letras), $x$ y $y$.</span>
+                    <span class="math-step">"el cuadrado de un número": $x^2$</span>
+                    <span class="math-step">"el triple de otro número": $3y$</span>
+                    <span class="math-step">"La suma de...": $... + ...$</span>
+                    <hr>
+                    <span class="math-step"><b>Respuesta: $x^2 + 3y$</b></span>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">5. "Un número multiplicado por sí mismo tres veces"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol5')">Ver Solución</button>
+                <div class="solution-content" id="sol5">
+                    <span class="math-step">El camino largo (desarrollo): $x \times x \times x$</span>
+                    <span class="math-step">El atajo (el disfraz): $x^3$</span>
+                    <hr>
+                    <span class="math-step"><b>Respuesta: $x^3$</b></span>
+                    <span class="math-step"><span class="distinction">Distinción clave:</span> Esto NO es "el triple de un número" ($3x$). Es "un número al cubo".</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSolution(id) {
+            var element = document.getElementById(id);
+            if (element.style.display === "none" || element.style.display === "") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

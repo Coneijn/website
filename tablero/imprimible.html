@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Imprimible - El Tablero Multiplicativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .printable-page {
+            width: 21cm;
+            height: 29.7cm;
+            padding: 1.5cm;
+            margin: 2rem auto;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            page-break-after: always;
+            position: relative;
+        }
+        
+        .printable-page:last-child {
+            page-break-after: avoid;
+        }
+
+        .cut-grid {
+            display: grid;
+            gap: 0;
+            border: 1px solid #ccc;
+        }
+
+        .cut-cell {
+            border: 1px dashed #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .challenge-card {
+            border: 2px solid #bae6fd; /* Lighter, sky blue border */
+            border-radius: 12px;
+            background-color: #f0f9ff; /* Very light blue background */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Ensure footer respects border-radius */
+        }
+        .challenge-card .header {
+            font-weight: bold;
+            color: #0c4a6e; /* Darker blue for contrast */
+            padding: 10px 12px;
+            border-bottom: 2px solid #bae6fd; /* Match border color */
+            background-color: #e0f2fe; /* Slightly darker blue than card body */
+        }
+        .challenge-card .content {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem; /* Increased font size */
+            line-height: 1.5;
+            color: #082f49; /* Darkest blue for readability */
+            padding: 10px;
+            text-align: center;
+        }
+        .challenge-card .footer {
+            height: 8px;
+            /* A nice gradient using some of the tile colors */
+            background: linear-gradient(to right, #38bdf8, #84cc16);
+        }
+        
+        .card-back {
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding: 1rem;
+        }
+        
+        .card-back img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+
+        /* Print-specific styles */
+        @media print {
+            body {
+                margin: 0;
+                background: none;
+            }
+            .printable-page {
+                margin: 0;
+                box-shadow: none;
+                height: auto;
+            }
+            #print-controls {
+                display: none;
+            }
+            .cut-cell {
+                border: 1px dashed #ccc; /* Lighter border for printing */
+            }
+            .challenge-card {
+                border: 2px solid #ddd;
+                background-color: #fdfdfd;
+            }
+            .challenge-card .header {
+                 background-color: #f0f0f0;
+                 border-bottom: 2px solid #ddd;
+            }
+            .challenge-card .footer {
+                /* Simple color for B&W printing */
+                background: #ccc;
+            }
+            .card-back {
+                border: 2px dashed #ccc;
+            }
+        }
+
+        /* Tile specific styles */
+        .tile-huerto { background-color: #84cc16; }
+        .tile-agua { background-color: #38bdf8; }
+        .tile-jardin { background-color: #f472b6; }
+        .tile-arbol { background-color: #16a34a; }
+        .tile-chocolate { background-color: #78350f; }
+    </style>
+</head>
+<body class="bg-slate-200">
+
+    <div id="print-controls" class="p-6 bg-white text-center shadow-md">
+        <div class="flex justify-center items-center mb-4">
+            <img id="logo-header" src="" alt="Logo Saber en Piezas" class="h-20 mr-4"/>
+            <h1 class="text-3xl font-bold text-slate-800">Material Imprimible</h1>
+        </div>
+        <p class="text-slate-600 my-2">Imprime estas hojas para crear tu propio Tablero Multiplicativo. Se recomienda usar cartulina para mayor durabilidad.</p>
+        <p class="text-slate-600 my-2 font-semibold">Para imprimir a doble cara: Primero imprime las páginas de "Desafío". Luego, reinserta el papel en tu impresora y finalmente imprime las páginas de "Reverso de Tarjetas".</p>
+        <button id="print-btn" class="mt-2 bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-lg shadow-md transition-transform transform hover:scale-105">
+            �️ Imprimir Todo
+        </button>
+    </div>
+
+    <!-- Page 1: Board -->
+    <div class="printable-page" id="board-page">
+        <h2 class="text-2xl font-bold text-center mb-6">Tablero Multiplicativo 8x8</h2>
+        <div class="cut-grid grid-cols-8 mx-auto" style="width: 18cm; height: 18cm;">
+            <!-- 64 cells for the board -->
+            <script>
+                for(let i = 0; i < 64; i++) {
+                    document.write('<div class="cut-cell" style="background-color: #f8fafc;"></div>');
+                }
+            </script>
+        </div>
+        <p class="text-center text-sm text-slate-500 mt-4">Recorta el contorno del tablero.</p>
+    </div>
+
+    <!-- Tile Pages -->
+    <div class="printable-page" id="huerto-tiles">
+        <h2 class="text-2xl font-bold text-center mb-6">Fichas: Huerto &#127793;</h2>
+        <div class="cut-grid grid-cols-7" style="gap: 2px;">
+             <script>
+                for(let i = 0; i < 7 * 10; i++) { 
+                    document.write('<div class="cut-cell tile-huerto" style="height: 2.3cm;">&#127793;</div>');
+                }
+            </script>
+        </div>
+    </div>
+    <div class="printable-page" id="agua-tiles">
+        <h2 class="text-2xl font-bold text-center mb-6">Fichas: Agua &#128167;</h2>
+        <div class="cut-grid grid-cols-7" style="gap: 2px;">
+             <script>
+                for(let i = 0; i < 7 * 10; i++) {
+                    document.write('<div class="cut-cell tile-agua" style="height: 2.3cm;">&#128167;</div>');
+                }
+            </script>
+        </div>
+    </div>
+    <div class="printable-page" id="jardin-tiles">
+        <h2 class="text-2xl font-bold text-center mb-6">Fichas: Jardín &#127799;</h2>
+        <div class="cut-grid grid-cols-7" style="gap: 2px;">
+             <script>
+                for(let i = 0; i < 7 * 10; i++) {
+                    document.write('<div class="cut-cell tile-jardin" style="height: 2.3cm;">&#127799;</div>');
+                }
+            </script>
+        </div>
+    </div>
+    <div class="printable-page" id="arbol-tiles">
+        <h2 class="text-2xl font-bold text-center mb-6">Fichas: Árbol &#127794;</h2>
+        <div class="cut-grid grid-cols-7" style="gap: 2px;">
+             <script>
+                for(let i = 0; i < 7 * 10; i++) {
+                    document.write('<div class="cut-cell tile-arbol" style="height: 2.3cm;">&#127794;</div>');
+                }
+            </script>
+        </div>
+    </div>
+    <div class="printable-page" id="chocolate-tiles">
+        <h2 class="text-2xl font-bold text-center mb-6">Fichas: Chocolate &#127851;</h2>
+        <div class="cut-grid grid-cols-7" style="gap: 2px;">
+             <script>
+                for(let i = 0; i < 7 * 10; i++) {
+                    document.write('<div class="cut-cell tile-chocolate" style="height: 2.3cm;">&#127851;</div>');
+                }
+            </script>
+        </div>
+    </div>
+
+    <!-- This container will hold the dynamically generated card pages -->
+    <div id="card-pages-container"></div>
+    
+    <script>
+        // All script logic is now wrapped in a 'load' event listener
+        // to ensure the DOM is fully ready before execution.
+        window.addEventListener('load', () => {
+            // Store the logo as a Base64 string to keep everything in one file
+            const logoBase64 = "logo.png";
+            
+            // Set the logo source in the header
+            document.getElementById('logo-header').src = logoBase64;
+            
+            const challenges = [
+                // Nivel 1
+                { text: "Planta un huerto de 2x3. &#127793;" },
+                { text: "Crea una cama de jardín de 3x4. &#127799;" },
+                { text: "Construye una barra de chocolate de 5x4. &#127851;" },
+                { text: "Riega una zona de 6x2 con agua. &#128167;" },
+                { text: "Planta una fila de árboles de 1x7. &#127794;" },
+                { text: "Construye un huerto grande de 7x5. &#127793;" },
+                { text: "Diseña un patio de jardín de 8x4. &#127799;" },
+                // Nivel 2
+                { text: "Construye una barra de chocolate de 2x6 y, al lado, otra de 6x2. &#127851;" },
+                { text: "Planta un huerto de 3x7. &#127793;" },
+                { text: "Crea una plantación de árboles de 4x6. &#127794;" },
+                // Nivel 3
+                { text: "Tienes 18 semillas. Plántalas en un huerto de 3 filas iguales. &#127793;" },
+                { text: "Usa 24 gotas de agua para regar una zona de 4 cuadros de ancho. &#128167;" },
+                { text: "Tienes 35 flores. Plántalas en un jardín de 5 filas. &#127799;" },
+                { text: "Una barra de 42 onzas de chocolate tiene 7 de largo. ¿Cuánto tiene de ancho? &#127851;" },
+                { text: "Planta 40 árboles en 8 filas idénticas. &#127794;" },
+                // Nivel 4
+                { text: "Crea un jardín perfectamente cuadrado de 4x4. &#127799;" },
+                { text: "Construye una tableta de chocolate cuadrada con 25 piezas. &#127851;" },
+                { text: "Planta un bosquecillo cuadrado de árboles de 6x6. &#127794;" },
+                { text: "Cubre un área de 30 cuadros con un huerto. ¡Encuentra una forma! &#127793;" },
+                { text: "Crea un canal de agua que cubra 48 cuadros. &#128167;" },
+                { text: "Llena todo el tablero de 8x8 con un gran huerto. &#127793;" },
+                // Nivel 5
+                { text: "Crea un jardín de 4x5, y rodéalo con una fila de agua. &#127799;&#128167;" },
+                { text: "Construye dos barras de chocolate de 3x5. &#127851;" },
+                { text: "Planta un huerto de 6x4 y a su lado, un bosque de 6x3. &#127793;&#127794;" },
+                { text: "Tu parcela de 56 cuadros es mitad jardín y mitad huerto. ¿Qué dimensiones puede tener el jardín? &#127799;&#127793;" },
+                { text: "Crea un rectángulo de 24 cuadros. Ahora, crea otro DIFERENTE que también use 24." },
+                { text: "Construye un jardín de 3x8 y luego quita una fila. &#127799;" },
+                { text: "Tienes 12 árboles. Riega cada uno con 3 gotas de agua. ¿Cuánta agua necesitas? &#127794;&#128167;" },
+                { text: "Con 60 fichas, crea un huerto de 6x5 y una barra de chocolate de 5x6. &#127793;&#127851;" },
+                { text: "Diseño Libre: Usa 50 fichas con al menos 3 tipos diferentes y llena el tablero de forma creativa." },
+            ];
+            
+            const CARDS_PER_PAGE = 6;
+            const container = document.getElementById('card-pages-container');
+            let cardFrontHTML = '';
+            let cardBackHTML = '';
+
+            // Generate pages for the front of the cards
+            for (let i = 0; i < challenges.length; i++) {
+                if (i % CARDS_PER_PAGE === 0) {
+                    if (i > 0) cardFrontHTML += '</div></div>';
+                    const pageNum = Math.floor(i / CARDS_PER_PAGE) + 1;
+                    cardFrontHTML += `<div class="printable-page"><h2 class="text-2xl font-bold text-center mb-6">Tarjetas de Desafío (Anverso ${pageNum})</h2><div class="cut-grid grid-cols-2 grid-rows-3 gap-4" style="height: 24cm;">`;
+                }
+                cardFrontHTML += `
+                    <div class="challenge-card">
+                        <div class="header">Desafío ${i + 1}</div>
+                        <div class="content">${challenges[i].text}</div>
+                        <div class="footer"></div>
+                    </div>`;
+            }
+            cardFrontHTML += '</div></div>';
+            
+            // Generate pages for the back of the cards
+            const numCardPages = Math.ceil(challenges.length / CARDS_PER_PAGE);
+            for (let i = 0; i < numCardPages; i++) {
+                cardBackHTML += `<div class="printable-page"><h2 class="text-2xl font-bold text-center mb-6">Reverso de Tarjetas (Página ${i + 1})</h2><div class="cut-grid grid-cols-2 grid-rows-3 gap-4" style="height: 24cm;">`;
+                for (let j = 0; j < CARDS_PER_PAGE; j++) {
+                    cardBackHTML += `<div class="card-back"><img src="${logoBase64}" alt="Logo"></div>`;
+                }
+                cardBackHTML += '</div></div>';
+            }
+            
+            container.innerHTML = cardFrontHTML + cardBackHTML;
+            
+            // Attach event listener to the print button for reliable functionality
+            document.getElementById('print-btn').addEventListener('click', () => {
+                window.print();
+            });
+        });
+    </script>
+</body>
+</html>
+

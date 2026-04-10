@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Suma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+ 
+
+h1 {
+    font-family: 'Press Start 2P', cursive; /* Tipografía de estilo retro */
+    font-size: 1.5em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffcc00; /* Color dorado */
+}
+
+table {
+    max-width: 80%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    border: 2px solid #ffcc00; /* Bordes dorados */
+    border-radius: 10px;
+    overflow: hidden; /* Para redondear esquinas */
+}
+
+thead {
+    background-color: #ffcc00; /* Cabecera dorada */
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    font-family: 'Press Start 2P', cursive; /* Tipografía de estilo retro */
+}
+
+th {
+    font-size: 1.5em;
+    color: #121212; /* Texto oscuro en la cabecera */
+}
+
+tr:nth-child(even) {
+    background-color:  #ffffcc; /* Fondo  para filas pares */
+}
+
+tr:hover {
+    background-color: #ffffb3; /* Efecto hover en filas */
+}
+
+
+p {
+    
+    font-size: 1.2em;
+    text-align: center;
+}
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        #exercise {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+#closeButton {
+    background-color: gray;
+    cursor: not-allowed;
+    position: absolute;  /* Posicionar el botón de forma absoluta */
+    top: 20px;           /* Separación desde la parte superior */
+    right: 20px;         /* Separación desde la parte derecha */
+}
+
+#closeButton.enabled {
+    background-color: red;
+    cursor: pointer;
+}
+
+
+        p {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicios de Sumas y Restas</h1>
+        <div id="exercise">
+            <span id="a"></span> <span id="operator"></span> <span id="b"></span> = ?
+        </div>
+        <div class="button-container" id="answer-buttons">
+            <!-- Botones de respuestas generados dinámicamente aquí -->
+        </div>
+        <p id="result"></p>
+        <button style="display:none" id="closeButton" disabled>Cerrar</button>
+    </div>
+
+    <script>
+        let a, b, correctAnswer;
+        let outcome = '';
+
+        function generateExercise() {
+            a = Math.floor(Math.random() * 9) + 1; // a entre 1 y 9
+            b = Math.floor(Math.random() * 19) - 9; // b entre -9 y 9
+            correctAnswer = a + b;
+            document.getElementById('a').textContent = a;
+
+            // Mostrar el operador correcto
+            const operatorElement = document.getElementById('operator');
+            if (b < 0) {
+                operatorElement.textContent = '-';
+            } else {
+                operatorElement.textContent = '+';
+            }
+            
+            document.getElementById('b').textContent = Math.abs(b);
+            generateAnswerButtons();
+        }
+
+        function generateAnswerButtons() {
+            const answerButtonsContainer = document.getElementById('answer-buttons');
+            answerButtonsContainer.innerHTML = '';
+
+            // Crear una lista de posibles respuestas
+            const answers = [];
+            for (let i = 0; i < 4; i++) {
+                let answer;
+                do {
+                    answer = correctAnswer + Math.floor(Math.random() * 20) - 10; // Respuestas aleatorias alrededor de la correcta
+                } while (answers.includes(answer)); // Evitar duplicados
+                answers.push(answer);
+            }
+
+            // Asegurar que la respuesta correcta esté en la lista
+            answers[Math.floor(Math.random() * 4)] = correctAnswer;
+
+            // Crear botones para las respuestas
+            answers.forEach(answer => {
+                const button = document.createElement('button');
+                button.textContent = answer;
+                button.onclick = () => checkAnswer(answer);
+                answerButtonsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedAnswer) {
+            const resultElement = document.getElementById('result');
+
+            if (selectedAnswer === correctAnswer) {
+                resultElement.textContent = '¡Correcto!';
+                resultElement.style.color = 'green';
+                outcome += 'C';  // Respuesta correcta
+            } else {
+                resultElement.textContent = `Incorrecto. La respuesta correcta es ${correctAnswer}.`;
+                resultElement.style.color = 'red';
+                outcome += 'I';  // Respuesta incorrecta
+            }
+
+            // Llamar a un script PHP para actualizar la columna de resultados
+            updateResult(outcome);
+
+            // Generar un nuevo ejercicio
+            generateExercise();
+        }
+
+        async function updateResult(outcome) {
+            try {
+                // Obtener el valor 'id' de la URL
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get('id'); // Aquí se obtiene el valor del parámetro 'id'
+
+                const formData = new FormData();
+                formData.append('outcome', outcome);
+
+                // Asegúrate de que se haya encontrado un valor de 'id' en la URL antes de enviarlo
+                if (id) {
+                    formData.append('id', id);
+                } else {
+                    console.error('No se encontró el parámetro "id" en la URL');
+                    return; // Salir de la función si no se encuentra el 'id'
+                }
+
+                const response = await fetch('actualizar_resultados.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    console.error('Error al actualizar los resultados:', data.message);
+                }
+            } catch (error) {
+                console.log('Error:', error);
+            }
+        }
+
+        function enableCloseButton() {
+            const closeButton = document.getElementById('closeButton');
+            closeButton.style.display="block";
+            closeButton.disabled = false;
+            closeButton.classList.add('enabled');
+            closeButton.onclick = showLeaderboard;  // Asignar la acción de mostrar leaderboard
+        }
+
+        async function showLeaderboard() {
+    const container = document.querySelector('.container');
+
+    try {
+        // Realizar la solicitud a obtener_leaderboard.php
+        const response = await fetch('obtener_leaderboard.php');
+        const data = await response.json();
+
+        if (data.success) {
+            // Crear el contenido del leaderboard
+            let leaderboardHTML = `
+                <h1>Leaderboard</h1>
+                <h2>Tu puntaje: ${outcome.length}</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>Puntaje</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            // Recorrer los datos del leaderboard y agregarlos a la tabla
+            data.leaderboard.forEach((jugador, index) => {
+                leaderboardHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${jugador.puntaje}</td>
+                    </tr>
+                `;
+            });
+
+            leaderboardHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            // Reemplazar el contenido del contenedor con la tabla del leaderboard
+            container.innerHTML = leaderboardHTML;
+
+        } else {
+            container.innerHTML = `<p>Error al obtener el leaderboard: ${data.message}</p>`;
+        }
+
+    } catch (error) {
+        console.log('Error:', error);
+        container.innerHTML = '<p>Error al cargar el leaderboard</p>';
+    }
+}
+
+
+        // Generar un ejercicio cuando se carga la página
+        window.onload = function() {
+            generateExercise();
+            setTimeout(enableCloseButton, 30000); // Habilitar el botón después de 1 minuto
+        };
+    </script>
+</body>
+</html>

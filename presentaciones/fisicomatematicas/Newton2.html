@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Física: Leyes de Newton</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 { text-align: center; color: var(--primary); }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: #1d4ed8; }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #dbeafe;
+            border-left: 5px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .note {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 Laboratorio de Dinámica</h1>
+    <p style="text-align: center;">Visualización interactiva de tus ejercicios de cuaderno</p>
+
+    <div class="card">
+        <h2>1. Calculadora Básica (F = m · a)</h2>
+        <p>Prueba con los datos de tu cuaderno: <i>Bloque de 5kg a 10m/s²</i></p>
+        
+        <div class="input-group">
+            <label>Masa (kg):</label>
+            <input type="number" id="masa1" value="5">
+        </div>
+        <div class="input-group">
+            <label>Aceleración (m/s²):</label>
+            <input type="number" id="aceleracion1" value="10">
+        </div>
+        <button onclick="calcularFuerza()">Calcular Fuerza</button>
+        
+        <div id="resultado1" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+        <h2>2. Dinámica con Conversión (El Auto)</h2>
+        <p>Este corrige el ejercicio donde te dio 51 millones de Newtons. Aquí convertimos km/h a m/s automáticamente.</p>
+        <p class="note">Datos: Masa 1200kg, Vel. final 100 km/h, Tiempo 10s.</p>
+
+        <div class="input-group">
+            <label>Masa del Auto (kg):</label>
+            <input type="number" id="masa2" value="1200">
+        </div>
+        <div class="input-group">
+            <label>Velocidad Final (km/h):</label>
+            <input type="number" id="velocidad2" value="100">
+        </div>
+        <div class="input-group">
+            <label>Tiempo para alcanzarla (segundos):</label>
+            <input type="number" id="tiempo2" value="10">
+        </div>
+
+        <button onclick="analizarMovimiento()">Analizar y Graficar</button>
+
+        <div id="resultado2" class="result" style="display:none;"></div>
+
+        <div class="chart-container">
+            <canvas id="graficaVelocidad"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Lógica del Ejercicio 1 ---
+    function calcularFuerza() {
+        const m = parseFloat(document.getElementById('masa1').value);
+        const a = parseFloat(document.getElementById('aceleracion1').value);
+        
+        const fuerza = m * a;
+        
+        const div = document.getElementById('resultado1');
+        div.style.display = 'block';
+        div.innerHTML = `<strong>Resultado:</strong> La fuerza resultante es <strong>${fuerza} Newtons</strong>.`;
+    }
+
+    // --- Lógica del Ejercicio 2 (El Auto) ---
+    let miGrafica = null; // Variable global para guardar la gráfica
+
+    function analizarMovimiento() {
+        const m = parseFloat(document.getElementById('masa2').value);
+        const v_kmh = parseFloat(document.getElementById('velocidad2').value);
+        const t = parseFloat(document.getElementById('tiempo2').value);
+
+        // 1. CONVERSIÓN CRÍTICA (Lo que falló en el cuaderno)
+        // De km/h a m/s se divide entre 3.6
+        const v_ms = v_kmh / 3.6; 
+
+        // 2. Calcular Aceleración (a = vf / t)
+        const a = v_ms / t;
+
+        // 3. Calcular Fuerza (F = ma)
+        const f = m * a;
+
+        // Mostrar resultados
+        const div = document.getElementById('resultado2');
+        div.style.display = 'block';
+        div.innerHTML = `
+            <h3>Análisis Paso a Paso:</h3>
+            <p>1. Conversión: ${v_kmh} km/h equivalen a <strong>${v_ms.toFixed(2)} m/s</strong>.</p>
+            <p>2. Aceleración: ${v_ms.toFixed(2)} / ${t} = <strong>${a.toFixed(2)} m/s²</strong>.</p>
+            <p>3. Fuerza Real: ${m} * ${a.toFixed(2)} = <strong>${f.toFixed(2)} Newtons</strong>.</p>
+            <p style="color: #dc2626; font-size: 0.9em;">(Nota: ¡Mucho menor que los 51 millones de tu cuaderno!)</p>
+        `;
+
+        // Generar Gráfica
+        actualizarGrafica(t, v_ms);
+    }
+
+    function actualizarGrafica(tiempoTotal, velocidadFinal) {
+        const ctx = document.getElementById('graficaVelocidad').getContext('2d');
+
+        // Generamos puntos para la gráfica (Velocidad vs Tiempo)
+        // Como la aceleración es constante, es una línea recta.
+        const tiempos = [0, tiempoTotal / 2, tiempoTotal];
+        const velocidades = [0, velocidadFinal / 2, velocidadFinal];
+
+        // Si ya existe una gráfica previa, la destruimos para crear la nueva
+        if (miGrafica) {
+            miGrafica.destroy();
+        }
+
+        miGrafica = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: tiempos, // Eje X
+                datasets: [{
+                    label: 'Velocidad (m/s)',
+                    data: velocidades, // Eje Y
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    fill: true,
+                    tension: 0 // Línea recta
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { title: { display: true, text: 'Tiempo (segundos)' } },
+                    y: { title: { display: true, text: 'Velocidad (m/s)' } }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

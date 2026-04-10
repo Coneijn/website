@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Acción: Unificación de CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+        .dot {
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div id="presentation-container" class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <div class="relative min-h-[600px] flex flex-col p-8 md:p-12">
+            
+            <!-- Slide 1: Título -->
+            <div class="slide active">
+                <div class="flex flex-col justify-center items-center text-center h-[500px]">
+                    <span class="text-indigo-600 font-semibold mb-2">PROYECTO DE UNIFICACIÓN</span>
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4">Plan de Acción: CRM Unificado</h1>
+                    <p class="text-xl text-gray-500">Fusión de Legacy Fusion, Tikal Home Buyer y FlipeandoPapeles</p>
+                    <div class="mt-8 border-t pt-4 text-gray-600">
+                        <p><strong>Fecha:</strong> 29 de Agosto de 2025</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Visión y Objetivo -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6 text-center">🎯 Visión y Objetivo Principal</h2>
+                    <div class="bg-indigo-50 p-6 rounded-lg mb-4">
+                        <h3 class="font-bold text-indigo-800 text-lg">Visión</h3>
+                        <p class="text-gray-700">Convertirnos en la operación de wholesaling más eficiente de la región, centralizando toda nuestra inteligencia de negocio en una única fuente de verdad.</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <h3 class="font-bold text-green-800 text-lg">Objetivo</h3>
+                        <p class="text-gray-700">Unificar los 3 CRMs en un solo GHL para eliminar silos, automatizar el 80% de tareas repetitivas y obtener una visión 360° de cada contacto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Beneficios -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center">🚀 ¿Por Qué Este Cambio? (Beneficios)</h2>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex items-start"><span class="text-green-500 mr-3 mt-1"><i class="fas fa-check-circle"></i></span><div><strong class="text-gray-900">Eficiencia Operativa:</strong> Un solo sistema, menos tiempo perdido.</div></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3 mt-1"><i class="fas fa-check-circle"></i></span><div><strong class="text-gray-900">Inteligencia de Negocio:</strong> Visión completa del viaje del cliente.</div></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3 mt-1"><i class="fas fa-check-circle"></i></span><div><strong class="text-gray-900">Reducción de Costos:</strong> Eliminación de suscripciones redundantes.</div></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3 mt-1"><i class="fas fa-check-circle"></i></span><div><strong class="text-gray-900">Experiencia Unificada:</strong> Comunicación consistente y profesional.</div></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3 mt-1"><i class="fas fa-check-circle"></i></span><div><strong class="text-gray-900">Automatización Avanzada:</strong> Conexión real entre marketing, ventas y comunidad.</div></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 4: Fases del Proyecto -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center">🛣️ Nuestro Camino: 5 Fases Clave</h2>
+                    <ol class="space-y-3">
+                        <li class="bg-gray-50 p-3 rounded-lg flex items-center"><div class="bg-indigo-500 text-white rounded-full h-8 w-8 flex items-center justify-center font-bold mr-4">1</div><div><strong class="text-indigo-700">Planificación y Estrategia:</strong> Crear el "plano" de nuestro nuevo CRM.</div></li>
+                        <li class="bg-gray-50 p-3 rounded-lg flex items-center"><div class="bg-indigo-500 text-white rounded-full h-8 w-8 flex items-center justify-center font-bold mr-4">2</div><div><strong class="text-indigo-700">Configuración Técnica:</strong> Construir la "casa" en GHL.</div></li>
+                        <li class="bg-gray-50 p-3 rounded-lg flex items-center"><div class="bg-indigo-500 text-white rounded-full h-8 w-8 flex items-center justify-center font-bold mr-4">3</div><div><strong class="text-indigo-700">Migración de Datos:</strong> Mover los contactos de forma segura.</div></li>
+                        <li class="bg-gray-50 p-3 rounded-lg flex items-center"><div class="bg-indigo-500 text-white rounded-full h-8 w-8 flex items-center justify-center font-bold mr-4">4</div><div><strong class="text-indigo-700">Automatización y Capacitación:</strong> Dar "vida" al CRM y al equipo.</div></li>
+                        <li class="bg-gray-50 p-3 rounded-lg flex items-center"><div class="bg-indigo-500 text-white rounded-full h-8 w-8 flex items-center justify-center font-bold mr-4">5</div><div><strong class="text-indigo-700">Lanzamiento y Optimización:</strong> Puesta en marcha y mejora continua.</div></li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Slide 5: Fase 1 -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6"><span class="text-indigo-500">Fase 1:</span> Planificación y Estrategia</h3>
+                    <p class="text-gray-600 mb-6"><strong>Duración:</strong> Hecho | <strong>Objetivo:</strong> Crear el "plano" de nuestro nuevo CRM unificado.</p>
+                    <ul class="list-disc list-inside space-y-3 text-gray-700">
+                        <li><strong>Mapeo de Procesos:</strong> Documentar flujos de trabajo actuales.</li>
+                        <li><strong>Definición de Tags:</strong> Crear un diccionario único de etiquetas.</li>
+                        <li><strong>Selección del Location Principal:</strong> Designar "Tikal Home Buyer" como cuenta maestra.</li>
+                        <li><strong>Asignación de Roles:</strong> Definir responsables técnicos y de capacitación.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 6: Fase 2 -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6"><span class="text-indigo-500">Fase 2:</span> Configuración Técnica en GHL</h3>
+                    <p class="text-gray-600 mb-6"><strong>Duración:</strong> 2 días | <strong>Objetivo:</strong> Construir la "casa" en GHL antes de la mudanza.</p>
+                    <ul class="list-disc list-inside space-y-3 text-gray-700">
+                        <li><strong>Construcción de Pipelines:</strong> Recrear los pipelines clave.</li>
+                        <li><strong>Conexión de Activos Digitales:</strong> Dominios, páginas de FB (con Zapier).</li>
+                        <li><strong>Creación de Plantillas:</strong> Cargar todos los mensajes de SMS y correo.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 7: Fase 3 -->
+            <div class="slide">
+                 <div class="h-[500px] flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6"><span class="text-indigo-500">Fase 3:</span> Migración de Datos y Pruebas</h3>
+                    <p class="text-gray-600 mb-6"><strong>Duración:</strong> 3 días | <strong>Objetivo:</strong> Mover todos los contactos de forma segura y precisa.</p>
+                    <ul class="list-disc list-inside space-y-3 text-gray-700">
+                        <li><strong>Exportación y Limpieza:</strong> Extraer y depurar datos de CRMs antiguos.</li>
+                        <li><strong>Migración de Prueba:</strong> Importar un lote pequeño (100 contactos) para verificar.</li>
+                        <li><strong>Migración Completa:</strong> Ejecutar la importación masiva.</li>
+                        <li><strong>Verificación:</strong> Revisar que los totales y segmentos sean correctos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 8: Fase 4 -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6"><span class="text-indigo-500">Fase 4:</span> Automatización y Capacitación</h3>
+                    <p class="text-gray-600 mb-6"><strong>Duración:</strong> 1 Semana | <strong>Objetivo:</strong> Darle "vida" al CRM y empoderar al equipo.</p>
+                    <ul class="list-disc list-inside space-y-3 text-gray-700">
+                        <li><strong>Construcción de Workflows Clave:</strong> Respuestas a leads, recordatorios, etc.</li>
+                        <li><strong>Sesión de Capacitación General:</strong> Taller práctico para todo el equipo.</li>
+                        <li><strong>Creación de Documentación:</strong> Grabar videos cortos y guías rápidas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 9: Fase 5 -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6"><span class="text-indigo-500">Fase 5:</span> Lanzamiento y Optimización</h3>
+                    <p class="text-gray-600 mb-6"><strong>Duración:</strong> Continuo | <strong>Objetivo:</strong> Puesta en marcha y mejora continua.</p>
+                    <ul class="list-disc list-inside space-y-3 text-gray-700">
+                        <li><strong>"Go-Live":</strong> Definir fecha oficial para apagar sistemas antiguos.</li>
+                        <li><strong>Monitoreo Inicial:</strong> Supervisar de cerca la primera semana de operación.</li>
+                        <li><strong>Recopilación de Feedback:</strong> Sesiones semanales para identificar mejoras.</li>
+                        <li><strong>Iteración:</strong> Implementar mejoras basadas en el feedback y los datos.</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <!-- Slide 11: Éxito -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center">📈 ¿Cómo Mediremos el Éxito?</h2>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex items-center"><span class="text-indigo-500 text-2xl mr-4">⏱️</span> Reducción del tiempo de respuesta a leads.</li>
+                        <li class="flex items-center"><span class="text-indigo-500 text-2xl mr-4">💬</span> Aumento de conversaciones significativas desde SMS.</li>
+                        <li class="flex items-center"><span class="text-indigo-500 text-2xl mr-4">💯</span> 100% de nuevos contactos gestionados en el nuevo GHL.</li>
+                        <li class="flex items-center"><span class="text-indigo-500 text-2xl mr-4">😊</span> Aumento en la satisfacción del equipo con sus herramientas.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 12: Preguntas -->
+            <div class="slide">
+                <div class="h-[500px] flex flex-col justify-center items-center text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Gracias</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl">Estamos aquí para responder cualquier duda. Nuestro siguiente paso inmediato es iniciar la Fase 2: Configuración Técnica en GHL.</p>
+                </div>
+            </div>
+
+            <!-- Controles de Navegación -->
+            <div class="absolute bottom-8 left-0 right-0 px-8 md:px-12">
+                <div class="flex justify-between items-center">
+                    <button id="prevBtn" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <div id="slide-indicators" class="flex space-x-2">
+                        <!-- Dots se generan aquí -->
+                    </div>
+                    <button id="nextBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                        Siguiente <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideIndicatorsContainer = document.getElementById('slide-indicators');
+        let currentSlide = 0;
+
+        // Generar los indicadores (dots)
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.classList.add('dot', 'w-3', 'h-3', 'rounded-full', 'bg-gray-300');
+            dot.addEventListener('click', () => goToSlide(i));
+            slideIndicatorsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('bg-indigo-600');
+            dots[currentSlide].classList.add('bg-gray-300');
+            
+            currentSlide = n;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('bg-indigo-600');
+            dots[currentSlide].classList.remove('bg-gray-300');
+            
+            updateButtons();
+        }
+
+        function updateButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                goToSlide(currentSlide + 1);
+            }
+        });
+
+        // Inicializar la presentación
+        goToSlide(0);
+    </script>
+</body>
+</html>

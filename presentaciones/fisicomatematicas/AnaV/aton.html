@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor Inverso: Álgebra a Natural</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        :root {
+            /* Paleta de colores nueva: Tonos Esmeralda/Verde */
+            --primary-color: #009688; 
+            --secondary-color: #4db6ac;
+            --accent-color: #ff9800; /* Naranja para contraste */
+            --text-color: #333;
+            --bg-color: #e0f2f1;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #b2dfdb 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 6px solid var(--primary-color); /* Borde a la izquierda ahora */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        /* La expresión matemática es la pregunta ahora */
+        .math-problem {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .btn-solve {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-solve:hover {
+            background-color: #00796b;
+        }
+
+        .solution {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff3e0; /* Fondo naranja suave */
+            border-radius: 8px;
+            color: #333;
+            display: none;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            border-right: 4px solid var(--accent-color);
+            animation: slideDown 0.4s ease-out;
+        }
+
+        .solution.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Traductor Inverso</h1>
+        <p class="subtitle">Interpreta la expresión algebraica a lenguaje natural</p>
+    </header>
+
+    <div class="grid-container" id="exercises-container">
+        </div>
+
+    <footer>
+        <p>Herramienta de Estudio &bull; Álgebra Básica</p>
+    </footer>
+
+    <script>
+        // --- DATOS: 10 EJERCICIOS INVERSOS ---
+        const exercises = [
+            {
+                id: 1,
+                math: "3x",
+                text: "El triple de un número."
+            },
+            {
+                id: 2,
+                math: "x + 10",
+                text: "Un número aumentado en diez."
+            },
+            {
+                id: 3,
+                math: "\\frac{x}{4}",
+                text: "La cuarta parte de un número."
+            },
+            {
+                id: 4,
+                math: "2x - 5",
+                text: "El doble de un número disminuido en cinco."
+            },
+            {
+                id: 5,
+                math: "(x + y)^2",
+                text: "El cuadrado de la suma de dos números."
+            },
+            {
+                id: 6,
+                math: "x^2 + y^2",
+                text: "La suma de los cuadrados de dos números."
+            },
+            {
+                id: 7,
+                math: "\\sqrt{x} - 1",
+                text: "La raíz cuadrada de un número disminuida en uno."
+            },
+            {
+                id: 8,
+                math: "3(x + 2)",
+                text: "El triple de: un número aumentado en dos."
+            },
+            {
+                id: 9,
+                math: "x, x+1, x+2",
+                text: "Tres números consecutivos."
+            },
+            {
+                id: 10,
+                math: "x^3 - y^3",
+                text: "La diferencia de los cubos de dos números."
+            }
+        ];
+
+        const container = document.getElementById('exercises-container');
+
+        // Función auxiliar para renderizar matemáticas simples (fracciones y potencias)
+        function formatMath(latex) {
+            return latex
+                .replace(/\\frac{(.+?)}{(.+?)}/g, '<sup>$1</sup>&frasl;<sub>$2</sub>') // Fracciones
+                .replace(/\\sqrt{(.+?)}/g, '&radic;<span style="text-decoration:overline">$1</span>') // Raíces
+                .replace(/\^(\d+)/g, '<sup>$1</sup>'); // Potencias simples (ej: x^2)
+        }
+
+        // Crear Tarjetas
+        exercises.forEach(ex => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const visualMath = formatMath(ex.math);
+
+            card.innerHTML = `
+                <div>
+                    <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:#777; margin-bottom:10px;">Ejercicio ${ex.id}</div>
+                    <div class="math-problem">${visualMath}</div>
+                </div>
+                <div>
+                    <button class="btn-solve" onclick="toggleSolution(${ex.id})">¿Qué significa?</button>
+                    <div class="solution" id="sol-${ex.id}">
+                        <strong>Respuesta:</strong><br>
+                        ${ex.text}
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        function toggleSolution(id) {
+            const solutionDiv = document.getElementById(`sol-${id}`);
+            const btn = solutionDiv.previousElementSibling;
+            
+            if (solutionDiv.classList.contains('show')) {
+                solutionDiv.classList.remove('show');
+                btn.textContent = "¿Qué significa?";
+                btn.style.backgroundColor = "var(--primary-color)";
+            } else {
+                solutionDiv.classList.add('show');
+                btn.textContent = "Ocultar Respuesta";
+                btn.style.backgroundColor = "#546e7a"; // Gris azulado al cerrar
+            }
+        }
+    </script>
+</body>
+</html>

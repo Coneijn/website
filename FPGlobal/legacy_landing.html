@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Especial - FP Network Global</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background-color: #1A237E; /* Azul Marino Oscuro */
+            color: #E0E0E0;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        .counter-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        .download-button {
+            background-color: #FFD700; /* Dorado */
+            color: #1A237E; /* Azul Marino Oscuro */
+            padding: 1rem 2.5rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: block; /* Asegura que el botón se muestre en su propia línea */
+            width: fit-content;
+            margin: 2rem auto 0;
+            text-decoration: none;
+        }
+        .download-button:hover {
+            background-color: #FFC107;
+            transform: translateY(-2px);
+        }
+        .download-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none; /* Deshabilita el clic por completo */
+        }
+        .error-message {
+            background-color: #EF5350;
+            color: #FFFFFF;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+        .warning-message {
+            background-color: #FACC15;
+            color: #92400E;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-4xl font-extrabold text-white mb-2">¡Invitación Especial!</h1>
+        <p class="text-xl font-medium text-blue-200 mb-6">FP Network Global</p>
+        
+        <p class="text-3xl font-bold text-white mb-4">Boletos Legacy restantes:</p>
+        <div class="counter-box">
+            <span id="remainingCount" class="text-5xl font-extrabold text-red-500">...</span>
+        </div>
+
+        <p class="text-xl mt-8 mb-4" id="introMessage">Hola, <span id="guestNamePlaceholder" class="font-bold">Invitado Especial</span>.</p>
+        <p class="text-lg mb-8">Tienes un boleto Legacy reservado para ti. ¡Descárgalo ahora antes de que se agoten!</p>
+
+        <a href="#" id="downloadButton" class="download-button hidden">Descargar mi Boleto</a>
+
+        <div id="statusMessage" class="hidden">
+            <p id="messageText"></p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'api.php';
+        const remainingCountElement = document.getElementById('remainingCount');
+        const downloadButton = document.getElementById('downloadButton');
+        const statusMessageDiv = document.getElementById('statusMessage');
+        const messageText = document.getElementById('messageText');
+
+        let assignedFolio = null;
+
+        function showMessage(message, typeClass) {
+            messageText.textContent = message;
+            statusMessageDiv.className = `mt-4 ${typeClass}`;
+            statusMessageDiv.classList.remove('hidden');
+        }
+
+        async function countLegacyInvites() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/count_legacy_invites`);
+                const result = await response.json();
+                if (result.success) {
+                    remainingCountElement.textContent = result.remaining_invites;
+                    if (result.remaining_invites > 0) {
+                        downloadButton.classList.remove('hidden', 'disabled');
+                        downloadButton.textContent = 'Descargar mi Boleto';
+                    } else {
+                        downloadButton.classList.add('hidden');
+                        showMessage('¡Lo sentimos, todos los boletos Legacy ya han sido descargados!', 'warning-message');
+                    }
+                } else {
+                    remainingCountElement.textContent = 'Error';
+                    console.error('API Error:', result.message);
+                }
+            } catch (error) {
+                remainingCountElement.textContent = 'Error';
+                console.error('Fetch Error:', error);
+            }
+        }
+
+        async function getNextAvailableFolio() {
+             try {
+                const response = await fetch(`${API_BASE_URL}/get_next_legacy_invite`);
+                const result = await response.json();
+
+                if (result.success && result.folio) {
+                    assignedFolio = result.folio;
+                    downloadButton.href = result.pdf_url;
+                } else {
+                    showMessage(result.message, 'error-message');
+                    downloadButton.classList.add('disabled');
+                }
+            } catch (error) {
+                showMessage('Error al obtener un boleto disponible.', 'error-message');
+                console.error('Fetch Error:', error);
+            }
+        }
+        
+        downloadButton.addEventListener('click', async (e) => {
+             e.preventDefault();
+             await downloadLegacyInvite();
+        });
+
+        async function downloadLegacyInvite() {
+            if (downloadButton.classList.contains('disabled')) {
+                return;
+            }
+
+            try {
+                // Marcar como descargado antes de la descarga para evitar múltiples clics
+                const response = await fetch(`${API_BASE_URL}/mark_legacy_invite_downloaded`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ folio: assignedFolio })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    // Descargar el PDF
+                    window.open(downloadButton.href, '_blank');
+                    downloadButton.textContent = '¡Boleto descargado!';
+                    downloadButton.classList.add('disabled');
+                    countLegacyInvites(); // Actualizar el contador
+                } else {
+                    showMessage(result.message, 'error-message');
+                }
+            } catch (error) {
+                showMessage('Error al descargar el boleto.', 'error-message');
+                console.error('Fetch Error:', error);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            countLegacyInvites();
+            getNextAvailableFolio(); // Al cargar, se asigna el primer boleto disponible
+        });
+    </script>
+</body>
+</html>

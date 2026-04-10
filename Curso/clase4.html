@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 4: Los ingredientes de la información, Datos</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Tone.js para sonidos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            position: relative;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0c1427; /* Dark blue background */
+            color: #f8fafc; /* slate-50 */
+            overflow: hidden;
+        }
+        .swiper {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: #a5f3fc; /* cyan-200 */
+        }
+        .gradient-text {
+            background: -webkit-linear-gradient(45deg, #a5f3fc, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse-blue 5s infinite ease-in-out;
+        }
+        .prompt-box {
+            background-color: rgba(15, 23, 42, 0.8); /* slate-900 */
+            backdrop-filter: blur(10px);
+            border: 1px solid #1e40af; /* blue-800 */
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            max-width: 800px;
+            width: 90%;
+            line-height: 1.6;
+            z-index: 2;
+        }
+        .icon {
+            width: 4rem;
+            height: 4rem;
+            margin-bottom: 1rem;
+            stroke-width: 1.5;
+            animation: float-blue 6s infinite ease-in-out;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            z-index: 2;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #1d4ed8; /* blue-700 */
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.2);
+            border-color: #7dd3fc; /* light-blue-300 */
+        }
+        
+        /* Animaciones de fondo "Burbujas de Datos" */
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .shape {
+            position: absolute;
+            list-style: none;
+            display: block;
+            border-radius: 50%;
+            background: rgba(165, 243, 252, 0.3); /* cyan-200 */
+            animation: animate-bubbles 25s linear infinite;
+            bottom: -150px;
+        }
+        
+        .shape1 { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .shape2 { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .shape3 { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .shape4 { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .shape5 { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .shape6 { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .shape7 { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .shape8 { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .shape9 { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .shape10 { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate-bubbles {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120vh) scale(0.5); opacity: 0; }
+        }
+
+        @keyframes pulse-blue {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.4); }
+        }
+
+        @keyframes float-blue {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de formas de fondo -->
+    <ul class="background-shapes">
+        <li class="shape shape1"></li>
+        <li class="shape shape2"></li>
+        <li class="shape shape3"></li>
+        <li class="shape shape4"></li>
+        <li class="shape shape5"></li>
+        <li class="shape shape6"></li>
+        <li class="shape shape7"></li>
+        <li class="shape shape8"></li>
+        <li class="shape shape9"></li>
+        <li class="shape shape10"></li>
+    </ul>
+
+    <!-- Contenedor de Swiper -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Título -->
+            <div class="swiper-slide">
+                <h1 class="text-5xl md:text-7xl font-black mb-4">Módulo 4</h1>
+                <p class="text-3xl md:text-5xl font-bold gradient-text">Los Ingredientes de la Información</p>
+            </div>
+
+            <!-- Slide 2: El Mundo Binario -->
+            <div class="swiper-slide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">El Mundo Binario</h2>
+                <p class="text-2xl text-slate-300 max-w-3xl">Todo se reduce a un interruptor: <strong class="text-white">ON / OFF</strong>, <strong class="text-white">1 / 0</strong>, <strong class="text-white">SÍ / NO</strong>.</p>
+            </div>
+
+            <!-- Slide 3: Las Cajas para Guardar Cosas -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8">Las Cajas para Guardar Datos</h2>
+                <div class="flex flex-col md:flex-row gap-8 w-full max-w-6xl">
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-2">"ABC"</h3>
+                        <p class="text-xl font-bold text-white">String</p>
+                        <p class="text-slate-300">(Texto)</p>
+                    </div>
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-2">123</h3>
+                        <p class="text-xl font-bold text-white">Integer</p>
+                         <p class="text-slate-300">(Números Enteros)</p>
+                    </div>
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-2">V / F</h3>
+                        <p class="text-xl font-bold text-white">Boolean</p>
+                         <p class="text-slate-300">(Verdadero o Falso)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Ejemplos del Mundo Real -->
+            <div class="swiper-slide">
+                 <h2 class="text-4xl md:text-6xl font-bold mb-8">¿Dónde Vemos Esto?</h2>
+                 <div class="w-full max-w-2xl p-8 rounded-2xl card">
+                    <h3 class="text-2xl font-bold text-white mb-4">Formulario de Registro</h3>
+                    <p class="text-left text-xl space-y-2">
+                        <span class="text-cyan-400">Nombre:</span> "Ana" <span class="text-slate-500 font-mono text-sm ml-2">String</span><br>
+                        <span class="text-cyan-400">Edad:</span> 32 <span class="text-slate-500 font-mono text-sm ml-2">Integer</span><br>
+                        <span class="text-cyan-400">Acepta términos:</span> Verdadero <span class="text-slate-500 font-mono text-sm ml-2">Boolean</span>
+                    </p>
+                 </div>
+            </div>
+
+            <!-- Slide 5: Ejercicio 1 -->
+            <div class="swiper-slide">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Taller Práctico: El Clasificador de Datos</h2>
+                <div class="prompt-box text-lg md:text-xl text-slate-300">
+                   <span class="text-violet-400">Actúa como</span> un experto en datos para principiantes. Te daré una lista de información. Para cada ítem, dime qué tipo de dato es (String, Integer, o Boolean) y explícame en una frase muy simple por qué.
+                   <br><br>
+                   <span class="text-cyan-300">Lista: "México", 42, "gato@email.com", verdadero, "250", falso.</span>
+                </div>
+            </div>
+            
+            <!-- Slide 6: ¡Misión Cumplida! -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">¡Misión Cumplida!</h2>
+                <p class="text-2xl text-slate-300">Hoy aprendimos sobre los ingredientes básicos:</p>
+                <ul class="text-xl md:text-2xl text-white list-disc list-inside mt-4 space-y-2">
+                    <li>String (Texto)</li>
+                    <li>Integer (Números)</li>
+                    <li>Boolean (Sí/No)</li>
+                </ul>
+            </div>
+
+            <!-- Slide 7: Próxima Clase -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">Próxima Clase: Miércoles</h2>
+                <p class="text-2xl md:text-4xl font-bold gradient-text">Haciendo que nuestros programas piensen</p>
+            </div>
+        </div>
+        <!-- Botones de Navegación -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script>
+        // --- Inicialización de Sonidos con Tone.js ---
+
+        // Armonía de fondo "Corriente de Datos"
+        const padSynth = new Tone.PolySynth(Tone.AMSynth, {
+            harmonicity: 1.01,
+            envelope: { attack: 1.5, decay: 0.5, sustain: 1, release: 3 },
+            volume: -18
+        }).toDestination();
+
+        const arpSynth = new Tone.FMSynth({
+            harmonicity: 2,
+            modulationIndex: 0.5,
+            envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.2 },
+            volume: -22
+        }).toDestination();
+
+        const ambientChords = [
+            { time: "0:0", note: ["A2", "C3", "E3"], duration: "1m" },
+            { time: "2:0", note: ["G2", "B2", "D3"], duration: "1m" },
+            { time: "4:0", note: ["F2", "A2", "C3"], duration: "1m" },
+            { time: "6:0", note: ["E2", "G2", "B2"], duration: "1m" },
+        ];
+        
+        const arpeggioNotes = ["C4", "E4", "G4", "B4", "C5", "B4", "G4", "E4"];
+
+        let backgroundHarmonyPart = new Tone.Part((time, value) => {
+            padSynth.triggerAttackRelease(value.note, value.duration, time);
+        }, ambientChords).start(0);
+        backgroundHarmonyPart.loop = true;
+        backgroundHarmonyPart.loopEnd = "8m";
+
+        let arpeggioPart = new Tone.Sequence((time, note) => {
+            arpSynth.triggerAttackRelease(note, "16n", time);
+        }, arpeggioNotes, "8n").start(0);
+        arpeggioPart.loop = true;
+        
+        // Efectos de sonido específicos para slides
+        const sounds = {
+            0: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["A3", "C4", "E4"], "1n"),
+            2: { 
+                string: () => new Tone.PluckSynth().toDestination().triggerAttackRelease("C4", "8n"),
+                integer: () => new Tone.PluckSynth().toDestination().triggerAttackRelease("E4", "8n"),
+                boolean: () => new Tone.PluckSynth().toDestination().triggerAttackRelease("G4", "8n"),
+            },
+            6: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["A4", "C5", "E5"], "4n"),
+        };
+
+        // --- Inicialización de Swiper ---
+        const swiper = new Swiper('.swiper', {
+            direction: 'horizontal',
+            loop: false,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            keyboard: {
+                enabled: true,
+            },
+            on: {
+                slideChange: function () {
+                    Tone.start(); 
+                    const slideIndex = this.realIndex;
+                    const hasSpecificSound = typeof sounds[slideIndex] === 'function';
+                    const isInteractiveSlide = typeof sounds[slideIndex] === 'object';
+
+                    if (hasSpecificSound || isInteractiveSlide) {
+                        if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                    } else {
+                        if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                    }
+
+                    if (hasSpecificSound) {
+                        sounds[slideIndex]();
+                    }
+                },
+                init: function () {
+                    const initAudio = () => {
+                        const slideIndex = this.realIndex;
+                         if (typeof sounds[slideIndex] === 'function') {
+                            if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                            sounds[slideIndex]();
+                        } else {
+                            if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                        }
+                    };
+                    document.body.addEventListener('click', () => Tone.start().then(initAudio), { once: true });
+                }
+            },
+        });
+
+        // Eventos para los sonidos interactivos del slide 3
+        document.querySelectorAll('.swiper-slide:nth-child(3) > div > div').forEach((el, index) => {
+            el.addEventListener('click', () => {
+                Tone.start();
+                const componentSounds = sounds[2];
+                if (index === 0 && componentSounds.string) componentSounds.string();
+                if (index === 1 && componentSounds.integer) componentSounds.integer();
+                if (index === 2 && componentSounds.boolean) componentSounds.boolean();
+            });
+        });
+
+    </script>
+</body>
+</html>

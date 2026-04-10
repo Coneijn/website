@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargando tu Invitación...</title>
+    <!-- Tailwind CSS CDN para estilos rápidos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .loading-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #3b82f6; /* Blue spinner */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .error-message {
+            background-color: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-card">
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">Cargando tu Invitación Personalizada...</h1>
+        <div class="loading-spinner"></div>
+        <p class="text-gray-600">Por favor, espera un momento mientras te redirigimos.</p>
+        <div id="errorMessage" class="error-message hidden">
+            <p id="errorText" class="font-bold"></p>
+        </div>
+    </div>
+
+    <script>
+        // invitacion.js (Redireccionador)
+        // Lógica para la página de invitación que redirige a GHL
+
+        // URL base de tu API PHP
+        const API_URL_GET_GUEST = 'api.php/get_guest_by_folio'; // Asegúrate que esta ruta sea correcta
+
+        // URL de la página de invitación en GoHighLevel
+        // ¡IMPORTANTE! Reemplaza con la URL real de tu página en GHL
+        const GHL_INVITATION_PAGE_URL = 'https://www.flipeandopapeles.com/invitacion';
+
+        const errorMessageDiv = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+
+        /**
+         * Obtiene el valor de un parámetro de la URL.
+         * @param {string} name El nombre del parámetro.
+         * @returns {string|null} El valor del parámetro o null si no se encuentra.
+         */
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        /**
+         * Muestra un mensaje de error en la interfaz.
+         * @param {string} message El mensaje de error a mostrar.
+         */
+        function showErrorMessage(message) {
+            errorMessageDiv.classList.remove('hidden');
+            errorText.textContent = message;
+        }
+
+        /**
+         * Inicializa la página de invitación y realiza la redirección.
+         */
+        async function initInvitationRedirect() {
+            const folio = getUrlParameter('folio');
+
+            if (!folio) {
+                showErrorMessage('Folio de invitación no encontrado en la URL. Asegúrate de escanear el QR correcto.');
+                return;
+            }
+
+            try {
+                // 1. Obtener el nombre del invitado desde nuestro backend PHP
+                const response = await fetch(`${API_URL_GET_GUEST}?folio=${folio}`);
+                const result = await response.json();
+
+                if (result.success && result.guest_name) {
+                    const guestName = result.guest_name;
+
+                    // 2. Construir la URL de redirección para GHL
+                    // Codificamos el nombre para que los espacios y caracteres especiales se manejen correctamente
+                    const encodedGuestName = encodeURIComponent(guestName);
+                    const redirectUrl = `${GHL_INVITATION_PAGE_URL}?nombre=${encodedGuestName}&folio=${folio}`; // Puedes pasar el folio también si GHL lo necesita
+
+                    // 3. Redirigir al usuario a la página de GHL
+                    window.location.replace(redirectUrl);
+
+                } else {
+                    showErrorMessage(result.message || 'No pudimos encontrar tu invitación. Por favor, verifica el código.');
+                }
+            } catch (error) {
+                console.error('Error al cargar la invitación o redirigir:', error);
+                showErrorMessage('Hubo un problema al cargar tu invitación. Inténtalo de nuevo más tarde.');
+            }
+        }
+
+        // Ejecutar la función de inicialización cuando el DOM esté completamente cargado
+        document.addEventListener('DOMContentLoaded', initInvitationRedirect);
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Feud - ¡Juega ahora!</title>
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+    <!-- Run Game -->
+    <div class="start-screen" id="start-screen">
+        <h1>¡MATH FEUD!</h1>
+        <p>El juego comenzará en <span id="countdown">3</span> segundos...</p>
+    </div>
+
+    <div class="game-container">
+        <!-- Temporizador -->
+        <div class="timer">60</div>
+        
+        <!-- Pregunta -->
+        <div class="question" id="question"> </div>
+        
+        <!-- Respuestas (generadas dinámicamente con JS) -->
+        <div class="answers-grid" id="answers-grid">
+            <!-- Ejemplo de respuesta (se llenará con JS) -->
+            <!-- <div class="answer" data-points="53">Birthday</div> -->
+        </div>
+        
+        <!-- Input del jugador -->
+        <div class="input-container">
+            <input type="text" id="player-input" placeholder="Escribe tu respuesta...">
+            <button id="submit-btn">Enviar</button>
+            <button id="skip-btn">SKIP</button>
+        </div>
+        
+        <!-- Puntaje -->
+        <div class="score">Puntaje: <span id="current-score">0</span></div>
+        
+        <!-- Taché (aparece al equivocarse) -->
+        <div class="wrong-mark"> </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

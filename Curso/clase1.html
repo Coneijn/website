@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 1: ¿Qué hay dentro de la caja negra?</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Tone.js para sonidos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            position: relative;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f8fafc; /* slate-50 */
+            overflow: hidden;
+        }
+        .swiper {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: #93c5fd; /* blue-300 */
+        }
+        .gradient-text {
+            background: -webkit-linear-gradient(45deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 5s infinite ease-in-out;
+        }
+        .prompt-box {
+            background-color: rgba(30, 41, 59, 0.8); /* slate-800 con transparencia */
+            backdrop-filter: blur(10px);
+            border: 1px solid #334155; /* slate-700 */
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            max-width: 800px;
+            width: 90%;
+            line-height: 1.6;
+            z-index: 2;
+        }
+        .icon {
+            width: 4rem;
+            height: 4rem;
+            margin-bottom: 1rem;
+            stroke-width: 1.5;
+            animation: float 6s infinite ease-in-out;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            z-index: 2;
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #334155;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.2);
+        }
+        .card.blue-border:hover { border-color: #60a5fa; }
+        .card.purple-border:hover { border-color: #c084fc; }
+
+        /* Animaciones de fondo */
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .shape {
+            position: absolute;
+            list-style: none;
+            display: block;
+            animation: animate-shapes 25s linear infinite;
+            bottom: -200px;
+        }
+        .shape.circle { border-radius: 50%; }
+        .shape-blue { background: rgba(96, 165, 250, 0.5); }
+        .shape-purple { background: rgba(192, 132, 252, 0.5); }
+        .shape-pink { background: rgba(244, 114, 182, 0.5); }
+        
+        .shape1 { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
+        .shape2 { left: 20%; width: 30px; height: 30px; animation-delay: 2s; animation-duration: 12s; }
+        .shape3 { left: 25%; width: 100px; height: 100px; animation-delay: 4s; }
+        .shape4 { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .shape5 { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .shape6 { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .shape7 { left: 90%; width: 150px; height: 150px; animation-delay: 7s; }
+
+        @keyframes animate-shapes {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-120vh) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de formas de fondo -->
+    <ul class="background-shapes">
+        <li class="shape shape-blue shape1"></li>
+        <li class="shape shape-purple shape2 circle"></li>
+        <li class="shape shape-pink shape3"></li>
+        <li class="shape shape-blue shape4 circle"></li>
+        <li class="shape shape-pink shape5"></li>
+        <li class="shape shape-purple shape6 circle"></li>
+        <li class="shape shape-blue shape7"></li>
+    </ul>
+
+    <!-- Contenedor de Swiper -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Título -->
+            <div class="swiper-slide">
+                <h1 class="text-5xl md:text-7xl font-black mb-4">Módulo 1</h1>
+                <p class="text-3xl md:text-5xl font-bold gradient-text">¿Qué hay dentro de la caja negra?</p>
+            </div>
+
+            <!-- Slide 2: El Objetivo de Hoy -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">El Objetivo de Hoy</h2>
+                <p class="text-2xl md:text-4xl text-slate-300 max-w-4xl">Entender una sola idea poderosa:</p>
+                <p class="text-5xl md:text-7xl font-black gradient-text mt-4">La Abstracción</p>
+            </div>
+
+            <!-- Slide 3: La Gran División -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8">La Gran División</h2>
+                <div class="flex flex-col md:flex-row gap-8 w-full max-w-5xl">
+                    <div class="flex-1 p-8 rounded-2xl card blue-border">
+                        <h3 class="text-3xl font-bold text-blue-400 mb-4">Hardware</h3>
+                        <p class="text-xl text-slate-300">Lo que puedes patear.</p>
+                    </div>
+                    <div class="flex-1 p-8 rounded-2xl card purple-border">
+                        <h3 class="text-3xl font-bold text-purple-400 mb-4">Software</h3>
+                        <p class="text-xl text-slate-300">Lo que solo puedes maldecir.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: La Idea Clave: Abstracción -->
+            <div class="swiper-slide">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="icon text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="21.17" y1="8" x2="12" y2="8"></line><line x1="3.95" y1="6.06" x2="8.54" y2="14"></line><line x1="10.88" y1="21.94" x2="15.46" y2="14"></line></svg>
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">La Idea Clave: Abstracción</h2>
+                <p class="text-2xl text-slate-300 max-w-3xl">Ignoramos los detalles complejos para poder usar algo. <br> <strong class="text-white mt-4 block">No necesitas ser mecánico para conducir.</strong></p>
+            </div>
+
+            <!-- Slide 5: Ejercicio 1 -->
+            <div class="swiper-slide">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Taller Práctico 1</h2>
+                <div class="prompt-box text-lg md:text-xl text-slate-300">
+                    <span class="text-purple-400">Actúa como</span> un profesor de ciencias de la computación. <span class="text-purple-400">Usando la analogía</span> de un restaurante concurrido, <span class="text-purple-400">explícame</span> de forma muy simple la diferencia fundamental entre hardware y software.
+                </div>
+            </div>
+
+            <!-- Slide 6: Profundizando la Analogía -->
+            <div class="swiper-slide">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8">Los Componentes Clave del Restaurante</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-6xl">
+                    <div class="bg-slate-800 p-6 rounded-xl text-left card blue-border">
+                        <h3 class="text-2xl font-bold text-blue-400">CPU (El Chef)</h3>
+                        <p class="text-lg text-slate-300">Ejecuta las órdenes y prepara los platillos.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-xl text-left card blue-border">
+                        <h3 class="text-2xl font-bold text-blue-400">RAM (La Mesa de Trabajo)</h3>
+                        <p class="text-lg text-slate-300">Los ingredientes a la mano, listos para usar ahora mismo.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-xl text-left card purple-border">
+                        <h3 class="text-2xl font-bold text-purple-400">Disco Duro (La Despensa)</h3>
+                        <p class="text-lg text-slate-300">Todos los ingredientes y recetas guardados para el futuro.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-xl text-left card purple-border">
+                        <h3 class="text-2xl font-bold text-purple-400">Sistema Operativo (El Gerente)</h3>
+                        <p class="text-lg text-slate-300">Coordina a los chefs, meseros y pedidos para que todo fluya.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: ¡Misión Cumplida! -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">¡Misión Cumplida!</h2>
+                <p class="text-2xl text-slate-300">Hoy entendimos:</p>
+                <ul class="text-xl md:text-2xl text-white list-disc list-inside mt-4 space-y-2">
+                    <li>Hardware vs. Software</li>
+                    <li>El poder de la Abstracción</li>
+                    <li>CPU, RAM y Sistema Operativo</li>
+                </ul>
+            </div>
+
+            <!-- Slide 8: Próxima Clase -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">Próxima Clase: Sábado</h2>
+                <p class="text-2xl md:text-4xl font-bold gradient-text">Conoce a tu copiloto: Los LLMs</p>
+            </div>
+        </div>
+        <!-- Botones de Navegación -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script>
+        // --- Inicialización de Sonidos con Tone.js ---
+
+        // Composición Original: "Circuito Ascendente"
+        const padSynth = new Tone.PolySynth(Tone.FMSynth, {
+            harmonicity: 0.5,
+            modulationIndex: 1.2,
+            envelope: { attack: 2, decay: 1, sustain: 1, release: 4 },
+            volume: -20
+        }).toDestination();
+
+        const arpSynth = new Tone.AMSynth({
+            harmonicity: 1.5,
+            envelope: { attack: 0.01, decay: 0.3, sustain: 0.1, release: 0.8 },
+            volume: -18
+        }).toDestination();
+
+        const chordProgression = [
+            { time: "0:0", note: ["C3", "E3", "G3"], duration: "2m" }, // C Major
+            { time: "2:0", note: ["G3", "B3", "D4"], duration: "2m" }, // G Major
+            { time: "4:0", note: ["A3", "C4", "E4"], duration: "2m" }, // A minor
+            { time: "6:0", note: ["F3", "A3", "C4"], duration: "2m" }, // F Major
+        ];
+
+        const arpeggioNotes = ["G4", "E4", "C4", "G3"]; // Arpegio descendente
+
+        const backgroundChords = new Tone.Part((time, value) => {
+            padSynth.triggerAttackRelease(value.note, value.duration, time);
+        }, chordProgression).start(0);
+        backgroundChords.loop = true;
+        backgroundChords.loopEnd = "8m";
+
+        const backgroundArpeggio = new Tone.Sequence((time, note) => {
+            arpSynth.triggerAttackRelease(note, "8n", time);
+        }, arpeggioNotes, "16n").start(0);
+        backgroundArpeggio.loop = true;
+
+
+        // Efectos de sonido específicos para slides
+        const sounds = {
+            0: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["C4", "E4", "G4"], "2n"),
+            5: {
+                cpu: () => new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.05, sustain: 0 } }).toDestination().triggerAttackRelease("16n"),
+                ram: () => new Tone.Synth({ oscillator: { type: 'fatsawtooth' }, envelope: { attack: 0.01, decay: 0.1, sustain: 0.1, release: 0.1 } }).toDestination().triggerAttackRelease("G5", "16n"),
+                hdd: () => new Tone.MembraneSynth().toDestination().triggerAttackRelease("C2", "8n"),
+                os: () => {
+                    const synth = new Tone.Synth().toDestination();
+                    const notes = ["C4", "E4", "G4", "B4"];
+                    notes.forEach((note, i) => synth.triggerAttackRelease(note, "16n", Tone.now() + i * 0.1));
+                }
+            },
+            7: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["C5", "E5", "G5"], "4n"),
+        };
+
+        // --- Inicialización de Swiper ---
+        const swiper = new Swiper('.swiper', {
+            direction: 'horizontal',
+            loop: false,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            keyboard: {
+                enabled: true,
+            },
+            on: {
+                slideChange: function () {
+                    Tone.start(); 
+                    const slideIndex = this.realIndex;
+                    const hasSpecificSound = typeof sounds[slideIndex] === 'function';
+                    const isInteractiveSlide = typeof sounds[slideIndex] === 'object';
+
+                    if (hasSpecificSound || isInteractiveSlide) {
+                        if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                    } else {
+                        if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                    }
+
+                    if (hasSpecificSound) {
+                        sounds[slideIndex]();
+                    }
+                },
+                init: function () {
+                    const initAudio = () => {
+                        const slideIndex = this.realIndex;
+                         if (typeof sounds[slideIndex] === 'function') {
+                            if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                            sounds[slideIndex]();
+                        } else {
+                            if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                        }
+                    };
+                    document.body.addEventListener('click', () => Tone.start().then(initAudio), { once: true });
+                }
+            },
+        });
+
+        // Eventos para los sonidos interactivos del slide 6
+        document.querySelectorAll('.swiper-slide:nth-child(6) > div > div').forEach((el, index) => {
+            el.addEventListener('click', () => {
+                Tone.start();
+                const componentSounds = sounds[5];
+                if (index === 0 && componentSounds.cpu) componentSounds.cpu();
+                if (index === 1 && componentSounds.ram) componentSounds.ram();
+                if (index === 2 && componentSounds.hdd) componentSounds.hdd();
+                if (index === 3 && componentSounds.os) componentSounds.os();
+            });
+        });
+
+    </script>
+</body>
+</html>

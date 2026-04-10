@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Citas | CAI UMSNH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-principal: #0078AE;
+            --azul-marino: #00598C;
+            --naranja: #F27F21;
+            --verde: #65B995;
+            --rojo-claro: #ffebee;
+            --verde-claro: #e8f5e9;
+            --blanco: #FFFFFF;
+            --gris-claro: #f4f6f9;
+            --gris-medio: #e0e0e0;
+            --texto-oscuro: #343a40;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-body);
+            color: var(--texto-oscuro);
+            background-color: var(--gris-claro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: var(--blanco);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        /* --- Pantalla de Login --- */
+        #login-view {
+            padding: 60px 40px;
+            text-align: center;
+        }
+        #login-view h1 {
+            font-family: var(--font-heading);
+            color: var(--azul-marino);
+            margin-bottom: 20px;
+        }
+        .profiles {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .profile-card {
+            padding: 30px;
+            border: 1px solid var(--gris-medio);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+        .profile-card:hover {
+            border-color: var(--naranja);
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .profile-card .icon { font-size: 3rem; margin-bottom: 15px; color: var(--azul-principal); }
+        .profile-card h3 { font-family: var(--font-heading); color: var(--texto-oscuro); }
+        
+        /* --- Vista del Dashboard --- */
+        #dashboard-view {
+            display: none; /* Se muestra con JS */
+        }
+        .dashboard-header {
+            background-color: var(--azul-marino);
+            color: var(--blanco);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dashboard-header h2 { font-size: 1.5rem; }
+        #logout-btn {
+            background: var(--naranja);
+            color: var(--blanco);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            min-height: 70vh;
+        }
+        .sidebar {
+            padding: 30px;
+            border-right: 1px solid var(--gris-medio);
+        }
+        .sidebar h3 {
+            font-family: var(--font-heading);
+            color: var(--azul-marino);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--naranja);
+        }
+        #time-slots-container {
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+        .time-slot {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .time-slot.available {
+            background-color: var(--verde-claro);
+            color: #1e8e3e;
+            cursor: pointer;
+        }
+        .time-slot.available:hover { background-color: #c8e6c9; }
+        .time-slot.booked {
+            background-color: var(--rojo-claro);
+            color: #c62828;
+            cursor: default;
+        }
+        .no-slots { color: #757575; text-align: center; padding-top: 20px; }
+        .main-content {
+            padding: 30px;
+        }
+        
+        /* --- Calendario --- */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        #month-year { font-size: 1.8rem; font-family: var(--font-heading); color: var(--azul-marino); }
+        #prev-month, #next-month {
+            background: none;
+            border: 1px solid var(--gris-medio);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        #prev-month:hover, #next-month:hover { background-color: var(--gris-claro); border-color: var(--azul-principal); }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        .calendar-day, .weekday {
+            text-align: center;
+            padding: 15px 5px;
+        }
+        .weekday { font-weight: bold; color: var(--azul-principal); }
+        .calendar-day {
+            border: 1px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .calendar-day:hover { background-color: #e3f2fd; }
+        .calendar-day.other-month { color: #b0bec5; }
+        .calendar-day.today { background-color: var(--naranja); color: var(--blanco); font-weight: bold; }
+        .calendar-day.selected { background-color: var(--azul-marino); color: var(--blanco); border-color: var(--azul-marino); }
+        .calendar-day.has-appointments::after {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--naranja);
+            border-radius: 50%;
+            margin: 4px auto 0;
+        }
+        
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-content h3 { margin-bottom: 20px; }
+        .modal-buttons { margin-top: 30px; display: flex; justify-content: center; gap: 15px; }
+        #modal-confirm, #modal-cancel {
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+        #modal-confirm { background-color: var(--verde); color: var(--blanco); }
+        #modal-cancel { background-color: #e0e0e0; color: var(--texto-oscuro); }
+
+        /* --- Responsividad --- */
+        @media (max-width: 992px) {
+            .dashboard-main { grid-template-columns: 1fr; }
+            .sidebar { border-right: none; border-bottom: 1px solid var(--gris-medio); }
+            #time-slots-container { max-height: 30vh; }
+        }
+        @media (max-width: 768px) {
+            .profiles { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- VISTA DE LOGIN (INICIAL) -->
+    <div id="login-view">
+        <h1>Sistema de Citas del CAI</h1>
+        <p>Por favor, selecciona tu perfil para continuar.</p>
+        <div class="profiles">
+            <div class="profile-card" id="login-profesional">
+                <div class="icon">🧑‍⚕️</div>
+                <h3>Soy Profesional</h3>
+            </div>
+            <div class="profile-card" id="login-usuario">
+                <div class="icon">🎓</div>
+                <h3>Soy Usuario</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA DEL DASHBOARD (OCULTA) -->
+    <div id="dashboard-view">
+        <header class="dashboard-header">
+            <h2 id="welcome-message">Bienvenido</h2>
+            <button id="logout-btn">Cerrar Sesión</button>
+        </header>
+        <main class="dashboard-main">
+            <aside class="sidebar">
+                <h3 id="sidebar-title">Horarios Disponibles</h3>
+                <p id="selected-date-display" style="text-align: center; margin-bottom: 15px; font-weight: bold;"></p>
+                <div id="time-slots-container">
+                    <!-- Los horarios se generan con JS -->
+                </div>
+            </aside>
+            <div class="main-content">
+                <div class="calendar-header">
+                    <button id="prev-month">&lt;</button>
+                    <h2 id="month-year"></h2>
+                    <button id="next-month">&gt;</button>
+                </div>
+                <div class="calendar-grid weekdays">
+                    <div class="weekday">Dom</div>
+                    <div class="weekday">Lun</div>
+                    <div class="weekday">Mar</div>
+                    <div class="weekday">Mié</div>
+                    <div class="weekday">Jue</div>
+                    <div class="weekday">Vie</div>
+                    <div class="weekday">Sáb</div>
+                </div>
+                <div class="calendar-grid" id="calendar-body">
+                    <!-- Los días del calendario se generan con JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL PARA CONFIRMACIÓN -->
+<div class="modal-overlay" id="confirmation-modal">
+    <div class="modal-content">
+        <h3 id="modal-title">Confirmar Cita</h3>
+        <p id="modal-text">¿Deseas agendar una cita para esta fecha y hora?</p>
+        <div class="modal-buttons">
+            <button id="modal-cancel">Cancelar</button>
+            <button id="modal-confirm">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- ESTADO DE LA APLICACIÓN ---
+    let currentUserType = null; // 'profesional' o 'usuario'
+    let currentDate = new Date();
+    let selectedDate = null;
+    let selectedTimeSlot = null;
+
+    // --- DATOS SIMULADOS ---
+    // En un sistema real, esto vendría de una base de datos.
+    const appointments = [
+        { date: '2025-09-19', time: '10:00', user: 'Juan Pérez (Ing. Eléctrica)' },
+        { date: '2025-09-19', time: '14:00', user: 'Ana García (Medicina)' },
+        { date: '2025-09-22', time: '11:00', user: 'Luis Martínez (Derecho)' },
+        { date: '2025-09-24', time: '16:00', user: 'Sofía Hernández (Psicología)' },
+        { date: '2025-10-02', time: '09:00', user: 'Carlos Rodríguez (Arquitectura)' }
+    ];
+    
+    const workingHours = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
+
+    // --- ELEMENTOS DEL DOM ---
+    const loginView = document.getElementById('login-view');
+    const dashboardView = document.getElementById('dashboard-view');
+    const calendarBody = document.getElementById('calendar-body');
+    const monthYearDisplay = document.getElementById('month-year');
+    const timeSlotsContainer = document.getElementById('time-slots-container');
+    const welcomeMessage = document.getElementById('welcome-message');
+    const sidebarTitle = document.getElementById('sidebar-title');
+    const selectedDateDisplay = document.getElementById('selected-date-display');
+    const modal = document.getElementById('confirmation-modal');
+    
+    // --- LÓGICA DE LOGIN/LOGOUT ---
+    document.getElementById('login-profesional').addEventListener('click', () => login('profesional'));
+    document.getElementById('login-usuario').addEventListener('click', () => login('usuario'));
+    document.getElementById('logout-btn').addEventListener('click', logout);
+
+    function login(userType) {
+        currentUserType = userType;
+        loginView.style.display = 'none';
+        dashboardView.style.display = 'block';
+        welcomeMessage.textContent = `Bienvenido, ${userType === 'profesional' ? 'Profesional' : 'Usuario'}`;
+        renderCalendar();
+        updateSidebar();
+    }
+
+    function logout() {
+        currentUserType = null;
+        selectedDate = null;
+        dashboardView.style.display = 'none';
+        loginView.style.display = 'flex';
+        timeSlotsContainer.innerHTML = '<p class="no-slots">Selecciona un día en el calendario.</p>';
+        selectedDateDisplay.textContent = '';
+    }
+
+    // --- LÓGICA DEL CALENDARIO ---
+    document.getElementById('prev-month').addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+    });
+    document.getElementById('next-month').addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+    });
+
+    function renderCalendar() {
+        calendarBody.innerHTML = '';
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const today = new Date();
+        
+        monthYearDisplay.textContent = `${currentDate.toLocaleString('es-ES', { month: 'long' })} ${year}`;
+        
+        const firstDayOfMonth = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        for (let i = 0; i < firstDayOfMonth; i++) {
+            calendarBody.innerHTML += `<div class="calendar-day other-month"></div>`;
+        }
+        
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayElement = document.createElement('div');
+            dayElement.className = 'calendar-day';
+            dayElement.textContent = day;
+            
+            const loopDate = new Date(year, month, day);
+            const dateStr = loopDate.toISOString().split('T')[0];
+
+            if (year === today.getFullYear() && month === today.getMonth() && day === today.getDate()) {
+                dayElement.classList.add('today');
+            }
+            if (selectedDate && dateStr === selectedDate) {
+                 dayElement.classList.add('selected');
+            }
+            
+            if (currentUserType === 'profesional' && appointments.some(a => a.date === dateStr)) {
+                dayElement.classList.add('has-appointments');
+            }
+
+            dayElement.addEventListener('click', () => {
+                selectedDate = dateStr;
+                renderCalendar(); // Re-render para mostrar la selección
+                updateSidebar();
+            });
+
+            calendarBody.appendChild(dayElement);
+        }
+    }
+
+    // --- LÓGICA DE LA BARRA LATERAL (HORARIOS) ---
+    function updateSidebar() {
+        timeSlotsContainer.innerHTML = '';
+        if (!selectedDate) {
+            timeSlotsContainer.innerHTML = '<p class="no-slots">Selecciona un día en el calendario.</p>';
+            selectedDateDisplay.textContent = '';
+            return;
+        }
+
+        const dateObj = new Date(selectedDate + 'T00:00:00');
+        selectedDateDisplay.textContent = dateObj.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        if (currentUserType === 'usuario') {
+            sidebarTitle.textContent = 'Horarios Disponibles';
+            const dayOfWeek = dateObj.getDay();
+
+            // Deshabilitar fines de semana
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                 timeSlotsContainer.innerHTML = '<p class="no-slots">No hay citas disponibles en fin de semana.</p>';
+                 return;
+            }
+
+            const bookedTimes = appointments.filter(a => a.date === selectedDate).map(a => a.time);
+            
+            workingHours.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                if (bookedTimes.includes(time)) {
+                    slot.classList.add('booked');
+                    slot.textContent = `${time} - Ocupado`;
+                } else {
+                    slot.classList.add('available');
+                    slot.textContent = `${time} - Disponible`;
+                    slot.addEventListener('click', () => {
+                        selectedTimeSlot = { date: selectedDate, time: time };
+                        openModal(`¿Confirmas tu cita para el ${selectedDate} a las ${time}?`);
+                    });
+                }
+                timeSlotsContainer.appendChild(slot);
+            });
+        } else { // Profesional
+            sidebarTitle.textContent = 'Citas Agendadas';
+            const dailyAppointments = appointments.filter(a => a.date === selectedDate);
+            if (dailyAppointments.length > 0) {
+                dailyAppointments.sort((a,b) => a.time.localeCompare(b.time)).forEach(app => {
+                    const slot = document.createElement('div');
+                    slot.className = 'time-slot booked';
+                    slot.innerHTML = `<strong>${app.time}</strong><span>${app.user}</span>`;
+                    timeSlotsContainer.appendChild(slot);
+                });
+            } else {
+                timeSlotsContainer.innerHTML = '<p class="no-slots">No hay citas para este día.</p>';
+            }
+        }
+    }
+    
+    // --- LÓGICA DEL MODAL ---
+    function openModal(text) {
+        document.getElementById('modal-text').textContent = text;
+        modal.style.display = 'flex';
+    }
+    
+    function closeModal() {
+        modal.style.display = 'none';
+        selectedTimeSlot = null;
+    }
+
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+        if (selectedTimeSlot) {
+            // Simular guardado de la cita
+            appointments.push({ 
+                date: selectedTimeSlot.date, 
+                time: selectedTimeSlot.time, 
+                user: 'Usuario Actual (Demo)' 
+            });
+            alert('¡Cita confirmada con éxito!');
+            closeModal();
+            updateSidebar(); // Actualizar la vista para mostrar el nuevo estado
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

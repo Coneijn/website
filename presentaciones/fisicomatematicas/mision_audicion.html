@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión: Audición de Baile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid gold;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            color: gold;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffcc00;
+            margin-bottom: 20px;
+        }
+
+        .mission-brief {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff3366;
+        }
+
+        .mission-brief h2 {
+            color: #ff3366;
+            margin-bottom: 15px;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(255, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 2px solid red;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(30, 30, 60, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .option.selected {
+            border-color: gold;
+            background-color: rgba(40, 40, 80, 0.9);
+        }
+
+        .option h3 {
+            color: #4dabf7;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .option-details {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .calculation-area {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #00cc99;
+        }
+
+        .calculation-area h2 {
+            color: #00cc99;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ffcc00;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        button {
+            background: linear-gradient(to right, #ff3366, #ff9966);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.7);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            display: none;
+            border-left: 5px solid #9933ff;
+        }
+
+        .results h2 {
+            color: #9933ff;
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .success {
+            color: #00ff99;
+            font-weight: bold;
+        }
+
+        .failure {
+            color: #ff3366;
+            font-weight: bold;
+        }
+
+        .final-message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .celebration {
+            background-color: rgba(0, 255, 0, 0.2);
+            border: 2px solid #00ff99;
+        }
+
+        .game-over {
+            background-color: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff3366;
+        }
+
+        .visualization {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #00cc99, #00ff99);
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .progress-upload {
+            background: linear-gradient(to right, #4dabf7, #339af0);
+        }
+
+        .progress-messenger {
+            background: linear-gradient(to right, #ff9966, #ff6633);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>¡MISIÓN: AUDICIÓN DE BAILE!</h1>
+            <p class="subtitle">El futuro de Maya depende de tu decisión. ¡Elige sabiamente!</p>
+            <div class="timer" id="timer">TIEMPO RESTANTE: 60:00</div>
+        </header>
+
+        <div class="mission-brief">
+            <h2>📋 BRIEFING DE LA MISIÓN</h2>
+            <p>Tu amiga Maya grabó el mejor video de baile de su vida y tú pasaste toda la noche editándolo. El video es perfecto, pero hay un problema: el archivo final pesa 4.5 GigaBytes (GB).</p>
+            <p>La audición cierra exactamente en 1 hora (3600 segundos). Tienes dos formas de entregarlo, pero debes elegir AHORA.</p>
+        </div>
+
+        <div class="options">
+            <div class="option" id="option1" onclick="selectOption(1)">
+                <h3>🚀 OPCIÓN 1: SUBIR AL PORTAL</h3>
+                <p>El sitio web de la audición está listo para recibir el archivo.</p>
+                <div class="option-details">
+                    <p>• Tu conexión a internet: 50 Megabits por segundo (Mbps)</p>
+                    <p>• Recuerda: 1 Byte = 8 bits</p>
+                </div>
+            </div>
+
+            <div class="option" id="option2" onclick="selectOption(2)">
+                <h3>🏍️ OPCIÓN 2: MENSAJERO RÁPIDO-EXPRESS</h3>
+                <p>El concurso permite la entrega física en sus oficinas.</p>
+                <div class="option-details">
+                    <p>• Tiempo de copia al disco duro: 2 minutos</p>
+                    <p>• Distancia a las oficinas: 12 millas</p>
+                    <p>• Velocidad del mensajero: 70 km/h</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="calculation-area">
+            <h2>🧮 CALCULA EL TIEMPO DE ENTREGA</h2>
+            <p>Selecciona una opción y haz los cálculos para determinar cuál es más rápida.</p>
+            
+            <div class="input-group">
+                <label for="fileSize">Tamaño del archivo (GB):</label>
+                <input type="number" id="fileSize" value="4.5" step="0.1">
+            </div>
+            
+            <div class="input-group">
+                <label for="uploadSpeed">Velocidad de subida (Mbps):</label>
+                <input type="number" id="uploadSpeed" value="50">
+            </div>
+            
+            <div class="input-group">
+                <label for="copyTime">Tiempo de copia (minutos):</label>
+                <input type="number" id="copyTime" value="2">
+            </div>
+            
+            <div class="input-group">
+                <label for="distance">Distancia (millas):</label>
+                <input type="number" id="distance" value="12">
+            </div>
+            
+            <div class="input-group">
+                <label for="speed">Velocidad del mensajero (km/h):</label>
+                <input type="number" id="speed" value="70">
+            </div>
+            
+            <button onclick="calculateTimes()">CALCULAR TIEMPOS</button>
+            <button onclick="resetGame()">REINICIAR MISIÓN</button>
+        </div>
+
+        <div class="results" id="results">
+            <h2>📊 RESULTADOS DE LOS CÁLCULOS</h2>
+            <div class="result-item">
+                <strong>Tiempo Opción 1 (Subida):</strong> <span id="time1">-</span> segundos
+                <div class="progress-bar">
+                    <div class="progress progress-upload" id="progress1"></div>
+                </div>
+            </div>
+            <div class="result-item">
+                <strong>Tiempo Opción 2 (Mensajero):</strong> <span id="time2">-</span> segundos
+                <div class="progress-bar">
+                    <div class="progress progress-messenger" id="progress2"></div>
+                </div>
+            </div>
+            <div class="result-item">
+                <strong>Opción más rápida:</strong> <span id="fastestOption">-</span>
+            </div>
+            <div class="result-item">
+                <strong>¿Logran entregar a tiempo?</strong> <span id="onTime">-</span>
+            </div>
+        </div>
+
+        <div class="final-message" id="finalMessage"></div>
+
+        <footer>
+            <p>Misión de Pensamiento Crítico <a href="mision_audicion_paso.html">-</a> ¡Toma la mejor decisión para Maya!</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedOption = 0;
+        let timeLeft = 3600; // 60 minutes in seconds
+        let timerInterval;
+
+        // Iniciar el temporizador
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timer').innerHTML = "¡TIEMPO AGOTADO!";
+                    document.getElementById('timer').style.backgroundColor = "rgba(255, 0, 0, 0.7)";
+                }
+            }, 1000);
+        }
+
+        // Actualizar la visualización del temporizador
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').innerHTML = `TIEMPO RESTANTE: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Seleccionar una opción
+        function selectOption(option) {
+            selectedOption = option;
+            
+            // Resetear estilos
+            document.getElementById('option1').classList.remove('selected');
+            document.getElementById('option2').classList.remove('selected');
+            
+            // Aplicar estilo a la opción seleccionada
+            document.getElementById('option' + option).classList.add('selected');
+        }
+
+        // Calcular los tiempos de entrega
+        function calculateTimes() {
+            if (selectedOption === 0) {
+                alert("¡Primero selecciona una opción!");
+                return;
+            }
+
+            // Obtener valores de entrada
+            const fileSizeGB = parseFloat(document.getElementById('fileSize').value);
+            const uploadSpeedMbps = parseFloat(document.getElementById('uploadSpeed').value);
+            const copyTimeMinutes = parseFloat(document.getElementById('copyTime').value);
+            const distanceMiles = parseFloat(document.getElementById('distance').value);
+            const speedKmh = parseFloat(document.getElementById('speed').value);
+
+            // Calcular tiempo Opción 1 (Subida)
+            const fileSizeBits = fileSizeGB * 8 * 1024 * 1024 * 1024 / (1024 * 1024); // Convertir a Megabits
+            const uploadTimeSeconds = fileSizeBits / uploadSpeedMbps;
+
+            // Calcular tiempo Opción 2 (Mensajero)
+            const copyTimeSeconds = copyTimeMinutes * 60;
+            const distanceKm = distanceMiles * 1.60934; // Convertir millas a km
+            const travelTimeHours = distanceKm / speedKmh;
+            const travelTimeSeconds = travelTimeHours * 3600;
+            const messengerTimeSeconds = copyTimeSeconds + travelTimeSeconds;
+
+            // Mostrar resultados
+            document.getElementById('time1').textContent = uploadTimeSeconds.toFixed(2);
+            document.getElementById('time2').textContent = messengerTimeSeconds.toFixed(2);
+            
+            // Determinar la opción más rápida
+            let fastestOption = "";
+            if (uploadTimeSeconds < messengerTimeSeconds) {
+                fastestOption = "Opción 1 (Subida)";
+            } else {
+                fastestOption = "Opción 2 (Mensajero)";
+            }
+            document.getElementById('fastestOption').textContent = fastestOption;
+            
+            // Verificar si llegan a tiempo
+            const timeLimit = 3600; // 1 hora en segundos
+            const fastestTime = Math.min(uploadTimeSeconds, messengerTimeSeconds);
+            const onTime = fastestTime <= timeLimit;
+            
+            document.getElementById('onTime').textContent = onTime ? "SÍ" : "NO";
+            document.getElementById('onTime').className = onTime ? "success" : "failure";
+            
+            // Actualizar barras de progreso
+            const progress1 = Math.min((uploadTimeSeconds / timeLimit) * 100, 100);
+            const progress2 = Math.min((messengerTimeSeconds / timeLimit) * 100, 100);
+            
+            document.getElementById('progress1').style.width = progress1 + "%";
+            document.getElementById('progress2').style.width = progress2 + "%";
+            
+            // Mostrar resultados
+            document.getElementById('results').style.display = "block";
+            
+            // Mostrar mensaje final
+            const finalMessage = document.getElementById('finalMessage');
+            if (onTime) {
+                finalMessage.textContent = "¡FELICIDADES! Has logrado entregar el video a tiempo. ¡Maya te lo agradecerá por siempre!";
+                finalMessage.className = "final-message celebration";
+            } else {
+                finalMessage.textContent = "¡OH NO! No lograste entregar el video a tiempo. El futuro de Maya está en peligro.";
+                finalMessage.className = "final-message game-over";
+            }
+            finalMessage.style.display = "block";
+            
+            // Detener el temporizador
+            clearInterval(timerInterval);
+        }
+
+        // Reiniciar el juego
+        function resetGame() {
+            selectedOption = 0;
+            timeLeft = 3600;
+            
+            // Resetear selección visual
+            document.getElementById('option1').classList.remove('selected');
+            document.getElementById('option2').classList.remove('selected');
+            
+            // Ocultar resultados
+            document.getElementById('results').style.display = "none";
+            document.getElementById('finalMessage').style.display = "none";
+            
+            // Reiniciar barras de progreso
+            document.getElementById('progress1').style.width = "0%";
+            document.getElementById('progress2').style.width = "0%";
+            
+            // Reiniciar temporizador
+            clearInterval(timerInterval);
+            startTimer();
+            updateTimerDisplay();
+        }
+
+        // Iniciar el juego cuando se carga la página
+        window.onload = function() {
+            startTimer();
+        };
+    </script>
+</body>
+</html>

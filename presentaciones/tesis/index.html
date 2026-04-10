@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defensa de Tesis: La Academia de Pilotos Espaciales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importamos Three.js para el fondo dinámico -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Fuentes: Inter (Texto), Orbitron (Títulos), Fira Code (Código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados y tema de la presentación */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a2a; /* Azul espacio profundo (fallback) */
+            color: #e0e0e0;
+            overflow: hidden;
+        }
+
+        /* Lienzo de Three.js para el fondo de estrellas */
+        #starfield-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1; /* Detrás del overlay */
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5vw;
+            box-sizing: border-box;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            opacity: 0;
+            transform: scale(0.98);
+            z-index: 10; /* Asegura que las diapositivas estén sobre el canvas */
+            
+            /* Overlay semitransparente para legibilidad */
+            background-color: rgba(10, 10, 42, 0.65); 
+            position: relative;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Estilos para los títulos y textos */
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(100, 180, 255, 0.5);
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #87CEFA; /* Azul claro */
+        }
+        
+        h3 {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 400;
+            color: #FFA500; /* Naranja acento */
+        }
+
+        p, li {
+            font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        blockquote {
+            font-style: italic;
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: #cccccc;
+            border-left: 4px solid #FFA500;
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+            max-width: 800px;
+        }
+
+        /* Barra de progreso */
+        #progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background-color: #FFA500;
+            transition: width 0.3s ease-out;
+            z-index: 20;
+        }
+
+        /* Botones de navegación */
+        .nav-button {
+            position: fixed;
+            bottom: 20px;
+            background-color: rgba(255, 165, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.5);
+            transition: background-color 0.3s, transform 0.3s;
+            z-index: 20;
+        }
+        .nav-button:hover {
+            background-color: rgba(255, 165, 0, 1);
+            transform: scale(1.1);
+        }
+        #prev-btn { left: 20px; }
+        #next-btn { right: 20px; }
+
+        .media-placeholder {
+            width: 70%;
+            max-width: 600px;
+            height: 300px;
+            background-color: rgba(0,0,0,0.3);
+            border: 2px dashed #FFA500;
+            border-radius: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+            color: #FFA500;
+        }
+
+        /* Estilos generales de Modales */
+        .modal-bg {
+            z-index: 50;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-panel {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Estilos específicos para el Modal Técnico (Código) */
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Scrollbar personalizado para el bloque de código */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #1f2937; 
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #6b7280; 
+        }
+    </style>
+</head>
+<body class="w-screen h-screen">
+
+    <!-- Canvas para el fondo de estrellas de Three.js -->
+    <canvas id="starfield-canvas"></canvas>
+
+    <section id="slide-1" class="slide active text-center">
+        <h1 class="mb-2">La Academia de Pilotos Espaciales</h1>
+        <h3 class="mb-2">Un Modelo de Aprendizaje Basado en la Fantasía Intrínseca y el Diseño Asistido por IA</h3>
+        <p class="text-xl text-amber-400 mb-8 font-bold">Un Nuevo Tratamiento para la Desconexión Educativa</p>
+        <p class="font-bold text-xl">Alexis Armando Vargas Cerda</p>
+        <p class="mt-2">Asesor: Dr. Luis Valero Elizondo</p>
+        <p class="text-sm mt-4">Facultad de Ciencias Físico-Matemáticas "Mat. Luis Manuel Rivera Gutiérrez"</p>
+        <p class="text-sm">Morelia, Michoacán 19 de Noviembre de 2025</p>
+    </section>
+
+    <section id="slide-2" class="slide text-center">
+        <h2 class="mb-6">El Problema: La Desconexión</h2>
+        <ul class="list-disc text-left space-y-4 max-w-2xl">
+            <li><strong>El Paciente:</strong> El estudiante "nativo digital", que sufre un cuadro agudo de desmotivación y "resentimiento" hacia el sistema educativo.</li>
+            <li><strong>La Enfermedad:</strong> Un modelo educativo obsoleto, heredero de la era industrial, que prioriza la <b>mecanización</b> sobre el <b>aprendizaje significativo</b>.</li>
+            <li><strong>El Síntoma Crítico:</strong> El sistema asfixia la creatividad y trata al alumno como una "calculadora". Para entender la gravedad, consultamos el diagnóstico local.</li>
+        </ul>
+    </section>
+
+    <section id="slide-3" class="slide text-center">
+        <h2 class="mb-6">El Diagnóstico (Contexto Local FCFM)</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-left max-w-6xl">
+            <!-- Botón Hueramo -->
+            <button onclick="openModal('hueramo')" class="bg-gray-900/50 p-6 rounded-lg hover:bg-blue-900/30 hover:border-blue-500 border-2 border-transparent transition-all text-left group">
+                <h3 class="mb-2 text-blue-300 group-hover:text-blue-200">1. El Analista de Datos (Hueramo, 2022) 🔍</h3>
+                <p><strong>El Laboratorio:</strong> La "mortalidad" (deserción) es real.</p>
+            </button>
+            <!-- Botón Zavala -->
+            <button onclick="openModal('zavala')" class="bg-gray-900/50 p-6 rounded-lg hover:bg-purple-900/30 hover:border-purple-500 border-2 border-transparent transition-all text-left group">
+                <h3 class="mb-2 text-purple-300 group-hover:text-purple-200">2. La Psicopedagoga (Zavala, 2020) 🧠</h3>
+                <p><strong>El Perfil del Paciente:</strong> El problema es psicosomático.</p>
+            </button>
+        </div>
+        <p class="mt-8 max-w-3xl"><strong>Conclusión del Diagnóstico:</strong> El modelo actual no solo es ineficaz, sino que afecta activamente el bienestar emocional de los estudiantes.</p>
+    </section>
+
+    <section id="slide-4" class="slide text-center">
+        <h2 class="mb-6">La Base del Nuevo Tratamiento</h2>
+        <ul class="list-disc text-left space-y-4 max-w-2xl">
+            <!-- Botón Axioma -->
+            <li>
+                <button onclick="openAxiomModal()" class="text-left group transition-all">
+                    <strong class="text-amber-400 group-hover:text-amber-200">El Axioma Biológico:</strong> 
+                    <span class="group-hover:text-white">
+                        El juego no es un pasatiempo. Es el <b>Mecanismo biológico</b> por excelencia que la evolución ha perfeccionado para aprender en un entorno de bajo riesgo.
+                    </span>
+                </button>
+            </li>
+            <li><strong>La Visión Constructivista (La Terapia):</strong>
+                <ul class="list-circle ml-8 mt-2 space-y-2">
+                    <li><strong>Piaget:</strong> El juego reestructura el pensamiento (Asimilación y Acomodación).</li>
+                    <li><strong>Bruner:</strong> Permite el descubrimiento guiado (Andamiaje).</li>
+                    <li><strong>Dewey:</strong> Conecta el aprendizaje con la experiencia auténtica (Aprender Haciendo).</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <section id="slide-5" class="slide text-center">
+        <h2 class="mb-6">El Principio Activo del Tratamiento</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-left max-w-5xl">
+            <div class="bg-gray-900/50 p-6 rounded-lg">
+                <h3 class="mb-2">Instrucción con motivación Intrínseca (Malone, 1981)</h3>
+                <p>No se trata de "gamificación" (decorar un ejercicio). Se trata de construir un mundo donde el conocimiento (la física) es la <b>herramienta indispensable</b> para sobrevivir y tener éxito.</p>
+            </div>
+            <div class="bg-gray-900/50 p-6 rounded-lg">
+                <h3 class="mb-2">El Estado Óptimo: "Flow" (Csikszentmihalyi, 1990)</h3>
+                <p>Una inmersión total donde el aprendizaje es una consecuencia natural, lograda a través de:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Metas Claras</li>
+                    <li>Retroalimentación Inmediata</li>
+                    <li>Equilibrio Desafío/Habilidad</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section id="slide-6" class="slide text-center">
+        <h2 class="mb-6">La Metodología de Creación: "Vibe Coding"</h2>
+        <p class="mb-6 max-w-2xl">Una colaboración rigurosa entre el "arquitecto" (diseñador humano) y un asistente de IA (LLM).</p>
+        <ol class="list-decimal text-left space-y-2 max-w-lg">
+            <li><strong>El Arquitecto Humano:</strong> Conceptualiza la aplicación y define la lógica pedagógica.</li>
+            <li><strong>El Prompt Maestro:</strong> Traduce la visión a un documento de diseño en lenguaje natural.</li>
+            <li><strong>La IA como Implementador:</strong> Genera el código funcional base.</li>
+        </ol>
+        
+        <!-- AQUI ESTÁ EL BOTÓN QUE FALTABA -->
+        <button onclick="openTechModal()" class="mt-8 flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-black font-bold py-3 px-6 rounded-full transition-transform hover:scale-105 shadow-lg shadow-amber-500/20 border-2 border-amber-300">
+            <span class="text-2xl">🤖</span>
+            <span>"Prompt Maestro" vs. Código</span>
+        </button>
+    </section>
+
+    <section id="slide-7" class="slide text-center">
+        <h2 class="mb-6">El Prototipo: "Academia de Pilotos Espaciales"</h2>
+        <div class="media-placeholder">
+            <video src="demo.mp4" controls width="450" height="180">
+  Tu navegador no soporta el elemento video.
+</video>
+        </div>
+        <ul class="list-disc text-left mt-6 space-y-2 max-w-2xl">
+            <li><strong>Prueba de Concepto:</strong> La manifestación tangible de la "fantasía intrínseca".</li>
+            <li><strong>Motor Físico:</strong> Simulación 2D coherente con física newtoniana (simplificada como herramienta pedagógica).</li>
+            <li><strong>Interfaz (HUD):</strong> Diseñada para gestionar la Carga Cognitiva (Sweller) y minimizar la carga extrínseca.</li>
+            <li><strong>Tecnología:</strong> Aplicación web accesible (SPA con three.js) que elimina barreras de instalación.</li>
+        </ul>
+    </section>
+
+    <section id="slide-8" class="slide text-center">
+        <h2 class="mb-6">El Ensayo Clínico: Un Diagnóstico Dual</h2>
+        <p class="mb-6">El ensayo (N=18) nos dio un resultado matizado, pero increíblemente revelador.</p>
+        <div class="grid md:grid-cols-2 gap-8 text-left max-w-5xl">
+            <div class="bg-red-900/30 p-6 rounded-lg border border-red-500">
+                <h3 class="mb-2 text-red-400">1. El Examen de Laboratorio (Cuantitativo)</h3>
+                <p>La "ganancia de aprendizaje" (Pre vs. Post-Test) <strong>NO fue estadísticamente significativa</strong>.</p>
+                <p class="font-bold text-2xl mt-2">p = 0.249 </p>
+            </div>
+            <div class="bg-green-900/30 p-6 rounded-lg border border-green-500">
+                <h3 class="mb-2 text-green-400">2. Los Signos Vitales (Cualitativo / Compromiso)</h3>
+                <p>Se registraron niveles <strong>extremadamente altos</strong> de interés, reto y compromiso percibido.</p>
+                <p class="mt-2 font-bold"><strong>83.3%</strong> sintió la física "más atractiva" gracias a la fantasía.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="slide-9" class="slide text-center">
+        <h2 class="mb-6">Interpretando el Diagnóstico (Discusión)</h2>
+        <h3 class="mb-6">El test no cambió, pero el paciente reportó "momentos eureka". ¿Por qué?</h3>
+        <blockquote class="text-left">
+            <p>"Al principio intentaba ir derecho, pero luego me di cuenta de que tenía que <strong>darle la vuelta para que la gravedad me jalara</strong> y me pusiera en el camino correcto."</p>
+        </blockquote>
+        <blockquote class="text-left mt-4">
+            <p>Un alumno, tras fallar por volar directo al objetivo, exclamó: <strong>"¡Ahh! ¿Sólo lo dejo que siga?"</strong></p>
+        </blockquote>
+        <p class="mt-6 max-w-3xl"><strong>Conclusión:</strong> El prototipo es un poderoso <strong>catalizador para el aprendizaje constructivista</strong>. No es una "píldora" para un test, es una "terapia" que genera "momentos eureka" y construye modelos mentales intuitivos.</p>
+    </section>
+
+    <section id="slide-10" class="slide text-center">
+        <h2 class="mb-6">Abriendo la Clínica al Futuro</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl">
+            <div>
+                <h3 class="mb-2">Fase 1: Pruebas Clínicas Rigurosas</h3>
+                <ul class="list-disc ml-6 space-y-2">
+                    <li><strong>Estudios longitudinales</strong> (integrar en un curso semestral) para medir retención a largo plazo y mitigar el "efecto novedad".</li>
+                    <li>Estudios en poblaciones diversas (ej. bachillerato).</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-2">Fase 2: Diseño de Nuevos Tratamientos</h3>
+                <ul class="list-disc ml-6 space-y-2">
+                    <li>Aplicar el modelo a otras "enfermedades" del aprendizaje (economía, biología, química).</li>
+                    <li>Fomentar una comunidad de práctica compartiendo "recetas" (Prompts Maestros).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="slide-11" class="slide text-center">
+        <h2 class="mb-6">Las Contribuciones del Tratamiento</h2>
+        <ul class="list-disc text-left space-y-4 max-w-3xl mb-8">
+            <li><strong>1. Validación del Modelo:</strong> Se demostró que la "Fantasía Intrínseca" es una herramienta poderosa para generar <strong>engagement (compromiso)</strong> y motivación, superando la gamificación superficial.</li>
+            <li><strong>2. Documentación de Metodología:</strong> Se presenta un caso de estudio del <strong>"Vibe Coding"</strong> como un paradigma ágil y viable para el desarrollo rápido de software pedagógico.</li>
+            <li><strong>3. Prueba de Concepto:</strong> Se entrega un <strong>prototipo funcional</strong> como la semilla de un nuevo ecosistema de aprendizaje, demostrando la sinergia entre pedagogía y tecnología moderna.</li>
+        </ul>
+        <p class="font-bold text-white text-xl max-w-3xl">La educación del siglo XXI no puede conformarse con evitar el fracaso; debe ser capaz de encender la pasión.</p>
+    </section>
+
+    <section id="slide-12" class="slide text-center">
+        <h2 class="mb-8">El Juramento del Educador</h2>
+        <p class="mb-4 max-w-3xl">Nuestra profesión, la educación, se dedica a <strong>formar vidas</strong>. A darles propósito, herramientas y la pasión para que valga la pena vivirlas.</p>
+        <p class="mb-8 max-w-3xl">Nuestro juramento debe ser: primero, no hacer daño a la curiosidad. Y segundo, hacer todo lo posible por encender la pasión en cada estudiante.</p>
+        
+        <h1 class="text-4xl md:text-5xl leading-tight">"If you work in education, then you are the system."</h1>
+        <h3 class="mt-4 text-2xl">- Sir Ken Robinson</h3>
+        
+        <p class="mt-12 text-3xl font-bold">Gracias.</p>
+    </section>
+
+    <!-- MODAL 1: Citas (Slide 3) -->
+    <div id="citation-modal" class="fixed inset-0 bg-black/90 hidden flex justify-center items-center modal-bg opacity-0">
+        <div class="bg-gray-950 border-2 border-amber-500 p-8 rounded-xl max-w-4xl w-11/12 relative transform scale-95 modal-panel" id="modal-content">
+            <button onclick="hideModal()" class="absolute top-4 right-4 text-amber-500 hover:text-white text-3xl font-bold">&times;</button>
+            
+            <h3 id="modal-title" class="text-2xl lg:text-3xl text-amber-400 mb-6 font-orbitron"></h3>
+            <div class="flex flex-col md:flex-row gap-6">
+                <img id="modal-img" src="" alt="Captura de la tesis" class="w-full md:w-1/2 h-auto md:h-64 object-cover rounded-lg border border-gray-700">
+                <div class="w-full md:w-1/2 text-left">
+                    <p id="modal-desc" class="text-gray-300 leading-relaxed text-lg"></p>
+                    <div class="mt-4 p-4 bg-blue-900/30 rounded border-l-4 border-blue-500">
+                        <p class="text-sm text-blue-200">Dato Clave:</p>
+                        <p id="modal-stat" class="font-bold text-white text-xl"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Axioma Biológico (Slide 4) -->
+    <div id="axiom-modal" class="fixed inset-0 bg-black/90 hidden flex justify-center items-center modal-bg opacity-0">
+        <div class="bg-gray-950 border-2 border-green-500 p-8 rounded-xl max-w-6xl w-11/12 relative transform scale-95 modal-panel" id="axiom-modal-content">
+            <button onclick="hideAxiomModal()" class="absolute top-4 right-4 text-green-500 hover:text-white text-3xl font-bold">&times;</button>
+            
+            <h3 class="text-2xl lg:text-3xl text-green-400 mb-6 font-orbitron">El Juego como Mecanismo Biológico</h3>
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="w-full md:w-1/3 bg-gray-900 p-4 rounded-lg border border-gray-700">
+                    <img src="juego3.png" alt="Felinos jugando" class="w-full h-48 object-cover rounded">
+                    <h4 class="font-orbitron text-lg text-green-300 mt-3">1. Calibración Motriz</h4>
+                    <p class="text-sm text-gray-400 mt-1">Cachorros de felino acechando. Perfeccionan habilidades de caza vitales para sobrevivir.</p>
+                </div>
+                <div class="w-full md:w-1/3 bg-gray-900 p-4 rounded-lg border border-gray-700">
+                    <img src="juego1.png" alt="Primates jugando" class="w-full h-48 object-cover rounded">
+                    <h4 class="font-orbitron text-lg text-green-300 mt-3">2. Navegación Social</h4>
+                    <p class="text-sm text-gray-400 mt-1">Jóvenes primates en juego social. Aprenden a interpretar señales, jerarquías y alianzas.</p>
+                </div>
+                <div class="w-full md:w-1/3 bg-gray-900 p-4 rounded-lg border border-gray-700">
+                    <img src="juego2.png" alt="Niños en juego de rol" class="w-full h-48 object-cover rounded">
+                    <h4 class="font-orbitron text-lg text-green-300 mt-3">3. Simulación de Roles</h4>
+                    <p class="text-sm text-gray-400 mt-1">Humanos deconstruyen roles sociales (doctor, familia) para entender reglas y resolver conflictos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Tech Stack & Vibe Coding (Slide 6) - ESTE ES EL NUEVO -->
+    <div id="tech-modal" class="fixed inset-0 bg-black/95 hidden flex justify-center items-center modal-bg opacity-0 z-50">
+        <div class="bg-gray-900 border border-cyan-500/50 p-6 rounded-lg max-w-7xl w-11/12 h-[85vh] relative transform scale-95 modal-panel flex flex-col shadow-[0_0_50px_rgba(6,182,212,0.15)]" id="tech-modal-content">
+            <button onclick="hideTechModal()" class="absolute top-4 right-4 text-cyan-500 hover:text-white text-3xl font-bold z-10">&times;</button>
+            
+            <h3 class="text-2xl text-cyan-400 mb-4 font-orbitron flex items-center gap-3">
+                <span class="text-3xl">⚡</span> Vibe Coding: Del Lenguaje Natural a la Implementación
+            </h3>
+
+            <div class="flex flex-col md:flex-row gap-4 h-full overflow-hidden">
+                
+                <!-- Columna Izquierda: Prompt -->
+                <div class="w-full md:w-1/2 bg-gray-800 rounded-lg border border-gray-700 flex flex-col">
+                    <div class="bg-gray-700 px-4 py-2 text-sm text-gray-300 font-mono border-b border-gray-600 flex justify-between">
+                        <span>📄 prompt_maestro.txt</span>
+                        <span class="text-gray-400">Lenguaje Natural</span>
+                    </div>
+                    <div class="p-4 overflow-y-auto custom-scroll flex-1">
+                        <p class="text-gray-300 font-serif leading-relaxed text-lg whitespace-pre-line">
+                            "Quiero hacer un SPA de un videojuego para la enseñanza de conceptos clave de mecánica orbital (velocidad de escape, trayectoria orbital y energía orbital) mediante tres niveles: mantenerse en vuelo por x segundos, llegar a un checkpoint mediante control de trayectoria y lograr una órbita estable.
+
+La simulación será una simplificación en 2D, consideraremos solamente la atracción gravitacional de la Tierra en el origen del plano cartesiano. Sin embargo, lo ambientaremos en un entorno 3D usando three.js, montaremos una cámara en una altura considerable enfocando el cuadro de la Tierra y la nave espacial. Usaremos recursos .glb para la nave y la Tierra. Para el fondo usaremos una foto de la Vía Láctea.
+
+Para controlar la nave utilizaremos un HUD con un radar en el que el usuario podrá rotar la nave mediante un clic que traza un vector desde la posición actual de la nave hasta el punto de clic. Dicho vector representará la dirección en la cual la nave acelerará. El HUD también incluye un botón de aceleración y un monitor con información relevante como la velocidad, aceleración, combustible y energía orbital.
+
+Debemos ser capaces de representar fielmente la simulación física. Para ello, calcularemos con el método de Euler cada frame la trayectoria inmediata siguiente (50 frames) y la mostraremos en el radar. Finalmente, integraremos audio, un tutorial de bienvenida y la opción de elegir entre 3 naves."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Código -->
+                <div class="w-full md:w-1/2 bg-[#1e1e1e] rounded-lg border border-cyan-900 flex flex-col">
+                    <div class="bg-[#252526] px-4 py-2 text-sm text-blue-300 font-mono border-b border-black flex justify-between">
+                        <span>⚙️ index.html</span>
+                        <span class="text-green-500">● Running</span>
+                    </div>
+                    
+                    <div class="p-4 overflow-y-auto custom-scroll flex-1 code-font text-sm">
+                        <pre><code class="language-javascript text-gray-300">
+<span class="text-purple-400">function</span> <span class="text-blue-400">init</span>() {
+    <span class="text-gray-500">// 1. Configuración de Three.js</span>
+    <span class="text-purple-400">const</span> scene = <span class="text-purple-400">new</span> THREE.<span class="text-blue-400">Scene</span>();
+    <span class="text-purple-400">const</span> camera = <span class="text-purple-400">new</span> THREE.<span class="text-blue-400">PerspectiveCamera</span>(
+        <span class="text-orange-400">75</span>, 
+        window.innerWidth / window.innerHeight, 
+        <span class="text-orange-400">0.1</span>, 
+        <span class="text-orange-400">1000</span>
+    );
+    
+    <span class="text-gray-500">// 2. Renderizador WebGL</span>
+    <span class="text-purple-400">const</span> renderer = <span class="text-purple-400">new</span> THREE.<span class="text-blue-400">WebGLRenderer</span>();
+    renderer.<span class="text-blue-400">setSize</span>(window.innerWidth, window.innerHeight);
+    document.body.<span class="text-blue-400">appendChild</span>(renderer.domElement);
+    
+    <span class="text-gray-500">// 3. Carga de Assets (Tierra, Nave, Skybox)</span>
+    <span class="text-blue-400">loadEarthModel</span>();
+    <span class="text-blue-400">loadShipModel</span>(selectedShip);
+    <span class="text-blue-400">createSkybox</span>();
+    
+    <span class="text-gray-500">// 4. Inicialización de Física</span>
+    shipPhysics.position.<span class="text-blue-400">set</span>(<span class="text-orange-400">0</span>, EARTH_RADIUS + <span class="text-orange-400">100</span>, <span class="text-orange-400">0</span>);
+    shipPhysics.velocity.<span class="text-blue-400">set</span>(<span class="text-orange-400">7.6</span>, <span class="text-orange-400">0</span>, <span class="text-orange-400">0</span>);
+    
+    <span class="text-gray-500">// 5. Inicio del Game Loop</span>
+    <span class="text-blue-400">animate</span>();
+}
+        </code></pre>
+                        <pre><code class="language-javascript text-gray-300">
+<span class="text-purple-400">function</span> <span class="text-blue-400">update</span>(<span class="text-orange-400">deltaTime</span>) {
+    <span class="text-gray-500">// 1. Cálculo de Fuerza Gravitacional</span>
+    <span class="text-purple-400">const</span> r = Math.<span class="text-blue-400">sqrt</span>(x*x + y*y);
+    <span class="text-purple-400">const</span> force = (G * M * m) / (r * r);
+    
+    <span class="text-purple-400">const</span> angle = Math.<span class="text-blue-400">atan2</span>(y, x);
+    <span class="text-purple-400">const</span> fx = -force * Math.<span class="text-blue-400">cos</span>(angle);
+    <span class="text-purple-400">const</span> fy = -force * Math.<span class="text-blue-400">sin</span>(angle);
+
+    <span class="text-gray-500">// 2. Aplicar Empuje (Input del Usuario)</span>
+    <span class="text-purple-400">if</span> (isThrusting) {
+        fx += thrust * Math.<span class="text-blue-400">cos</span>(shipAngle);
+        fy += thrust * Math.<span class="text-blue-400">sin</span>(shipAngle);
+    }
+
+    <span class="text-gray-500">// 3. Integración de Euler (Physics Core)</span>
+    vx += (fx / m) * deltaTime;
+    vy += (fy / m) * deltaTime;
+
+    x += vx * deltaTime;
+    y += vy * deltaTime;
+
+    <span class="text-gray-500">// 4. Actualizar Visuales (Three.js)</span>
+    shipMesh.position.<span class="text-blue-400">set</span>(x, y, 0);
+    updateRadarTrajectory();
+}
+                        </code></pre>
+                          <pre><code class="language-javascript text-gray-300">
+<span class="text-purple-400">function</span> <span class="text-blue-400">animate</span>() {
+    <span class="text-gray-500">// 1. Request Animation Frame (Bucle Infinito)</span>
+    <span class="text-blue-400">requestAnimationFrame</span>(animate);
+    
+    <span class="text-gray-500">// 2. Cálculo de Delta Time con Time Scaling</span>
+    <span class="text-purple-400">const</span> realDeltaTime = Math.<span class="text-blue-400">min</span>(clock.<span class="text-blue-400">getDelta</span>(), <span class="text-orange-400">0.1</span>);
+    <span class="text-purple-400">const</span> scaledDeltaTime = realDeltaTime * gameState.timeScale;
+    
+    <span class="text-gray-500">// 3. Actualización Condicional por Estado</span>
+    <span class="text-purple-400">if</span> (gameState.status === <span class="text-green-400">'playing'</span>) {
+        <span class="text-blue-400">update</span>(scaledDeltaTime);        <span class="text-gray-500">// Física (usando tiempo escalado)</span>
+        gameState.levelTimer += realDeltaTime; <span class="text-gray-500">// Timer real (sin escalar)</span>
+    }
+    
+    <span class="text-gray-500">// 4. Actualización Visual (siempre con tiempo escalado)</span>
+    <span class="text-blue-400">lateUpdate</span>(scaledDeltaTime);
+    
+    <span class="text-gray-500">// 5. Renderizado Final</span>
+    <span class="text-blue-400">render</span>();
+}
+        </code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="progress-bar"></div>
+    <button id="prev-btn" class="nav-button">&lt;</button>
+    <button id="next-btn" class="nav-button">&gt;</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- CONFIGURACIÓN DE MODALES ---
+            
+            // Función genérica para abrir modales
+            window.openGenericModal = (modalId, contentId) => {
+                const m = document.getElementById(modalId);
+                const c = document.getElementById(contentId);
+                m.classList.remove('hidden');
+                setTimeout(() => {
+                    m.classList.remove('opacity-0');
+                    c.classList.remove('scale-95');
+                    c.classList.add('scale-100');
+                }, 10);
+            };
+
+            // Función genérica para cerrar modales
+            window.closeGenericModal = (modalId, contentId) => {
+                const m = document.getElementById(modalId);
+                const c = document.getElementById(contentId);
+                m.classList.add('opacity-0');
+                c.classList.remove('scale-100');
+                c.classList.add('scale-95');
+                setTimeout(() => {
+                    m.classList.add('hidden');
+                }, 300);
+            };
+
+            // --- 1. Modal de Citas (Slide 3) ---
+            const citationData = {
+                hueramo: {
+                    title: "El Analista de Datos (Hueramo, 2022)",
+                    desc: "Análisis cuantitativo sobre la deserción escolar en la FCFM utilizando datos de control escolar.",
+                    stat: "Tasa de deserción > 50% entre 1er y 2do semestre.",
+                    img: "cita1.png"
+                },
+                zavala: {
+                    title: "La Psicopedagoga (Zavala, 2020)",
+                    desc: "Diagnóstico de dificultades en alumnos de nuevo ingreso y su impacto emocional.",
+                    stat: "88% ha reprobado y el 40% sintió depresión por ello.",
+                    img: "cita2.png"
+                }
+            };
+
+            window.openModal = (type) => {
+                const data = citationData[type];
+                document.getElementById('modal-title').innerText = data.title;
+                document.getElementById('modal-desc').innerText = data.desc;
+                document.getElementById('modal-stat').innerText = data.stat;
+                document.getElementById('modal-img').src = data.img;
+                openGenericModal('citation-modal', 'modal-content');
+            }
+            window.hideModal = () => closeGenericModal('citation-modal', 'modal-content');
+
+            // --- 2. Modal de Axioma (Slide 4) ---
+            window.openAxiomModal = () => openGenericModal('axiom-modal', 'axiom-modal-content');
+            window.hideAxiomModal = () => closeGenericModal('axiom-modal', 'axiom-modal-content');
+
+            // --- 3. Modal Técnico (Slide 6) ---
+            window.openTechModal = () => openGenericModal('tech-modal', 'tech-modal-content');
+            window.hideTechModal = () => closeGenericModal('tech-modal', 'tech-modal-content');
+
+
+            // --- FONDO DINÁMICO (THREE.JS) ---
+            let scene, camera, renderer, stars, warpTimeout;
+            const normalFov = 75, warpFov = 120;
+
+            function initStarfield() {
+                const canvas = document.getElementById('starfield-canvas');
+                scene = new THREE.Scene();
+                camera = new THREE.PerspectiveCamera(normalFov, window.innerWidth / window.innerHeight, 0.1, 1000);
+                renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setClearColor(0x000000, 0);
+
+                const starGeometry = new THREE.BufferGeometry();
+                const positions = new Float32Array(10000 * 3);
+                for (let i = 0; i < 10000 * 3; i++) positions[i] = (Math.random() - 0.5) * 2000;
+                starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                
+                const starMaterial = new THREE.PointsMaterial({ color: 0xeeeeee, size: 1.5, transparent: true, opacity: 0.8 });
+                stars = new THREE.Points(starGeometry, starMaterial);
+                scene.add(stars);
+                camera.position.z = 5;
+            }
+
+            function animateStarfield() {
+                requestAnimationFrame(animateStarfield);
+                stars.rotation.x += 0.0001;
+                stars.rotation.y += 0.0002;
+                renderer.render(scene, camera);
+            }
+
+            function triggerWarp() {
+                clearTimeout(warpTimeout);
+                const duration = 200, returnDuration = 400;
+                const startTime = Date.now();
+
+                function warpIn() {
+                    const elapsed = Date.now() - startTime;
+                    if (elapsed > duration) return warpOut();
+                    camera.fov = normalFov + (warpFov - normalFov) * (elapsed / duration);
+                    camera.updateProjectionMatrix();
+                    requestAnimationFrame(warpIn);
+                }
+
+                function warpOut() {
+                    const startFov = camera.fov;
+                    const st = Date.now();
+                    function warpOutAnim() {
+                        const el = Date.now() - st;
+                        if (el > returnDuration) { camera.fov = normalFov; camera.updateProjectionMatrix(); return; }
+                        camera.fov = startFov + (normalFov - startFov) * (el / returnDuration);
+                        camera.updateProjectionMatrix();
+                        requestAnimationFrame(warpOutAnim);
+                    }
+                    warpOutAnim();
+                }
+                warpIn();
+            }
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            initStarfield();
+            animateStarfield();
+
+
+            // --- CONTROL DE DIAPOSITIVAS ---
+            const slides = document.querySelectorAll('.slide');
+            const progressBar = document.getElementById('progress-bar');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+                progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+                prevBtn.style.display = index === 0 ? 'none' : 'flex';
+                nextBtn.style.display = index === slides.length - 1 ? 'none' : 'flex';
+            }
+
+            function changeSlide(dir) {
+                if ((dir === 1 && currentSlide < slides.length - 1) || (dir === -1 && currentSlide > 0)) {
+                    currentSlide += dir;
+                    showSlide(currentSlide);
+                    triggerWarp();
+                }
+            }
+
+            nextBtn.addEventListener('click', () => changeSlide(1));
+            prevBtn.addEventListener('click', () => changeSlide(-1));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') changeSlide(1);
+                else if (e.key === 'ArrowLeft') changeSlide(-1);
+                else if (e.key === 'Escape') {
+                    // Cerrar todos los modales posibles
+                    hideModal();
+                    hideAxiomModal();
+                    hideTechModal();
+                }
+            });
+
+            showSlide(currentSlide);
+        });
+    </script>
+
+</body>
+</html>

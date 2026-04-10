@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP EMD Funding | Financia tu Depósito Inicial</title>
+    <style>
+        /* Tus estilos CSS permanecen aquí sin cambios */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { line-height: 1.6; color: #333; }
+        .highlight { color: #4CAF50; }
+        .btn { display: inline-block; padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: all 0.3s ease; }
+        .btn-primary { background-color: #4CAF50; color: white; border: 2px solid #4CAF50;}
+        .btn-primary:hover { background-color: #45a049; border-color: #45a049; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .nav-right-cluster { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: bold; }
+        .lang-toggle-container { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+        .lang-toggle { position: relative; display: inline-block; width: 40px; height: 20px; }
+        .lang-toggle input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 20px; }
+        .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #4CAF50; }
+        input:checked + .slider:before { transform: translateX(20px); }
+        .section-container { padding: 80px 5%; text-align: center; }
+        .section-container h2 { margin-bottom: 50px; font-size: 2.2rem; }
+        .hero { padding: 180px 5% 120px; text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x1080'); background-size: cover; color: white; }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; }
+        .stats { padding: 50px 5%; background-color: #f9f9f9; display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 20px; }
+        .stat-item h3 { font-size: 2.5rem; color: #4CAF50; }
+        .stat-item p { font-size: 1rem; color: #555; }
+        .costs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: left; }
+        .cost-card { padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); background-color: white; }
+        .cost-card h3 { color: #4CAF50; margin-bottom: 15px; font-size: 1.5rem; }
+        .cost-card p, .cost-card ul { margin-bottom: 10px; }
+        .cost-card ul { list-style-position: inside; padding-left: 0; }
+        #faq { background-color: #f9f9f9; }
+        .faq-container { max-width: 800px; margin: 0 auto; text-align: left; }
+        .faq-item { margin-bottom: 30px; }
+        .faq-item h3 { margin-bottom: 10px; font-size: 1.3rem; }
+        .faq-item p { line-height: 1.7; }
+        .testimonial-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; }
+        .testimonial { background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-width: 400px; }
+        .testimonial p { font-style: italic; margin-bottom: 20px; }
+        #contact { background-color: #f9f9f9; }
+        #apply-form { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        #apply-form input, #apply-form select { padding: 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        footer { text-align: center; padding: 20px; background-color: #333; color: white; }
+        @media (max-width: 992px) { .nav-links { display: none; } }
+        @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .stats { flex-direction: column; } }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo"><img style="width:100px; height:100px" src="https://alexiscerda.com.mx/EMD/logo.jpeg"></div>
+        <div class="nav-right-cluster">
+            <ul class="nav-links">
+                <li><a href="#costs" data-key="navCosts">Costos</a></li>
+                <li><a href="#faq" data-key="navFaq">FAQs</a></li>
+                <li><a href="#testimonials" data-key="navTestimonials">Testimonios</a></li>
+            </ul>
+            <div class="cta-nav">
+                <a href="#contact" class="btn btn-primary" data-key="navContact">CONTÁCTANOS</a>
+            </div>
+            <div class="lang-toggle-container">
+                <span>ES</span>
+                <label class="lang-toggle">
+                    <input type="checkbox" id="language-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span>EN</span>
+            </div>
+        </div>
+    </nav>
+    <section id="hero" class="hero">
+        <h1 data-key="heroTitle">Financiamiento Sencillo.</h1>
+        <p data-key="heroSubtitle">Ya seas un inversionista de bienes raíces o un mayorista (wholesaler), financiamos tus tratos rápidamente, sin verificación de crédito. Cubrimos EMD, dobles cierres e incluso tu enganche para financiamientos del vendedor.</p>
+        <a href="#contact" class="btn btn-primary" data-key="heroBtn">Enviar Solicitud de Financiamiento</a>
+    </section>
+    <section class="stats" style="display:none">
+        <div class="stat-item">
+            <h3 data-key="statDeals">359</h3>
+            <p data-key="statDealsText">Tratos Financiados</p>
+        </div>
+        <div class="stat-item">
+            <h3 data-key="statAmount">$7.1M</h3>
+            <p data-key="statAmountText">Financiados en 2025</p>
+        </div>
+        <div class="stat-item">
+            <h3 data-key="statBorrowers">167</h3>
+            <p data-key="statBorrowersText">Clientes Satisfechos</p>
+        </div>
+    </section>
+    <section id="costs" class="section-container">
+        <h2 data-key="costsTitle">Entonces, ¿Cuánto Cuesta?</h2>
+        <div class="costs-grid">
+            <div class="cost-card" data-key="costsEmdText">
+                <h3>Financiamiento de EMD</h3>
+                <p><b>Plazo:</b></p>
+                <ul>
+                    <li>Préstamo estándar: máximo 30 días.</li>
+                    <li>Extensión opcional: hasta 45 días (con acuerdo previo y posible tarifa adicional).</li>
+                </ul>
+                <p><b>Tarifas:</b></p>
+                <ul>
+                    <li>Préstamos de $0 a $10,000: Tarifa fija de $1,500 + Tarifa de procesamiento de $500.</li>
+                    <li>Préstamos mayores a $10,000: Tarifa del 15% del monto prestado.</li>
+                </ul>
+            </div>
+            <div class="cost-card">
+                <h3 data-key="costsDoubleCloseTitle">Financiamiento de Doble Cierre</h3>
+                <p data-key="costsDoubleCloseText">Cobramos una tarifa fija del 1.5% en todos los dobles cierres de hasta $1M con al menos 1 semana de aviso. Si necesitas el dinero más rápido, tendremos que revisarlo para confirmar. Nuestro retorno mínimo es de $1,500 en tratos más pequeños.</p>
+            </div>
+            <div class="cost-card">
+                <h3 data-key="costsStackTitle">Financiamiento Método Stack</h3>
+                <p data-key="costsStackText">Cobramos una tarifa mínima fija del 2.5% en tratos de financiamiento por vendedor con al menos 1 semana de aviso. Si necesitas el dinero más rápido, tendremos que revisarlo para confirmar. Nuestro retorno mínimo es de $2,500 en tratos más pequeños.</p>
+            </div>
+        </div>
+    </section>
+    <section id="faq" class="section-container">
+        <h2 data-key="faqTitle">Preguntas Frecuentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h3 data-key="faqQ1">¿Cuánto cobran?</h3>
+                <p data-key="faqA1">Para EMD, los préstamos hasta $10,000 tienen una tarifa fija de $1,500 más una tarifa de procesamiento de $500. Para préstamos de EMD mayores a $10,000, cobramos el 15% del monto. El plazo estándar es de 30 días. Para financiamiento de doble cierre, cobramos un 1.5% en tratos de hasta $1M. El financiamiento por vendedor comienza en 2.5%.</p>
+            </div>
+             <div class="faq-item">
+                <h3 data-key="faqQ2">¿Hay alguna tarifa por adelantado?</h3>
+                <p data-key="faqA2">Para el EMD, cobramos la tarifa completa por adelantado para pagar a nuestro equipo por la evaluación y procesamiento del trato. Lamentablemente, debemos hacerlo para no terminar perdiendo dinero al financiar un trato que se cancele. Esto es significativamente más bajo que lo que la mayoría cobra cuando un trato se cierra, así que si confías en tu trato, ahorrarás mucho capital.</p>
+            </div>
+            <div class="faq-item">
+                <h3 data-key="faqQ3">¿Qué califica como doble cierre?</h3>
+                <p data-key="faqA3">Un doble cierre es una transacción inmobiliaria donde dos ventas de propiedades consecutivas ocurren el mismo día, involucrando a tres partes: el vendedor original, el mayorista (inversionista) y el comprador final. Usas nuestro financiamiento transaccional para cerrar la primera transacción, lo que te permite beneficiarte de la diferencia en los precios de venta sin usar tus propios fondos a largo plazo.</p>
+            </div>
+            <div class="faq-item">
+                <h3 data-key="faqQ4">¿Qué califica como el Método Stack?</h3>
+                <p data-key="faqA4">Un trato de "Método Stack", también conocido como financiamiento por vendedor (seller carry-back), ocurre cuando el comprador obtiene un nuevo préstamo para comprar la propiedad y luego llega a un acuerdo con el vendedor para que este financie el pago inicial (enganche) de forma subordinada al préstamo principal. Si tu trato coincide con esta estructura, financiaremos el pago inicial para la primera transacción.</p>
+            </div>
+             <div class="faq-item">
+                <h3 data-key="faqQ5">¿Pueden financiar el EMD para compradores finales?</h3>
+                <p data-key="faqA5">Podemos financiar el EMD para compradores finales si tú y el vendedor firman una adenda que extienda el período de inspección hasta el cierre del escrow. Todos los detalles se enviarán cuando se presente tu trato.</p>
+            </div>
+            <div class="faq-item">
+                <h3 data-key="faqQ6">¿Hay una cantidad máxima que pueden financiar?</h3>
+                <p data-key="faqA6">Financiaremos hasta $100k en EMD y $100M para dobles cierres. Mientras tu trato califique bajo nuestros estándares, seremos tu única opción para todo el financiamiento transaccional, ¡ahora y en el futuro!</p>
+            </div>
+            <div class="faq-item">
+                <h3 data-key="faqQ7">¿Qué tan rápido podemos obtener el financiamiento?</h3>
+                <p data-key="faqA7">Normalmente requerimos 48 horas de aviso para financiar un trato, sin embargo, hemos financiado en tan solo 5 minutos (en serio). Si tienes un trato, lo mejor es que lo envíes lo antes posible para que podamos revisarlo e iniciar el proceso.</p>
+            </div>
+             <div class="faq-item">
+                <h3 data-key="faqQ8">¿Qué pasa si el trato no se cierra?</h3>
+                <p data-key="faqA8">Si un trato de EMD no se cierra, simplemente hacemos que nos devuelvan el EMD. Tu único costo sería la tarifa inicial y nada más. Para los dobles cierres y financiamientos por vendedor no habría ningún cargo, ya que no financiamos hasta el cierre.</p>
+            </div>
+        </div>
+    </section>
+    <section id="testimonials" class="section-container">
+        <h2 data-key="testimonialsTitle">Testimonios</h2>
+        <div class="testimonial-cards">
+            <div class="testimonial">
+                <p data-key="testimonial1Text">"Gracias a FP EMD Funding, cerré mi primer trato sin tocar mis ahorros."</p>
+                <h4>- Juan Pérez</h4>
+            </div>
+            <div class="testimonial">
+                <p data-key="testimonial2Text">"Invertí $50k y obtuve un 12% de retorno en solo 3 meses."</p>
+                <h4>- Ana Rodríguez</h4>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="section-container">
+        <h2 data-key="contactTitle">¿Listo para Empezar?</h2>
+        <form id="apply-form">
+            <input type="text" data-key-placeholder="formName" placeholder="Nombre Completo" required>
+            <input type="email" data-key-placeholder="formEmail" placeholder="Correo Electrónico" required>
+            <input type="tel" data-key-placeholder="formPhone" placeholder="Teléfono">
+            <select required>
+                <option value="" disabled selected data-key="formOptionDefault">¿Qué necesitas?</option>
+                <option value="funding" data-key="formOption1">Financiamiento para EMD</option>
+                <option value="double" data-key="formOption2">Financiamiento de Doble Cierre</option>
+                <option value="stack" data-key="formOption3">Financiamiento Método Stack</option>
+            </select>
+            <button type="submit" class="btn btn-primary" data-key="formSubmit">Enviar Solicitud</button>
+        </form>
+    </section>
+    <footer>
+        <p data-key="footerText">&copy; 2025 EMD Funding. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Navbar effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.boxShadow = window.scrollY > 50 ? '0 2px 10px rgba(0,0,0,0.2)' : '0 2px 10px rgba(0,0,0,0.1)';
+        });
+
+        // --- SCRIPT DE TRADUCCIÓN ---
+        const translations = {
+            es: {
+                navCosts: 'Costos',
+                navFaq: 'FAQs',
+                navTestimonials: 'Testimonios',
+                navContact: 'CONTÁCTANOS',
+                heroTitle: 'Financiamiento Sencillo.',
+                heroSubtitle: 'Ya seas un inversionista de bienes raíces o un mayorista (wholesaler), financiamos tus tratos rápidamente, sin verificación de crédito. Cubrimos EMD, dobles cierres e incluso tu enganche para financiamientos del vendedor.',
+                heroBtn: 'Enviar Solicitud de Financiamiento',
+                costsTitle: 'Entonces, ¿Cuánto Cuesta?',
+                costsEmdTitle: 'Financiamiento de EMD',
+                costsEmdText: `
+                    <h3>Financiamiento de EMD</h3>
+                    <p><b>Plazo:</b></p>
+                    <ul>
+                        <li>Préstamo estándar: máximo 30 días.</li>
+                        <li>Extensión opcional: hasta 45 días (con acuerdo previo y posible tarifa adicional).</li>
+                    </ul>
+                    <p><b>Tarifas:</b></p>
+                    <ul>
+                        <li>Préstamos de $0 a $10,000: Tarifa fija de $1,500 + Tarifa de procesamiento de $500.</li>
+                        <li>Préstamos mayores a $10,000: Tarifa del 15% del monto prestado.</li>
+                    </ul>`,
+                costsDoubleCloseTitle: 'Financiamiento de Doble Cierre',
+                costsDoubleCloseText: 'Cobramos una tarifa fija del 1.5% en todos los dobles cierres de hasta $1M con al menos 1 semana de aviso. Si necesitas el dinero más rápido, tendremos que revisarlo para confirmar. Nuestro retorno mínimo es de $1,500 en tratos más pequeños.',
+                costsStackTitle: 'Financiamiento Método Stack',
+                costsStackText: 'Cobramos una tarifa mínima fija del 2.5% en tratos de financiamiento por vendedor con al menos 1 semana de aviso. Si necesitas el dinero más rápido, tendremos que revisarlo para confirmar. Nuestro retorno mínimo es de $2,500 en tratos más pequeños.',
+                faqTitle: 'Preguntas Frecuentes',
+                faqQ1: '¿Cuánto cobran?',
+                faqA1: 'Para EMD, los préstamos hasta $10,000 tienen una tarifa fija de $1,500 más una tarifa de procesamiento de $500. Para préstamos de EMD mayores a $10,000, cobramos el 15% del monto. El plazo estándar es de 30 días. Para financiamiento de doble cierre, cobramos un 1.5% en tratos de hasta $1M. El financiamiento por vendedor comienza en 2.5%.',
+                faqQ2: '¿Hay alguna tarifa por adelantado?',
+                faqA2: 'Para el EMD, cobramos la tarifa completa por adelantado para pagar a nuestro equipo por la evaluación y procesamiento del trato. Lamentablemente, debemos hacerlo para no terminar perdiendo dinero al financiar un trato que se cancele. Esto es significativamente más bajo que lo que la mayoría cobra cuando un trato se cierra, así que si confías en tu trato, ahorrarás mucho capital.',
+                faqQ3: '¿Qué califica como doble cierre?',
+                faqA3: 'Un doble cierre es una transacción inmobiliaria donde dos ventas de propiedades consecutivas ocurren el mismo día, involucrando a tres partes: el vendedor original, el mayorista (inversionista) y el comprador final. Usas nuestro financiamiento transaccional para cerrar la primera transacción, lo que te permite beneficiarte de la diferencia en los precios de venta sin usar tus propios fondos a largo plazo.',
+                faqQ4: '¿Qué califica como el Método Stack?',
+                faqA4: 'Un trato de "Método Stack", también conocido como financiamiento por vendedor (seller carry-back), ocurre cuando el comprador obtiene un nuevo préstamo para comprar la propiedad y luego llega a un acuerdo con el vendedor para que este financie el pago inicial (enganche) de forma subordinada al préstamo principal. Si tu trato coincide con esta estructura, financiaremos el pago inicial para la primera transacción.',
+                faqQ5: '¿Pueden financiar el EMD para compradores finales?',
+                faqA5: 'Podemos financiar el EMD para compradores finales si tú y el vendedor firman una adenda que extienda el período de inspección hasta el cierre del escrow. Todos los detalles se enviarán cuando se presente tu trato.',
+                faqQ6: '¿Hay una cantidad máxima que pueden financiar?',
+                faqA6: 'Financiaremos hasta $100k en EMD y $100M para dobles cierres. Mientras tu trato califique bajo nuestros estándares, seremos tu única opción para todo el financiamiento transaccional, ¡ahora y en el futuro!',
+                faqQ7: '¿Qué tan rápido podemos obtener el financiamiento?',
+                faqA7: 'Normalmente requerimos 48 horas de aviso para financiar un trato, sin embargo, hemos financiado en tan solo 5 minutos (en serio). Si tienes un trato, lo mejor es que lo envíes lo antes posible para que podamos revisarlo e iniciar el proceso.',
+                faqQ8: '¿Qué pasa si el trato no se cierra?',
+                faqA8: 'Si un trato de EMD no se cierra, simplemente hacemos que nos devuelvan el EMD. Tu único costo sería la tarifa inicial y nada más. Para los dobles cierres y financiamientos por vendedor no habría ningún cargo, ya que no financiamos hasta el cierre.',
+                testimonialsTitle: 'Testimonios',
+                testimonial1Text: '"Gracias a FP EMD Funding, cerré mi primer trato sin tocar mis ahorros."',
+                testimonial2Text: '"Invertí $50k y obtuve un 12% de retorno en solo 3 meses."',
+                contactTitle: '¿Listo para Empezar?',
+                formName: 'Nombre Completo',
+                formEmail: 'Correo Electrónico',
+                formPhone: 'Teléfono',
+                formOptionDefault: '¿Qué necesitas?',
+                formOption1: 'Financiamiento para EMD',
+                formOption2: 'Financiamiento de Doble Cierre',
+                formOption3: 'Financiamiento Método Stack',
+                formSubmit: 'Enviar Solicitud',
+                footerText: '&copy; 2025 EMD Funding. Todos los derechos reservados.'
+            },
+            en: {
+                navCosts: 'What It Costs',
+                navFaq: 'FAQs',
+                navTestimonials: 'Testimonials',
+                navContact: 'CONTACT US',
+                heroTitle: 'Simple funding.',
+                heroSubtitle: "Whether you're a real estate investor or wholesaler, we'll fund your deals fast - no credit check required. We cover EMD, double closings and even your down payment for a seller carry-back.",
+                heroBtn: 'Submit funding request',
+                costsTitle: "So What's It Cost?",
+                costsEmdTitle: 'EMD Funding',
+                costsEmdText: `
+                    <h3>EMD Funding</h3>
+                    <p><b>Term:</b></p>
+                    <ul>
+                        <li>Standard Loan: 30-day maximum.</li>
+                        <li>Optional Extension: up to 45 days (by prior agreement and possible additional fee).</li>
+                    </ul>
+                    <p><b>Fees:</b></p>
+                    <ul>
+                        <li>Loans from $0 to $10,000: Flat fee of $1,500 + $500 processing fee.</li>
+                        <li>Loans over $10,000: Fee of 15% of the borrowed amount.</li>
+                    </ul>`,
+                costsDoubleCloseTitle: 'Double Close Funding',
+                costsDoubleCloseText: 'We charge a flat 1.5% fee on all double closings up to $1M with at least 1 weeks notice. If you need the money quicker than that we will have to review to confirm. Our minimum return is $1,500 on smaller deals.',
+                costsStackTitle: 'Stack Method Funding',
+                costsStackText: 'We charge a flat 2.5% minimum fee on seller carry-back deals with at least 1 weeks notice. If you need the money quicker than that we will have to review to confirm. Our minimum return is $2,500 on smaller deals.',
+                faqTitle: 'Frequently Asked Questions',
+                faqQ1: 'How much do you charge?',
+                faqA1: 'For EMD, loans up to $10,000 have a flat fee of $1,500 plus a $500 processing fee. For EMD loans over $10,000, we charge 15% of the amount. The standard term is 30 days. For double close funding, we charge 1.5% on deals up to $1M. Seller carry-back funding starts at 2.5%.',
+                faqQ2: 'Are there any up-front fees?',
+                faqA2: "For EMD, we charge the entire fee up front to pay our team for underwriting and processing the deal. Sadly we must do this so we don't end up losing money by funding your cancelled deal. This is significantly lower than what most people charge when a deal closes, so if you're confident in your deal you'll save lots of capital.",
+                faqQ3: 'What qualifies as double closing?',
+                faqA3: "A double closing is a real estate transaction method where two back-to-back property sales occur on the same day, involving three parties: the original seller, the wholesaler (investor), and the end buyer. During a double closing, the investor typically uses transactional funding (our services) to close the first transaction. This allows the investor to profit from the difference in sale prices without needing to use their own funds for an extended period.",
+                faqQ4: 'What qualifies as the Stack Method?',
+                faqA4: 'A stack method deal otherwise known as a seller carry-back occurs when the buyer gets a new loan to purchase the property, and then comes to an agreement with the seller for them to finance the down-payment behind the loan. If your deal matches this structure, we will fund the down-payment for the first transaction until it is replaced with the money the seller is willing to finance to you after the purchase as agreed.',
+                faqQ5: 'Can you fund EMD for end buyers?',
+                faqA5: 'We can fund EMD for end buyers if you and the seller sign an addendum making the inspection period go through the close of escrow. All details will be sent when your deal is submitted.',
+                faqQ6: 'Is there a max amount you can fund?',
+                faqA6: 'We will fund up to $100k on EMD and $100M for double closings. As long as your deal qualifies under our standards, we will be your one stop shop for all transactional funding both now and in the future!',
+                faqQ7: 'How quickly can we get our deal funded?',
+                faqA7: 'We typically require 48 hours of notice to fund a deal, however we have funded in as quickly as 5 minutes (seriously). If you have a deal, your best bet is to submit it as soon as possible so we can review it and get the process started.',
+                faqQ8: "What happens if the deal doesn't close?",
+                faqA8: "If an EMD deal does not close, we just have the EMD sent back. Your only cost would be the up front fee and nothing else. For double closing and seller carry-backs there would be no charge since we don't fund until closing.",
+                testimonialsTitle: 'Testimonials',
+                testimonial1Text: '"Thanks to FP EMD Funding, I closed my first deal without touching my savings."',
+                testimonial2Text: '"I invested $50k and got a 12% return in just 3 months."',
+                contactTitle: 'Ready to Get Started?',
+                formName: 'Full Name',
+                formEmail: 'Email Address',
+                formPhone: 'Phone Number',
+                formOptionDefault: 'What do you need?',
+                formOption1: 'EMD Funding',
+                formOption2: 'Double Close Funding',
+                formOption3: 'Stack Method Funding',
+                formSubmit: 'Submit funding request',
+                footerText: '&copy; 2025 EMD Funding. All rights reserved.'
+            }
+        };
+
+        const setLanguage = (lang) => {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-key-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-key-placeholder');
+                if (translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+        };
+
+        const languageToggle = document.getElementById('language-toggle');
+        languageToggle.addEventListener('change', () => {
+            setLanguage(languageToggle.checked ? 'en' : 'es');
+        });
+
+        // Opcional: Establecer el idioma inicial al cargar la página
+        // setLanguage('es'); 
+    </script>
+</body>
+</html>

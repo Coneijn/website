@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double Closing en Wholesaling</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #0d47a1;
+            --accent: #2196f3;
+            --dark: #121212;
+            --light: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .swiper-container {
+            width: 100%;
+            height: 100vh;
+        }
+        
+        .slide {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(33, 150, 243, 0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite linear;
+            z-index: 0;
+        }
+        
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            text-shadow: 0 2px 10px rgba(33, 150, 243, 0.3);
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            animation: fadeInDown 0.8s ease-out 0.2s both;
+        }
+        
+        p, ul {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        ul {
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .step {
+            background-color: rgba(13, 71, 161, 0.3);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 4px 4px 0;
+            animation: fadeInRight 0.8s ease-out;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .comparison {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .comparison-box {
+            flex: 1;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            border-top: 3px solid var(--accent);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .comparison-title {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .swiper-pagination-bullet {
+            background: var(--light);
+            opacity: 0.5;
+            width: 12px;
+            height: 12px;
+            margin: 0 8px !important;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: var(--accent);
+            opacity: 1;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from { 
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .conclusion-box {
+            background-color: rgba(33, 150, 243, 0.1);
+            border: 1px solid var(--accent);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            animation: pulseBorder 2s infinite alternate;
+        }
+        
+        @keyframes pulseBorder {
+            from { box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.3); }
+            to { box-shadow: 0 0 0 10px rgba(33, 150, 243, 0); }
+        }
+        
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--accent) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Portada -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h1>Double Closing en Wholesaling</h1>
+                    <p>Estrategia avanzada para inversores en bienes raíces</p>
+                    <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.8;">Desliza para continuar →</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Qué es el Double Closing -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>¿Qué es el Double Closing?</h2>
+                    <p>El <span class="highlight">Double Closing</span> (cierre doble) es una estrategia utilizada en el wholesaling donde el inversor actúa como intermediario en <span class="highlight">dos transacciones separadas</span> en rápida sucesión:</p>
+                    <div class="step">
+                        <span class="step-number">1</span> Compra la propiedad al vendedor original
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span> Vende inmediatamente al comprador final
+                    </div>
+                    <p>Todo esto ocurre generalmente en el mismo día, sin que el wholesaler necesite usar su propio dinero.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Cómo funciona -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>Cómo funciona el Double Closing</h2>
+                    <div class="step">
+                        <span class="step-number">1</span> El wholesaler negocia con el vendedor y firma un contrato de compra
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span> Encuentra un comprador final (usualmente un inversionista)
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span> Programa dos cierres el mismo día (o con pocas horas de diferencia)
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span> En el primer cierre, el wholesaler compra la propiedad
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span> En el segundo cierre, el wholesaler vende al comprador final
+                    </div>
+                    <p>El dinero del comprador final se usa para financiar la compra inicial.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Beneficios -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>Beneficios del Double Closing</h2>
+                    <div class="step">
+                        <span class="step-number">✓</span> <span class="highlight">Sin necesidad de capital propio</span>: Usas el dinero del comprador final
+                    </div>
+                    <div class="step">
+                        <span class="step-number">✓</span> <span class="highlight">Mayor privacidad</span>: El vendedor original no sabe tu margen de ganancia
+                    </div>
+                    <div class="step">
+                        <span class="step-number">✓</span> <span class="highlight">Flexibilidad en negociaciones</span>: Puedes ajustar precios entre transacciones
+                    </div>
+                    <div class="step">
+                        <span class="step-number">✓</span> <span class="highlight">Menor riesgo</span>: No tienes que mantener la propiedad
+                    </div>
+                    <div class="step">
+                        <span class="step-number">✓</span> <span class="highlight">Contratos no asignables</span>: Funciona cuando no puedes asignar el contrato
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Diferencias con Asignación -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>Double Closing vs. Asignación de Contrato</h2>
+                    <div class="comparison">
+                        <div class="comparison-box">
+                            <div class="comparison-title">Double Closing</div>
+                            <ul>
+                                <li>Dos transacciones separadas</li>
+                                <li>Más privacidad</li>
+                                <li>Mayores costos (2 cierres)</li>
+                                <li>Funciona con contratos no asignables</li>
+                                <li>Más tiempo de coordinación</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-box">
+                            <div class="comparison-title">Asignación</div>
+                            <ul>
+                                <li>Una sola transacción</li>
+                                <li>El vendedor sabe tu margen</li>
+                                <li>Menores costos</li>
+                                <li>Requiere contrato asignable</li>
+                                <li>Más rápido y simple</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6: Cuándo usarlo -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>¿Cuándo usar Double Closing?</h2>
+                    <div class="step">
+                        <span class="step-number">1</span> Cuando el <span class="highlight">contrato no es asignable</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span> Cuando quieres <span class="highlight">ocultar tu margen de ganancia</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span> Cuando el <span class="highlight">comprador final prefiere esta estructura</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span> Cuando necesitas <span class="highlight">mayor seguridad legal</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span> Cuando trabajas con <span class="highlight">propiedades de alto valor</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Requisitos -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>Requisitos para un Double Closing</h2>
+                    <div class="step">
+                        <span class="step-number">1</span> <span class="highlight">Title Company cooperativa</span> que entienda el proceso
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span> <span class="highlight">Comprador final listo</span> con fondos disponibles
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span> <span class="highlight">Coordinación precisa</span> entre ambos cierres
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span> <span class="highlight">Contrato de compra</span> con el vendedor original
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span> <span class="highlight">Contrato de venta</span> con el comprador final
+                    </div>
+                    <p class="highlight" style="margin-top: 20px;">Importante: Verifica las leyes de tu estado sobre esta práctica.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 8: Costos adicionales -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>Costos Adicionales</h2>
+                    <p>El double closing implica algunos costos extra que debes considerar:</p>
+                    <div class="step">
+                        <span class="step-number">$</span> <span class="highlight">Dos juegos de tarifas de cierre</span> (para ambas transacciones)
+                    </div>
+                    <div class="step">
+                        <span class="step-number">$</span> <span class="highlight">Impuestos de transferencia</span> (pueden aplicarse dos veces)
+                    </div>
+                    <div class="step">
+                        <span class="step-number">$</span> <span class="highlight">Honorarios legales</span> (para revisar ambos contratos)
+                    </div>
+                    <div class="step">
+                        <span class="step-number">$</span> <span class="highlight">Costos de coordinación</span> (logística más compleja)
+                    </div>
+                    <p style="margin-top: 20px;">Asegúrate de calcular estos costos en tu margen de ganancia.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 9: Ejemplo práctico -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>Ejemplo Práctico</h2>
+                    <div class="step">
+                        <span class="step-number">1</span> <span class="highlight">Compra al vendedor</span>: $100,000
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span> <span class="highlight">Venta al inversionista</span>: $120,000
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span> <span class="highlight">Costos de cierre</span>: $4,000 (compra) + $4,000 (venta) = $8,000
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span> <span class="highlight">Ganancia neta</span>: $120,000 - $100,000 - $8,000 = <span class="highlight">$12,000</span>
+                    </div>
+                    <p style="margin-top: 20px;">Nota: En este ejemplo, el wholesaler ganó $12,000 sin poner dinero propio.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 10: Conclusión -->
+            <div class="slide swiper-slide">
+                <div class="slide-content">
+                    <h2>Conclusión</h2>
+                    <div class="conclusion-box">
+                        <p>El <span class="highlight">Double Closing</span> es una herramienta poderosa para wholesalers que:</p>
+                        <ul>
+                            <li>Quieren mantener privacidad en sus márgenes</li>
+                            <li>Trabajan con contratos no asignables</li>
+                            <li>Operan en mercados con regulaciones estrictas</li>
+                            <li>Manejan propiedades de alto valor</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top: 30px;">Recuerda:</p>
+                    <div class="step">
+                        <span class="step-number">✓</span> Trabaja con profesionales (title company, abogados)
+                    </div>
+                    <div class="step">
+                        <span class="step-number">✓</span> Considera los costos adicionales
+                    </div>
+                    <div class="step">
+                        <span class="step-number">✓</span> Verifica las leyes locales
+                    </div>
+                </div>
+            </div>
+             <div class="slide swiper-slide">
+    <div class="slide-content">
+      FP Network es tu próxima comunidad.<br>
+      Únete, aprende, cierra tu primer deal.<br><br>
+      
+      <div class="qr-container">
+        <img src="https://alexiscerda.com.mx/presentaciones/Community/qr.png" alt="Escanea para unirte a FP Network" class="qr-code">
+        <p class="qr-caption">Escanea este código QR<br>para acceder ahora</p>
+      </div>
+    </div>
+</div>
+        </div>
+        
+        <!-- Paginación -->
+        <div class="swiper-pagination"></div>
+        
+        <!-- Botones de navegación -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const swiper = new Swiper('.swiper-container', {
+                direction: 'horizontal',
+                loop: false,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                keyboard: {
+                    enabled: true,
+                },
+                effect: 'slide',
+                speed: 800,
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Física: Leyes de Newton</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --purple: #8b5cf6;
+            --bg: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: #334155;
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        h1 { text-align: center; color: var(--primary); margin-bottom: 10px; }
+        .intro { text-align: center; max-width: 600px; margin: 0 auto 30px; color: #64748b; }
+
+        .container {
+            max-width: 800px; /* Un poco más estrecho para enfocar la atención */
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-top: 6px solid var(--primary);
+            transition: all 0.5s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Clase para ocultar niveles */
+        .locked {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Animación de entrada */
+        .fade-in {
+            animation: slideIn 0.6s forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        .badge { 
+            background: #e2e8f0; font-size: 0.8em; padding: 4px 8px; 
+            border-radius: 4px; color: #475569; 
+        }
+
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem;}
+        input {
+            width: 100%; padding: 10px;
+            border: 2px solid #e2e8f0; border-radius: 8px;
+            font-size: 1rem; outline: none;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .btn-calc {
+            background-color: var(--primary);
+            color: white; border: none;
+            padding: 12px; border-radius: 8px;
+            cursor: pointer; width: 100%;
+            font-weight: bold; font-size: 1rem;
+            transition: transform 0.1s;
+        }
+        .btn-calc:active { transform: scale(0.98); }
+
+        /* Botón de Siguiente Nivel */
+        .btn-next {
+            background-color: var(--purple);
+            color: white; border: none;
+            padding: 15px; border-radius: 8px;
+            cursor: pointer; width: 100%;
+            font-weight: bold; font-size: 1.1rem;
+            margin-top: 20px;
+            display: none; /* Oculto por defecto */
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+        }
+        .btn-next:hover { background-color: #7c3aed; }
+
+        .results-area {
+            margin-top: 20px; padding: 20px;
+            background: #f8fafc; border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+
+        .step-by-step { white-space: pre-wrap; font-family: monospace; color: #334155; }
+        
+        /* SVG Styles */
+        svg { width: 100%; height: 200px; margin-top: 15px; background: white; border-radius: 8px;}
+        text { font-family: sans-serif; font-size: 14px; font-weight: bold; }
+        .force-arrow { stroke: #ef4444; stroke-width: 4; marker-end: url(#arrowhead); }
+        .force-arrow-blue { stroke: #2563eb; stroke-width: 4; marker-end: url(#arrowhead-blue); }
+        .object-box { fill: #cbd5e1; stroke: #475569; stroke-width: 2; }
+        .cord { stroke: #333; stroke-width: 2; stroke-dasharray: 5; }
+
+    </style>
+</head>
+<body>
+
+    <h1>🚀 Máster en Física: Leyes de Newton</h1>
+    <p class="intro">Completa cada nivel calculando correctamente para desbloquear el siguiente desafío.</p>
+
+    <div class="container">
+
+        <div class="card" id="level-1">
+            <h2>Nivel 1 <span class="badge">Inercia</span></h2>
+            <p>Una lámpara cuelga del techo en equilibrio.</p>
+            
+            <div class="input-group">
+                <label>Masa de la lámpara (kg):</label>
+                <input type="number" id="mass1" value="10" placeholder="Ej: 10">
+            </div>
+            
+            <button class="btn-calc" onclick="calcLaw1()">🛠️ Calcular Tensión</button>
+
+            <div class="results-area" id="result1">
+                <h4>📊 Resultados:</h4>
+                <div class="step-by-step" id="steps1"></div>
+                <div id="diagram1"></div>
+                <button class="btn-next" id="btn-unlock-2" onclick="unlockLevel('level-2', this)">
+                    🔓 Desbloquear Nivel 2
+                </button>
+            </div>
+        </div>
+
+        <div class="card locked" id="level-2" style="border-top-color: var(--success);">
+            <h2>Nivel 2 <span class="badge">Dinámica</span></h2>
+            <p>Empujando una caja pesada contra el suelo.</p>
+            
+            <div class="input-group">
+                <label>Masa (kg):</label>
+                <input type="number" id="mass2" value="20">
+            </div>
+            <div class="input-group">
+                <label>Fuerza Aplicada (N):</label>
+                <input type="number" id="force2" value="150">
+            </div>
+            <div class="input-group">
+                <label>Fricción del suelo (N):</label>
+                <input type="number" id="friction2" value="30">
+            </div>
+
+            <button class="btn-calc" style="background-color: var(--success);" onclick="calcLaw2()">🚀 Calcular Aceleración</button>
+
+            <div class="results-area" id="result2">
+                <h4>📊 Resultados:</h4>
+                <div class="step-by-step" id="steps2"></div>
+                <div id="diagram2"></div>
+                 <button class="btn-next" id="btn-unlock-3" onclick="unlockLevel('level-3', this)">
+                    🔓 Desbloquear Nivel 3
+                </button>
+            </div>
+        </div>
+
+        <div class="card locked" id="level-3" style="border-top-color: var(--warning);">
+            <h2>Nivel 3 <span class="badge">Acción-Reacción</span></h2>
+            <p>Dos astronautas empujándose en el espacio.</p>
+            
+            <div class="input-group">
+                <label>Masa Astronauta A (kg):</label>
+                <input type="number" id="mass3a" value="80">
+            </div>
+            <div class="input-group">
+                <label>Masa Astronauta B (kg):</label>
+                <input type="number" id="mass3b" value="60">
+            </div>
+            <div class="input-group">
+                <label>Fuerza del empuje (N):</label>
+                <input type="number" id="force3" value="120">
+            </div>
+
+            <button class="btn-calc" style="background-color: var(--warning);" onclick="calcLaw3()">💥 Calcular Reacción</button>
+
+            <div class="results-area" id="result3">
+                <h4>📊 Resultados Finales:</h4>
+                <div class="step-by-step" id="steps3"></div>
+                <div id="diagram3"></div>
+                <div style="text-align: center; margin-top: 20px; font-size: 1.2rem; color: var(--purple);">
+                    🏆 ¡Felicidades! Has completado el entrenamiento.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <svg style="display: none;">
+        <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444" />
+            </marker>
+            <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb" />
+            </marker>
+        </defs>
+    </svg>
+
+    <script>
+        const g = 9.8;
+
+        // Función genérica para desbloquear niveles
+        function unlockLevel(levelId, button) {
+            const nextLevel = document.getElementById(levelId);
+            nextLevel.classList.remove('locked');
+            nextLevel.classList.add('fade-in');
+            
+            // Ocultar el botón después de usarlo
+            button.style.display = 'none';
+
+            // Scroll suave hacia el nuevo nivel
+            setTimeout(() => {
+                nextLevel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        // --- NIVEL 1 ---
+        function calcLaw1() {
+            const m = parseFloat(document.getElementById('mass1').value) || 0;
+            const w = (m * g).toFixed(1);
+            
+            const steps = `1. Peso (W) = m · g\n   W = ${m} · 9.8 = ${w} N\n\n2. Equilibrio (1ª Ley):\n   Tensión = Peso = ${w} N`;
+            document.getElementById('steps1').innerText = steps;
+            document.getElementById('result1').style.display = 'block';
+            
+            // Mostrar botón de siguiente nivel
+            document.getElementById('btn-unlock-2').style.display = 'block';
+
+            // Dibujar
+            document.getElementById('diagram1').innerHTML = `
+                <svg viewBox="0 0 200 200">
+                    <line x1="50" y1="20" x2="150" y2="20" stroke="#333" stroke-width="4"/>
+                    <line x1="100" y1="20" x2="100" y2="100" class="cord"/>
+                    <rect x="75" y="100" width="50" height="50" class="object-box"/>
+                    <text x="130" y="130" fill="blue">T=${w}N</text>
+                    <text x="130" y="180" fill="red">W=${w}N</text>
+                    <line x1="100" y1="100" x2="100" y2="60" class="force-arrow-blue"/>
+                    <line x1="100" y1="150" x2="100" y2="190" class="force-arrow"/>
+                </svg>`;
+        }
+
+        // --- NIVEL 2 ---
+        function calcLaw2() {
+            const m = parseFloat(document.getElementById('mass2').value) || 1;
+            const f = parseFloat(document.getElementById('force2').value) || 0;
+            const fr = parseFloat(document.getElementById('friction2').value) || 0;
+            
+            const f_net = f - fr;
+            const a = (f_net / m).toFixed(2);
+
+            const steps = `1. Fuerza Neta = F - Fr\n   Fneta = ${f} - ${fr} = ${f_net} N\n\n2. 2ª Ley (a = F/m):\n   a = ${f_net} / ${m} = ${a} m/s²`;
+            document.getElementById('steps2').innerText = steps;
+            document.getElementById('result2').style.display = 'block';
+
+            // Mostrar botón de siguiente nivel
+            document.getElementById('btn-unlock-3').style.display = 'block';
+
+            // Dibujar
+            document.getElementById('diagram2').innerHTML = `
+                <svg viewBox="0 0 300 150">
+                    <line x1="10" y1="120" x2="290" y2="120" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="100" y="70" width="100" height="50" class="object-box"/>
+                    <text x="120" y="50" fill="#10b981">a=${a} m/s²</text>
+                    <line x1="200" y1="95" x2="270" y2="95" class="force-arrow-blue"/>
+                    <text x="220" y="85" fill="blue">F=${f}</text>
+                    <line x1="100" y1="115" x2="60" y2="115" class="force-arrow"/>
+                    <text x="50" y="135" fill="red">Fr=${fr}</text>
+                </svg>`;
+        }
+
+        // --- NIVEL 3 ---
+        function calcLaw3() {
+            const mA = parseFloat(document.getElementById('mass3a').value) || 1;
+            const mB = parseFloat(document.getElementById('mass3b').value) || 1;
+            const f = parseFloat(document.getElementById('force3').value) || 0;
+
+            const aA = (f / mA).toFixed(2);
+            const aB = (f / mB).toFixed(2);
+
+            const steps = `1. Acción y Reacción:\n   Fuerza A sobre B = ${f} N\n   Fuerza B sobre A = ${f} N (Opuesta)\n\n2. Aceleraciones:\n   a(A) = ${f}/${mA} = ${aA} m/s²\n   a(B) = ${f}/${mB} = ${aB} m/s²`;
+            document.getElementById('steps3').innerText = steps;
+            document.getElementById('result3').style.display = 'block';
+
+            // Dibujar
+            document.getElementById('diagram3').innerHTML = `
+                <svg viewBox="0 0 300 150">
+                    <circle cx="90" cy="80" r="30" class="object-box"/>
+                    <text x="75" y="85">A</text>
+                    <circle cx="210" cy="80" r="30" class="object-box"/>
+                    <text x="205" y="85">B</text>
+                    
+                    <line x1="90" y1="80" x2="50" y2="80" class="force-arrow"/>
+                    <text x="40" y="60" fill="red">Reacción</text>
+                    
+                    <line x1="210" y1="80" x2="250" y2="80" class="force-arrow-blue"/>
+                    <text x="220" y="60" fill="blue">Acción</text>
+                </svg>`;
+        }
+    </script>
+</body>
+</html>

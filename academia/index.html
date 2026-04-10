@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecánica Orbital: El Juego</title>
+    
+    <meta name="theme-color" content="#0c0c1e">
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/0c0c1e/ffffff?text=Icono">
+
+    <style>
+        :root {
+            --primary-color: #00ffdd;
+            --secondary-color: #ff9900;
+            --danger-color: #ff4444;
+            --background-color: #0c0c1e;
+            --text-color: #e0e0e0;
+            --hud-bg-color: rgba(0, 20, 40, 0.75);
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -moz-user-select: none;    /* Firefox */
+        -ms-user-select: none;     /* IE/Edge */
+        }
+
+        #game-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            outline: none;
+            cursor: crosshair;
+        }
+
+        /* --- HUD --- */
+        #hud {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            pointer-events: none;
+            padding: 10px;
+            box-sizing: border-box;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+
+        .hud-panel {
+            background-color: var(--hud-bg-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 0 15px var(--primary-color);
+            flex-grow: 1;
+            margin: 0 10px;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Radar --- */
+        #radar-container {
+            flex-basis: 160px; /* fixed size */
+            flex-grow: 0;
+            padding: 10px;
+            position: relative;
+        }
+        #radar-container h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 1em;
+        }
+        #radar-canvas {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 50, 80, 0.2);
+            border-radius: 50%;
+            border: 1px solid var(--primary-color);
+        }
+
+        /* --- Monitor de Datos --- */
+        #monitor-container {
+            flex-grow: 2;
+        }
+        #monitor-container h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 5px;
+            font-size: 1.1em;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+        .data-item span:first-child {
+            color: var(--primary-color);
+        }
+
+        /* --- Controles --- */
+         /* --- Controles --- */
+        #controls-container {
+            /* Modifica esto para que los botones se alineen horizontalmente */
+            flex-direction: row;
+            justify-content: space-around; /* Para espaciarlos */
+            align-items: center;
+        }
+        
+        /* Estilos para el nuevo botón de aceleración de tiempo */
+        #time-warp-button {
+            pointer-events: all;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #3333cc;
+            border: 3px solid #8888ff;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.1s ease;
+            user-select: none;
+        }
+
+        #time-warp-button:hover {
+            background-color: #6666ff;
+        }
+
+        /* Estilo para cuando el botón está activo */
+        #time-warp-button.active {
+            background-color: var(--secondary-color); /* Naranja */
+            border-color: #ffcc88;
+        }
+        #accelerate-button {
+            pointer-events: all;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #cc3333;
+            border: 5px solid #ff8888;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 0 0 10px black;
+            transition: all 0.1s ease;
+            user-select: none;
+            text-align: center;
+        }
+        #accelerate-button:hover {
+            background-color: #ff6666;
+        }
+        #accelerate-button:active {
+            background-color: #dd2222;
+            transform: scale(0.95);
+        }
+        #accelerate-button.active {
+            background-color: #00cc66;
+            border-color: #88ffcc;
+        }
+
+        /* --- Pantallas Modales (Intro, Mensajes, Examen) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            color: white;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 0.5s ease;
+        }
+        
+        #intro-modal { display: flex; }
+        #message-overlay, #exam-modal { display: none; }
+
+        .modal-content {
+            background: var(--hud-bg-color);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            max-width: 600px;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content h1, .modal-content h2 { color: var(--primary-color); }
+
+        /* --- Contenido Específico de Modales --- */
+        #intro-modal input {
+            padding: 10px; border-radius: 5px; border: 1px solid var(--primary-color);
+            background: #001f3f; color: white; font-size: 1em; margin: 10px 0;
+        }
+        .ship-selection { display: flex; justify-content: space-around; margin: 20px 0; }
+        .ship-option {
+            border: 3px solid transparent; border-radius: 10px; cursor: pointer;
+            padding: 5px; transition: all 0.3s;
+        }
+        .ship-option img {
+            width: 100px; height: 100px; background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        .ship-option:hover { transform: scale(1.05); background-color: rgba(0, 255, 221, 0.1); }
+        .ship-option.selected { border-color: var(--primary-color); box-shadow: 0 0 15px var(--primary-color); }
+        
+        .modal-button {
+            padding: 15px 30px; font-size: 1.2em; background-color: var(--primary-color);
+            color: var(--background-color); border: none; border-radius: 10px;
+            cursor: pointer; margin-top: 20px; font-weight: bold; transition: background-color 0.3s;
+        }
+        .modal-button:disabled { background-color: #555; color: #999; cursor: not-allowed; }
+
+        #message-button { font-size: 1em; padding: 10px 25px; }
+
+        /* --- Estilos del Examen --- */
+        #exam-question { text-align: left; margin-bottom: 20px; font-size: 1.1em; }
+        .answer-options { list-style: none; padding: 0; text-align: left; }
+        .answer-options li {
+            background-color: rgba(0, 50, 80, 0.5);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .answer-options li:hover { background-color: rgba(0, 255, 221, 0.2); }
+        .answer-options li.selected { background-color: var(--secondary-color); border-color: var(--secondary-color); }
+        @media (max-width: 900px) and (orientation: landscape) {
+        /* Estilos para el modal de encuesta de salida */
+        #exit-survey-modal {
+            display: none; /* O flex si quieres que sea visible inicialmente para pruebas */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        #exit-survey-modal .modal-content {
+            background-color: var(--background-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: var(--primary-text-color);
+            width: 80%; /* Ajusta el ancho máximo según necesites */
+            max-width: 600px;
+        }
+        
+        #exit-survey-modal h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+        
+        #exit-survey-modal label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--secondary-text-color);
+        }
+        
+        #exit-survey-modal select {
+            width: calc(100% - 16px); /* Considera el padding */
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--input-background-color);
+            color: var(--input-text-color);
+            font-size: 1em;
+        }
+        
+        #exit-survey-modal #physics-interest {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        #exit-survey-modal #physics-interest label {
+            font-weight: normal;
+        }
+        
+        #exit-survey-modal .modal-button {
+            background-color: var(--primary-color);
+            color: var(--button-text-color);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        #exit-survey-modal .modal-button:hover {
+            background-color: var(--primary-color-darker);
+        }
+        
+        /* Estilos específicos para pantallas más anchas (modo horizontal) */
+        @media (min-width: 768px) {
+            #exit-survey-modal .modal-content {
+                padding: 40px;
+                overflow-y: auto; / Añade scroll si el contenido es muy largo /
+
+            }
+        
+            #exit-survey-modal form {
+                display: grid;
+                grid-template-columns: 1fr 1fr; /* Divide en dos columnas */
+                gap: 20px;
+                align-items: center; /* Alinea verticalmente los elementos */
+            }
+        
+            #exit-survey-modal label,
+            #exit-survey-modal select,
+            #exit-survey-modal #physics-interest {
+                grid-column: span 1; /* Cada elemento ocupa una columna por defecto */
+                margin-bottom: 0; /* Reduce el margen inferior en la cuadrícula */
+            }
+        
+            /* Aseguramos que el selector ocupe todo el ancho de su celda */
+            #exit-survey-modal select {
+                width: 100%;
+            }
+        
+            /* Centramos el div de los radios */
+            #exit-survey-modal #physics-interest {
+                justify-content: center;
+            }
+        
+            /* Ajustamos el margen de cada radio button para espaciarlos */
+            #exit-survey-modal #physics-interest label {
+                margin: 0 10px;
+            }
+        
+            #exit-survey-modal .modal-button {
+                grid-column: 1 / 3; /* El botón ocupa ambas columnas */
+                margin-top: 30px;
+            }
+        }
+        /* === AJUSTES PARA EL HUD (Sin cambios) === */
+        #hud {
+            max-height: 35vh; padding: 5px;
+        }
+        .hud-panel {
+            padding: 8px; margin: 0 5px;
+        }
+        #monitor-container h3 {
+            font-size: 0.75em; margin-bottom: 5px; padding-bottom: 3px;
+        }
+        #radar-container h3 {
+            font-size: 0.8em; margin-bottom: 2px;
+        }
+        #radar-container, #controls-container {
+            min-height: 140px;
+        }
+        #accelerate-button {
+            width: 55px; height: 55px; font-size: 0.8em;
+        }
+        #time-warp-button {
+            width: 35px; height: 35px; font-size: 0.9em;
+        }
+        .data-grid {
+            gap: 4px 8px;
+        }
+        .data-item {
+            font-size: 0.75em; padding: 1px 0;
+        }
+        #level-objective {
+            font-size: 0.8em; margin-top: 5px;
+        }
+    
+        /* === MAQUETACIÓN PARA LA PANTALLA DE INTRODUCCIÓN (CON GRID) === */
+        #intro-modal .modal-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto auto 1fr auto;
+            gap: 5px 20px;
+            max-width: 95vw;
+            max-height: 90vh;
+            padding: 20px;
+            grid-template-areas:
+                "title   ships"
+                "text1   ships"
+                "input   ships"
+                "text2   ships"
+                "button  button";
+        }
+    
+        /* Asignamos cada elemento a su área en la rejilla */
+        #intro-modal h1               { grid-area: title; }
+        #intro-modal p:nth-of-type(1) { grid-area: text1; }
+        #player-name-input            { grid-area: input; }
+        #intro-modal p:nth-of-type(2) { grid-area: text2; }
+        #start-button                 { grid-area: button; }
+        .ship-selection               { grid-area: ships; }
+    
+        /* Ajustamos los elementos para que encajen en el nuevo diseño */
+        #intro-modal h1, #intro-modal p {
+            text-align: left; margin: 0;
+        }
+        #intro-modal h1 { font-size: 1.6em; }
+        #intro-modal p { font-size: 0.9em; }
+        #player-name-input { width: 100%; margin: 5px 0; }
+        .ship-selection {
+            display: flex; flex-direction: column; justify-content: space-around; margin: 0; height: 100%;
+        }
+        .ship-option {
+            display: flex; align-items: center; padding: 5px;
+        }
+        .ship-option img {
+            width: 60px; height: 60px; margin-right: 10px;
+        }
+         .ship-option p { margin: 0; }
+        #start-button {
+            width: 100%; margin-top: 10px;
+        }
+    
+        /* === 📝 NUEVO DISEÑO PARA EL MODAL DEL EXAMEN === */
+        #exam-modal .modal-content {
+            padding: 15px;
+            max-height: 95vh;
+            overflow-y: auto; /* Añadimos scroll por si el contenido no cabe */
+        }
+        #exam-modal h2 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        #exam-question {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .answer-options li {
+            padding: 12px; /* Menos padding */
+            margin: 5px 0; /* Menos margen */
+            font-size: 0.85em; /* Fuente más pequeña */
+        }
+        #exam-submit-button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 1em;
+        }
+    }
+            @media (max-width: 768px) {
+                /* Configuración del HUD (sin cambios) */
+                /* --- Ajustes para el modal de introducción en vertical --- */
+    #intro-modal .modal-content {
+        max-height: 85vh; /* Limita la altura del modal al 85% de la altura de la pantalla */
+        overflow-y: auto; /* Añade una barra de scroll vertical SÓLO si es necesario */
+        padding: 20px;    /* Ajusta el padding para que se vea mejor */
+    }
+    
+    .ship-selection {
+        flex-wrap: wrap; /* Permite que las naves se reorganicen si la pantalla es muy estrecha */
+        gap: 10px;
+    }
+    #hud {
+        flex-wrap: wrap;
+        height: auto;
+        max-height: 50vh; 
+    }
+
+    /* Monitor de Vuelo (sin cambios) */
+    #monitor-container {
+        flex-basis: 100%;
+        order: 1;
+        margin-bottom: 8px;
+    }
+    #monitor-container .data-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+    }
+    .data-item {
+        font-size: 0.78em;
+    }
+
+    /* Columna Izquierda - Radar (sin cambios) */
+    #radar-container {
+        flex-basis: 100px;
+        flex-grow: 0;
+        flex-shrink: 0;
+        order: 2;
+        display: flex;
+        min-height: 120px;
+        margin-right: 8px;
+    }
+
+    /* Columna Derecha - Controles (sin cambios) */
+    #controls-container {
+        flex-grow: 1;
+        order: 2;
+        min-height: 120px;
+        padding: 5px;
+    }
+    
+    /* --- CAMBIOS AQUÍ --- */
+    /* 5. Escalamos los botones para que quepan */
+     #accelerate-button {
+        width: 70px;    /* Más pequeño */
+        height: 70px;   /* Más pequeño */
+        font-size: 1em; /* Fuente más pequeña */
+    }
+    #time-warp-button {
+        width: 40px;    /* Más pequeño */
+        height: 40px;   /* Más pequeño */
+        font-size: 1em; /* Fuente más pequeña */
+    }
+    #monitor-container h3 {
+        font-size: 0.8em; /* Reducimos el tamaño del título del panel */
+    }
+
+    #level-objective {
+        font-size: 0.85em; /* Reducimos el tamaño del texto del objetivo */
+        margin-top: 8px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud">
+        <div id="radar-container" class="hud-panel">
+              <h3>RADAR</h3>
+            <canvas id="radar-canvas"></canvas>
+        </div>
+        <div id="monitor-container" class="hud-panel">
+            <h3>MONITOR DE VUELO - <span id="player-name-hud">PILOTO</span></h3>
+            <div class="data-grid">
+                <div class="data-item"><span>VELOCIDAD:</span> <span id="data-speed">0</span> m/s</div>
+                <div class="data-item"><span>ALTITUD:</span> <span id="data-altitude">0</span> km</div>
+                <div class="data-item"><span>COMBUSTIBLE:</span> <span id="data-fuel">100</span>%</div>
+                <div class="data-item"><span>ENERGÍA ORBITAL:</span> <span id="data-energy">0</span> J</div>
+                <div class="data-item"><span>ACEL. TANG.:</span> <span id="data-accel-t">0</span> m/s²</div>
+                <div class="data-item"><span>ACEL. CENT.:</span> <span id="data-accel-c">0</span> m/s²</div>
+            </div>
+             <div id="level-objective" style="text-align: center; margin-top: 10px; color: var(--secondary-color); font-weight: bold;"></div>
+        </div>
+        <div id="controls-container" class="hud-panel">
+            <div id="accelerate-button">ACELERAR</div>
+            <div id="time-warp-button">x1</div>
+        </div>
+    </div>
+
+    <div id="intro-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h1>Bienvenido a la Academia Orbital</h1>
+            <p>¡Hola, futuro piloto! Soy el Comandante Orbital. Antes de que tomes los controles, necesito saber tu ID.</p>
+            <input type="text" id="player-name-input" placeholder="Escribe tu ID aquí...">
+            <p>Excelente. Ahora, elige tu nave. Cada una tiene un manejo ligeramente distinto.</p>
+            <div class="ship-selection">
+                <div class="ship-option" data-ship="1">
+                    <img src="nave1.png" alt="Diseño de Nave 1" onerror="this.onerror=null;this.src='https://placehold.co/100x100/333/fff?text=Error';">
+                    <p>Interceptor</p>
+                </div>
+                <div class="ship-option" data-ship="2">
+                    <img src="nave2.png" alt="Diseño de Nave 2" onerror="this.onerror=null;this.src='https://placehold.co/100x100/555/fff?text=Error';">
+                    <p>Exploradora</p>
+                </div>
+                <div class="ship-option" data-ship="3">
+                    <img src="nave3.png" alt="Diseño de Nave 3" onerror="this.onerror=null;this.src='https://placehold.co/100x100/777/fff?text=Error';">
+                    <p>Carguero</p>
+                </div>
+            </div>
+            <button id="start-button" class="modal-button" disabled>COMENZAR MISIÓN</button>
+        </div>
+    </div>
+    
+    <div id="message-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="message-title"></h2>
+            <p id="message-text"></p>
+            <button id="message-button" class="modal-button">Continuar</button>
+        </div>
+    </div>
+
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <script>
+        // --- MÓDULO DE JUEGO ---
+        const Game = (() => {
+            // --- Variables y Constantes ---
+            let scene, camera, renderer, clock, gltfLoader, shipSelected;
+            let earth, ship, shipLight, skybox, checkpointObject, thrustIndicator;
+            let thrustParticles, particlePool = [];
+            let radarCtx, hudElements;
+            let sounds = {};
+            let isCameraLocked = true;
+            let isMobilePortrait = false; // ✅ AÑADE ESTA LÍNEA
+            
+            const gameState = {
+                playerName: 'Piloto',
+                selectedShip: 1,
+                currentLevel: 0,
+                tutorialStep: 0,
+                status: 'intro', // intro, tutorial, briefing, playing, paused, level_complete, game_over, exam
+                isThrusting: false,
+                fuel: 100.0,
+                levelTimer: 0,
+                currentQuestion: 0,
+                examAnswers: [],
+                timeScale: 1.0, // Velocidad normal por defecto
+
+            };
+            const Telemetry = {
+                sessionId: null, // Empezamos sin ID de sesión
+                levelAttempts: {},
+                
+                startSession: function() {
+                    this.sessionId = null; // Al iniciar, reseteamos el ID
+                    this.levelAttempts = {};
+                },
+                endSession: function() {
+                    if (this.sessionId) {
+                        const url = 'end_session.php';
+                        const data = new FormData();
+                        data.append('session_id', this.sessionId);
+                        navigator.sendBeacon(url, data);
+                        console.log('Enviando señal de fin de sesión...');
+                    }
+                },
+                sendExamResults: async function(answersData) {
+                    const payload = {
+                        player_name: gameState.playerName,
+                        answers: answersData
+                    };
+                    try {
+                        await fetch('exam_telemetry.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                    } catch (error) { console.error('Error al enviar telemetría del examen:', error); }
+                },
+
+                sendSurvey: async function(surveyData) {
+                    const payload = {
+                        player_name: gameState.playerName,
+                        ...surveyData
+                    };
+                     try {
+                        await fetch('survey_telemetry.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                    } catch (error) { console.error('Error al enviar telemetría de encuesta:', error); }
+                },
+                sendAttempt: async function(data) {
+                    // Si ya tenemos un ID de sesión, lo enviamos. Si no, enviamos null.
+                    data.session_id = this.sessionId;
+                    data.player_name = gameState.playerName;
+                    
+                    if (!this.levelAttempts[data.level_index]) {
+                        this.levelAttempts[data.level_index] = 0;
+                    }
+                    this.levelAttempts[data.level_index]++;
+                    data.attempt_number = this.levelAttempts[data.level_index];
+
+                    try {
+                        const response = await fetch('telemetry.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data),
+                        });
+
+                        // Si la petición falla, muestra el error del servidor
+                        if (!response.ok) {
+                            const errorText = await response.text();
+                            throw new Error(`Error del servidor: ${response.status} ${errorText}`);
+                        }
+
+                        const result = await response.json();
+                        
+                        // --- LÍNEA CLAVE ---
+                        // El juego "aprende" y guarda el ID de sesión que el servidor le devolvió
+                        this.sessionId = result.session_id;
+
+                        console.log('Respuesta de telemetría:', result.message);
+                    } catch (error) {
+                        console.error('Error al enviar telemetría:', error);
+                    }
+                }
+                
+            };
+            // --- CONSTANTES DE JUGABILIDAD ---
+            const SIM_SCALE = 1000; 
+            const VISUAL_SCALE = 2; 
+            const G = 6.67430e-11; 
+            const EARTH_MASS = 5.972e24; 
+            const EARTH_RADIUS_KM = 6371;
+            const SHIP_THRUST = 500; 
+            const SHIP_MASS = 500000; 
+            const MAX_DISTANCE_KM = 7000;
+            const VISUAL_EARTH_RADIUS = 5; // Radio visual de la Tierra en la escena (¡ajústalo a tu gusto!)
+            const VISUAL_ALTITUDE_SCALE = 0.02; // Factor para exagerar la altitud (¡juega con este valor!)
+            
+            const shipPhysics = {
+                position: new THREE.Vector2(0, EARTH_RADIUS_KM + 100),
+                velocity: new THREE.Vector2(7.6, 0), 
+                acceleration: new THREE.Vector2(0, 0),
+                thrustVector: new THREE.Vector2(1, 0),
+            };
+
+            const levels = [
+                {
+                    name: "Prueba de Vuelo",
+                    objective: "Sobrevive durante 60 segundos sin estrellarte o alejarte demasiado. ",
+                    duration: 30,
+                    // ANTES: winCondition: (delta) => { gameState.levelTimer += delta; return gameState.levelTimer >= levels[0].duration; },
+                    // DESPUÉS:
+                    winCondition: () => { return gameState.levelTimer >= levels[0].duration; },
+                    initialState: () => {
+                        shipPhysics.position.set(0, EARTH_RADIUS_KM + 45);
+                        shipPhysics.velocity.set(7.8, 0.1); 
+                        gameState.fuel = 100;
+                    }
+                },
+                {
+                    name: "Maniobra Orbital",
+                    objective: "Alcanza el punto de control orbital con una altitud precisa.",
+                    checkpoint: (() => {
+                        const shipAltitude = 30;
+                        const targetAltitude = shipAltitude + 120;
+                        const orbitalRadius = EARTH_RADIUS_KM + targetAltitude; 
+                        const angle = Math.PI / 2 - (Math.PI / 8);
+                        return new THREE.Vector2(orbitalRadius * Math.cos(angle), orbitalRadius * Math.sin(angle));
+                    })(),
+                    checkpointRadius: 400, // Radio de proximidad 2D
+                    winCondition: () => {
+                        const level = levels[1];
+                        const distance = shipPhysics.position.distanceTo(level.checkpoint);
+                        const altitudeDifference = Math.abs(shipPhysics.position.length() - level.checkpoint.length());
+                        console.log(distance)
+                        console.log(altitudeDifference)
+                        return distance < level.checkpointRadius && altitudeDifference < 100; 
+                    },
+                    initialState: () => {
+                        shipPhysics.position.set(0, EARTH_RADIUS_KM + 30);
+                        shipPhysics.velocity.set(22, 0);
+                        gameState.fuel = 100;
+                                                checkpointObject.scale.set(0.4, 0.4, 0.4);
+
+                        checkpointObject.visible = true;
+                    },
+                    onExit: () => { checkpointObject.visible = false; }
+                },
+                  {
+                    name: "Transferencia de Arco Superior",
+                    objective: "Realiza un impulso para elevar tu órbita y alcanzar el checkpoint a la derecha.",
+                    
+                    // Checkpoint en el punto 0 rad (derecha), a 250 km de altitud.
+                    checkpoint: (() => {
+                        const radius = EARTH_RADIUS_KM + 250;
+                        const angle = 0; // 0 radianes
+                        return new THREE.Vector2(radius * Math.cos(angle), radius * Math.sin(angle));
+                    })(),
+
+                    targetRadius: 300,
+
+                    winCondition: () => {
+                        const distance = shipPhysics.position.distanceTo(levels[2].checkpoint);
+                        return distance < levels[2].targetRadius;
+                    },
+
+                    initialState: () => {
+                        // Posición inicial en el punto PI rad (izquierda), a 200 km de altitud.
+                        const startRadius = EARTH_RADIUS_KM + 200;
+                        const startAngle = Math.PI; // PI radianes
+                        shipPhysics.position.set(startRadius * Math.cos(startAngle), startRadius * Math.sin(startAngle));
+                        
+                        // Velocidad inicial para una órbita circular en sentido horario.
+                        const orbitalSpeed = -7.78; // km/s
+                        shipPhysics.velocity.set(0, -orbitalSpeed); 
+                        
+                        // Combustible limitado para forzar una maniobra eficiente.
+                        gameState.fuel = 35;
+                        
+                        checkpointObject.scale.set(1.0, 1.0, 1.0);
+                        
+                        if (checkpointObject) {
+                           const targetVisualPosition = mapPhysicsToVisual(levels[2].checkpoint);
+                           checkpointObject.position.copy(targetVisualPosition);
+                           checkpointObject.visible = true;
+                        }
+                    },
+                    
+                    onExit: () => {
+                        if (checkpointObject) {
+                            checkpointObject.visible = false;
+                        }
+                    }
+                }
+                
+            ];
+
+            
+            
+            const tutorialSteps = [
+                { title: "¡Entrenamiento Básico!", text: "Bienvenido, piloto. Tu primera lección es aprender a controlar la nave. ¡Presta atención!" },
+                { title: "Paso 1: Apuntar", text: "Haz clic en cualquier lugar de la pantalla. Verás una línea amarilla que indica la dirección en la que acelerarás." },
+                { title: "Paso 2: Acelerar", text: "¡Bien! Ahora, mantén presionado el gran botón rojo de 'ACELERAR' para encender los motores. Verás el cambio de trayectoria en el radar y el botón se pondrá verde." },
+                { title: "Paso 3: El HUD", text: "Observa tu monitor. Muestra tu velocidad, altitud y combustible. ¡No te quedes sin combustible ni te estrelles! Tu objetivo actual siempre estará visible." },
+                { title: "Paso 4: Acelerar el Tiempo ⏩", text: "Las órbitas son largas. Usa el botón 'x1' para acelerar el tiempo (hasta x100). Es ideal para esperar en el espacio profundo, pero úsalo con cuidado durante las maniobras finas." },
+                { title: "¡Listo para Volar!", text: "Has completado el entrenamiento. ¡Buena suerte, piloto! Tu primera misión comienza ahora." }
+            ];
+
+            function init() {
+                scene = new THREE.Scene();
+                clock = new THREE.Clock();
+                gltfLoader = new THREE.GLTFLoader();
+                camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, MAX_DISTANCE_KM * 2);
+                
+                renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('game-canvas'), antialias: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(window.devicePixelRatio);
+
+                hudElements = {
+                    playerName: document.getElementById('player-name-hud'),
+                    speed: document.getElementById('data-speed'),
+                    altitude: document.getElementById('data-altitude'),
+                    fuel: document.getElementById('data-fuel'),
+                    energy: document.getElementById('data-energy'),
+                    accelT: document.getElementById('data-accel-t'),
+                    accelC: document.getElementById('data-accel-c'),
+                    levelObjective: document.getElementById('level-objective'),
+                    accelerateButton: document.getElementById('accelerate-button'),
+                };
+                const radarCanvas = document.getElementById('radar-canvas');
+                radarCanvas.width = radarCanvas.clientWidth * window.devicePixelRatio;
+                radarCanvas.height = radarCanvas.clientHeight * window.devicePixelRatio;
+                radarCtx = radarCanvas.getContext('2d');
+                radarCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+                loadAssets();
+                setupEventListeners();
+                setupOrientationListener();
+                animate();
+            }
+            // ✅ AÑADE ESTA FUNCIÓN COMPLETA
+            function setupOrientationListener() {
+                // Esta consulta de medios detecta pantallas con un ancho máximo de 768px Y que estén en modo vertical.
+                const mediaQuery = window.matchMedia("(max-width: 768px) and (orientation: portrait)");
+            
+                // Esta función se ejecutará cada vez que el estado de la consulta cambie.
+                function handleOrientationChange(e) {
+                    isMobilePortrait = e.matches; // e.matches será 'true' si se cumplen las condiciones, y 'false' si no.
+                    console.log(`Mobile Portrait Mode: ${isMobilePortrait}`); // Para depuración
+                }
+            
+                // Hacemos una comprobación inicial al cargar el juego.
+                handleOrientationChange(mediaQuery);
+            
+                // Añadimos un "listener" para que la función se ejecute automáticamente en el futuro si el usuario gira el teléfono.
+                mediaQuery.addEventListener('change', handleOrientationChange);
+            }
+            function mapPhysicsToVisual(physicsPosition2D) { // Renombrado para mayor claridad
+                // 1. Convertir la posición 2D de la física a un vector 3D (con z=0)
+                const physicsPosition3D = new THREE.Vector3(physicsPosition2D.x, physicsPosition2D.y, 0);
+            
+                // 2. Realizar todos los cálculos en el espacio 3D
+                const physicsDistance = physicsPosition3D.length();
+                const altitude = physicsDistance - EARTH_RADIUS_KM;
+            
+                if (altitude < 0) {
+                    const direction = physicsPosition3D.clone().normalize();
+                    return direction.multiplyScalar(VISUAL_EARTH_RADIUS);
+                }
+            
+                const visualDistance = VISUAL_EARTH_RADIUS + (altitude * VISUAL_ALTITUDE_SCALE);
+                const direction = physicsPosition3D.clone().normalize();
+                
+                // 3. Devolver un Vector3 completo y válido
+                return direction.multiplyScalar(visualDistance);
+            }
+            function loadShipModel(shipId) {
+                // Define los nombres de archivo de tus modelos
+                const shipFiles = {
+                    '1': 'nave1.glb',
+                    '2': 'nave2.glb',
+                    '3': 'nave3.glb'
+                };
+            
+                const modelFile = shipFiles[shipId] || 'nave1.glb'; // Usa nave1.glb como default
+            
+                // Limpia cualquier modelo de nave anterior del grupo 'ship'
+                while (ship.children.length > 0) {
+                    const child = ship.children[0];
+                    // Asegúrate de no quitar la luz que está dentro del grupo de la nave
+                    if (child.type !== 'PointLight') {
+                         ship.remove(child);
+                    } else {
+                        break; // Sal del bucle si solo queda la luz
+                    }
+                }
+                
+                // Aquí pegamos la lógica que cortamos antes, usando el nombre de archivo dinámico
+                gltfLoader.load(modelFile, (gltf) => {
+                    const shipModel = gltf.scene;
+                    shipModel.rotation.x = Math.PI / 2;
+                    
+                    if(shipId==3)
+                    shipModel.rotation.y = Math.PI / 2;
+                    shipModel.scale.set(0.5,0.5,0.5);
+                    ship.add(shipModel);
+                }, undefined, (error) => console.error(`Error al cargar ${modelFile}:`, error));
+            }
+            function loadAssets() {
+            const textureLoader = new THREE.TextureLoader();
+            
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+        
+            textureLoader.load('https://cdn.eso.org/images/large/eso0932a.jpg', (texture) => {
+                const sphereGeo = new THREE.SphereGeometry(MAX_DISTANCE_KM * 1.5, 100, 80);
+                const sphereMat = new THREE.MeshBasicMaterial({ map: texture, side: THREE.BackSide });
+                skybox = new THREE.Mesh(sphereGeo, sphereMat);
+                scene.add(skybox);
+            });
+        
+            gltfLoader.load('earth.glb', (gltf) => {
+                earth = gltf.scene;
+                // --- CORRECCIÓN CLAVE AQUÍ ---
+                // Asumimos que el radio base del modelo es 150, como en el código original.
+                const modelBaseRadius = 110.0; 
+                const scale = VISUAL_EARTH_RADIUS / modelBaseRadius;
+                earth.scale.set(scale, scale, scale);
+                scene.add(earth);
+            }, undefined, (error) => console.error('Error al cargar la Tierra:', error));
+        
+            ship = new THREE.Group();
+            scene.add(ship);
+        
+            shipLight = new THREE.PointLight(0xffffff, 1.5, 100, 2);
+            shipLight.position.set(0, 5, 5);
+            ship.add(shipLight);
+        
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xffdd00, linewidth: 2 });
+            const points = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1, 0)];
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+            thrustIndicator = new THREE.Line(lineGeo, lineMat);
+            thrustIndicator.visible = false;
+            scene.add(thrustIndicator);
+            
+            // El código de partículas parece estar usando VISUAL_SCALE, que ya no existe. Lo he eliminado para evitar errores.
+            const particleGeo = new THREE.BufferGeometry();
+            const particleMat = new THREE.PointsMaterial({
+                color: 0xffdd00, size: 0.1, // Tamaño ajustado a la nueva escala
+                blending: THREE.AdditiveBlending, transparent: true, sizeAttenuation: true
+            });
+            thrustParticles = new THREE.Points(particleGeo, particleMat);
+            scene.add(thrustParticles);
+        
+            // --- CORRECCIÓN DEL CHECKPOINT ---
+            // Usamos valores fijos y razonables para la nueva escala
+            const checkpointGeo = new THREE.TorusGeometry(1.0, 0.1, 12, 50);
+                const checkpointMat = new THREE.MeshBasicMaterial({ color: 0xff9900, wireframe: true });
+                checkpointObject = new THREE.Mesh(checkpointGeo, checkpointMat);
+                checkpointObject.visible = false;
+                scene.add(checkpointObject);
+                
+                sounds.background = new Howl({ src: ['background.mp3'], loop: true, volume: 0.3 });
+                sounds.thrust = new Howl({ src: ['thrust.mp3'], loop: true, volume: 0 });
+                sounds.collision = new Howl({ src: ['collision.mp3'] });
+                sounds.gameOver = new Howl({ src: ['gameover.mp3'] });
+                sounds.levelComplete = new Howl({ src: ['success.mp3'] });
+            }
+            
+            function resetAllSounds() {
+                Object.values(sounds).forEach(sound => {
+                    if (sound.playing()) sound.stop();
+                });
+                sounds.thrust.volume(0); // Reset volume specifically for looping thrust sound
+            }
+            
+            function setupEventListeners() {
+                window.addEventListener('resize', onWindowResize);
+
+                document.getElementById('start-button').addEventListener('click', startGame);
+                document.getElementById('player-name-input').addEventListener('keyup', checkCanStart);
+                document.querySelectorAll('.ship-option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        document.querySelectorAll('.ship-option').forEach(o => o.classList.remove('selected'));
+                        e.currentTarget.classList.add('selected');
+                        checkCanStart();
+                    });
+                });
+
+                renderer.domElement.addEventListener('pointerdown', setThrustDirection);
+                const accelButton = hudElements.accelerateButton;
+                accelButton.addEventListener('pointerdown', () => { if(gameState.status === 'playing') gameState.isThrusting = true; });
+                accelButton.addEventListener('pointerup', () => { if(gameState.status === 'playing') gameState.isThrusting = false; });
+                accelButton.addEventListener('pointerleave', () => { if(gameState.status === 'playing') gameState.isThrusting = false; });
+                document.getElementById('time-warp-button').addEventListener('click', toggleTimeWarp);
+
+
+                // --- SOLUCIÓN ROBUSTA PARA CIERRE DE SESIÓN ---
+                
+                // Variable para asegurar que la señal se envíe solo una vez
+                let sessionEnded = false;
+
+                const endSessionHandler = () => {
+                    if (!sessionEnded) {
+                        Telemetry.endSession();
+                        sessionEnded = true;
+                    }
+                };
+
+                // Método principal: Se activa cuando la pestaña deja de estar visible
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') {
+                        endSessionHandler();
+                    }
+                });
+
+                // Método de respaldo: Se activa al cerrar la pestaña (mejor compatibilidad)
+                window.addEventListener('pagehide', endSessionHandler);
+            }
+
+            function checkCanStart() {
+                const name = document.getElementById('player-name-input').value;
+                shipSelected = document.querySelector('.ship-option.selected');
+                
+                document.getElementById('start-button').disabled = !(name && shipSelected);
+            }
+
+            function startGame() {
+                Telemetry.startSession();
+                gameState.playerName = document.getElementById('player-name-input').value;
+                gameState.selectedShip = document.querySelector('.ship-option.selected').dataset.ship;
+                document.getElementById('intro-modal').style.display = 'none';
+                    loadShipModel(gameState.selectedShip);
+
+                hudElements.playerName.textContent = gameState.playerName;
+                startTutorial();
+            }
+            
+            function startTutorial() {
+                gameState.status = 'tutorial';
+                gameState.tutorialStep = 0;
+                runTutorialStep();
+            }
+            
+            function runTutorialStep() {
+                if (gameState.tutorialStep >= tutorialSteps.length) {
+                    startLevel();
+                    return;
+                }
+                const step = tutorialSteps[gameState.tutorialStep];
+                showMessage(step.title, step.text, () => {
+                    gameState.tutorialStep++;
+                    runTutorialStep();
+                });
+            }
+            
+            function startLevel() {
+                  // Restablecemos la velocidad del tiempo a x1
+                gameState.timeScale = 1.0;
+                const timeWarpButton = document.getElementById('time-warp-button');
+                if (timeWarpButton) {
+                    timeWarpButton.textContent = 'x1';
+                    timeWarpButton.classList.remove('active');
+                }
+                resetAllSounds();
+                sounds.background.play();
+                isCameraLocked = false;
+                
+                // --- NUEVA LÓGICA DE FINALIZACIÓN DEL EXPERIMENTO ---
+                if (gameState.currentLevel >= levels.length) {
+                    showMessage(
+                        "¡Misión Completada!", 
+                        "Has finalizado todas las fases del entrenamiento. Por favor, avisa al investigador para continuar con la siguiente etapa del experimento.", 
+                        () => { 
+                            // Opcional: recargar la página o deshabilitar el juego.
+                            location.reload(); 
+                        }
+                    );
+                    return; // Detiene la ejecución para no cargar más niveles.
+                }
+
+                const level = levels[gameState.currentLevel];
+                if (gameState.currentLevel >= levels.length) {
+                    // Mostramos la encuesta de salida en lugar del mensaje final
+                    document.getElementById('exit-survey-modal').style.display = 'flex';
+                    return;
+                }
+                
+                
+                level.initialState();
+                gameState.levelTimer = 0;
+
+                hudElements.levelObjective.textContent = `OBJETIVO: ${level.objective}`;
+                
+                if (level.name === "Examen de Graduación") {
+                    startExam();
+                } else {
+                    showMessage(`Nivel ${gameState.currentLevel + 1}: ${level.name}`, level.objective, () => {
+                        gameState.status = 'playing';
+                    });
+                }
+            }
+
+            
+
+            function update(deltaTime) {
+                if (gameState.status !== 'playing') return;
+
+                const gravity = calculateGravity();
+                let thrust = new THREE.Vector2(0, 0);
+
+                if (gameState.isThrusting && gameState.fuel > 0) {
+                    thrust = shipPhysics.thrustVector.clone().multiplyScalar(SHIP_THRUST / 1000);
+                    gameState.fuel -= 5 * deltaTime;
+                    if (!sounds.thrust.playing()) {
+                        sounds.thrust.play();
+                        sounds.thrust.fade(0, 0.5, 200);
+                    }
+                } else {
+                    if (sounds.thrust.playing()) {
+                       sounds.thrust.fade(0.5, 0, 500);
+                       setTimeout(() => { if(!gameState.isThrusting) sounds.thrust.stop() }, 500);
+                    }
+                }
+                
+                shipPhysics.acceleration.copy(gravity).add(thrust);
+                shipPhysics.velocity.add(shipPhysics.acceleration.clone().multiplyScalar(deltaTime));
+                shipPhysics.position.add(shipPhysics.velocity.clone().multiplyScalar(deltaTime));
+
+                checkWinLossConditions();
+            }
+            
+            // ✅ REEMPLAZA LA FUNCIÓN LATEUPDATE COMPLETA
+            function lateUpdate(deltaTime) {
+                if (!ship || !earth || !skybox || !ship.children.length) return;
+            
+                const shipVisualOffset = mapPhysicsToVisual(shipPhysics.position);
+            
+                earth.position.set(0, 0, 0);
+                skybox.position.set(0, 0, 0);
+                ship.position.copy(shipVisualOffset);
+            
+                const targetAngle = shipPhysics.thrustVector.angle() + Math.PI;
+                const targetQuaternion = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), targetAngle);
+                ship.quaternion.slerp(targetQuaternion, 0.1);
+            
+                if (thrustIndicator.visible) {
+                    const indicatorStart = ship.position;
+                    const indicatorEnd = new THREE.Vector3(shipPhysics.thrustVector.x * 3, shipPhysics.thrustVector.y * 3, 0).add(ship.position);
+                    thrustIndicator.geometry.setFromPoints([ indicatorStart, indicatorEnd ]);
+                    thrustIndicator.geometry.attributes.position.needsUpdate = true;
+                }
+                
+                if (checkpointObject.visible) {
+                    const level = levels[gameState.currentLevel];
+                    const targetPosition = level.checkpoint || level.escapeTarget;
+                    if (targetPosition) {
+                        const checkpointVisualOffset = mapPhysicsToVisual(targetPosition);
+                        checkpointObject.position.copy(checkpointVisualOffset);
+                    }
+                }
+            
+                updateParticles(deltaTime);
+                thrustParticles.position.copy(ship.position);
+    
+                if (!isCameraLocked) {
+                    // --- LÓGICA DE CÁMARA DINÁMICA ---
+                    let targetZ = 25; // Zoom por defecto
+            
+                    // Condición especial: Si es el Nivel 3 (índice 2) Y estamos en móvil vertical...
+                    if (gameState.currentLevel === 2 && isMobilePortrait) {
+                        targetZ = 40; // ...entonces alejamos la cámara para una mejor vista.
+                    }
+                    
+                    // Creamos un vector objetivo para la posición de la cámara
+                    const targetPosition = new THREE.Vector3(0, 0, targetZ);
+                    
+                    // Movemos suavemente la cámara hacia la posición objetivo en cada frame
+                    camera.position.lerp(targetPosition, 0.05);
+                    
+                    camera.lookAt(earth.position); 
+                }
+            }
+            
+            function calculateGravity() {
+                const distanceSq_km = shipPhysics.position.lengthSq();
+                if (distanceSq_km === 0) return new THREE.Vector2(0, 0); 
+                const acceleration_m_s2 = (G * EARTH_MASS) / (distanceSq_km * 1e6);
+                return shipPhysics.position.clone().normalize().multiplyScalar(-(acceleration_m_s2 / 1000));
+            }
+
+            function checkWinLossConditions(deltaTime) {
+                const altitude = shipPhysics.position.length() - EARTH_RADIUS_KM;
+
+                if (altitude <= -2) { // Umbral de colisión
+                    gameOver("¡Impacto Inminente!", "Has chocado contra la Tierra."); return;
+                }
+                if (shipPhysics.position.length() > MAX_DISTANCE_KM) {
+                    gameOver("Perdido en el Espacio", "Te has alejado demasiado."); return;
+                }
+                if (gameState.fuel <= 0) gameState.fuel = 0;
+
+                const radialUnitVector = shipPhysics.position.clone().normalize();
+                const radialVelocity = shipPhysics.velocity.dot(radialUnitVector);
+                if (radialVelocity > 100) {
+                    gameOver("A la Deriva", "Tu velocidad de escape es demasiado alta."); return;
+                }
+
+                const level = levels[gameState.currentLevel];
+                if (level.winCondition()) {
+                     // --- TELEMETRÍA DE ÉXITO ---
+                    Telemetry.sendAttempt({
+                        level_index: gameState.currentLevel,
+                        status: 'completed',
+                        fail_reason: null, // No hay razón de fallo
+                        time_seconds: gameState.levelTimer,
+                        fuel_spent: 100.0 - gameState.fuel
+                    });
+                    // --------------------------
+                    resetAllSounds();
+                    sounds.levelComplete.play();
+                    gameState.status = 'level_complete';
+                    showMessage("¡Nivel Completado!", `¡Excelente trabajo, piloto! Has completado: ${level.name}`, () => {
+                        gameState.currentLevel++;
+                        startLevel();
+                    });
+                }
+            }
+            
+            function gameOver(title, message) {
+                if (gameState.status === 'game_over') return;
+                // --- TELEMETRÍA DE FALLO ---
+                Telemetry.sendAttempt({
+                    level_index: gameState.currentLevel,
+                    status: 'failed',
+                    fail_reason: title === '¡Impacto Inminente!' ? 'crash' : 'lost_in_space',
+                    time_seconds: gameState.levelTimer,
+                    fuel_spent: 100.0 - gameState.fuel
+                });
+                // -------------------------
+                resetAllSounds();
+                sounds.collision.play();
+                gameState.status = 'game_over';
+                
+                const altitude = shipPhysics.position.length() - EARTH_RADIUS_KM;
+                if (altitude <= 0) {
+                    isCameraLocked = true;
+                }
+
+                showMessage(title, message, () => {
+                    startLevel();
+                });
+            }
+
+            function render() {
+                updateHUD();
+                drawRadar();
+                renderer.render(scene, camera);
+            }
+            
+            function updateHUD() {
+                const speedKms = shipPhysics.velocity.length();
+                const altitude = shipPhysics.position.length() - EARTH_RADIUS_KM;
+                
+                const velNorm = shipPhysics.velocity.clone().normalize();
+                const posNorm = shipPhysics.position.clone().normalize();
+                const accelCentripetal = Math.abs(shipPhysics.acceleration.dot(posNorm));
+                const accelTangential = shipPhysics.acceleration.dot(velNorm);
+
+                hudElements.speed.textContent = (speedKms * 1000).toFixed(0);
+                hudElements.altitude.textContent = altitude.toFixed(0);
+                hudElements.fuel.textContent = gameState.fuel.toFixed(1);
+                hudElements.energy.textContent = calculateOrbitalEnergy().toExponential(2);
+                hudElements.accelC.textContent = (accelCentripetal * 1000).toFixed(2);
+                hudElements.accelT.textContent = (accelTangential * 1000).toFixed(2);
+                
+                hudElements.accelerateButton.classList.toggle('active', gameState.isThrusting && gameState.fuel > 0);
+            }
+            
+            function calculateOrbitalEnergy() {
+                const r = shipPhysics.position.length() * 1000;
+                const v = shipPhysics.velocity.length() * 1000;
+                const mu = G * EARTH_MASS;
+                return (v * v / 2) - (mu / r);
+            }
+
+            function mapGameToRadar(gamePos) {
+                const earthRadarRadius = 15;
+                const altitudeScale = 1 / 5; // 1px por cada 5km
+                const altitude = gamePos.length() - EARTH_RADIUS_KM;
+                
+                if (altitude < 0) {
+                    return gamePos.clone().normalize().multiplyScalar(earthRadarRadius);
+                }
+                const radarDist = earthRadarRadius + altitude * altitudeScale;
+                return gamePos.clone().normalize().multiplyScalar(radarDist);
+            }
+
+           function drawRadar() {
+                const w = radarCtx.canvas.width / window.devicePixelRatio;
+                const h = radarCtx.canvas.height / window.devicePixelRatio;
+                const center = { x: w / 2, y: h / 2 };
+                const earthRadarRadius = 15;
+            
+            radarCtx.clearRect(0, 0, radarCtx.canvas.width, radarCtx.canvas.height);
+            
+            // ... (código que dibuja los anillos y la Tierra en el radar) ...
+            radarCtx.strokeStyle = 'rgba(0, 255, 221, 0.2)';
+            radarCtx.lineWidth = 1;
+            for(let i = 1; i <= 5; i++) {
+            const ringAlt = i * 50;
+            const ringRadius = earthRadarRadius + (ringAlt / 5);
+            radarCtx.beginPath();
+            radarCtx.arc(center.x, center.y, ringRadius, 0, 2 * Math.PI);
+            radarCtx.stroke();
+            }
+            radarCtx.fillStyle = '#00ffdd';
+            radarCtx.beginPath();
+            radarCtx.arc(center.x, center.y, earthRadarRadius, 0, 2 * Math.PI);
+            radarCtx.fill();
+        
+        
+            // --- MODIFICACIÓN AQUÍ ---
+            // Comprueba si el nivel actual es el 2 (índice 1) o el 3 (índice 2)
+            // y si el objeto del checkpoint está visible.
+            if ((gameState.currentLevel === 1 || gameState.currentLevel === 2) && checkpointObject.visible) {
+                const level = levels[gameState.currentLevel];
+                // Obtiene la posición del objetivo, ya sea 'checkpoint' o 'escapeTarget'
+                const targetPosition = level.checkpoint || level.escapeTarget;
+        
+                if (targetPosition) {
+                    const cpRadarPos = mapGameToRadar(targetPosition);
+                    const cpX = center.x + cpRadarPos.x;
+                    const cpY = center.y - cpRadarPos.y; // 'y' invertida para el canvas
+                    radarCtx.strokeStyle = '#ff9900'; // Mismo color naranja para el objetivo
+                    radarCtx.lineWidth = 2;
+                    radarCtx.beginPath();
+                    radarCtx.arc(cpX, cpY, 5, 0, 2 * Math.PI);
+                    radarCtx.stroke();
+                }
+            }
+        // -------------------------
+    
+    
+            drawPredictedTrajectory(center);
+        
+            const shipRadarPos = mapGameToRadar(shipPhysics.position);
+            const shipX = center.x + shipRadarPos.x;
+            const shipY = center.y - shipRadarPos.y;
+        
+            radarCtx.fillStyle = 'white';
+            radarCtx.save();
+            radarCtx.translate(shipX, shipY);
+            radarCtx.rotate(shipPhysics.thrustVector.angle() - Math.PI / 2);
+            radarCtx.beginPath();
+            radarCtx.moveTo(0, -5); radarCtx.lineTo(4, 4); radarCtx.lineTo(-4, 4);
+            radarCtx.closePath();
+            radarCtx.fill();
+            radarCtx.restore();
+            }
+
+              
+
+            function drawPredictedTrajectory(center) {
+                let ghostPos = shipPhysics.position.clone();
+                let ghostVel = shipPhysics.velocity.clone();
+                const predictionSteps = 100;
+                const timeStep = 15;
+
+                radarCtx.strokeStyle = 'rgba(255, 153, 0, 0.7)';
+                radarCtx.lineWidth = 1.5;
+                radarCtx.beginPath();
+                
+                const startRadarPos = mapGameToRadar(ghostPos);
+                radarCtx.moveTo(center.x + startRadarPos.x, center.y - startRadarPos.y);
+
+                for (let i = 0; i < predictionSteps; i++) {
+                    const distanceSq = ghostPos.lengthSq();
+                    if (distanceSq === 0) break;
+                    
+                    const accel_m_s2 = (G * EARTH_MASS) / (distanceSq * 1e6);
+                    const accel_km_s2 = accel_m_s2 / 1000;
+                    const gravity = ghostPos.clone().normalize().multiplyScalar(-accel_km_s2);
+                    
+                    ghostVel.add(gravity.multiplyScalar(timeStep));
+                    ghostPos.add(ghostVel.clone().multiplyScalar(timeStep));
+
+                    const nextRadarPos = mapGameToRadar(ghostPos);
+                    radarCtx.lineTo(center.x + nextRadarPos.x, center.y - nextRadarPos.y);
+                    
+                    if (ghostPos.length() < EARTH_RADIUS_KM) break;
+                }
+                radarCtx.stroke();
+            }
+            function toggleTimeWarp() {
+                const button = document.getElementById('time-warp-button');
+
+                if (gameState.timeScale === 1.0) {
+                    // De x1 pasa a x10
+                    gameState.timeScale = 10.0;
+                } else if (gameState.timeScale === 10.0) {
+                    // De x10 pasa a x100
+                    gameState.timeScale = 100.0;
+                } else { 
+                    // Si es 100.0 (o cualquier otro valor), vuelve a x1
+                    gameState.timeScale = 1.0;
+                }
+
+                // Actualiza el texto y la apariencia del botón
+                button.textContent = `x${gameState.timeScale}`;
+                button.classList.toggle('active', gameState.timeScale > 1.0);
+            }
+            function emitParticle() {
+                const particle = {
+                    position: new THREE.Vector3(0, -0.3, 0).applyQuaternion(ship.quaternion),
+                    velocity: new THREE.Vector3()
+                        .copy(shipPhysics.thrustVector)
+                        .multiplyScalar(-1 * (Math.random() * 4 + 2) / SIM_SCALE * VISUAL_SCALE),
+                    life: Math.random() * 1.5 + 0.5
+                };
+                particlePool.push(particle);
+            }
+
+            function updateParticles(delta) {
+                const positions = [];
+                for (let i = particlePool.length - 1; i >= 0; i--) {
+                    const p = particlePool[i];
+                    p.position.add(p.velocity.clone().multiplyScalar(delta));
+                    p.life -= delta;
+                    if (p.life <= 0) {
+                        particlePool.splice(i, 1);
+                    } else {
+                        positions.push(p.position.x, p.position.y, p.position.z);
+                    }
+                }
+                thrustParticles.geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+                thrustParticles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            function onWindowResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                
+                const radarCanvas = document.getElementById('radar-canvas');
+                const dpr = window.devicePixelRatio;
+                radarCanvas.width = radarCanvas.clientWidth * dpr;
+                radarCanvas.height = radarCanvas.clientHeight * dpr;
+                radarCtx.scale(dpr, dpr);
+            }
+
+            function setThrustDirection(event) {
+                if (gameState.status === 'intro' || !ship) return;
+
+                // 1. Obtener la posición del mouse en Coordenadas Normalizadas del Dispositivo (NDC), donde el rango es de -1 a +1.
+                const rect = renderer.domElement.getBoundingClientRect();
+                const mouseNDC = new THREE.Vector2(
+                    ((event.clientX - rect.left) / rect.width) * 2 - 1,
+                    -((event.clientY - rect.top) / rect.height) * 2 + 1
+                );
+
+                // 2. Obtener la posición 3D de la nave y proyectarla a las mismas coordenadas 2D (NDC) de la pantalla.
+                // Esto nos dice dónde está la nave en la pantalla en este momento.
+                const shipNDC = ship.position.clone().project(camera);
+
+                // 3. Calcular el vector de dirección.
+                // Simplemente restamos la posición de la nave a la posición del mouse. El resultado es un vector que "apunta" desde la nave hacia el cursor.
+                const directionVector = new THREE.Vector2().subVectors(mouseNDC, shipNDC);
+
+                // 4. Asignar este nuevo vector de dirección (normalizado) a la física de la nave.
+                shipPhysics.thrustVector.copy(directionVector).normalize();
+                
+                thrustIndicator.visible = true;
+            }
+            
+            function showMessage(title, text, callback) {
+                document.getElementById('message-title').textContent = title;
+                document.getElementById('message-text').textContent = text;
+                document.getElementById('message-overlay').style.display = 'flex';
+                const button = document.getElementById('message-button');
+                
+                const newButton = button.cloneNode(true);
+                button.parentNode.replaceChild(newButton, button);
+
+                newButton.onclick = () => {
+                    document.getElementById('message-overlay').style.display = 'none';
+                    if(callback) callback();
+                };
+            }
+
+           function animate() {
+                requestAnimationFrame(animate);
+                const timeScale = gameState.timeScale;
+
+                const realDeltaTime = Math.min(clock.getDelta(), 0.1);
+                const scaledDeltaTime = realDeltaTime * timeScale;
+                
+                if (gameState.status === 'playing') { // Modificado aquí
+                    // La física usa el tiempo acelerado
+                    update(scaledDeltaTime); 
+
+                    // El temporizador principal ahora avanza en TODOS los niveles
+                    gameState.levelTimer += realDeltaTime;
+                
+                // Si tienes lógica específica de temporizador para otros niveles, se eliminaría
+                // para evitar conflictos. El temporizador principal es ahora universal.
+
+                } else if (gameState.status === 'exam') {
+                    // Mantenemos la lógica para el examen si es necesaria
+                    update(scaledDeltaTime);
+                }
+                
+                // Las animaciones visuales usan el tiempo acelerado
+                lateUpdate(scaledDeltaTime);
+                render();
+            }
+
+            return { init: init };
+        })();
+
+        window.onload = Game.init;
+    </script>
+</body>
+</html>

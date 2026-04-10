@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP Network - Códigos QR</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            /* Degradado de fondo con colores del logo */
+            background: linear-gradient(0deg, #000000 0%, #1a237e 100%); 
+            color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column; /* Para centrar el logo y el título arriba de los QRs */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 100%; /* Ampliado para que quepan 5 QRs en una fila */
+            width: 100%;
+            text-align: center;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px; /* Espacio entre el header y los QRs */
+        }
+
+        .logo {
+            width: 100px; /* Tamaño más discreto para el logo */
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.8em; /* Un poco más grande para el título */
+            font-weight: 700;
+            margin: 0; /* Quitar margen por defecto */
+        }
+
+        .qr-grid {
+            display: flex; /* Usamos flexbox para la fila única */
+            flex-wrap: nowrap; /* Evita que los QRs salten de línea */
+            justify-content: center; /* Centrar los QRs horizontalmente */
+            gap: 25px; /* Espacio entre los QRs */
+            overflow-x: auto; /* Permite desplazamiento horizontal si no caben */
+            padding-bottom: 15px; /* Espacio para la barra de scroll si aparece */
+        }
+
+        .qr-card {
+            flex-shrink: 0; /* Evita que los elementos se encojan */
+            width: 200px; /* Ancho fijo para cada tarjeta de QR */
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between; /* Distribuye el espacio entre elementos */
+            border: 3px solid #1a237e;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Sombra para mejor relieve */
+            min-height: 250px; /* Altura mínima para que todos tengan el mismo tamaño */
+        }
+
+        .qr-code {
+            margin-bottom: 15px;
+        }
+        
+        .qr-code canvas {
+            max-width: 100%;
+            height: auto;
+            display: block; /* Elimina espacio extra debajo del canvas */
+        }
+
+        .qr-label {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #0d123f;
+            margin-top: auto; /* Empuja el label hacia abajo si hay espacio extra */
+        }
+
+        /* Media Queries para pantallas más pequeñas */
+        @media (max-width: 1050px) { /* Ajuste para cuando 5 QRs fijos no caben bien */
+            .qr-grid {
+                justify-content: flex-start; /* Alinea al inicio, permitiendo el scroll */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-content">
+            <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/6POTAakGFZx27lcNnWnE/media/687590b28ba51a7c6f5f7a5e.png" alt="Logo FP Network" class="logo">
+            <h1>FP Network</h1>
+        </div>
+        
+        <div class="qr-grid" id="qr-container">
+            </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <script>
+        const links = [
+            { text: "Comunidad", url: "https://flipiandopapeles.app.clientclub.net/communities/groups/fp-network/private-group" },
+            { text: "YouTube", url: "https://youtube.com/@luisramirezwholesaling?si=L3dKYNZQC7u6sALL" },
+            { text: "Facebook", url: "https://www.facebook.com/share/1MNqCB3jde/" },
+            { text: "Legacy Fusion", url: "https://legacy-fusion.com/legacy-core?am_id=flipiando5931" },
+            { text: "Legacy Event", url: "https://iam-legacy.com/el-evento-legacy" }
+        ];
+
+        const qrContainer = document.getElementById('qr-container');
+
+        links.forEach(link => {
+            const card = document.createElement('div');
+            card.className = 'qr-card';
+
+            const qrCodeDiv = document.createElement('div');
+            qrCodeDiv.className = 'qr-code';
+
+            const label = document.createElement('p');
+            label.className = 'qr-label';
+            label.textContent = link.text;
+            
+            card.appendChild(qrCodeDiv);
+            card.appendChild(label);
+            
+            qrContainer.appendChild(card);
+
+            new QRCode(qrCodeDiv, {
+                text: link.url,
+                width: 150,
+                height: 150,
+                colorDark : "#0d123f", /* Color oscuro del QR para que coincida con el tema */
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        });
+    </script>
+
+</body>
+</html>

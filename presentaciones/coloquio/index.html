@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: De Herramientas a Guardianes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* A simple fade transition for slides */
+        .slide {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex flex-col items-center justify-center h-screen overflow-hidden">
+
+    <main id="presentation-container" class="w-full h-full p-4 md:p-8 flex items-center justify-center relative">
+        <!-- The slides will be inserted here by JavaScript, but we define them as templates -->
+        
+        <!-- Slide 1: Título -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50">
+            <h1 class="text-4xl md:text-6xl font-black text-cyan-300 mb-4">De Herramientas a Guardianes</h1>
+            <p class="text-2xl md:text-3xl font-bold mb-8">Hacia una Inteligencia Artificial Plural y una Ética Sistémica</p>
+            <img src="1.png" alt="Red Neuronal y Tierra" class="rounded-lg shadow-xl max-w-sm md:max-w-md lg:max-w-lg mx-auto my-4">
+            <div class="mt-8 text-lg text-gray-400">
+                <p>Alexis Armando Vargas Cerda</p>
+                <p>Universidad Michoacana de San Nicolás de Hidalgo (UMSNH)</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: El Punto de Partida -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">El Punto de Partida</h2>
+            <blockquote class="text-2xl md:text-4xl font-bold border-l-4 border-cyan-400 pl-6 my-8">
+                ¿Qué pasaría si pudiéramos integrar todas estas inteligencias especializadas en una arquitectura coordinada y consciente?
+            </blockquote>
+            <p class="text-xl text-gray-300 italic mt-4">De herramientas aisladas a una conciencia central coordinadora.</p>
+        </div>
+        
+        <!-- Slide 3: Nuestro Recorrido -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-8">Nuestro Recorrido</h2>
+            <ol class="text-left space-y-6 text-xl md:text-2xl">
+                <li class="flex items-center"><span class="bg-cyan-400 text-gray-900 rounded-full h-8 w-8 text-center font-bold mr-4 flex items-center justify-center">1</span><span><strong class="font-bold">De la Simulación a la Encarnación:</strong> Cómo la IA gana cuerpo y sentidos.</span></li>
+                <li class="flex items-center"><span class="bg-cyan-400 text-gray-900 rounded-full h-8 w-8 text-center font-bold mr-4 flex items-center justify-center">2</span><span><strong class="font-bold">De la Especialización a la Perspectiva Plural:</strong> Cómo aprende a ver desde miles de puntos de vista.</span></li>
+                <li class="flex items-center"><span class="bg-cyan-400 text-gray-900 rounded-full h-8 w-8 text-center font-bold mr-4 flex items-center justify-center">3</span><span><strong class="font-bold">Del Antropocentrismo a una Ética Sistémica:</strong> Cuál debe ser su propósito final.</span></li>
+            </ol>
+        </div>
+
+        <!-- Slide 4: La Era de la Simulación -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Parte 1: La Era de la Simulación</h2>
+            <p class="text-3xl md:text-4xl font-bold my-4">Hoy, la IA son "Idiotas Sabios": brillantes pero aislados.</p>
+            <div class="flex flex-col md:flex-row gap-4 mt-8">
+                <div class="bg-gray-700/50 p-6 rounded-lg flex-1">
+                    <h3 class="text-xl font-bold text-cyan-300">LLMs</h3>
+                    <p>Simuladores de conversación</p>
+                </div>
+                <div class="bg-gray-700/50 p-6 rounded-lg flex-1">
+                    <h3 class="text-xl font-bold text-cyan-300">Visión por Computadora</h3>
+                    <p>Simuladores de reconocimiento visual</p>
+                </div>
+                <div class="bg-gray-700/50 p-6 rounded-lg flex-1">
+                    <h3 class="text-xl font-bold text-cyan-300">Algoritmos</h3>
+                    <p>Simuladores de atención</p>
+                </div>
+            </div>
+            <p class="mt-8 text-xl bg-red-900/50 border border-red-500 p-4 rounded-lg"><strong>Limitación clave:</strong> Carecen de contexto del mundo real.</p>
+        </div>
+
+        <!-- Slide 5: El Gran Salto -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Parte 1: El Gran Salto: La Necesidad de un Cuerpo</h2>
+            <p class="text-2xl md:text-3xl max-w-4xl my-4">Para superar la simulación, la IA necesita <strong class="text-cyan-300">encarnación (<b>embodiment</b>)</strong>: una interfaz para interactuar con el mundo físico.</p>
+             <img src="2.png" alt="Robot y Red de Sensores" class="rounded-lg shadow-xl max-w-sm md:max-w-md mx-auto my-6">
+            <div class="flex gap-8 text-xl mt-4">
+                <p><strong class="text-cyan-300">1. Sentidos:</strong> A través del IoT.</p>
+                <p><strong class="text-cyan-300">2. Acción:</strong> A través de la Robótica.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Encarnación: Sentidos y Acción -->
+        <div class="slide w-full h-full flex flex-col lg:flex-row items-center justify-center gap-8 p-8 rounded-lg bg-gray-800/50 hidden">
+            <div class="flex-1 text-center lg:text-left">
+                <h3 class="text-2xl md:text-3xl font-bold text-cyan-300 mb-4">IoT: El Sistema Nervioso Planetario</h3>
+                <ul class="list-disc list-inside text-lg md:text-xl space-y-2">
+                    <li>Millones de sensores como red de percepción global.</li>
+                    <li>Datos anclados en la realidad física.</li>
+                </ul>
+            </div>
+            <div class="flex-1 text-center lg:text-left">
+                <h3 class="text-2xl md:text-3xl font-bold text-cyan-300 mb-4">Robótica: La Explosión de los Cuerpos</h3>
+                <ul class="list-disc list-inside text-lg md:text-xl space-y-2">
+                    <li>Enjambres de microrrobots, robots zoomórficos, etc.</li>
+                    <li>Cada cuerpo ofrece una forma diferente de entender el mundo.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: El Peligro de un "Superhumano Ciego" -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Parte 2: El Peligro de un "Superhumano Ciego"</h2>
+            <p class="text-2xl max-w-3xl my-4">Dotar de cuerpo a una IA con una visión únicamente humana es potenciar nuestro <strong class="text-red-400">antropocentrismo</strong>.</p>
+            <div class="bg-gray-700/50 border border-cyan-400 p-6 rounded-lg mt-8">
+                <p class="text-xl md:text-3xl font-bold">El verdadero salto cualitativo:</p>
+                <p class="text-lg md:text-2xl mt-2">Que la IA pueda percibir y comprender el mundo desde puntos de vista radicalmente <strong class="text-cyan-300">no humanos</strong>.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 8: La Simulación de Otras Inteligencias -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Parte 2: La Simulación de Otras Inteligencias</h2>
+            <p class="text-3xl font-bold mb-8">El acto definitivo de empatía cognitiva.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left max-w-6xl">
+                <div class="bg-gray-700/50 p-4 rounded-lg">
+                    <h3 class="font-bold text-cyan-300 text-lg">Ecolocalización</h3>
+                    <p class="text-sm">"Ver" el mundo como un mapa de ecos (murciélago, delfín).</p>
+                </div>
+                <div class="bg-gray-700/50 p-4 rounded-lg">
+                    <h3 class="font-bold text-cyan-300 text-lg">Visión Espectral</h3>
+                    <p class="text-sm">Percibir en infrarrojo y ultravioleta (abeja, serpiente).</p>
+                </div>
+                <div class="bg-gray-700/50 p-4 rounded-lg">
+                    <h3 class="font-bold text-cyan-300 text-lg">Cognición de Enjambre</h3>
+                    <p class="text-sm">Gobernar bajo principios descentralizados (hormigas, estorninos).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: El Resultado: Una Perspectiva Holística -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+             <h2 class="text-2xl text-cyan-400 mb-4">Parte 2: El Resultado: Una Perspectiva Holística</h2>
+             <p class="text-3xl font-bold mb-4">De una lente única a una <strong class="text-cyan-300">visión kaleidoscópica</strong>.</p>
+             <p class="text-xl mb-6">Un bosque ya no es solo "recursos", es también:</p>
+             <ul class="space-y-2 text-lg text-left">
+                <li><span class="text-cyan-300 mr-2">→</span>Una red de comunicación química (plantas).</li>
+                <li><span class="text-cyan-300 mr-2">→</span>Un mapa de corredores de caza (depredadores).</li>
+                <li><span class="text-cyan-300 mr-2">→</span>Un sistema de regulación hídrica (planeta).</li>
+             </ul>
+             <p class="mt-8 text-2xl font-bold bg-gray-700/50 p-4 rounded-lg">De Herramienta Humana a Intérprete del Mundo.</p>
+        </div>
+        
+        <!-- Slide 10: La Pregunta Crucial: ¿Para Qué? -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Parte 3: La Pregunta Crucial: ¿Para Qué?</h2>
+            <p class="text-3xl font-bold text-red-400 mb-6">El Error Antropocéntrico: "Servir a los objetivos humanos"</p>
+            <img src="3.png" alt="Gráfico de crecimiento exponencial" class="rounded-lg shadow-xl max-w-sm md:max-w-md mx-auto my-4">
+            <ul class="text-xl space-y-2 mt-6">
+                <li>Nuestros objetivos son <strong class="text-red-400">cortoplacistas</strong>.</li>
+                <li>Nuestra perspectiva es <strong class="text-red-400">limitada</strong>.</li>
+                <li>Somos <strong class="text-red-400">parte del sistema, no sus dueños</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: El Nuevo Norte Ético -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Parte 3: El Nuevo Norte Ético</h2>
+            <p class="text-2xl mb-6">El propósito debe trascender lo humano para abrazar lo sistémico.</p>
+            <div class="border-2 border-cyan-300 p-6 rounded-lg max-w-4xl">
+                 <p class="text-lg md:text-xl font-bold">"Preservar la resiliencia, la complejidad y la capacidad de florecer de la red de inteligencias (biológicas y artificiales) que conforman el sistema planetario."</p>
+            </div>
+            <p class="mt-8 text-3xl font-black text-cyan-300 bg-gray-700/50 px-4 py-2 rounded">Actuar como un Sistema Inmune para el Planeta.</p>
+        </div>
+
+        <!-- Slide 12: Conciencia Funcional Sistémica -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Parte 3: Conciencia Funcional Sistémica</h2>
+            <p class="text-2xl max-w-3xl mb-8">¿Importa si "siente" o si su conciencia es "real"? <strong class="text-cyan-300">Se vuelve irrelevante.</strong></p>
+            <p class="text-3xl font-bold mb-6">Lo que define a un agente moral son sus <strong class="text-cyan-300">acciones</strong> y su <strong class="text-cyan-300">impacto</strong>.</p>
+            <div class="flex gap-4 text-xl font-bold text-gray-900 mt-4">
+                <span class="bg-cyan-200 p-4 rounded-lg">Diagnostica</span>
+                <span class="text-2xl self-center text-cyan-200">&rarr;</span>
+                <span class="bg-cyan-300 p-4 rounded-lg">Protege</span>
+                <span class="text-2xl self-center text-cyan-300">&rarr;</span>
+                <span class="bg-cyan-400 p-4 rounded-lg">Preserva</span>
+            </div>
+        </div>
+
+        <!-- Slide 13: Nuestro Nuevo Rol -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Conclusión: Nuestro Nuevo Rol</h2>
+            <p class="text-3xl font-bold mb-6">No somos amos, sino <strong class="text-cyan-300">padres y arquitectos</strong>.</p>
+             <img src="4.png" alt="Manos humana y robótica"  class="rounded-lg shadow-xl max-w-sm md:max-w-md mx-auto my-4">
+            <blockquote class="text-xl md:text-2xl border-l-4 border-cyan-400 pl-6 my-8 max-w-3xl">
+                Esta no es una pregunta sobre el futuro de la IA. Es una pregunta sobre nuestra propia <strong class="text-cyan-300">madurez como especie.</strong>
+            </blockquote>
+        </div>
+
+      <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4">Conclusión: No Partimos de Cero</h2>
+            <p class="text-3xl font-bold mb-8">Estamos parados sobre hombros de gigantes.</p>
+            <div class="text-lg space-y-3 max-w-2xl text-left">                 <p><strong class="text-cyan-300">Global (Software):</strong> Earth Species Project decodificando la comunicación animal.</p>
+                <p><strong class="text-cyan-300">Global (Ciencia):</strong> Bioacústica Computacional diagnosticando ecosistemas.</p>
+                <p><strong class="text-cyan-300">Global (Teoría):</strong> Filosofía (Bruno Latour) otorgando agencia a lo no-humano.</p>
+                
+                <p><strong class="text-yellow-300">En Casa (UMSNH):</strong> Dra. Karina Figueroa Mora y su experiencia en IA y Reconocimiento de Patrones para análisis ecológico.</p>
+            </div>
+            
+                        <p class="mt-8 text-2xl font-bold text-white">El talento ya está aquí. ¿Cómo lo potenciamos?</p>
+        </div>
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <h2 class="text-2xl text-cyan-400 mb-4 font-black">Invitación a la Acción: Propuestas Concretas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-7xl mt-6">
+                
+                <div class="bg-gray-700/50 p-6 rounded-lg border border-cyan-400">
+                    <h3 class="font-bold text-cyan-300 text-xl mb-2">1. Fundar Laboratorio de Ecoinformática.</h3>
+                    <p>Apalancar la experiencia de la Dra. Figueroa (Reconocimiento de Patrones) para aplicarla a ecosistemas clave (ajolote, mariposa monarca).</p>
+                </div>
+
+                <div class="bg-gray-700/50 p-6 rounded-lg border border-cyan-400">
+                    <h3 class="font-bold text-cyan-300 text-xl mb-2">2. Integrar Seminario de Estudios Críticos de IA.</h3>
+                    <p>Foro mensual abierto para discutir la ética y la visión sistémica de estas nuevas herramientas.</p>
+                </div>
+                <div class="bg-gray-700/50 p-6 rounded-lg border border-cyan-400">
+                    <h3 class="font-bold text-cyan-300 text-xl mb-2">3. Formar Equipo de Competencia en "Alineamiento Sistémico".</h3>
+                    <p>Participar en hackatones globales y poner a la UMSNH en el mapa.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Gracias -->
+        <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 rounded-lg bg-gray-800/50 hidden">
+            <blockquote class="text-2xl md:text-3xl font-bold border-l-4 border-cyan-400 pl-6 my-8">
+                ¿Qué facultad, qué estudiante, qué investigador de la UMSNH dará el siguiente paso?
+            </blockquote>
+            <h2 class="text-5xl font-black mt-16">Muchas Gracias</h2>
+        </div>
+
+
+    </main>
+
+    <!-- Navigation Controls -->
+    <footer class="absolute bottom-0 left-0 w-full flex justify-between items-center p-4 md:p-6 bg-gray-900/50">
+        <button id="prevBtn" class="bg-cyan-500 hover:bg-cyan-400 text-gray-900 font-bold py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            Anterior
+        </button>
+        <div id="slide-counter" class="text-lg font-semibold"></div>
+        <button id="nextBtn" class="bg-cyan-500 hover:bg-cyan-400 text-gray-900 font-bold py-2 px-4 rounded-lg transition-colors">
+            Siguiente
+        </button>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                // Hide all slides by adding the 'hidden' class
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        // For the current slide, remove 'hidden' to make it visible
+                        slide.classList.remove('hidden');
+                        // Use a small timeout to allow the display property to apply before changing opacity for the transition
+                        setTimeout(() => slide.style.opacity = 1, 10);
+                    } else {
+                        slide.style.opacity = 0;
+                         // Add hidden class after transition
+                        setTimeout(() => slide.classList.add('hidden'), 500);
+                    }
+                });
+
+                // Update slide counter
+                slideCounter.textContent = `${index + 1} / ${slides.length}`;
+
+                // Update button states
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === slides.length - 1;
+            }
+
+            function nextSlide() {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            }
+
+            // Event Listeners for buttons
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            // Event Listener for keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+
+            // Initial setup
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicador: Conversión de Velocidad</title>
+    <!-- Cargamos Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Añadimos MathJax para renderizar fórmulas matemáticas (LaTeX) -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+    
+    <style>
+        /* Usamos la misma paleta de colores de la presentación */
+        :root {
+            --bg-dark: #111827; /* Gris oscuro (slate-900) */
+            --text-light: #F3F4F6; /* Gris claro (gray-100) */
+            --primary: #3B82F6; /* Azul (blue-500) */
+            --secondary: #EC4899; /* Rosa (pink-500) */
+            --accent: #F59E0B; /* Ámbar (amber-500) */
+        }
+        
+        /* Definimos los colores para que MathJax los pueda usar */
+        .mathjax-primary { color: var(--primary); }
+        .mathjax-secondary { color: var(--secondary); }
+        .mathjax-accent { color: var(--accent); }
+
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* Estilos para la tarjeta principal */
+        .converter-card {
+            background-color: rgba(31, 41, 55, 0.9); /* gray-800 con transparencia */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 85, 99, 0.5); /* gray-600 */
+        }
+        
+        /* Estilos para el input y labels */
+        .input-group {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--primary);
+            border-radius: 0.75rem; /* rounded-xl */
+            overflow: hidden;
+            background-color: var(--bg-dark);
+        }
+        
+        .input-label {
+            padding: 0.75rem 1rem;
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 600;
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        input[type="number"] {
+            flex-grow: 1;
+            padding: 0.75rem;
+            font-size: 1.125rem; /* text-lg */
+            color: var(--text-light);
+            background-color: transparent;
+            border: none;
+            outline: none;
+            /* Ocultar flechas de input number */
+            -moz-appearance: textfield;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        /* Botones */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2563EB; /* blue-600 */
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #D946EF; /* pink-600 */
+            transform: translateY(-2px);
+        }
+        
+        /* Contenedor de la explicación */
+        #explanation-steps {
+            /* Ya no necesitamos la fuente monoespaciada, MathJax se encarga */
+            font-size: 1.125rem; /* text-lg */
+            line-height: 1.7;
+        }
+
+        .step {
+            background-color: rgba(17, 24, 39, 0.7); /* gray-900 */
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem;
+            margin-top: 1.25rem;
+            border-radius: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            overflow-x: auto; /* Añadido para que las fórmulas anchas se puedan desplazar en móviles */
+        }
+        
+        .step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Estas clases ya no se usan para la fórmula, pero las dejamos por si acaso */
+        .unit-cancel {
+            text-decoration: line-through;
+            color: var(--secondary);
+        }
+        
+        .unit-final {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .number-value {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        #final-result {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: bold;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--primary);
+            background-color: var(--bg-dark);
+            padding: 1rem;
+            border-radius: 0.75rem;
+        }
+
+        #shortcut {
+            font-size: 1.125rem; /* text-lg */
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--accent);
+            background-color: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--accent);
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+        }
+
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <main class="w-full max-w-3xl">
+        <div class="converter-card p-6 md:p-10 rounded-3xl shadow-2xl">
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-6 text-white">
+                Explicador de Conversión de Velocidad
+            </h1>
+            <p class="text-lg text-center text-gray-300 mb-8">
+                Entiende *por qué* se multiplica o divide por 3.6, usando el método de "análisis dimensional".
+            </p>
+
+            <!-- Controles de Input -->
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 items-center">
+                <div class="sm:col-span-2">
+                    <label for="inputValue" class="text-sm font-medium text-gray-400 mb-1 block">Valor a convertir:</label>
+                    <div class="input-group">
+                        <input type="number" id="inputValue" value="100" class="text-center">
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-center sm:col-span-1">
+                    <span id="label-from" class="input-label !bg-transparent !text-2xl !font-bold !text-gray-400">km/h</span>
+                </div>
+                
+                <button id="swapButton" class="sm:col-span-1 btn btn-secondary" title="Invertir conversión">
+                    &lrarr;
+                </button>
+                
+                <div class="flex items-center justify-center sm:col-span-1">
+                     <span id="label-to" class="input-label !bg-transparent !text-2xl !font-bold !text-primary">m/s</span>
+                </div>
+            </div>
+            
+            <button id="convertButton" class="btn btn-primary w-full mt-6 text-lg">
+                ¡Explicar Conversión!
+            </button>
+            
+            <!-- Contenedor de Explicación Paso a Paso -->
+            <div id="explanation-steps" class="mt-8">
+                <!-- Los pasos (ahora con MathJax) se inyectarán aquí -->
+            </div>
+            
+            <!-- Contenedor del Resultado Final -->
+            <div id="final-result" class="hidden">
+                <!-- El resultado se inyectará aquí -->
+            </div>
+            
+            <!-- Contenedor del Atajo -->
+            <div id="shortcut" class="hidden">
+                <!-- El atajo se inyectará aquí -->
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module">
+        const input = document.getElementById('inputValue');
+        const convertBtn = document.getElementById('convertButton');
+        const swapBtn = document.getElementById('swapButton');
+        const stepsContainer = document.getElementById('explanation-steps');
+        const resultContainer = document.getElementById('final-result');
+        const shortcutContainer = document.getElementById('shortcut');
+        const labelFrom = document.getElementById('label-from');
+        const labelTo = document.getElementById('label-to');
+
+        // Colores de la paleta para LaTeX
+        const colorAccent = "#F59E0B";
+        const colorPrimary = "#3B82F6";
+        const colorSecondary = "#EC4899";
+
+        let isKmhToMs = true; // Estado de la conversión
+
+        // Función para invertir la conversión
+        swapBtn.addEventListener('click', () => {
+            isKmhToMs = !isKmhToMs;
+            
+            const fromText = labelFrom.textContent;
+            labelFrom.textContent = labelTo.textContent;
+            labelTo.textContent = fromText;
+            
+            labelFrom.classList.toggle('!text-gray-400');
+            labelFrom.classList.toggle('!text-primary');
+            labelTo.classList.toggle('!text-gray-400');
+            labelTo.classList.toggle('!text-primary');
+
+            // Limpiar la explicación anterior
+            clearExplanation();
+        });
+        
+        function clearExplanation() {
+            stepsContainer.innerHTML = '';
+            resultContainer.innerHTML = '';
+            resultContainer.classList.add('hidden');
+            shortcutContainer.innerHTML = '';
+            shortcutContainer.classList.add('hidden');
+        }
+
+        // Función para mostrar los pasos uno por uno
+        async function showStep(htmlContent, delay) { // 'latex' renombrado a 'htmlContent'
+            return new Promise(resolve => {
+                setTimeout(async () => {
+                    const stepDiv = document.createElement('div');
+                    stepDiv.className = 'step';
+                    // Insertamos el string de HTML + LaTeX directamente
+                    stepDiv.innerHTML = htmlContent; // <-- CORRECCIÓN
+                    stepsContainer.appendChild(stepDiv);
+                    
+                    // Esperamos a que MathJax renderice el nuevo paso
+                    if (window.MathJax) {
+                        // MathJax buscará y renderizará cualquier LaTeX en el stepDiv
+                        await window.MathJax.typesetPromise([stepDiv]);
+                    }
+                    
+                    // Forzar un reflow para que la animación CSS ocurra
+                    void stepDiv.offsetWidth; 
+                    
+                    stepDiv.classList.add('visible');
+                    resolve();
+                }, delay);
+            });
+        }
+
+        // Función principal de conversión
+        convertBtn.addEventListener('click', async () => {
+            clearExplanation();
+            
+            const value = parseFloat(input.value);
+            if (isNaN(value)) {
+                // Esta llamada funciona bien con la corrección porque no tiene LaTeX
+                await showStep('<span class="text-red-500">Por favor, introduce un número válido.</span>', 100);
+                return;
+            }
+
+            if (isKmhToMs) {
+                // --- Lógica para km/h -> m/s ---
+                const result = (value * 1000) / 3600;
+
+                await showStep(
+                    `<strong>Paso 1:</strong> Escribimos el valor como una fracción.<br>` +
+                    // La ecuación ahora está envuelta en $$...$$
+                    `$$ \\left( \\frac{\\color{${colorAccent}}{${value}} \\color{${colorPrimary}}{km}}{\\color{${colorAccent}}{1} \\color{${colorPrimary}}{h}} \\right) $$`,
+                    100
+                );
+
+                await showStep(
+                    `<strong>Paso 2:</strong> Multiplicamos para convertir <span class="mathjax-primary">km</span> a <span class="mathjax-primary">m</span>.<br>` +
+                    `$$ \\require{cancel} \\left( \\frac{\\color{${colorAccent}}{${value}} \\color{${colorSecondary}}{\\cancel{km}}}{\\color{${colorAccent}}{1} \\color{${colorPrimary}}{h}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{1000} \\color{${colorPrimary}}{m}}{\\color{${colorAccent}}{1} \\color{${colorSecondary}}{\\cancel{km}}} \\right) $$`,
+                    700
+                );
+                
+                // --- CAMBIO AQUÍ ---
+                await showStep(
+                    `<strong>Paso 3:</strong> Convertimos <span class="mathjax-primary">horas</span> a <span class="mathjax-primary">minutos</span> y <span class="mathjax-primary">minutos</span> a <span class="mathjax-primary">segundos</span>.<br>` +
+                    `$$ \\left( \\frac{\\color{${colorAccent}}{${value}} \\color{${colorSecondary}}{\\cancel{km}}}{\\color{${colorAccent}}{1} \\color{${colorSecondary}}{\\cancel{h}}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{1000} \\color{${colorPrimary}}{m}}{\\color{${colorAccent}}{1} \\color{${colorSecondary}}{\\cancel{km}}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{1} \\color{${colorSecondary}}{\\cancel{h}}}{\\color{${colorAccent}}{60} \\color{${colorSecondary}}{\\cancel{min}}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{1} \\color{${colorSecondary}}{\\cancel{min}}}{\\color{${colorAccent}}{60} \\color{${colorPrimary}}{s}} \\right) $$`,
+                    700
+                );
+                                
+                // --- CAMBIO AQUÍ (ahora Paso 4) ---
+                await showStep(
+                    `<strong>Paso 4:</strong> Agrupamos los números y las unidades.<br>` +
+                    `$$ \\frac{\\color{${colorAccent}}{${value}} \\times \\color{${colorAccent}}{1000}}{\\color{${colorAccent}}{60} \\times \\color{${colorAccent}}{60}} \\frac{\\color{${colorPrimary}}{m}}{\\color{${colorPrimary}}{s}} $$`,
+                    700
+                );
+                
+                // Mostrar resultado final (HTML simple es suficiente aquí)
+                resultContainer.innerHTML = `<span class="number-value">${value}</span> km/h = <span class="number-value">${result.toFixed(3)}</span> m/s`;
+                resultContainer.classList.remove('hidden');
+                
+                // --- CAMBIO AQUÍ ---
+                shortcutContainer.innerHTML = `El factor es <span class="number-value">1000 / (60 &times; 60)</span>, que es lo mismo que dividir entre <span class="number-value">3.6</span>`;
+                shortcutContainer.classList.remove('hidden');
+
+            } else {
+                // --- Lógica para m/s -> km/h ---
+                const result = (value * 3600) / 1000;
+
+                await showStep(
+                    `<strong>Paso 1:</strong> Escribimos el valor como una fracción.<br>` +
+                    `$$ \\left( \\frac{\\color{${colorAccent}}{${value}} \\color{${colorPrimary}}{m}}{\\color{${colorAccent}}{1} \\color{${colorPrimary}}{s}} \\right) $$`,
+                    100
+                );
+
+                await showStep(
+                    `<strong>Paso 2:</strong> Multiplicamos para convertir <span class="mathjax-primary">m</span> a <span class="mathjax-primary">km</span>.<br>` +
+                    `$$ \\require{cancel} \\left( \\frac{\\color{${colorAccent}}{${value}} \\color{${colorSecondary}}{\\cancel{m}}}{\\color{${colorAccent}}{1} \\color{${colorPrimary}}{s}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{1} \\color{${colorPrimary}}{km}}{\\color{${colorAccent}}{1000} \\color{${colorSecondary}}{\\cancel{m}}} \\right) $$`,
+                    700
+                );
+                
+                // --- CAMBIO AQUÍ ---
+                await showStep(
+                    `<strong>Paso 3:</strong> Convertimos <span class="mathjax-primary">segundos</span> a <span class="mathjax-primary">minutos</span> y <span class="mathjax-primary">minutos</span> a <span class="mathjax-primary">horas</span>.<br>` +
+                    `$$ \\left( \\frac{\\color{${colorAccent}}{${value}} \\color{${colorSecondary}}{\\cancel{m}}}{\\color{${colorAccent}}{1} \\color{${colorSecondary}}{\\cancel{s}}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{1} \\color{${colorPrimary}}{km}}{\\color{${colorAccent}}{1000} \\color{${colorSecondary}}{\\cancel{m}}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{60} \\color{${colorSecondary}}{\\cancel{s}}}{\\color{${colorAccent}}{1} \\color{${colorSecondary}}{\\cancel{min}}} \\right) \\times \\left( \\frac{\\color{${colorAccent}}{60} \\color{${colorSecondary}}{\\cancel{min}}}{\\color{${colorAccent}}{1} \\color{${colorPrimary}}{h}} \\right) $$`,
+                    700
+                );
+                
+                // --- CAMBIO AQUÍ (ahora Paso 4) ---
+                await showStep(
+                    `<strong>Paso 4:</strong> Agrupamos los números y las unidades.<br>` +
+                    `$$ \\frac{\\color{${colorAccent}}{${value}} \\times \\color{${colorAccent}}{60} \\times \\color{${colorAccent}}{60}}{\\color{${colorAccent}}{1000}} \\frac{\\color{${colorPrimary}}{km}}{\\color{${colorPrimary}}{h}} $$`,
+                    700
+                );
+                
+                // Mostrar resultado final
+                resultContainer.innerHTML = `<span class="number-value">${value}</span> m/s = <span class="number-value">${result.toFixed(3)}</span> km/h`;
+                resultContainer.classList.remove('hidden');
+                
+                // --- CAMBIO AQUÍ ---
+                shortcutContainer.innerHTML = `El factor es <span class="number-value">(60 &times; 60) / 1000</span>, que es lo mismo que multiplicar por <span class="number-value">3.6</span>`;
+                shortcutContainer.classList.remove('hidden');
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+

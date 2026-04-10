@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargar Imágenes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Subir Nuevas Imágenes</h1>
+        
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label for="fileToUpload">Selecciona una o varias imágenes:</label>
+            <input type="file" name="fileToUpload[]" id="fileToUpload" multiple required>
+            <button type="submit">Subir Imágenes</button>
+        </form>
+        
+        <div id="uploadStatus"></div>
+        <hr>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

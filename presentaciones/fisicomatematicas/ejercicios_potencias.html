@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío de 7 Días: Propiedades de las Potencias</title>
+    <!-- Cargamos Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cargamos la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Cargamos MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Pequeño estilo para las respuestas */
+        .answer-block {
+            background: rgba(4, 120, 87, 0.1);
+        }
+        .pending-block {
+            background: rgba(30, 64, 175, 0.1);
+        }
+        /* Para que sup, sub no afecten el interlineado */
+        sup, sub {
+            vertical-align: super;
+            font-size: smaller;
+            line-height: 0;
+        }
+        /* Estilos para las expresiones matemáticas */
+        .math-container {
+            padding: 10px;
+            background-color: rgba(17, 24, 39, 0.7);
+            border-radius: 8px;
+            margin: 5px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen antialiased">
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-4xl mx-auto p-4 sm:p-8">
+
+        <!-- Cabecera -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-white mb-2">Desafío de 7 Días</h1>
+            <p class="text-xl text-indigo-400">Dominando las Propiedades de las Potencias</p>
+            <p class="text-gray-400 mt-2">Cada día se desbloquearán 3 nuevos ejercicios. Al día siguiente, podrás ver sus respuestas.</p>
+        </header>
+
+        <!-- Contenedor de Ejercicios -->
+        <!-- El JavaScript llenará esta sección -->
+        <main id="exercise-container" class="space-y-6">
+            <!-- Los ejercicios se cargarán aquí por JavaScript -->
+        </main>
+
+    </div>
+
+    <!-- Lógica de JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- CONFIGURACIÓN ---
+            // ¡IMPORTANTE! Para demostrar cómo funciona, "fijamos" la fecha de inicio 2 días en el pasado.
+            // Hoy (10 de Nov) se mostrará como el Día 3.
+            // Cambia esta fecha a la fecha real de inicio cuando estés listo.
+            const PROGRAM_START_DATE = new Date('2025-11-10T00:00:00'); // Finge que empezamos el 8 de Nov
+
+            // --- BASE DE DATOS DE EJERCICIOS ---
+            // Aquí están los 21 ejercicios para los 7 días, modificados para usar las 6 propiedades.
+            const allExerciseData = [
+                {
+                    day: 1,
+                    title: "Día 1: Producto y Cociente de Potencias (Misma Base)",
+                    exercises: [
+                        { q: "$$5^4 \\times 5^3 = ?$$", h: "Propiedad 1: Producto de potencias con la misma base (sumar exponentes).", a: "$$5^{4+3} = 5^7$$" },
+                        { q: "$$\\frac{x^8}{x^5} = ?$$", h: "Propiedad 2: Cociente de potencias con la misma base (restar exponentes).", a: "$$x^{8-5} = x^3$$" },
+                        { q: "$$\\frac{7^3 \\times 7^5}{7^2} = ?$$", h: "Propiedades 1 y 2: Primero producto, luego cociente.", a: "$$\\frac{7^8}{7^2} = 7^{8-2} = 7^6$$" }
+                    ]
+                },
+                {
+                    day: 2,
+                    title: "Día 2: Potencia de una Potencia y Exponente Cero",
+                    exercises: [
+                        { q: "$$(2^3)^2 = ?$$", h: "Propiedad 3: Potencia de una potencia (multiplicar exponentes).", a: "$$2^{3 \\times 2} = 2^6$$" },
+                        { q: "$$(y^5)^4 = ?$$", h: "Propiedad 3: Potencia de una potencia.", a: "$$y^{5 \\times 4} = y^{20}$$" },
+                        { q: "$$(100^4)^0 = ?$$", h: "Propiedad 5: Potencia de exponente cero (cualquier base distinta de 0 elevada a 0 es 1).", a: "$$1$$" }
+                    ]
+                },
+                {
+                    day: 3,
+                    title: "Día 3: Potencia de un Producto y Exponente Negativo (Simple)",
+                    exercises: [
+                        { q: "$$(a \\times b)^3 = ?$$", h: "Propiedad 4: Potencia de un producto (el exponente afecta a cada factor).", a: "$$a^3 \\times b^3$$" },
+                        { q: "$$10^{-2} = ?$$", h: "Propiedad 6: Potencia de exponente negativo (invertir la base y cambiar el signo del exponente).", a: "$$\\frac{1}{10^2} = \\frac{1}{100}$$" },
+                        { q: "$$x^{-5} = ?$$", h: "Propiedad 6: Potencia de exponente negativo.", a: "$$\\frac{1}{x^5}$$" }
+                    ]
+                },
+                {
+                    day: 4,
+                    title: "Día 4: Combinando Producto/Cociente con Exponente Negativo",
+                    exercises: [
+                        { q: "$$a^{-3} \\times a^5 = ?$$", h: "Propiedad 1: Producto de potencias con la misma base (sumar exponentes, incluyendo negativos).", a: "$$a^{-3 + 5} = a^2$$" },
+                        { q: "$$\\frac{x^{-4}}{x^{-2}} = ?$$", h: "Propiedad 2: Cociente de potencias (restar exponentes).", a: "$$x^{-4 - (-2)} = x^{-4 + 2} = x^{-2} = \\frac{1}{x^2}$$" },
+                        { q: "$$3^2 \\times 3^{-4} = ?$$", h: "Propiedad 1 y 6: Producto de potencias, luego simplificar exponente negativo.", a: "$$3^{2-4} = 3^{-2} = \\frac{1}{3^2} = \\frac{1}{9}$$" }
+                    ]
+                },
+                {
+                    day: 5,
+                    title: "Día 5: Potencia de una Potencia con Exponentes Negativos/Cero",
+                    exercises: [
+                        { q: "$$(b^{-2})^3 = ?$$", h: "Propiedad 3: Potencia de una potencia (multiplicar exponentes).", a: "$$b^{-2 \\times 3} = b^{-6} = \\frac{1}{b^6}$$" },
+                        { q: "$$(m^4)^{-1} = ?$$", h: "Propiedad 3 y 6: Multiplicar exponentes, luego aplicar exponente negativo.", a: "$$m^{4 \\times -1} = m^{-4} = \\frac{1}{m^4}$$" },
+                        { q: "$$(z^{-3})^{-2} = ?$$", h: "Propiedad 3 y 6: Multiplicar exponentes (negativo por negativo es positivo).", a: "$$z^{-3 \\times -2} = z^6$$" }
+                    ]
+                },
+                {
+                    day: 6,
+                    title: "Día 6: Potencia de un Producto/Cociente con Exponentes",
+                    exercises: [
+                        { q: "$$(2x)^4 = ?$$", h: "Propiedad 4: Potencia de un producto.", a: "$$2^4 \\times x^4 = 16x^4$$" },
+                        { q: "$$(a^2b^{-1})^3 = ?$$", h: "Propiedades 3, 4 y 6: El exponente '3' afecta a cada término.", a: "$$(a^{2\\times3})(b^{-1\\times3}) = a^6b^{-3} = \\frac{a^6}{b^3}$$" },
+                        { q: "$$\\left(\\frac{x}{y}\\right)^{-2} = ?$$", h: "Propiedad 6 y 4: Un exponente negativo en un cociente invierte la fracción.", a: "$$\\left(\\frac{y}{x}\\right)^2 = \\frac{y^2}{x^2}$$" }
+                    ]
+                },
+                {
+                    day: 7,
+                    title: "Día 7: Desafío Final Combinado (Todas las Propiedades)",
+                    exercises: [
+                        { q: "$$\\frac{(a^3 \\times a^{-1})^2}{a^0} = ?$$", h: "Todas las propiedades: Producto, Potencia de una potencia, Cociente, Exponente cero.", a: "$$\\frac{(a^{3-1})^2}{1} = (a^2)^2 = a^4$$" },
+                        { q: "$$(x^2y^3) \\times (x^{-1}y) = ?$$", h: "Propiedad 1: Agrupar términos con la misma base y sumar exponentes.", a: "$$x^{2-1} \\times y^{3+1} = x^1y^4 = xy^4$$" },
+                        { q: "$$\\left(\\frac{5^{-2}}{5^{-4}}\\right)^{-1} = ?$$", h: "Propiedades 2, 3 y 6: Cociente, luego Potencia de una potencia, simplificando exponentes negativos.", a: "$$\\left(5^{-2 - (-4)}\\right)^{-1} = (5^{-2 + 4})^{-1} = (5^2)^{-1} = 5^{-2} = \\frac{1}{5^2} = \\frac{1}{25}$$" }
+                    ]
+                }
+            ];
+
+            // --- FUNCIONES ---
+
+            /**
+             * Calcula el número de días desde la fecha de inicio.
+             * Devuelve 1 para el primer día, 2 para el segundo, etc.
+             */
+            function calculateCurrentDayNumber(startDate, today) {
+                const msPerDay = 1000 * 60 * 60 * 24;
+                
+                // Ignorar la hora para una comparación de días precisa
+                const start = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+                const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                
+                const diffTime = end.getTime() - start.getTime();
+                const diffDays = Math.floor(diffTime / msPerDay);
+                
+                return diffDays + 1; // 1-based index (Día 1, Día 2...)
+            }
+
+            /**
+             * Renderiza todos los ejercicios en el contenedor.
+             */
+            function renderExercises() {
+                const container = document.getElementById('exercise-container');
+                if (!container) return;
+                
+                container.innerHTML = ''; // Limpiar contenedor
+                
+                const today = new Date();
+                const currentDayNumber = calculateCurrentDayNumber(PROGRAM_START_DATE, today);
+                const isProgramOver = (currentDayNumber > 7);
+
+                // Iterar por los 7 días
+                for (let i = 1; i <= 7; i++) {
+                    const dayData = allExerciseData.find(d => d.day === i);
+                    if (!dayData) continue;
+
+                    const showAnswers = (i < currentDayNumber) || isProgramOver;
+                    const isLocked = (i > currentDayNumber) && !isProgramOver;
+
+                    if (isLocked) {
+                        // Renderizar tarjeta bloqueada
+                        container.innerHTML += `
+                            <section class="bg-gray-800 rounded-xl shadow-lg p-6 opacity-50 border-2 border-dashed border-gray-700 text-center">
+                                <h2 class="text-2xl font-bold text-gray-500 mb-2">${dayData.title}</h2>
+                                <p class="text-gray-400">Este día se desbloqueará pronto.</p>
+                            </section>
+                        `;
+                    } else {
+                        // Renderizar tarjeta activa (hoy o pasada)
+                        let exercisesHtml = '';
+                        dayData.exercises.forEach(ex => {
+                            
+                            const answerBlock = showAnswers
+                                ? `
+                                <div class="mt-3 answer-block p-3 rounded-lg border border-green-700">
+                                    <span class="font-bold text-green-400">Respuesta: </span>
+                                    <div class="math-container">${ex.a}</div>
+                                </div>
+                                `
+                                : `
+                                <div class="mt-3 pending-block p-3 rounded-lg border border-blue-700">
+                                    <p class="text-blue-300 italic">La respuesta estará disponible mañana.</p>
+                                </div>
+                                `;
+
+                            exercisesHtml += `
+                                <article class="bg-gray-700/50 p-4 rounded-lg">
+                                    <div class="math-container">${ex.q}</div>
+                                    <p class="text-sm text-gray-400 italic mt-2">${ex.h}</p>
+                                    ${answerBlock}
+                                </article>
+                            `;
+                        });
+
+                        container.innerHTML += `
+                            <section class="bg-gray-800 rounded-xl shadow-lg p-6 transition-all duration-300">
+                                <h2 class="text-2xl font-bold text-indigo-400 mb-4">${dayData.title}</h2>
+                                <div class="space-y-4">
+                                    ${exercisesHtml}
+                                </div>
+                            </section>
+                        `;
+                    }
+                }
+                
+                if (isProgramOver) {
+                     container.innerHTML += `
+                        <section class="bg-green-800 text-white rounded-xl shadow-lg p-6 text-center">
+                            <h2 class="text-2xl font-bold mb-2">¡Felicidades!</h2>
+                            <p class="text-lg">Has completado el desafío de 7 días. ¡Sigue practicando!</p>
+                        </section>
+                    `;
+                }
+                
+                // Reprocesar MathJax después de agregar contenido
+                if (window.MathJax) {
+                    window.MathJax.typesetPromise();
+                }
+            }
+
+            // --- INICIALIZACIÓN ---
+            renderExercises();
+
+        });
+    </script>
+</body>
+</html>

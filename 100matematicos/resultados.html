@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>100 Matemáticos Dijeron - UMSNH</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+  .resumen-container {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.metrica-card {
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}.toggle-container {
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toggle-btn {
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.toggle-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .filters { background: #f0f0f0; padding: 15px; margin-bottom: 20px; }
+    .chart-container { width: 80%; margin: 20px auto; }
+  </style>
+</head>
+<body>
+  <h1>📊 Resultados: 100 Matemáticos Dijeron</h1>
+  
+<div id="resumen-carreras">
+  <h2>📌 Participación por carrera</h2>
+  <div class="toggle-container">
+    <label>Ordenar por:</label>
+    <button id="toggle-orden" class="toggle-btn active" data-orden="participacion">Participación</button>
+    <button id="toggle-orden" class="toggle-btn" data-orden="promedio">Promedio</button>
+  </div>
+  <div id="metricas-carreras" class="metricas-grid"></div>
+</div>
+  <div class="filters">
+    <label>Carrera: 
+      <select id="carrera-select">
+        <option value="all">Todas</option>
+      </select>
+    </label>
+    <button id="filter-button" >Filtrar</button>
+  </div>
+  <div class="chart-container">
+    <canvas id="scoreChart"></canvas>
+  </div>
+  
+
+  <script src="app.js"></script>
+</body>
+</html>

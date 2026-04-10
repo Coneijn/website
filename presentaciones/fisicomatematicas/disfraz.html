@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva de Mate</title>
+    <!-- 1. CONFIGURACIÓN DE MATHJAX -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <!-- 2. SCRIPT DE MATHJAX -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        header {
+            background-color: #4a5568; /* Un gris oscuro azulado */
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .topic-block {
+            padding: 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .topic-block:last-child {
+            border-bottom: none;
+        }
+        .narrative {
+            background-color: #f7fafc; /* Un gris muy claro */
+            border-left: 5px solid #4299e1; /* Azul */
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        h2 {
+            font-size: 1.8em;
+            color: #2c5282; /* Azul oscuro */
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .exercise {
+            background-color: #fff;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .exercise-prompt {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        .solution-btn {
+            display: inline-block;
+            background-color: #3182ce;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+        .solution-btn:hover {
+            background-color: #2b6cb0;
+        }
+        .solution-content {
+            display: none;
+            margin-top: 15px;
+            background-color: #fdfaf6; /* Un fondo cálido */
+            border: 1px solid #fae1af; /* Borde cálido */
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .solution-content .math-step {
+            display: block;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>El Juego de los Disfraces</h1>
+            <p>Tu Guía Interactiva de Matemáticas</p>
+        </header>
+
+        <!-- TEMA 1: JERARQUÍA DE OPERACIONES -->
+        <div class="topic-block">
+            <h2>1. Jerarquía de Operaciones (Quitar Disfraces)</h2>
+            <div class="narrative">
+                <p>Las operaciones son "disfraces" que ocultan la identidad de un número. La multiplicación ($2 \times 3$) es un disfraz para la suma ($2+2+2$). Las potencias ($2^3$) son un disfraz para la multiplicación ($2 \times 2 \times 2$). El PEMDAS (Paréntesis, Exponentes, Multiplicación/División, Adición/Sustracción) no es una regla arbitraria, es el orden lógico para ir quitando los disfraces de afuera hacia adentro hasta encontrar el número real.</p>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">1.  $7 + (6 \times 5^2 + 3)$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol1')">Ver Solución</button>
+                <div class="solution-content" id="sol1">
+                    <span class="math-step">P: Paréntesis $(6 \times 5^2 + 3)$</span>
+                    <span class="math-step"> E: Exponentes $5^2 = 25$</span>
+                    <span class="math-step"> M: Multiplicación $6 \times 25 = 150$</span>
+                    <span class="math-step"> A: Adición $150 + 3 = 153$</span>
+                    <span class="math-step">El paréntesis vale $153$.</span>
+                    <hr>
+                    <span class="math-step">Operación final:</span>
+                    <span class="math-step">$7 + 153 = 160$</span>
+                    <span class="math-step"><b>Respuesta: 160</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">2.  $\frac{21}{10 - 3} + 4^2$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol2')">Ver Solución</button>
+                <div class="solution-content" id="sol2">
+                    <span class="math-step">P: Paréntesis (implícito en el denominador) $10 - 3 = 7$</span>
+                    <span class="math-step">E: Exponentes $4^2 = 16$</span>
+                    <hr>
+                    <span class="math-step">La operación se convierte en: $\frac{21}{7} + 16$</span>
+                    <hr>
+                    <span class="math-step">D: División $\frac{21}{7} = 3$</span>
+                    <span class="math-step">A: Adición $3 + 16 = 19$</span>
+                    <span class="math-step"><b>Respuesta: 19</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">3.  $5 \times (3 + 3) - (\frac{4^2}{2})$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol3')">Ver Solución</button>
+                <div class="solution-content" id="sol3">
+                    <span class="math-step">Paréntesis 1: $(3 + 3) = 6$</span>
+                    <span class="math-step">Paréntesis 2: $(\frac{4^2}{2})$</span>
+                    <span class="math-step">  E: Exponente $4^2 = 16$</span>
+                    <span class="math-step">  D: División $\frac{16}{2} = 8$</span>
+                    <hr>
+                    <span class="math-step">La operación se convierte en: $5 \times 6 - 8$</span>
+                    <hr>
+                    <span class="math-step">M: Multiplicación $5 \times 6 = 30$</span>
+                    <span class="math-step">S: Sustracción $30 - 8 = 22$</span>
+                    <span class="math-step"><b>Respuesta: 22</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">4.  $100 - \left( \frac{20 + 5}{5} \right) \times 3^3$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol4')">Ver Solución</button>
+                <div class="solution-content" id="sol4">
+                    <span class="math-step">P: Paréntesis $\left( \frac{20 + 5}{5} \right)$</span>
+                    <span class="math-step">   Paréntesis interno $20 + 5 = 25$</span>
+                    <span class="math-step">   División $\frac{25}{5} = 5$</span>
+                    <span class="math-step">E: Exponentes $3^3 = 27$</span>
+                    <hr>
+                    <span class="math-step">La operación se convierte en: $100 - 5 \times 27$</span>
+                    <hr>
+                    <span class="math-step">M: Multiplicación $5 \times 27 = 135$</span>
+                    <span class="math-step">S: Sustracción $100 - 135 = -35$</span>
+                    <span class="math-step"><b>Respuesta: -35</b></span>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">5.  $8 + 2 \times [ (3 + 1)^2 - (10 - 5) ]$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol5')">Ver Solución</button>
+                <div class="solution-content" id="sol5">
+                    <span class="math-step">P: Corchetes $[ (3 + 1)^2 - (10 - 5) ]$</span>
+                    <span class="math-step">   Paréntesis 1: $(3 + 1) = 4$</span>
+                    <span class="math-step">   Paréntesis 2: $(10 - 5) = 5$</span>
+                    <span class="math-step">   El corchete se convierte en: $[ 4^2 - 5 ]$</span>
+                    <span class="math-step">   E: Exponente $4^2 = 16$</span>
+                    <span class="math-step">   S: Sustracción $16 - 5 = 11$</span>
+                    <hr>
+                    <span class="math-step">La operación se convierte en: $8 + 2 \times 11$</span>
+                    <hr>
+                    <span class="math-step">M: Multiplicación $2 \times 11 = 22$</span>
+                    <span class="math-step">A: Adición $8 + 22 = 30$</span>
+                    <span class="math-step"><b>Respuesta: 30</b></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEMA 2 y 3: POTENCIAS -->
+        <div class="topic-block">
+            <h2>2 y 3. Potencias y sus Propiedades (La Conexión Griega)</h2>
+            <div class="narrative">
+                <p>Cuando los antiguos griegos hablaban de "el cuadrado de 3", no se referían a $3 \times 3$. Se referían a un cuadrado <b>literal</b> cuyos lados medían 3. El "área" de ese cuadrado es 9. ¡Por eso $3^2$ se lee "3 al cuadrado"! Lo mismo pasa con $3^3$, "3 al cubo", que es el volumen de un cubo real de lado 3. Las propiedades (como $x^2 \times x^3 = x^5$) son solo atajos lógicos. Si multiplicas $(x \times x)$ por $(x \times x \times x)$, ¿cuántas '$x$' tienes en total? ¡Cinco! No es una regla mágica, es solo contar.</p>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">1. (Potencia) Escribe el desarrollo de $x^3$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol6')">Ver Solución</button>
+                <div class="solution-content" id="sol6">
+                    <b>Respuesta: $x \times x \times x$</b>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">2. (Propiedad) Simplifica $7^3 \times 7^5$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol7')">Ver Solución</button>
+                <div class="solution-content" id="sol7">
+                    <span class="math-step">Desarrollo: $(7 \times 7 \times 7) \times (7 \times 7 \times 7 \times 7 \times 7)$</span>
+                    <span class="math-step">Contando, tenemos 8 sietes multiplicándose.</span>
+                    <span class="math-step">Atajo (Propiedad): $7^{(3+5)} = 7^8$</span>
+                    <span class="math-step"><b>Respuesta: $7^8$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">3. (Propiedad) Simplifica $\frac{8^{10}}{8^4}$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol8')">Ver Solución</button>
+                <div class="solution-content" id="sol8">
+                    <span class="math-step">Desarrollo: $\frac{8 \times ... \times 8 (10 \text{ veces})}{8 \times 8 \times 8 \times 8}$</span>
+                    <span class="math-step">Cancelamos 4 ochos de arriba con 4 de abajo.</span>
+                    <span class="math-step">Nos quedan 6 ochos arriba.</span>
+                    <span class="math-step">Atajo (Propiedad): $8^{(10-4)} = 8^6$</span>
+                    <span class="math-step"><b>Respuesta: $8^6$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">4. (Propiedad) Simplifica $(5^3)^4$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol9')">Ver Solución</button>
+                <div class="solution-content" id="sol9">
+                    <span class="math-step">Desarrollo: $(5^3) \times (5^3) \times (5^3) \times (5^3)$</span>
+                    <span class="math-step">Usando la propiedad de suma: $5^{(3+3+3+3)} = 5^{12}$</span>
+                    <span class="math-step">Atajo (Propiedad): $5^{(3 \times 4)} = 5^{12}$</span>
+                    <span class="math-step"><b>Respuesta: $5^{12}$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">5. (Propiedad) Simplifica $\frac{a^5 \times a^3}{a^2}$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol10')">Ver Solución</button>
+                <div class="solution-content" id="sol10">
+                    <span class="math-step">Arriba: $a^5 \times a^3 = a^{(5+3)} = a^8$</span>
+                    <span class="math-step">Operación: $\frac{a^8}{a^2}$</span>
+                    <span class="math-step">Abajo: $a^{(8-2)} = a^6$</span>
+                    <span class="math-step"><b>Respuesta: $a^6$</b></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEMA 4: RAÍCES CUADRADAS -->
+        <div class="topic-block">
+            <h2>4. Raíces Cuadradas (El Lado del Cuadrado)</h2>
+            <div class="narrative">
+                <p>La raíz cuadrada ($\sqrt{x}$) es la operación opuesta a "elevar al cuadrado". Si $3^2$ (el cuadrado de lado 3) te da un área de 9, la raíz cuadrada de 9 ($\sqrt{9}$) te pregunta: "Si el área de un cuadrado es 9, ¿cuánto mide su lado?". La respuesta es 3. Es solo la pregunta de los griegos, pero al revés.</p>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">1. $\sqrt{36}$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol11')">Ver Solución</button>
+                <div class="solution-content" id="sol11">
+                    <b>Respuesta: 6</b> (Porque $6 \times 6 = 36$)
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">2. $\sqrt{81}$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol12')">Ver Solución</button>
+                <div class="solution-content" id="sol12">
+                    <b>Respuesta: 9</b> (Porque $9 \times 9 = 81$)
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">3. $\sqrt{144}$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol13')">Ver Solución</button>
+                <div class="solution-content" id="sol13">
+                    <b>Respuesta: 12</b> (Porque $12 \times 12 = 144$)
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">4. $\sqrt{100}$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol14')">Ver Solución</button>
+                <div class="solution-content" id="sol14">
+                    <b>Respuesta: 10</b> (Porque $10 \times 10 = 100$)
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">5. $\sqrt{49}$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol15')">Ver Solución</button>
+                <div class="solution-content" id="sol15">
+                    <b>Respuesta: 7</b> (Porque $7 \times 7 = 49$)
+                </div>
+            </div>
+        </div>
+
+        <!-- TEMA 5: LENGUAJE ALGEBRAICO -->
+        <div class="topic-block">
+            <h2>5. Traducción de Lenguaje Algebraico (Crear el Disfraz)</h2>
+            <div class="narrative">
+                <p>El álgebra existe porque a veces conocemos la historia, pero no al protagonista. Sabemos que "un número misterioso más 5 es igual a 8". El álgebra es simplemente la forma floja de escribir eso. En lugar de "un número misterioso", usamos un disfraz: la letra '$x$'. Así, "$x + 5 = 8$". La '$x$' no es más que un disfraz para el número que no conocemos... todavía.</p>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">1. "Un número aumentado en cinco"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol16')">Ver Solución</button>
+                <div class="solution-content" id="sol16">
+                    <b>Respuesta: $x + 5$</b>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">2. "El doble de un número, menos tres"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol17')">Ver Solución</button>
+                <div class="solution-content" id="sol17">
+                    <b>Respuesta: $2x - 3$</b>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">3. "La mitad de un número"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol18')">Ver Solución</button>
+                <div class="solution-content" id="sol18">
+                    <b>Respuesta: $\frac{x}{2}$</b>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">4. "La suma de dos números diferentes"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol19')">Ver Solución</button>
+                <div class="solution-content" id="sol19">
+                    <b>Respuesta: $x + y$</b>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">5. "El área de un cuadrado cuyo lado mide $x+2$"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol20')">Ver Solución</button>
+                <div class="solution-content" id="sol20">
+                    <b>Respuesta: $(x + 2)^2$</b>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEMA 6: DESPEJAR X -->
+        <div class="topic-block">
+            <h2>6. Despejar X (La Balanza Lógica)</h2>
+            <div class="narrative">
+                <p>Una ecuación ($x + 5 = 8$) es una balanza en perfecto equilibrio. El "despeje" no es magia, es lógica pura: para mantener la balanza equilibrada, <b>lo que haces de un lado, debes hacerlo exactamente igual del otro</b>. Para quitar el "+ 5" que acompaña a la '$x$', simplemente restas 5... en AMBOS lados. $x + 5 - 5 = 8 - 5$. Así, $x = 3$. ¡La balanza sigue equilibrada y ahora ves quién se escondía tras el disfraz!</p>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">1. $x + 9 = 20$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol21')">Ver Solución</button>
+                <div class="solution-content" id="sol21">
+                    <span class="math-step">Restamos 9 en AMBOS lados.</span>
+                    <span class="math-step">$x + 9 - 9 = 20 - 9$</span>
+                    <span class="math-step"><b>Respuesta: $x = 11$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">2. $x - 5 = 15$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol22')">Ver Solución</button>
+                <div class="solution-content" id="sol22">
+                    <span class="math-step">Sumamos 5 en AMBOS lados.</span>
+                    <span class="math-step">$x - 5 + 5 = 15 + 5$</span>
+                    <span class="math-step"><b>Respuesta: $x = 20$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">3. $6x = 30$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol23')">Ver Solución</button>
+                <div class="solution-content" id="sol23">
+                    <span class="math-step">El 6 está multiplicando. Hacemos lo opuesto:</span>
+                    <span class="math-step">Dividimos entre 6 en AMBOS lados.</span>
+                    <span class="math-step">$\frac{6x}{6} = \frac{30}{6}$</span>
+                    <span class="math-step"><b>Respuesta: $x = 5$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">4. $\frac{x}{4} = 7$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol24')">Ver Solución</button>
+                <div class="solution-content" id="sol24">
+                    <span class="math-step">El 4 está dividiendo. Hacemos lo opuesto:</span>
+                    <span class="math-step">Multiplicamos por 4 en AMBOS lados.</span>
+                    <span class="math-step">$\frac{x}{4} \times 4 = 7 \times 4$</span>
+                    <span class="math-step"><b>Respuesta: $x = 28$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">5. $2x + 1 = 11$</div>
+                <button class="solution-btn" onclick="toggleSolution('sol25')">Ver Solución</button>
+                <div class="solution-content" id="sol25">
+                    <span class="math-step">Paso 1: Quitar el "+ 1". Restamos 1 en AMBOS lados.</span>
+                    <span class="math-step">$2x + 1 - 1 = 11 - 1$</span>
+                    <span class="math-step">$2x = 10$</span>
+                    <span class="math-step">Paso 2: Quitar el "2x". Dividimos entre 2 en AMBOS lados.</span>
+                    <span class="math-step">$\frac{2x}{2} = \frac{10}{2}$</span>
+                    <span class="math-step"><b>Respuesta: $x = 5$</b></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEMA 7: PLANTEAR Y RESOLVER -->
+        <div class="topic-block">
+            <h2>7. Plantear y Resolver Ecuaciones (El Juego Completo)</h2>
+            <div class="narrative">
+                <p>Este es el gran final. Es donde combinas todas tus habilidades. Primero, actúas como detective y "traduces" una historia (plantear la ecuación). Segundo, usas la lógica de la "balanza" (despejar la '$x$'). Y tercero, revelas la identidad del número misterioso (la solución). Has dominado todo el juego, desde crear el disfraz hasta quitárselo.</p>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">1. "El triple de un número es igual a 18"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol26')">Ver Solución</button>
+                <div class="solution-content" id="sol26">
+                    <span class="math-step">Planteo: $3x = 18$</span>
+                    <span class="math-step">Resolución: Dividimos entre 3 en AMBOS lados.</span>
+                    <span class="math-step">$\frac{3x}{3} = \frac{18}{3}$</span>
+                    <span class="math-step"><b>Respuesta: $x = 6$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">2. "Si a un número le quitas 7, obtienes 13"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol27')">Ver Solución</button>
+                <div class="solution-content" id="sol27">
+                    <span class="math-step">Planteo: $x - 7 = 13$</span>
+                    <span class="math-step">Resolución: Sumamos 7 en AMBOS lados.</span>
+                    <span class="math-step">$x - 7 + 7 = 13 + 7$</span>
+                    <span class="math-step"><b>Respuesta: $x = 20$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">3. "Pensé un número. Lo multipliqué por 4, le sumé 5 y obtuve 25. ¿Qué número pensé?"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol28')">Ver Solución</button>
+                <div class="solution-content" id="sol28">
+                    <span class="math-step">Planteo: $4x + 5 = 25$</span>
+                    <span class="math-step">Resolución 1: Restamos 5 en AMBOS lados.</span>
+                    <span class="math-step">$4x + 5 - 5 = 25 - 5$</span>
+                    <span class="math-step">$4x = 20$</span>
+                    <span class="math-step">Resolución 2: Dividimos entre 4 en AMBOS lados.</span>
+                    <span class="math-step">$\frac{4x}{4} = \frac{20}{4}$</span>
+                    <span class="math-step"><b>Respuesta: $x = 5$</b></span>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-prompt">4. "La suma de un número más su doble es igual a 30"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol29')">Ver Solución</button>
+                <div class="solution-content" id="sol29">
+                    <span class="math-step">Planteo: $x + 2x = 30$</span>
+                    <span class="math-step">Resolución 1 (Peras con Manzanas): Sumamos los términos '$x$'.</span>
+                    <span class="math-step">$3x = 30$</span>
+                    <span class="math-step">Resolución 2: Dividimos entre 3 en AMBOS lados.</span>
+                    <span class="math-step">$\frac{3x}{3} = \frac{30}{3}$</span>
+                    <span class="math-step"><b>Respuesta: $x = 10$</b></span>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="exercise-prompt">5. "El perímetro de un cuadrado es 48. ¿Cuánto mide su lado?"</div>
+                <button class="solution-btn" onclick="toggleSolution('sol30')">Ver Solución</button>
+                <div class="solution-content" id="sol30">
+                    <span class="math-step">El lado es '$x$'. El perímetro es la suma de los 4 lados.</span>
+                    <span class="math-step">Planteo: $x + x + x + x = 48$</span>
+                    <span class="math-step">Forma corta: $4x = 48$</span>
+                    <span class="math-step">Resolución: Dividimos entre 4 en AMBOS lados.</span>
+                    <span class="math-step">$\frac{4x}{4} = \frac{48}{4}$</span>
+                    <span class="math-step"><b>Respuesta: $x = 12$</b></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSolution(id) {
+            var element = document.getElementById(id);
+            if (element.style.display === "none" || element.style.display === "") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

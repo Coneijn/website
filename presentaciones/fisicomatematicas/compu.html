@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 Ejercicios de Excel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .formula-hidden {
+            filter: blur(6px);
+            cursor: pointer;
+            transition: filter 0.3s ease, transform 0.2s ease;
+            user-select: none;
+        }
+        .formula-hidden:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .formula-revealed {
+            filter: blur(0);
+            cursor: default;
+            user-select: text;
+            transition: filter 0.3s ease;
+        }
+        /* Custom scrollbar for the table container */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #22c55e;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 h-screen flex flex-col font-sans overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-green-700 text-white p-5 shadow-lg flex justify-between items-center z-10 shrink-0">
+        <div class="flex items-center gap-4">
+            <div class="bg-white p-2 rounded-lg text-green-700">
+                <i class="fas fa-dumbbell text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold">Reto Excel: 20 Ejercicios Prácticos</h1>
+                <p class="text-green-100 text-sm">Funciones de Texto, Lógicas, Búsqueda y Tiempo</p>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-2 bg-green-800 px-4 py-2 rounded-full text-sm font-medium border border-green-600 shadow-inner">
+            <i class="fas fa-info-circle text-yellow-300"></i>
+            <span>Haz clic en los recuadros borrosos para revelar las fórmulas</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto p-4 md:p-6 flex flex-col overflow-hidden">
+        
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 flex flex-col flex-1 overflow-hidden">
+            <!-- Table Header Area -->
+            <div class="p-4 border-b bg-gray-50 flex justify-between items-center shrink-0">
+                <h2 class="text-lg font-bold text-gray-700"><i class="fas fa-list-ol mr-2 text-gray-400"></i> Lista de Ejercicios</h2>
+                <button onclick="revealAll()" class="text-sm bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1.5 rounded transition-colors font-medium">
+                    <i class="fas fa-eye mr-1"></i> Revelar Todas
+                </button>
+            </div>
+
+            <!-- Scrollable Table Container -->
+            <div class="flex-1 overflow-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead class="bg-gray-100 sticky top-0 shadow-sm z-10">
+                        <tr>
+                            <th class="p-4 border-b font-bold text-gray-600 w-12 text-center">#</th>
+                            <th class="p-4 border-b font-bold text-gray-600 w-32">Categoría</th>
+                            <th class="p-4 border-b font-bold text-gray-600">Reto / Tarea</th>
+                            <th class="p-4 border-b font-bold text-gray-600 w-32">Ejemplo en D2+</th>
+                            <th class="p-4 border-b font-bold text-gray-600 w-80 text-center">Fórmula (Clic para ver)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <!-- Ej 1-10 (Originales) -->
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">1</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Texto</span></td>
+                            <td class="p-4 text-gray-700">Extraer primeras 3 letras del código</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">MEX-2024</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=IZQUIERDA(D2; 3)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">2</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Texto</span></td>
+                            <td class="p-4 text-gray-700">Extraer últimos 6 dígitos serie</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">SKU-998877</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=DERECHA(D3; 6)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">3</td>
+                            <td class="p-4"><span class="bg-purple-100 text-purple-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Lógica</span></td>
+                            <td class="p-4 text-gray-700">Si nota >= 70 "Pasa", sino "Repite"</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">85</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI(D4>=70; "Pasa"; "Repite")</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">4</td>
+                            <td class="p-4"><span class="bg-purple-100 text-purple-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Lógica</span></td>
+                            <td class="p-4 text-gray-700">Si venta > 4000 dar 10% bono, sino 0</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">5000</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI(D5>4000; D5*0,1; 0)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">5</td>
+                            <td class="p-4"><span class="bg-orange-100 text-orange-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Búsqueda</span></td>
+                            <td class="p-4 text-gray-700">Buscar precio en tabla externa $H$2:$I$20</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">Manzana</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=BUSCARV(D6; $H$2:$I$20; 2; FALSO)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">6</td>
+                            <td class="p-4"><span class="bg-teal-100 text-teal-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Tiempo</span></td>
+                            <td class="p-4 text-gray-700">Calcular días faltantes para fecha límite</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">25/12/2025</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=D7-HOY()</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">7</td>
+                            <td class="p-4"><span class="bg-teal-100 text-teal-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Tiempo</span></td>
+                            <td class="p-4 text-gray-700">Extraer únicamente el año de una fecha</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">15/08/1995</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=AÑO(D8)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">8</td>
+                            <td class="p-4"><span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Combinada</span></td>
+                            <td class="p-4 text-gray-700">Si inicia con "A" es "Alimento", sino "Otro"</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">A-502</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI(IZQUIERDA(D9;1)="A"; "Alimento"; "Otro")</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">9</td>
+                            <td class="p-4"><span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Combinada</span></td>
+                            <td class="p-4 text-gray-700">Si la fecha ya pasó, "VENCIDA", sino "Vigente"</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">01/01/2023</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI(D10&lt;HOY(); "VENCIDA"; "Vigente")</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">10</td>
+                            <td class="p-4"><span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Combinada</span></td>
+                            <td class="p-4 text-gray-700">Ocultar error #N/D si no existe producto</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">ProdX</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-xs px-2 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI.ERROR(BUSCARV(D11;$H$2:$I$20;2;FALSO);"No registrado")</span>
+                            </td>
+                        </tr>
+                        
+                        <!-- Ej 11-20 (Nuevos) -->
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">11</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Texto</span></td>
+                            <td class="p-4 text-gray-700">Extraer las primeras 2 letras (Región)</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">ES-492</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=IZQUIERDA(D12; 2)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">12</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Texto</span></td>
+                            <td class="p-4 text-gray-700">Extraer últimos 4 números (Ticket)</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">TCK-0099</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=DERECHA(D13; 4)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">13</td>
+                            <td class="p-4"><span class="bg-purple-100 text-purple-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Lógica</span></td>
+                            <td class="p-4 text-gray-700">Si stock <= 5, "Reabastecer", sino "OK"</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">4</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI(D14<=5; "Reabastecer"; "OK")</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">14</td>
+                            <td class="p-4"><span class="bg-purple-100 text-purple-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Lógica</span></td>
+                            <td class="p-4 text-gray-700">Si estado es "Pagado", "Enviar", sino "Esperar"</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">Pagado</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI(D15="Pagado"; "Enviar"; "Esperar")</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">15</td>
+                            <td class="p-4"><span class="bg-orange-100 text-orange-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Búsqueda</span></td>
+                            <td class="p-4 text-gray-700">Buscar teléfono por DNI/Cédula</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">12345678</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-xs px-2 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=BUSCARV(D16; Clientes!A:C; 3; FALSO)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">16</td>
+                            <td class="p-4"><span class="bg-teal-100 text-teal-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Tiempo</span></td>
+                            <td class="p-4 text-gray-700">Extraer el mes de una fecha (en número)</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">15/04/1990</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=MES(D17)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">17</td>
+                            <td class="p-4"><span class="bg-teal-100 text-teal-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Tiempo</span></td>
+                            <td class="p-4 text-gray-700">Sumar 30 días exactos a una fecha límite</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">01/05/2026</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=D18+30</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">18</td>
+                            <td class="p-4"><span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Combinada</span></td>
+                            <td class="p-4 text-gray-700">Si termina en "VIP" aplicar 20% dscto, sino 0%</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">USR-VIP</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=SI(DERECHA(D19;3)="VIP"; 20%; 0%)</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">19</td>
+                            <td class="p-4"><span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Combinada</span></td>
+                            <td class="p-4 text-gray-700">Calcular edad aproximada desde el año nac.</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">1990</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-sm px-3 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=AÑO(HOY())-D20</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-green-50 transition-colors group">
+                            <td class="p-4 text-center font-bold text-gray-400 group-hover:text-green-600">20</td>
+                            <td class="p-4"><span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded text-xs font-semibold shadow-sm">Combinada</span></td>
+                            <td class="p-4 text-gray-700">Buscar precio de hotel y sumarle 16% de IVA</td>
+                            <td class="p-4 font-mono text-xs text-gray-500 bg-gray-50 border-r border-l">Hotel Sol</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 border border-green-300 text-green-900 font-mono text-xs px-2 py-2 rounded formula-hidden block w-full text-center shadow-sm" onclick="toggleFormula(this)">=BUSCARV(D21; Tarifas; 2; FALSO)*1,16</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Footer Action -->
+            <div class="p-4 bg-gray-50 border-t flex justify-between items-center text-sm text-gray-500 shrink-0">
+                <span>Practica copiando estos retos a tu Excel.</span>
+                <span class="font-medium">Total: 20 fórmulas</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Función para ocultar/revelar individualmente
+        function toggleFormula(element) {
+            if (element.classList.contains('formula-hidden')) {
+                element.classList.remove('formula-hidden');
+                element.classList.add('formula-revealed');
+            } else {
+                element.classList.add('formula-hidden');
+                element.classList.remove('formula-revealed');
+            }
+        }
+
+        // Función para revelar todas de golpe
+        function revealAll() {
+            const hiddenFormulas = document.querySelectorAll('.formula-hidden');
+            hiddenFormulas.forEach(element => {
+                element.classList.remove('formula-hidden');
+                element.classList.add('formula-revealed');
+            });
+            
+            // Si no quedaba ninguna oculta, las volvemos a ocultar todas
+            if (hiddenFormulas.length === 0) {
+                 const revealedFormulas = document.querySelectorAll('.formula-revealed');
+                 revealedFormulas.forEach(element => {
+                    element.classList.add('formula-hidden');
+                    element.classList.remove('formula-revealed');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

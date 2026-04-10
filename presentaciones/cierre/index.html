@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPNetwork Event Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .fpnetwork-event-presentation {
+            width: 100%;
+            height: 100%;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(212, 175, 55, 0.15);
+            animation: float 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .shape:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .shape:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .shape:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .shape:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .shape:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .shape:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .shape:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .shape:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .shape:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .shape:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 0;
+        }
+
+        /* Diapositivas azules (impares) */
+        .slide:nth-child(odd) {
+            background: linear-gradient(to bottom, #0a1c3d, #0d244f, #0f2b61);
+        }
+
+        /* Diapositivas blancas (pares) */
+        .slide:nth-child(even) {
+            background: linear-gradient(to bottom, #f0f4f8, #e6edf5, #dce6f1);
+            color: #333;
+        }
+
+        .slide:nth-child(even) h2 {
+            color: #0d244f;
+        }
+
+        .slide:nth-child(even) .qr-description {
+            color: #0d244f;
+        }
+
+        .slide h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #D4AF37;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 2rem;
+        }
+
+        .logo-container {
+            max-width: 400px;
+            margin: 0 auto 2rem;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide:nth-child(even) .logo-container {
+            background: rgba(13, 36, 79, 0.05);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+        }
+
+        .qr-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem; /* Reducido de 3rem a 2rem */
+            margin-top: 2rem;
+        }
+        
+        .qr-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 180px; /* Añadido para controlar el tamaño mínimo */
+        }
+        
+        .qr-code {
+            background: linear-gradient(145deg, #1e3a8a, #0d244f);
+            padding: 1rem; /* Reducido de 1.5rem a 1rem */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            margin-bottom: 1rem; /* Reducido de 1.5rem a 1rem */
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .slide:nth-child(even) .qr-code {
+            background: linear-gradient(145deg, #e6edf5, #dce6f1);
+            border: 2px solid rgba(13, 36, 79, 0.3);
+        }
+        
+        .qr-code img {
+            width: 150px; /* Reducido de 180px a 150px */
+            height: 150px; /* Reducido de 180px a 150px */
+            display: block;
+        }
+        
+        .qr-description {
+            margin-top: 0.8rem; /* Reducido de 1rem a 0.8rem */
+            font-weight: 600;
+            color: #D4AF37;
+            max-width: 200px; /* Reducido de 250px a 200px */
+            text-align: center;
+            font-size: 0.9rem; /* Añadido para reducir tamaño de texto */
+        }
+
+        .slide:nth-child(even) .qr-description {
+            color: #0d244f;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #0d244f, #1a3a7a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .slide:nth-child(even) .social-icon {
+            background: linear-gradient(145deg, #e6edf5, #dce6f1);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .social-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: #D4AF37;
+        }
+
+        .slide:nth-child(even) .social-icon svg {
+            fill: #0d244f;
+        }
+        
+        .photo-mechanics {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            max-width: 600px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .slide:nth-child(even) .photo-mechanics {
+            background: rgba(13, 36, 79, 0.05);
+            border: 1px solid rgba(13, 36, 79, 0.2);
+        }
+        
+        .photo-mechanics h3 {
+            color: #D4AF37;
+            margin-top: 0;
+        }
+
+        .slide:nth-child(even) .photo-mechanics h3 {
+            color: #0d244f;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            z-index: 0;
+            animation: floating 15s ease-in-out infinite;
+        }
+        
+        .circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            top: 20%;
+            left: 10%;
+        }
+
+        .slide:nth-child(even) .circle {
+            background: rgba(13, 36, 79, 0.1);
+        }
+        
+        .square {
+            width: 80px;
+            height: 80px;
+            background: rgba(13, 36, 79, 0.1);
+            bottom: 30%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .slide:nth-child(even) .square {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 90px solid rgba(212, 175, 55, 0.1);
+            top: 60%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        .slide:nth-child(even) .triangle {
+            border-bottom-color: rgba(13, 36, 79, 0.1);
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -20px) rotate(10deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* Estilos actualizados para la diapositiva de técnicas */
+        .techniques-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem; /* Reducido de 2rem a 1.5rem */
+            margin-top: 2rem;
+            max-width: 1000px;
+        }
+
+        .technique-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px; /* Reducido de 15px a 12px */
+            padding: 1.2rem; /* Reducido de 1.5rem a 1.2rem */
+            width: 200px; /* Reducido de 220px a 200px */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Reducida sombra */
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .slide:nth-child(even) .technique-card {
+            background: rgba(13, 36, 79, 0.05);
+            border: 1px solid rgba(13, 36, 79, 0.2);
+        }
+
+        .technique-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .technique-icon {
+            font-size: 2rem; /* Reducido de 2.5rem a 2rem */
+            margin-bottom: 0.8rem; /* Reducido de 1rem a 0.8rem */
+            color: #D4AF37;
+        }
+
+        .slide:nth-child(even) .technique-icon {
+            color: #0d244f;
+        }
+
+        .technique-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #D4AF37;
+            font-size: 1rem; /* Añadido para controlar tamaño */
+        }
+
+        .slide:nth-child(even) .technique-title {
+            color: #0d244f;
+        }
+
+        .technique-description {
+            font-size: 0.8rem; /* Reducido de 0.9rem a 0.8rem */
+            line-height: 1.4; /* Reducido de 1.5 a 1.4 */
+        }
+
+        .reflection-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #D4AF37;
+            padding: 1.2rem; /* Reducido de 1.5rem a 1.2rem */
+            margin-top: 2rem; /* Reducido de 2.5rem a 2rem */
+            max-width: 800px;
+            text-align: left;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .slide:nth-child(even) .reflection-box {
+            background: rgba(13, 36, 79, 0.1);
+            border-left: 4px solid #0d244f;
+        }
+
+        .reflection-box p {
+            margin-bottom: 0;
+            font-style: italic;
+            font-size: 0.95rem; /* Reducido ligeramente */
+        }
+        
+        @media (max-width: 768px) {
+            .qr-section {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .social-icons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+
+            .techniques-container {
+                gap: 1rem;
+            }
+
+            .technique-card {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            /* Ajustes específicos para móviles en la sección de redes sociales */
+            .qr-section .qr-item {
+                min-width: auto;
+                flex: 0 0 calc(33.333% - 1rem);
+            }
+            
+            .qr-code img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        
+        /* Media query adicional para pantallas más pequeñas */
+        @media (max-width: 1024px) {
+            .techniques-container {
+                gap: 1rem;
+            }
+            
+            .technique-card {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fpnetwork-event-presentation">
+        <div class="animated-bg">
+            <ul class="shape-list">
+                <li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li>
+                <li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li><li class="shape"></li>
+            </ul>
+        </div>
+
+        <!-- Elementos flotantes decorativos -->
+        <div class="floating-element circle"></div>
+        <div class="floating-element square"></div>
+        <div class="floating-element triangle"></div>
+
+        <!-- Slide 1: Logo (Azul) -->
+        <div class="slide">
+            <div class="container">
+                <div class="logo-container">
+                    <!-- Reemplazar con la imagen real logo.png -->
+                    <img src="reverso.png" alt="FPNetwork Logo">
+                </div>
+                <p>El punto de encuentro para la próxima generación de inversionistas latinos</p>
+            </div>
+        </div>
+
+        <!-- NUEVA SLIDE: Técnicas para Conseguir Deals (Blanco) -->
+        <div class="slide">
+            <div class="container">
+                <h2>Cómo Conseguir Los Mejores Deals</h2>
+                <p>Estrategias probadas para encontrar oportunidades de inversión</p>
+                
+                <div class="techniques-container">
+                    <div class="technique-card">
+                        <div class="technique-icon">📞</div>
+                        <h3 class="technique-title">Cold Calling</h3>
+                        <p class="technique-description">Contacta directamente a propietarios por teléfono con un guion persuasivo y preparado.</p>
+                    </div>
+                    
+                    <div class="technique-card">
+                        <div class="technique-icon">💬</div>
+                        <h3 class="technique-title">Cold SMS</h3>
+                        <p class="technique-description">Mensajes de texto personalizados y no intrusivos para generar leads calificados.</p>
+                    </div>
+                    
+                    <div class="technique-card">
+                        <div class="technique-icon">✉️</div>
+                        <h3 class="technique-title">Cold Email</h3>
+                        <p class="technique-description">Campañas de email marketing segmentadas con altas tasas de conversión.</p>
+                    </div>
+                    
+                    <div class="technique-card">
+                        <div class="technique-icon">🚗</div>
+                        <h3 class="technique-title">Drive for Dollars</h3>
+                        <p class="technique-description">Identifica propiedades con potencial recorriendo vecindarios objetivo.</p>
+                    </div>
+                </div>
+                
+                <div class="reflection-box">
+                    <p>"Hacer wholesaling no es solo sobre bienes raíces, es ser un experto en marketing. La capacidad de encontrar deals depende de tu habilidad para conectar con propietarios y presentar soluciones efectivas."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: QR Comunidad (Blanco) - Ahora será la slide 3 -->
+        <div class="slide">
+            <div class="container">
+                <h2>Únete a Nuestra Comunidad</h2>
+                <p>Conecta con inversionistas como tú y accede a recursos exclusivos</p>
+                
+                <div class="qr-item">
+                    <div class="qr-code">
+                        <img src="community.jpeg" alt="QR Code para unirse a la comunidad">
+                    </div>
+                    <p class="qr-description">Escanea para unirte a nuestra comunidad exclusiva</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: QR Redes Sociales (Azul) - Ahora será la slide 4 -->
+        <div class="slide">
+            <div class="container">
+                <h2>Síguenos en Redes</h2>
+                
+                <div class="qr-section">
+                    <div class="qr-item">
+                        <div class="qr-code">
+                            <img src="fb.jpeg" alt="QR Code para Facebook">
+                        </div>
+                        <p class="qr-description">Escanea para seguirnos en Facebook</p>
+                    </div>
+                     <div class="qr-item">
+                        <div class="qr-code">
+                            <img src="ig.jpeg" alt="QR Code para Instagram">
+                        </div>
+                        <p class="qr-description">Escanea para seguirnos en Instagram</p>
+                    </div>
+                    <div class="qr-item">
+                        <div class="qr-code">
+                            <img src="youtube.jpeg" alt="QR Code para YouTube">
+                        </div>
+                        <p class="qr-description">Escanea para seguirnos en YouTube</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: QR Legacy Fusion (Blanco) - Ahora será la slide 5 -->
+        <div class="slide">
+            <div class="container">
+                <h2>Legacy Fusion</h2>
+                <p>Descubre nuestra plataforma de inversión con tecnología de vanguardia</p>
+                
+                <div class="qr-item">
+                    <div class="qr-code">
+                        <img src="legacy.jpeg" alt="QR Code para Legacy Fusion">
+                    </div>
+                    <p class="qr-description">Escanea para conocer nuestra tecnología de inversión</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: QR para enviar fotos (Azul) - Ahora será la slide 6 -->
+        <div class="slide">
+            <div class="container">
+                <h2>Comparte Tus Momentos</h2>
+                <p>¡Ayúdanos a capturar la esencia de este evento!</p>
+                
+                <div class="qr-item">
+                    <div class="qr-code">
+                        <img src="fotos.jpeg" alt="QR Code para enviar fotos">
+                    </div>
+                    
+                    <div class="photo-mechanics">
+                        <h3>Mecánica de participación:</h3>
+                        <p>Envía tus fotografías del evento a través del formulario que se abrirá al escanear el código QR. Todas las fotos recibidas serán incluidas en un recuerdo especial del evento.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Navegación con teclado
+            document.addEventListener('DOMContentLoaded', () => {
+                const slides = document.querySelectorAll('.slide');
+                let currentSlideIndex = 0;
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const index = Array.from(slides).indexOf(entry.target);
+                            currentSlideIndex = index;
+                        }
+                    });
+                }, { threshold: 0.6 });
+
+                slides.forEach(slide => observer.observe(slide));
+
+                function navigateToSlide(index) {
+                    if (index >= 0 && index < slides.length) {
+                        slides[index].scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        if (currentSlideIndex < slides.length - 1) {
+                            navigateToSlide(currentSlideIndex + 1);
+                        }
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        if (currentSlideIndex > 0) {
+                            navigateToSlide(currentSlideIndex - 1);
+                        }
+                    }
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

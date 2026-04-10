@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Conteo - Aprende a Contar</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Juego de Conteo</h1>
+            <p class="subtitle">Cuenta los elementos y elige la respuesta correcta</p>
+        </header>
+        
+        <div id="game-container"></div>
+        
+        <div class="game-info">
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-label">Puntuación:</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Nivel:</span>
+                    <span id="level" class="stat-value">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Aciertos:</span>
+                    <span id="correct" class="stat-value">0/0</span>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="restart-btn" class="control-btn">🔄 Reiniciar</button>
+                <button id="instructions-btn" class="control-btn">📖 Instrucciones</button>
+            </div>
+        </div>
+        
+        <div class="instructions" id="instructions">
+            <h2>📋 Instrucciones del juego</h2>
+            <ol>
+                <li>Cuenta los elementos que aparecen en pantalla</li>
+                <li>Selecciona el botón con el número correcto</li>
+                <li>Cada respuesta correcta te da 10 puntos</li>
+                <li>Después de 5 respuestas correctas, subirás de nivel</li>
+                <li>Cada nivel aumenta la dificultad</li>
+            </ol>
+            <button id="close-instructions" class="control-btn">Cerrar</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Juego educativo para aprender a contar - Desarrollado con Phaser.js</p>
+    </footer>
+    
+    <script src="game.js"></script>
+</body>
+</html>

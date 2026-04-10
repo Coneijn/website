@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Tiro Parabólico</title>
+
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Swiper.js (CSS y JS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- 3. KaTeX para Fórmulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        html, body {
+            font-family: "Inter", sans-serif;
+            position: relative;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        body {
+            /* Tema oscuro degradado */
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+            color: white;
+        }
+
+        .swiper-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .slide-content {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 2.5rem 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .swiper-button-next, .swiper-button-prev { color: #fff; }
+        .swiper-pagination-bullet-active { background: #fff; }
+
+        .katex { font-size: 1.4rem !important; }
+
+        /* Estilos para el canvas */
+        #velocityCanvas {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+            margin: 1rem auto;
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .angle-display {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+
+            <!-- Slide 1: Intro -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h3 class="text-2xl font-light opacity-80 mb-2">Física Avanzada</h3>
+                    <h1 class="text-5xl font-bold mb-6 text-green-400">Tiro Parabólico</h1>
+                    <p class="text-xl leading-relaxed">
+                        Es el movimiento de un objeto lanzado cerca de la superficie,
+                        <br>formando una trayectoria de parábola.
+                        <br><br>
+                        Es la física detrás de: un cañón, un balón de fútbol, o un salto de parkour.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 2: La Gran Revelación -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-6 text-yellow-300">Dos Movimientos, Uno Combinado</h2>
+                    <p class="text-xl mb-4">El tiro parabólico NO es un movimiento nuevo. Es la <b>combinación de dos</b> que ya conoces, ¡actuando al mismo tiempo!</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-blue-900/40 p-4 rounded-xl border border-blue-500">
+                            <h3 class="font-bold text-2xl mb-2">Eje X (Horizontal)</h3>
+                            <p class="text-xl text-yellow-400">MRU (Movimiento Rectilíneo Uniforme)</p>
+                            <p class="text-lg text-gray-300 mt-2">La velocidad horizontal ($v_x$) es <b>constante</b>. No hay aceleración.
+                            $$v_x = \text{constante}$$
+                            </p>
+                        </div>
+                        <div class="bg-red-900/40 p-4 rounded-xl border border-red-500">
+                            <h3 class="font-bold text-2xl mb-2">Eje Y (Vertical)</h3>
+                            <p class="text-xl text-yellow-400">MRUA (Caída Libre)</p>
+                            <p class="text-lg text-gray-300 mt-2">La única aceleración es la gravedad ($g$).</p>
+                            $$a_y = -g$$
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Descomposición de la Velocidad -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-3xl font-bold mb-4 text-cyan-300">Descomponiendo la Velocidad Inicial</h2>
+                    <p class="text-lg mb-4">La clave es separar la velocidad inicial ($v_0$) en sus componentes $x$ e $y$ usando trigonometría (triángulo rectángulo).</p>
+                    
+                    <div class="flex justify-center gap-8 mt-6 text-xl">
+                        <div class="text-left">
+                            <p class="font-bold text-blue-400">Horizontal:</p>
+                            $$v_{0x} = v_0 \cdot \cos(\theta)$$
+                        </div>
+                        <div class="border-l border-gray-600 pl-8 text-left">
+                            <p class="font-bold text-red-400">Vertical:</p>
+                            $$v_{0y} = v_0 \cdot \sin(\theta)$$
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mt-4">Donde $\theta$ es el ángulo de lanzamiento.</p>
+                </div>
+            </div>
+
+            <!-- Slide 4: Visualización de la Descomposición -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-3xl font-bold mb-4 text-cyan-300">Visualización de la Descomposición</h2>
+                    <p class="text-lg mb-4">Observa cómo la velocidad inicial ($v_0$) se descompone en sus componentes horizontal ($v_{0x}$) y vertical ($v_{0y}$):</p>
+                    
+                    <canvas id="velocityCanvas" width="600" height="400"></canvas>
+                    
+                    <div class="controls">
+                        <button class="control-btn" id="increaseAngle">Aumentar Ángulo</button>
+                        <button class="control-btn" id="decreaseAngle">Disminuir Ángulo</button>
+                        <button class="control-btn" id="resetAngle">Reiniciar</button>
+                    </div>
+                    
+                    <div class="angle-display">
+                        Ángulo actual: <span id="currentAngle">45°</span>
+                    </div>
+                    
+                    <div class="mt-4 text-left">
+                        <p class="text-blue-400">$v_{0x} = v_0 \cdot \cos(\theta)$ = <span id="vxValue">70.71</span> m/s</p>
+                        <p class="text-red-400">$v_{0y} = v_0 \cdot \sin(\theta)$ = <span id="vyValue">70.71</span> m/s</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Las Fórmulas Maestras -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-3xl font-bold mb-4 text-orange-400">Fórmulas Clave (¡Las importantes!)</h2>
+                    
+                    <div class="text-left space-y-4 text-lg">
+                        <p class="font-bold text-blue-400 mb-2">Distancia Horizontal (Alcance, $x$):</p>
+                        <div class="bg-gray-800 p-3 rounded-lg">
+                            $$x = v_{0x} \cdot t$$
+                        </div>
+                        
+                        <p class="font-bold text-red-400 mt-5 mb-2">Altura Vertical ($y$):</p>
+                        <div class="bg-gray-800 p-3 rounded-lg">
+                            $$y = v_{0y} \cdot t - \frac{1}{2}gt^2$$
+                        </div>
+                    </div>
+
+                    <p class="mt-8 text-xl text-purple-400 font-bold">La variable que los conecta es el <span class="highlight">tiempo (t)</span>.</p>
+                </div>
+            </div>
+
+            <!-- Slide 6: Puntos Clave -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-6 text-purple-400">Puntos Clave de la Trayectoria</h2>
+                    <div class="text-left space-y-5 text-lg">
+                        <p><span class="highlight">1. Altura Máxima ($y_{max}$):</span> En este punto, la componente vertical de la velocidad se vuelve CERO.
+                        $$v_y = 0$$</p>
+                        <p><span class="highlight">2. Alcance Horizontal ($x_{max}$):</span> La distancia total recorrida cuando el objeto regresa a la altura de lanzamiento.</p>
+                        <p><span class="highlight">3. Tiempo de Vuelo ($t_{vuelo}$):</span> Es el doble del tiempo que tarda en llegar a la altura máxima.</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Inicializar KaTeX
+            renderMathInElement(document.body, {
+                delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]
+            });
+            
+            // Inicializar Swiper
+            const swiper = new Swiper('.swiper-container', {
+                loop: false,
+                navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                pagination: { el: '.swiper-pagination', clickable: true }
+            });
+            
+            // Variables para la visualización de la descomposición
+            let angle = 45; // Ángulo inicial en grados
+            const v0 = 100; // Velocidad inicial constante
+            const canvas = document.getElementById('velocityCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Elementos de la interfaz
+            const currentAngleElement = document.getElementById('currentAngle');
+            const vxValueElement = document.getElementById('vxValue');
+            const vyValueElement = document.getElementById('vyValue');
+            
+            // Botones de control
+            document.getElementById('increaseAngle').addEventListener('click', () => {
+                if (angle < 90) {
+                    angle += 5;
+                    drawVelocityComponents();
+                }
+            });
+            
+            document.getElementById('decreaseAngle').addEventListener('click', () => {
+                if (angle > 0) {
+                    angle -= 5;
+                    drawVelocityComponents();
+                }
+            });
+            
+            document.getElementById('resetAngle').addEventListener('click', () => {
+                angle = 45;
+                drawVelocityComponents();
+            });
+            
+            // Función para dibujar los componentes de velocidad
+            function drawVelocityComponents() {
+                // Limpiar el canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Convertir el ángulo a radianes
+                const angleRad = angle * Math.PI / 180;
+                
+                // Calcular componentes
+                const vx = v0 * Math.cos(angleRad);
+                const vy = v0 * Math.sin(angleRad);
+                
+                // Actualizar valores en la interfaz
+                currentAngleElement.textContent = `${angle}°`;
+                vxValueElement.textContent = vx.toFixed(2);
+                vyValueElement.textContent = vy.toFixed(2);
+                
+                // Configuración de dibujo
+                const originX = 100;
+                const originY = 300;
+                const scale = 2; // Escala para visualización
+                
+                // Dibujar ejes
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+                ctx.lineWidth = 1;
+                
+                // Eje X
+                ctx.beginPath();
+                ctx.moveTo(50, originY);
+                ctx.lineTo(550, originY);
+                ctx.stroke();
+                
+                // Eje Y
+                ctx.beginPath();
+                ctx.moveTo(originX, 50);
+                ctx.lineTo(originX, 350);
+                ctx.stroke();
+                
+                // Etiquetas de ejes
+                ctx.fillStyle = 'white';
+                ctx.font = '16px Arial';
+                ctx.fillText('x', 555, originY - 5);
+                ctx.fillText('y', originX - 15, 45);
+                
+                // Dibujar vector de velocidad inicial (v0)
+                ctx.strokeStyle = '#fbbf24'; // Amarillo
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(originX, originY);
+                ctx.lineTo(originX + v0 * scale * Math.cos(angleRad), originY - v0 * scale * Math.sin(angleRad));
+                ctx.stroke();
+                
+                // Flecha para v0
+                drawArrowhead(
+                    originX + v0 * scale * Math.cos(angleRad), 
+                    originY - v0 * scale * Math.sin(angleRad),
+                    angleRad,
+                    '#fbbf24'
+                );
+                
+                // Etiqueta para v0
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillText(
+                    'v₀', 
+                    originX + (v0 * scale * Math.cos(angleRad)) / 2 - 10, 
+                    originY - (v0 * scale * Math.sin(angleRad)) / 2 - 10
+                );
+                
+                // Dibujar componente horizontal (v0x)
+                ctx.strokeStyle = '#3b82f6'; // Azul
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(originX, originY);
+                ctx.lineTo(originX + vx * scale, originY);
+                ctx.stroke();
+                
+                // Flecha para v0x
+                drawArrowhead(originX + vx * scale, originY, 0, '#3b82f6');
+                
+                // Etiqueta para v0x
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillText('v₀ₓ', originX + vx * scale / 2, originY + 20);
+                
+                // Dibujar componente vertical (v0y)
+                ctx.strokeStyle = '#ef4444'; // Rojo
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(originX + vx * scale, originY);
+                ctx.lineTo(originX + vx * scale, originY - vy * scale);
+                ctx.stroke();
+                
+                // Flecha para v0y
+                drawArrowhead(originX + vx * scale, originY - vy * scale, -Math.PI/2, '#ef4444');
+                
+                // Etiqueta para v0y
+                ctx.fillStyle = '#ef4444';
+                ctx.fillText('v₀ᵧ', originX + vx * scale + 10, originY - vy * scale / 2);
+                
+                // Dibujar línea punteada para completar el triángulo
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(originX, originY);
+                ctx.lineTo(originX + vx * scale, originY - vy * scale);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Dibujar el ángulo
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+                ctx.lineWidth = 1;
+                const arcRadius = 30;
+                ctx.beginPath();
+                ctx.arc(originX, originY, arcRadius, 0, -angleRad, true);
+                ctx.stroke();
+                
+                // Etiqueta del ángulo
+                ctx.fillStyle = 'white';
+                ctx.fillText('θ', originX + arcRadius * Math.cos(-angleRad/2) - 5, originY - arcRadius * Math.sin(-angleRad/2) + 5);
+            }
+            
+            // Función para dibujar flechas
+            function drawArrowhead(x, y, angle, color) {
+                const headLength = 10;
+                
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(-headLength, -headLength/2);
+                ctx.lineTo(-headLength, headLength/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.restore();
+            }
+            
+            // Dibujar inicialmente
+            drawVelocityComponents();
+        });
+    </script>
+</body>
+</html>

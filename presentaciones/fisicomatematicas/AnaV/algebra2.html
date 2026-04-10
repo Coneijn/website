@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica: Lenguaje Algebraico</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #f5f7fa;
+            --text: #2c3e50;
+            --accent: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary);
+            color: var(--text);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #dfe6e9;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .instructions {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* Contenedor de ejercicios */
+        .exercise-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* Tarjeta de cada ejercicio */
+        .exercise-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .exercise-card:hover {
+            transform: translateX(5px);
+        }
+
+        .question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .number {
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Estilo del botón */
+        .toggle-btn {
+            background-color: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Estilo de la respuesta (Oculta por defecto) */
+        .answer-box {
+            display: none; /* Oculto inicialmente */
+            margin-top: 15px;
+            background-color: #e8f6f3;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--accent);
+            color: var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        /* Animación suave */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ejercicios de Práctica</h1>
+        <p class="instructions">Lee el enunciado y trata de resolverlo antes de ver la respuesta.</p>
+    </header>
+
+    <div class="exercise-list">
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">1</span> Un número aumentado en 15.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">x + 15</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">2</span> El doble de un número, disminuido en 4.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">2x - 4</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">3</span> El producto de dos números distintos.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">x · y</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">4</span> La tercera parte de un número es igual a 10.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">x / 3 = 10</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">5</span> El cuadrado de la suma de dos números.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">(a + b)²</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">6</span> La suma de los cuadrados de dos números.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">a² + b²</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">7</span> Un número excede a otro en 8 unidades.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">x = y + 8</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">8</span> La raíz cuadrada del triple de un número.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">√(3x)</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">9</span> El cociente de la diferencia de dos números entre 5.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">(a - b) / 5</div>
+        </div>
+
+        <div class="exercise-card">
+            <div class="question"><span class="number">10</span> La edad de Juan dentro de 10 años será el triple de su edad actual.</div>
+            <button class="toggle-btn" onclick="toggleAnswer(this)">Ver respuesta</button>
+            <div class="answer-box">x + 10 = 3x</div>
+        </div>
+
+    </div>
+
+    <footer>
+        Hecho para practicar Álgebra básica
+    </footer>
+
+    <script>
+        function toggleAnswer(btn) {
+            // Buscar el elemento siguiente (el div con la respuesta)
+            var answerDiv = btn.nextElementSibling;
+            
+            // Comprobar si está visible o no
+            if (answerDiv.style.display === "block") {
+                answerDiv.style.display = "none";
+                btn.textContent = "Ver respuesta";
+                btn.style.backgroundColor = "white";
+                btn.style.color = "#4a90e2";
+            } else {
+                answerDiv.style.display = "block";
+                btn.textContent = "Ocultar respuesta";
+                btn.style.backgroundColor = "#4a90e2";
+                btn.style.color = "white";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios: Sistemas 2x2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { background-color: #111827; color: #E5E7EB; font-family: "Inter", sans-serif; }
+        .solution { display: none; border-left: 4px solid #4f46e5; background-color: #1F2937; padding: 1rem; margin-top: 1rem; border-radius: 0 8px 8px 0; }
+        .katex { font-size: 1.15rem !important; }
+    </style>
+</head>
+<body class="py-12 px-4 md:px-8">
+
+    <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-4 text-white">Hoja de Entrenamiento</h1>
+        <h2 class="text-2xl text-purple-400 text-center mb-12">Bloque 4: Domando la Doble Balanza</h2>
+
+        <!-- Ejercicio 1 -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-green-400">1. El Tutorial:</span> El Arte del Reemplazo</h3>
+            <p class="mb-4">Resuelve este sistema usando <b>Sustitución</b>. Ya te damos el "disfraz" listo en la segunda ecuación.</p>
+            <div class="flex justify-center mb-4">
+                $$\begin{cases} 2x + y = 10 \\ y = 3x \end{cases}$$
+            </div>
+            <button onclick="toggleSolution('sol1')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol1" class="solution">
+                <p><b>Paso 1: Identificar el disfraz.</b><br>La segunda ecuación ya nos dice que $y$ es idéntico a $3x$.</p>
+                <p><b>Paso 2: Reemplazar en la primera ecuación.</b><br>En lugar de $y$, escribimos $(3x)$.</p>
+                $$2x + (3x) = 10$$
+                $$5x = 10 \rightarrow x = 2$$
+                <p><b>Paso 3: Encontrar al cómplice.</b><br>Si $x=2$ y $y=3x$, entonces:</p>
+                $$y = 3(2) = 6$$
+                <p class="text-green-300 font-bold mt-2">Solución: $x=2, y=6$</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 2 -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-yellow-400">2. El Reto:</span> El Arte de la Fusión</h3>
+            <p class="mb-4">Resuelve usando <b>Eliminación (Suma/Resta)</b>. Fíjate que las $y$ ya están listas para aniquilarse.</p>
+            <div class="flex justify-center mb-4">
+                $$\begin{cases} 3x + y = 14 \\ 2x - y = 6 \end{cases}$$
+            </div>
+            <button onclick="toggleSolution('sol2')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol2" class="solution">
+                <p><b>Paso 1: Sumar las balanzas verticalmente.</b></p>
+                <p class="text-center">$(3x + 2x) + (y - y) = (14 + 6)$</p>
+                $$5x + 0 = 20$$
+                $$5x = 20 \rightarrow x = 4$$
+                <p><b>Paso 2: Encontrar al cómplice.</b><br>Usamos la primera ecuación con $x=4$.</p>
+                $$3(4) + y = 14 \rightarrow 12 + y = 14$$
+                $$y = 14 - 12 = 2$$
+                <p class="text-green-300 font-bold mt-2">Solución: $x=4, y=2$</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 3: Contexto -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-orange-400">3. Contexto Real:</span> El Cine</h3>
+            <p class="mb-4">
+                Un grupo de amigos va al cine. Compran 3 entradas de adulto ($a$) y 2 de niño ($n$) pagando $28 dólares.
+                <br>Otro grupo compra 1 de adulto y 2 de niño pagando $16 dólares.
+                <br>¿Cuánto cuesta cada tipo de entrada?
+            </p>
+            <button onclick="toggleSolution('sol3')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol3" class="solution">
+                <p><b>El Sistema:</b></p>
+                $$\begin{cases} 3a + 2n = 28 \\ 1a + 2n = 16 \end{cases}$$
+                <p><b>Estrategia: Fusión (Resta).</b><br>Como tenemos $2n$ en ambas, ¡restemos la segunda ecuación de la primera!</p>
+                $$(3a - 1a) + (2n - 2n) = (28 - 16)$$
+                $$2a = 12 \rightarrow a = 6$$
+                <p>La entrada de adulto cuesta $6$. Ahora la de niño (usando la ec. 2):</p>
+                $$1(6) + 2n = 16 \rightarrow 2n = 10 \rightarrow n = 5$$
+                <p class="text-green-300 font-bold mt-2">Adulto: $6, Niño: $5</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 4: Física -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-blue-400">4. Spoiler de Física:</span> El Encuentro</h3>
+            <p class="mb-4">
+                Un corredor sale del punto 0 avanzando a 5 m/s ($d = 5t$).
+                <br>Otro corredor sale 10 metros adelante, pero va más lento, a 3 m/s ($d = 3t + 10$).
+                <br>¿En qué segundo ($t$) el primero alcanza al segundo? (Es decir, cuando sus $d$ sean iguales).
+            </p>
+            <button onclick="toggleSolution('sol4')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol4" class="solution">
+                <p><b>El Sistema:</b></p>
+                $$\begin{cases} d = 5t \\ d = 3t + 10 \end{cases}$$
+                <p><b>Estrategia: Igualación (Una variante del Reemplazo).</b><br>Si $d$ es igual a $d$, entonces:</p>
+                $$5t = 3t + 10$$
+                <p>Despejamos $t$ (llevamos las $t$ a un lado):</p>
+                $$5t - 3t = 10$$
+                $$2t = 10 \rightarrow t = 5$$
+                <p class="text-green-300 font-bold mt-2">Se encuentran a los 5 segundos.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 5: Geometría -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-red-400">5. Geometría:</span> Rectas que se Cruzan</h3>
+            <p class="mb-4">
+                Dos rectas se representan por las ecuaciones:
+                <br>$y = 2x + 1$ y $y = -x + 7$
+                <br>¿En qué punto se intersectan estas dos rectas?
+            </p>
+            <button onclick="toggleSolution('sol5')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol5" class="solution">
+                <p><b>El Sistema:</b></p>
+                $$\begin{cases} y = 2x + 1 \\ y = -x + 7 \end{cases}$$
+                <p><b>Estrategia: Igualación.</b><br>Como ambas ecuaciones están igualadas a $y$, podemos igualarlas:</p>
+                $$2x + 1 = -x + 7$$
+                <p>Despejamos $x$:</p>
+                $$2x + x = 7 - 1$$
+                $$3x = 6 \rightarrow x = 2$$
+                <p>Ahora encontramos $y$:</p>
+                $$y = 2(2) + 1 = 5$$
+                <p class="text-green-300 font-bold mt-2">Las rectas se intersectan en el punto $(2, 5)$</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 6: Economía -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-indigo-400">6. Economía:</span> Punto de Equilibrio</h3>
+            <p class="mb-4">
+                Una empresa vende un producto. La ecuación de ingresos es $I = 15x$ y la de costos es $C = 5x + 200$.
+                <br>¿Cuántas unidades ($x$) debe vender para que los ingresos igualen a los costos (punto de equilibrio)?
+            </p>
+            <button onclick="toggleSolution('sol6')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol6" class="solution">
+                <p><b>El Sistema:</b></p>
+                $$\begin{cases} I = 15x \\ C = 5x + 200 \end{cases}$$
+                <p>En el punto de equilibrio, $I = C$:</p>
+                $$15x = 5x + 200$$
+                <p>Despejamos $x$:</p>
+                $$15x - 5x = 200$$
+                $$10x = 200 \rightarrow x = 20$$
+                <p class="text-green-300 font-bold mt-2">Debe vender 20 unidades para alcanzar el punto de equilibrio.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 7: Comprensión Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-pink-400">7. Comprensión Conceptual:</span> ¿Qué significa la solución?</h3>
+            <p class="mb-4">
+                Si un sistema de ecuaciones 2x2 tiene solución única $(3, -2)$, ¿qué representa geométricamente este punto?
+            </p>
+            <button onclick="toggleSolution('sol7')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol7" class="solution">
+                <p><b>Interpretación geométrica:</b></p>
+                <p>En un sistema de ecuaciones 2x2, cada ecuación representa una recta en el plano cartesiano.</p>
+                <p>Cuando el sistema tiene una solución única $(3, -2)$, significa que:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>Las dos rectas se intersectan en exactamente un punto</li>
+                    <li>Ese punto de intersección tiene coordenadas $(3, -2)$</li>
+                    <li>Las rectas no son paralelas ni coincidentes</li>
+                </ul>
+                <p class="text-green-300 font-bold mt-2">La solución $(3, -2)$ representa el punto de intersección de las dos rectas en el plano cartesiano.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 8: Comprensión Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-teal-400">8. Comprensión Conceptual:</span> Sistemas sin solución</h3>
+            <p class="mb-4">
+                ¿Qué significa cuando un sistema de ecuaciones 2x2 no tiene solución? Proporciona un ejemplo.
+            </p>
+            <button onclick="toggleSolution('sol8')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol8" class="solution">
+                <p><b>Sistemas inconsistentes:</b></p>
+                <p>Cuando un sistema de ecuaciones 2x2 no tiene solución, se dice que es un sistema <b>inconsistente</b>.</p>
+                <p>Geométricamente, esto significa que las dos rectas representadas por las ecuaciones son <b>paralelas</b> pero distintas, por lo que nunca se intersectan.</p>
+                <p><b>Ejemplo:</b></p>
+                $$\begin{cases} 2x + 3y = 5 \\ 2x + 3y = 8 \end{cases}$$
+                <p>En este sistema, las pendientes son iguales ($-\frac{2}{3}$) pero las ordenadas al origen son diferentes ($\frac{5}{3}$ y $\frac{8}{3}$).</p>
+                <p>Si intentamos resolverlo por eliminación, obtenemos:</p>
+                $$0 = 3$$
+                <p>Lo cual es una contradicción, confirmando que no hay solución.</p>
+                <p class="text-green-300 font-bold mt-2">Un sistema sin solución representa dos rectas paralelas que nunca se intersectan.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 9: Comprensión Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-amber-400">9. Comprensión Conceptual:</span> Sistemas con infinitas soluciones</h3>
+            <p class="mb-4">
+                ¿Qué significa cuando un sistema de ecuaciones 2x2 tiene infinitas soluciones? Proporciona un ejemplo.
+            </p>
+            <button onclick="toggleSolution('sol9')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol9" class="solution">
+                <p><b>Sistemas dependientes:</b></p>
+                <p>Cuando un sistema de ecuaciones 2x2 tiene infinitas soluciones, se dice que es un sistema <b>dependiente</b> o <b>consistente indeterminado</b>.</p>
+                <p>Geométricamente, esto significa que las dos ecuaciones representan <b>la misma recta</b>, por lo que todos los puntos de esa recta son soluciones del sistema.</p>
+                <p><b>Ejemplo:</b></p>
+                $$\begin{cases} 2x + 4y = 8 \\ x + 2y = 4 \end{cases}$$
+                <p>Si multiplicamos la segunda ecuación por 2, obtenemos exactamente la primera ecuación:</p>
+                $$2(x + 2y) = 2(4) \rightarrow 2x + 4y = 8$$
+                <p>Esto significa que ambas ecuaciones son equivalentes y representan la misma recta.</p>
+                <p>Si intentamos resolverlo por eliminación, obtenemos:</p>
+                $$0 = 0$$
+                <p>Lo cual es una identidad verdadera, confirmando que hay infinitas soluciones.</p>
+                <p class="text-green-300 font-bold mt-2">Un sistema con infinitas soluciones representa dos ecuaciones que describen la misma recta.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 10: Comprensión Conceptual -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-rose-400">10. Comprensión Conceptual:</span> Interpretación de coeficientes</h3>
+            <p class="mb-4">
+                En un sistema de ecuaciones 2x2, ¿qué información proporcionan los coeficientes de las variables sobre las rectas que representan?
+            </p>
+            <button onclick="toggleSolution('sol10')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol10" class="solution">
+                <p><b>Interpretación de coeficientes:</b></p>
+                <p>Para un sistema de ecuaciones 2x2 en forma general:</p>
+                $$\begin{cases} a_1x + b_1y = c_1 \\ a_2x + b_2y = c_2 \end{cases}$$
+                <p>Los coeficientes proporcionan información importante sobre las rectas:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li><b>Pendientes:</b> La pendiente de cada recta está dada por $m = -\frac{a}{b}$ (cuando $b \neq 0$)</li>
+                    <li><b>Intersección con el eje Y:</b> Cuando $x=0$, $y = \frac{c}{b}$ (si $b \neq 0$)</li>
+                    <li><b>Relación entre rectas:</b>
+                        <ul class="list-circle ml-6">
+                            <li>Si $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$: Las rectas son coincidentes (infinitas soluciones)</li>
+                            <li>Si $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$: Las rectas son paralelas (sin solución)</li>
+                            <li>Si $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$: Las rectas se intersectan en un punto (solución única)</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p class="text-green-300 font-bold mt-2">Los coeficientes determinan las pendientes, intersecciones y la relación entre las rectas del sistema.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === "block" ? "none" : "block";
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, { 
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ] 
+            });
+        });
+    </script>
+</body>
+</html>

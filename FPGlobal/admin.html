@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de Usuarios (Temporal)</title>
+    <!-- Tailwind CSS CDN para estilos rápidos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .message-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            font-weight: bold;
+        }
+        .message-box.success { background-color: #d1fae5; color: #065f46; }
+        .message-box.error { background-color: #fee2e2; color: #991b1b; }
+        .warning-box {
+            background-color: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Administrador de Usuarios (Temporal)</h1>
+
+        <div class="warning-box">
+            <p><strong>¡ADVERTENCIA DE SEGURIDAD!</strong></p>
+            <p>Esta interfaz es solo para pruebas y debe ser **ELIMINADA** de tu servidor antes de poner el sistema en producción. Permite la creación de usuarios sin autenticación robusta.</p>
+        </div>
+
+        <form id="createUserForm" class="space-y-4">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Nombre de Usuario:</label>
+                <input type="text" id="username" name="username" required
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña:</label>
+                <input type="password" id="password" name="password" required
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="rol" class="block text-sm font-medium text-gray-700 mb-1">Rol:</label>
+                <select id="rol" name="rol" required
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    <option value="">Selecciona un rol</option>
+                    <option value="capturista">Capturista</option>
+                    <option value="portero">Portero</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button type="submit"
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+                Crear Usuario
+            </button>
+        </form>
+
+        <div id="responseMessage" class="message-box mt-4 hidden"></div>
+    </div>
+
+    <script>
+        // admin.js
+        const createUserForm = document.getElementById('createUserForm');
+        const responseMessage = document.getElementById('responseMessage');
+
+        // URL del endpoint para crear usuarios en tu API PHP
+        // ¡IMPORTANTE! Asegúrate de que este token coincida con ADMIN_SECRET_TOKEN en api.php
+        const API_URL_CREATE_USER = 'api.php/create_user?token=a123'; // ¡CAMBIA ESTO!
+
+        /**
+         * Muestra un mensaje en un elemento específico.
+         * @param {HTMLElement} element El elemento donde se mostrará el mensaje.
+         * @param {string} message El texto del mensaje.
+         * @param {string} typeClass La clase CSS para el tipo de mensaje (success, error).
+         */
+        function showMessage(element, message, typeClass) {
+            element.textContent = message;
+            element.className = `message-box mt-4 ${typeClass}`;
+            element.classList.remove('hidden');
+        }
+
+        createUserForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            responseMessage.classList.add('hidden');
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rol = document.getElementById('rol').value;
+
+            try {
+                const response = await fetch(API_URL_CREATE_USER, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password, rol })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage(responseMessage, result.message, 'success');
+                    createUserForm.reset(); // Limpiar el formulario
+                } else {
+                    showMessage(responseMessage, result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error al crear usuario:', error);
+                showMessage(responseMessage, 'Error de conexión o del servidor al crear usuario.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

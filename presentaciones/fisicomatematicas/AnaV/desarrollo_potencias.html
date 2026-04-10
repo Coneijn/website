@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reescribir Potencias - Ejercicios Interactivos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .intro {
+            background-color: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .intro h2 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+        
+        .example {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #eaeaea;
+        }
+        
+        .example h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .example-equation {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 10px;
+            background-color: #f0f4ff;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .exercise-container {
+            margin-bottom: 30px;
+        }
+        
+        .exercise {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-3px);
+        }
+        
+        .exercise-number {
+            display: inline-block;
+            background-color: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .problem {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            font-weight: 600;
+            color: #333;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+        
+        .instructions {
+            text-align: center;
+            margin: 10px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin: 15px 0;
+            gap: 10px;
+        }
+        
+        .input-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        input[type="text"] {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 200px;
+            transition: border-color 0.3s;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        .math-symbol {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        
+        button {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        button:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .solution h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .step {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            border-left: 2px solid #667eea;
+        }
+        
+        .step-equation {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            margin: 5px 0;
+        }
+        
+        .result {
+            font-weight: bold;
+            color: #764ba2;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .correct {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .controls button {
+            margin: 0 10px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+        }
+        
+        .score-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f0f4ff;
+            border-radius: 10px;
+        }
+        
+        .score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #777;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .problem {
+                font-size: 1.3rem;
+            }
+            
+            .input-row {
+                flex-direction: column;
+            }
+            
+            input[type="text"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Reescribir Potencias</h1>
+            <p class="subtitle">Aprende a expandir potencias y calcular sus valores</p>
+        </header>
+        
+        <section class="intro">
+            <h2>¿Qué es una potencia?</h2>
+            <p>Una potencia es una forma abreviada de escribir una multiplicación repetida de un mismo número.</p>
+            
+            <div class="example">
+                <h3>Ejemplo:</h3>
+                <div class="example-equation">5<sup>3</sup> = 5 × 5 × 5 = 125</div>
+                <p>Donde:</p>
+                <ul>
+                    <li><strong>5</strong> es la <em>base</em> (el número que se multiplica)</li>
+                    <li><strong>3</strong> es el <em>exponente</em> (indica cuántas veces se multiplica la base)</li>
+                    <li><strong>125</strong> es el <em>resultado</em> de la potencia</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>Otro ejemplo:</h3>
+                <div class="example-equation">3<sup>4</sup> = 3 × 3 × 3 × 3 = 81</div>
+            </div>
+        </section>
+        
+        <div class="score-container">
+            <p>Tu puntuación: <span class="score" id="score">0</span> / <span id="total-exercises">10</span></p>
+        </div>
+        
+        <div class="controls">
+            <button onclick="checkAllAnswers()">Verificar Todas las Respuestas</button>
+            <button onclick="showAllSolutions()">Mostrar Todas las Soluciones</button>
+            <button onclick="resetAll()">Reiniciar Ejercicios</button>
+        </div>
+        
+        <section class="exercise-container" id="exercises">
+            <!-- Los ejercicios se generarán con JavaScript -->
+        </section>
+        
+        <footer>
+            <p>Ejercicios de Reescribir Potencias - Matemáticas Básicas</p>
+        </footer>
+    </div>
+
+    <script>
+        // Definición de ejercicios
+        const exercises = [
+            {
+                base: 2,
+                exponent: 4,
+                problem: "2<sup>4</sup>",
+                expandedForm: "2 × 2 × 2 × 2",
+                result: 16
+            },
+            {
+                base: 3,
+                exponent: 3,
+                problem: "3<sup>3</sup>",
+                expandedForm: "3 × 3 × 3",
+                result: 27
+            },
+            {
+                base: 4,
+                exponent: 2,
+                problem: "4<sup>2</sup>",
+                expandedForm: "4 × 4",
+                result: 16
+            },
+            {
+                base: 5,
+                exponent: 3,
+                problem: "5<sup>3</sup>",
+                expandedForm: "5 × 5 × 5",
+                result: 125
+            },
+            {
+                base: 6,
+                exponent: 2,
+                problem: "6<sup>2</sup>",
+                expandedForm: "6 × 6",
+                result: 36
+            },
+            {
+                base: 7,
+                exponent: 3,
+                problem: "7<sup>3</sup>",
+                expandedForm: "7 × 7 × 7",
+                result: 343
+            },
+            {
+                base: 2,
+                exponent: 5,
+                problem: "2<sup>5</sup>",
+                expandedForm: "2 × 2 × 2 × 2 × 2",
+                result: 32
+            },
+            {
+                base: 10,
+                exponent: 4,
+                problem: "10<sup>4</sup>",
+                expandedForm: "10 × 10 × 10 × 10",
+                result: 10000
+            },
+            {
+                base: 8,
+                exponent: 2,
+                problem: "8<sup>2</sup>",
+                expandedForm: "8 × 8",
+                result: 64
+            },
+            {
+                base: 9,
+                exponent: 3,
+                problem: "9<sup>3</sup>",
+                expandedForm: "9 × 9 × 9",
+                result: 729
+            }
+        ];
+
+        let score = 0;
+        let checkedExercises = new Set();
+
+        // Función para generar los ejercicios
+        function generateExercises() {
+            const container = document.getElementById('exercises');
+            container.innerHTML = '';
+            
+            exercises.forEach((exercise, index) => {
+                const exerciseElement = document.createElement('div');
+                exerciseElement.className = 'exercise';
+                exerciseElement.id = `exercise-${index}`;
+                
+                exerciseElement.innerHTML = `
+                    <div>
+                        <span class="exercise-number">${index + 1}</span>
+                        <span class="problem">${exercise.problem}</span>
+                    </div>
+                    <p class="instructions">Reescribe la potencia en forma expandida y calcula su valor</p>
+                    <div class="input-group">
+                        <div class="input-row">
+                            <span class="problem">${exercise.problem} = </span>
+                            <input type="text" id="expanded-${index}" placeholder="Forma expandida (ej: 5 × 5 × 5)">
+                            <span class="math-symbol">=</span>
+                            <input type="text" id="result-${index}" placeholder="Resultado (ej: 125)">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <button onclick="checkAnswer(${index})">Verificar</button>
+                        <button onclick="showSolution(${index})">Ver Solución</button>
+                    </div>
+                    <div class="feedback" id="feedback-${index}"></div>
+                    <div class="solution" id="solution-${index}">
+                        <h3>Solución paso a paso:</h3>
+                        <div class="step">La potencia ${exercise.problem} significa multiplicar ${exercise.base} por sí mismo ${exercise.exponent} veces.</div>
+                        <div class="step-equation">${exercise.problem} = ${exercise.expandedForm}</div>
+                        <div class="step">Calculamos: ${exercise.expandedForm} = ${exercise.result}</div>
+                        <div class="result">Respuesta: ${exercise.problem} = ${exercise.expandedForm} = ${exercise.result}</div>
+                    </div>
+                `;
+                
+                container.appendChild(exerciseElement);
+            });
+            
+            document.getElementById('total-exercises').textContent = exercises.length;
+            updateScore();
+        }
+
+        // Función para verificar la respuesta
+        function checkAnswer(index) {
+            const expandedAnswer = document.getElementById(`expanded-${index}`).value.trim();
+            const resultAnswer = document.getElementById(`result-${index}`).value.trim();
+            const feedbackElement = document.getElementById(`feedback-${index}`);
+            const exercise = exercises[index];
+            
+            if (!expandedAnswer || !resultAnswer) {
+                feedbackElement.innerHTML = '<span class="incorrect">Por favor, completa ambos campos</span>';
+                return;
+            }
+            
+            // Normalizar respuestas para comparación
+            const normalizedExpanded = expandedAnswer.replace(/\s+/g, '').toLowerCase();
+            const normalizedCorrectExpanded = exercise.expandedForm.replace(/\s+/g, '').toLowerCase();
+            
+            let isExpandedCorrect = false;
+            let isResultCorrect = false;
+            
+            // Verificar forma expandida
+            if (normalizedExpanded === normalizedCorrectExpanded) {
+                isExpandedCorrect = true;
+            } else {
+                // Verificar formatos alternativos (usando * o x)
+                const altForm1 = exercise.expandedForm.replace(/×/g, '*').replace(/\s+/g, '').toLowerCase();
+                const altForm2 = exercise.expandedForm.replace(/×/g, 'x').replace(/\s+/g, '').toLowerCase();
+                
+                if (normalizedExpanded === altForm1 || normalizedExpanded === altForm2) {
+                    isExpandedCorrect = true;
+                }
+            }
+            
+            // Verificar resultado
+            if (parseInt(resultAnswer) === exercise.result) {
+                isResultCorrect = true;
+            }
+            
+            if (isExpandedCorrect && isResultCorrect) {
+                feedbackElement.innerHTML = '<span class="correct">¡Correcto! Muy bien hecho.</span>';
+                if (!checkedExercises.has(index)) {
+                    score++;
+                    checkedExercises.add(index);
+                    updateScore();
+                }
+            } else if (!isExpandedCorrect && !isResultCorrect) {
+                feedbackElement.innerHTML = '<span class="incorrect">Ambas respuestas son incorrectas.</span>';
+            } else if (!isExpandedCorrect) {
+                feedbackElement.innerHTML = '<span class="incorrect">La forma expandida es incorrecta.</span>';
+            } else {
+                feedbackElement.innerHTML = '<span class="incorrect">El resultado es incorrecto.</span>';
+            }
+        }
+
+        // Función para verificar todas las respuestas
+        function checkAllAnswers() {
+            exercises.forEach((_, index) => {
+                checkAnswer(index);
+            });
+        }
+
+        // Función para mostrar la solución
+        function showSolution(index) {
+            const solutionElement = document.getElementById(`solution-${index}`);
+            solutionElement.style.display = 'block';
+        }
+
+        // Función para mostrar todas las soluciones
+        function showAllSolutions() {
+            exercises.forEach((_, index) => {
+                const solutionElement = document.getElementById(`solution-${index}`);
+                solutionElement.style.display = 'block';
+            });
+        }
+
+        // Función para reiniciar todos los ejercicios
+        function resetAll() {
+            exercises.forEach((_, index) => {
+                document.getElementById(`expanded-${index}`).value = '';
+                document.getElementById(`result-${index}`).value = '';
+                document.getElementById(`feedback-${index}`).innerHTML = '';
+                document.getElementById(`solution-${index}`).style.display = 'none';
+            });
+            score = 0;
+            checkedExercises.clear();
+            updateScore();
+        }
+
+        // Función para actualizar la puntuación
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+        }
+
+        // Generar los ejercicios cuando se carga la página
+        window.onload = generateExercises;
+    </script>
+</body>
+</html>

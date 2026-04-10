@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rosales Enterprises - Educación Financiera</title>
+    <style>
+      :root {
+        --primary: #4a89dc;
+        --secondary: #48cfad;
+        --light: #f8f9fa;
+        --dark: #2c3e50;
+        --gray: #e9ecef;
+        --light-gray: #f8f9fa;
+        --black: #000000;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--light);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+
+      .presentacion {
+        scroll-snap-type: y mandatory;
+        height: 100vh;
+        overflow-y: scroll;
+      }
+
+      .slide {
+        height: 100vh;
+        scroll-snap-align: start;
+        padding: 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--secondary);
+      }
+
+      h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+
+      p,
+      li {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      ul {
+        list-style-position: inside;
+        margin-left: 1rem;
+      }
+
+      /* Slide específicas */
+      #portada {
+        text-align: center;
+        background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
+      }
+
+      #portada h1 {
+        font-size: 4rem;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 2rem;
+      }
+
+      #portada p {
+        font-size: 2rem;
+        max-width: 800px;
+        margin: 0 auto 3rem;
+      }
+
+      .logo {
+        position: absolute;
+        top: 2rem;
+        left: 2rem;
+        font-weight: bold;
+        font-size: 2.5rem;
+        color: var(--black);
+        letter-spacing: 1px;
+      }
+
+      /* Reglas del Dinero - Individual */
+      .regla-individual {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .regla-content {
+        background: white;
+        padding: 3rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        margin-top: 2rem;
+      }
+
+      .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .icon-item {
+        background: var(--light-gray);
+        padding: 2rem 1rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .icon-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .icon-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        margin-bottom: 1rem;
+      }
+
+      /* Tablas */
+      .tabla {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 2rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .tabla th,
+      .tabla td {
+        padding: 1rem;
+        text-align: center;
+        border: 1px solid var(--gray);
+      }
+
+      .tabla th {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .tabla tr:nth-child(even) {
+        background-color: var(--light-gray);
+      }
+
+      .tabla tr:hover {
+        background-color: #f0f0f0;
+      }
+
+      /* Gráfico */
+      .grafico-container {
+        display: flex;
+        height: 300px;
+        align-items: flex-end;
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .barra {
+        flex: 1;
+        background: var(--secondary);
+        border-radius: 8px 8px 0 0;
+        position: relative;
+        transition: height 1s ease-in-out;
+      }
+
+      .barra::after {
+        content: attr(data-label);
+        position: absolute;
+        bottom: -2rem;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* Cuatro Fases */
+      .fases-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .fase {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-top: 4px solid var(--secondary);
+      }
+
+      /* Lo Que Hacemos */
+      .servicios-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .servicio {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .servicio h3 {
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Empresas asociadas */
+      .empresas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      .empresa {
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        font-weight: 500;
+      }
+  /* Estilos para el gráfico */
+    .grafico-container {
+        margin-bottom: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .grafico-sp500 {
+        display: flex;
+        height: 250px;
+        align-items: flex-end;
+        justify-content: space-around;
+        position: relative;
+        margin: 40px 0 20px 40px;
+        border-left: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .barra {
+        width: 5%;
+        min-width: 30px;
+        margin: 0 5px;
+        transition: height 0.5s ease;
+        position: relative;
+        cursor: help;
+        border-radius: 4px 4px 0 0;
+    }
+    
+    .eje-x {
+        position: absolute;
+        bottom: -25px;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        font-size: 12px;
+        color: #666;
+    }
+    
+    .eje-y {
+        position: absolute;
+        left: -40px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #666;
+    }
+    
+    .leyenda-grafico {
+        font-size: 12px;
+        color: #666;
+        text-align: center;
+        margin-top: 10px;
+    }
+    
+    /* Ajustes para la tabla */
+    .tabla {
+        width: 100%;
+        margin-top: 20px;
+    }
+      /* Animaciones */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate {
+        animation: fadeIn 0.8s ease forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 0.2s;
+      }
+      .delay-2 {
+        animation-delay: 0.4s;
+      }
+      .delay-3 {
+        animation-delay: 0.6s;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .slide {
+          padding: 2rem;
+          height: auto;
+          min-height: 100vh;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .reglas-container,
+        .fases-container {
+          flex-direction: column;
+          grid-template-columns: 1fr;
+        }
+
+        .icon-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .tabla {
+          font-size: 0.9rem;
+        }
+
+        .tabla th,
+        .tabla td {
+          padding: 0.5rem;
+        }
+      }
+
+      /* Nuevo código css */
+
+      .quienes-somos .image-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin: 2rem 0;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+      }
+
+      .quienes-somos .image-container img {
+        width: 300px;
+        height: 250px;
+        object-fit: contain;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        background: white;
+        padding: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      .quienes-somos .image-container img:hover {
+        transform: scale(1.05);
+      }
+
+      /* Animación cuando está visible en pantalla */
+      .quienes-somos .image-container.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .quienes-somos .image-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .quienes-somos .image-label {
+        text-align: center;
+        margin-top: 0.5rem;
+        font-size: 2.5rem;
+        font-weight: 500;
+        color: #333;
+      }
+
+      /* que-hacemos */
+      .que-hacemos .image-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 2rem;
+      }
+
+      .que-hacemos .imagen-centrada {
+        width: 1200px;
+        height: auto;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+        background-color: white;
+        padding: 20px;
+      }
+
+      .que-hacemos .imagen-centrada:hover {
+        transform: scale(1.03);
+      }
+
+      .que-hacemos h1 {
+        font-size: 3rem;
+        text-align: center;
+        color: #1e88e5;
+        font-weight: bold;
+      }
+
+      .que-hacemos .logo {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #444;
+        margin-top: 1rem;
+      }
+      /* Estilos para el botón (ajustados para no afectar el layout) */
+  .btn-video-container {
+    margin-top: 30px;
+    text-align: center;
+  }
+  
+  .btn-ver-video {
+    background-color: #ff5722;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  
+  .btn-ver-video:hover {
+    background-color: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  /* Estilos mejorados para el modal (que no interfiera con el scroll) */
+  .modal-video {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    overflow: auto;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  .modal-video.modal-abierto {
+    opacity: 1;
+  }
+  
+  .modal-video-contenido {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    margin: 5vh auto;
+    animation: fadeInScale 0.4s;
+  }
+  
+  .cerrar-modal {
+    position: absolute;
+    right: -15px;
+    top: -15px;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #ff5722;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  
+  .cerrar-modal:hover {
+    background: #e64a19;
+  }
+  
+  .video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    height: 0;
+    overflow: hidden;
+  }
+  
+  .video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+    </style>
+  </head>
+  <body>
+      <div id="modalVideo" class="modal-video">
+  <div class="modal-video-contenido">
+    <span class="cerrar-modal" onclick="cerrarModalVideo()">&times;</span>
+    <div class="video-container">
+      <iframe 
+        id="videoIframe"
+        width="100%" 
+        height="100%" 
+        src="" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</div>
+    <div class="presentacion">
+      <!-- Portada -->
+  <div class="slide" id="portada">
+    <div class="logo">ROSALES ENTERPRISES INC</div>
+    <h1 class="animate">
+      ¿CÓMO TRABAJA EL DINERO PARA TI<br />Y NO TÚ PARA EL DINERO?
+    </h1>
+    <p class="animate delay-1">
+      ¡Descubre las estrategias financieras que pueden transformar tu futuro!
+    </p>
+    <!-- Botón Ver Video (modificado para no afectar el flujo) -->
+    <div class="btn-video-container animate delay-2">
+      <button class="btn-ver-video" onclick="abrirModalVideo()">
+        Ver Video
+      </button>
+    </div>
+  </div>
+
+      <!-- Quiénes Somos -->
+      <div class="slide quienes-somos">
+        <h1 class="animate">¿QUIÉNES SOMOS?</h1>
+
+        <div class="image-container animate delay-1">
+          <div class="image-group" style="display: flex; flex-direction: column; align-items: center; gap: 20px; margin: 20px 0;">
+  <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/en/1/1c/AEGON_%28logo%29.svg"
+      alt="AEGON"
+      style="width: 250px; height: 250px; border-radius: 150px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"
+    />
+    <img
+      src="https://lifequote.com/wp-content/webpc-passthru.php?src=https://lifequote.com/wp-content/uploads/2017/11/logo-transamerica-company.png&nocache=1"
+      alt="Transamerica"
+      style="width: 250px; height: 250px; border-radius: 150px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"
+    />
+  </div>
+  <p class="image-label" style="margin-top: 10px; font-weight: bold; color: #333;">Empresas Matrices</p>
+</div>
+
+<div class="image-block" style="display: flex; flex-direction: column; align-items: center; margin: 20px 0;">
+  <img
+    src="https://amsfsg.com/wp-content/uploads/2019/07/wfg_logo.png"
+    alt="WFG"
+    style="width: 250px; height: 250px; border-radius: 150px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"
+  />
+  <p class="image-label" style="margin-top: 10px; font-weight: bold; color: #333;">Plataforma de Distribución</p>
+</div>
+        </div>
+      </div>
+<!-- Necesidad -->
+      <div class="slide">
+        <h1 class="animate">LA NECESIDAD</h1>
+        <div class="animate delay-1" style="margin-top: 2rem">
+          <h2>NINGUNA FAMILIA OLVIDADA</h2>
+          <div
+            style="
+              display: flex;
+              height: 20px;
+              background: var(--gray);
+              border-radius: 10px;
+              overflow: hidden;
+              margin: 1rem 0;
+            "
+          >
+            <div style="width: 91%; background: var(--primary)"></div>
+            <div style="width: 9%; background: var(--secondary)"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between">
+            <span>91% Financieramente olvidadas</span>
+            <span>9% Financieramente educadas</span>
+          </div>
+        </div>
+        <p class="animate delay-2" style="font-size: 1.5rem; margin-top: 2rem">
+          TODOS NECESITAMOS EDUCACIÓN FINANCIERA
+        </p>
+      </div>
+      <!-- Lo que hacemos -->
+      <div class="slide que-hacemos">
+        <div class="regla-individual">
+          <h1 class="animate" >LO QUE HACEMOS</h1>
+
+          <div class="animate delay-2">
+            <div class="image-group">
+              <img
+                src="./que-hacemos.png"
+                alt="Qué Hacemos"
+                class="imagen-centrada"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Regla 1: Interés Compuesto -->
+<div class="slide">
+    <div class="regla-individual">
+        <h1 class="animate">LAS TRES REGLAS DEL DINERO</h1>
+        <h2 class="animate delay-1">1. INTERÉS COMPUESTO</h2>
+        
+        <div class="regla-content animate delay-2">
+            <h3>EL EFECTO DEL INTERÉS COMPUESTO</h3>
+            <p>Uno de los descubrimientos más importantes en las finanzas es la Regla del 72.</p>
+            <p>Esta muestra cómo calcular el efecto del interés compuesto con una fórmula muy sencilla</p>
+            
+            <div style="margin: 1rem 0; border-top: 2px solid var(--gray); padding-top: 0.5rem;">
+                <h4 style="text-align: center; color: var(--primary);">TASA DE RETORNO</h4>
+                <h5 style="text-align: center; margin-bottom: 0.5rem;">AÑOS PARA DUPLICAR SU DINERO</h5>
+                
+                <table class="tabla" style="width: 100%;">
+                    <tr>
+                        <td style="text-align: center; border: none;">72 ÷ 4 = 18 años</td>
+                        <td style="text-align: center; border: none;">72 ÷ 12 = 6 años</td>
+                    </tr>
+                </table>
+                <img src="interes.png">
+                <div style="background: var(--light-gray); padding: 1rem; margin-top: 1.5rem; border-radius: 8px; text-align: center; font-weight: bold;">
+                    DIFERENCIA ENTRE $10,000 AL 4% VS 12% ES $600,000
+                </div>
+            </div>
+            
+           
+        </div>
+    </div>
+</div>
+
+      <!-- Regla 2: Impuestos -->
+      <div class="slide">
+        <div class="regla-individual">
+          <h1 class="animate">LAS TRES REGLAS DEL DINERO</h1>
+          <h2 class="animate delay-1">2. IMPUESTOS</h2>
+
+          <div class="regla-content animate delay-2">
+            <p>
+              Benjamin Franklin dijo que nada es seguro en este mundo, excepto
+              la muerte y los impuestos.
+            </p>
+
+            <div class="icon-grid">
+              <div class="icon-item">
+                <img
+                  src="ahora.png"
+                  alt="Impuestos ahora"
+                />
+                <h3>Impuestos Ahora</h3>
+                <p>Chéqueras, Ahorros, CDs, Bolsa de Valores</p>
+              </div>
+
+              <div class="icon-item">
+                <img
+                  src="despues.png"
+                  alt="Impuestos después"
+                />
+                <h3>Impuestos Después</h3>
+                <p>401k/403(b), IRA, Pensiones, Anualidades</p>
+              </div>
+
+              <div class="icon-item">
+                <img
+                  src="ventaja.png"
+                  alt="Impuestos con ventaja"
+                />
+                <h3>Impuestos con Ventaja</h3>
+                <p>Roth IRA, 529 Plan, Seguros de Vida</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regla 3: Opciones de Inversión -->
+      <div class="slide">
+        <div class="regla-individual">
+          <h1 class="animate">LAS TRES REGLAS DEL DINERO</h1>
+          <h2 class="animate delay-1">3. OPCIONES DE INVERSIÓN</h2>
+
+          <div class="regla-content animate delay-2">
+            <p>
+              Balance entre seguridad y crecimiento según tu perfil de riesgo
+            </p>
+
+            <div class="icon-grid">
+              <div class="icon-item">
+                <img
+                  src="fija.png"
+                  alt="Fija"
+                />
+                <h3>Fija</h3>
+                <p>Seguridad y rendimientos predecibles</p>
+              </div>
+
+              <div class="icon-item">
+                <img
+                  src="variable.png"
+                  alt="Variable"
+                />
+                <h3>Variable</h3>
+                <p>Mayor riesgo, mayor potencial</p>
+              </div>
+
+              <div class="icon-item">
+                <img
+                  src="indice.png"
+                  alt="Índice"
+                />
+                <h3>Índice</h3>
+                <p>Balance entre seguridad y crecimiento</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuatro Fases -->
+      <div class="slide">
+        <h1 class="animate">LAS CUATRO ESQUINAS</h1>
+        <h2 class="animate delay-1">
+          Para construir una base financiera sólida
+        </h2>
+
+        <div class="fases-container">
+          <div class="fase animate delay-1">
+            <h3>CRECIMIENTO</h3>
+            <p>Potencial de hasta 13% anual</p>
+          </div>
+
+          <div class="fase animate delay-2">
+            <h3>SEGURIDAD</h3>
+            <p>0.75% mínimo garantizado</p>
+          </div>
+
+          <div class="fase animate delay-1">
+            <h3>LIBRE DE IMPUESTOS</h3>
+            <p>Crecimiento sin impacto fiscal</p>
+          </div>
+
+          <div class="fase animate delay-2">
+            <h3>PROTECCIÓN</h3>
+            <p>Seguro de vida integrado</p>
+          </div>
+        </div>
+
+        <div class="animate delay-3" style="margin-top: 2rem">
+          <h3>TRANSAMÉRICA</h3>
+          <ul>
+            <li>$404 billones en inversiones generadoras de ingresos</li>
+            <li>#1 en ventas de IUL - 11 trimestres consecutivos</li>
+            <li>Calificación A+ de S&P Global</li>
+          </ul>
+        </div>
+      </div>
+
+      
+
+      
+
+        <div class="animate delay-2">
+         <!-- Cuenta Índice Global -->
+<div class="slide">
+    <h1 class="animate">CUENTA ÍNDICE GLOBAL</h1>
+    <p class="animate delay-1">La opción Cuenta Global Indexada nunca se abonará por debajo del tipo de interés mínimo garantizado, con posibilidad de Exceso de Interés Indexado hasta el tope actual.</p>
+    
+
+    <div class="animate delay-2" style="overflow-x: auto;">
+        <table class="tabla">
+            <tr>
+                <th>AÑO</th>
+                <th>S&P 500</th>
+                <th>EURO STOXX 50</th>
+                <th>HANG SENG</th>
+                <th>ÍNDICE PONDERADO</th>
+                <th>CUENTA ÍNDICE</th>
+                <th>$10,000</th>
+            </tr>
+            <tr>
+                <td>2002</td>
+                <td>-23.37%</td>
+                <td>-32.84%</td>
+                <td>-17.49%</td>
+                <td>-25.02%</td>
+                <td>+0.75%</td>
+                <td>$10,075</td>
+            </tr>
+            <tr>
+                <td>2003</td>
+                <td>+26.38%</td>
+                <td>+10.92%</td>
+                <td>+36.69%</td>
+                <td>+23.80%</td>
+                <td>+13.00%</td>
+                <td>$11,384</td>
+            </tr>
+            <tr>
+                <td>2004</td>
+                <td>+8.97%</td>
+                <td>+6.16%</td>
+                <td>+11.22%</td>
+                <td>+8.59%</td>
+                <td>+8.59%</td>
+                <td>$12,362</td>
+            </tr>
+            <tr>
+                <td>2005</td>
+                <td>+4.69%</td>
+                <td>+21.69%</td>
+                <td>+4.97%</td>
+                <td>+13.25%</td>
+                <td>+13.00%</td>
+                <td>$13,969</td>
+            </tr>
+            <tr>
+                <td>2006</td>
+                <td>+11.65%</td>
+                <td>+15.88%</td>
+                <td>+36.59%</td>
+                <td>+18.75%</td>
+                <td>+13.00%</td>
+                <td>$15,785</td>
+            </tr>
+            <tr>
+                <td>2007</td>
+                <td>+3.68%</td>
+                <td>+3.61%</td>
+                <td>+35.01%</td>
+                <td>+9.91%</td>
+                <td>+9.91%</td>
+                <td>$17,350</td>
+            </tr>
+            <tr>
+                <td>2008</td>
+                <td>-38.46%</td>
+                <td>-41.55%</td>
+                <td>-45.42%</td>
+                <td>-40.79%</td>
+                <td>+0.75%</td>
+                <td>$17,480</td>
+            </tr>
+            <tr>
+                <td>2009</td>
+                <td>+23.45%</td>
+                <td>+18.98%</td>
+                <td>+45.07%</td>
+                <td>+26.43%</td>
+                <td>+13.00%</td>
+                <td>$19,752</td>
+            </tr>
+            <tr>
+                <td>2010</td>
+                <td>+12.78%</td>
+                <td>-5.91%</td>
+                <td>+7.39%</td>
+                <td>+6.10%</td>
+                <td>+6.10%</td>
+                <td>$20,957</td>
+            </tr>
+            <tr>
+                <td>2011</td>
+                <td>+1.54%</td>
+                <td>-15.83%</td>
+                <td>-19.45%</td>
+                <td>-7.87%</td>
+                <td>+0.75%</td>
+                <td>$21,115</td>
+            </tr>
+            <tr>
+                <td>2012</td>
+                <td>+11.68%</td>
+                <td>+13.45%</td>
+                <td>+23.49%</td>
+                <td>+14.92%</td>
+                <td>+13.00%</td>
+                <td>$23,859</td>
+            </tr>
+            <tr>
+                <td>2013</td>
+                <td>+29.60%</td>
+                <td>+12.86%</td>
+                <td>+0.12%</td>
+                <td>+18.68%</td>
+                <td>+13.00%</td>
+                <td>$26,961</td>
+            </tr>
+            <tr>
+                <td>2014</td>
+                <td>+11.39%</td>
+                <td>+2.60%</td>
+                <td>+1.63%</td>
+                <td>+6.80%</td>
+                <td>+6.80%</td>
+                <td>$28,795</td>
+            </tr>
+            <tr>
+                <td>2015</td>
+                <td>-0.73%</td>
+                <td>+0.81%</td>
+                <td>-10.09%</td>
+                <td>-1.83%</td>
+                <td>+0.75%</td>
+                <td>$29,011</td>
+            </tr>
+            <tr>
+                <td>2016</td>
+                <td>+10.46%</td>
+                <td>+4.75%</td>
+                <td>+3.86%</td>
+                <td>+7.43%</td>
+                <td>+7.43%</td>
+                <td>$31,166</td>
+            </tr>
+            <tr>
+                <td>2017</td>
+                <td>+19.40%</td>
+                <td>+5.28%</td>
+                <td>+37.76%</td>
+                <td>+18.84%</td>
+                <td>+13.00%</td>
+                <td>$35,218</td>
+            </tr>
+            <tr>
+                <td>2018</td>
+                <td>-7.01%</td>
+                <td>-14.24%</td>
+                <td>-17.65%</td>
+                <td>-11.31%</td>
+                <td>+0.75%</td>
+                <td>$35,482</td>
+            </tr>
+            <tr>
+                <td>2019</td>
+                <td>+28.88%</td>
+                <td>+26.07%</td>
+                <td>+13.58%</td>
+                <td>+24.98%</td>
+                <td>+13.00%</td>
+                <td>$40,095</td>
+            </tr>
+            <tr>
+                <td>2020</td>
+                <td>+16.26%</td>
+                <td>-5.54%</td>
+                <td>-3.75%</td>
+                <td>+5.72%</td>
+                <td>+5.72%</td>
+                <td>$42,388</td>
+            </tr>
+            <tr>
+                <td>2021</td>
+                <td>+26.89%</td>
+                <td>+21.53%</td>
+                <td>-15.28%</td>
+                <td>+16.85%</td>
+                <td>+13.00%</td>
+                <td>$47,899</td>
+            </tr>
+        </table>
+    </div>
+
+   <!-- Gráfico S&P 500 últimos 10 años -->
+    <div class="animate delay-2 grafico-container">
+        <h3>Desempeño del S&P 500 (2013-2021)</h3>
+        <div class="grafico-sp500">
+            <!-- Barras del gráfico -->
+            <div class="barra" style="height: 90%; background-color: #4CAF50;" title="2013: +29.6%"></div>
+            <div class="barra" style="height: 44%; background-color: #4CAF50;" title="2014: +11.39%"></div>
+            <div class="barra" style="height: 2%; background-color: #F44336;" title="2015: -0.73%"></div>
+            <div class="barra" style="height: 33%; background-color: #4CAF50;" title="2016: +10.46%"></div>
+            <div class="barra" style="height: 60%; background-color: #4CAF50;" title="2017: +19.4%"></div>
+            <div class="barra" style="height: 21%; background-color: #F44336;" title="2018: -7.01%"></div>
+            <div class="barra" style="height: 87%; background-color: #4CAF50;" title="2019: +28.88%"></div>
+            <div class="barra" style="height: 48%; background-color: #4CAF50;" title="2020: +16.26%"></div>
+            <div class="barra" style="height: 82%; background-color: #4CAF50;" title="2021: +26.89%"></div>
+            
+            <!-- Ejes y etiquetas -->
+            <div class="eje-x">
+                <span>2013</span>
+                <span>2014</span>
+                <span>2015</span>
+                <span>2016</span>
+                <span>2017</span>
+                <span>2018</span>
+                <span>2019</span>
+                <span>2020</span>
+                <span>2021</span>
+            </div>
+            <div class="eje-y">
+                <span>+30%</span>
+                <span>+20%</span>
+                <span>+10%</span>
+                <span>0%</span>
+            </div>
+        </div>
+        <p class="leyenda-grafico">* Rendimiento anual del índice S&P 500. Verde: años positivos, Rojo: años negativos</p>
+    </div>
+</div>
+        </div>
+
+
+      
+    </div>
+
+    <script>
+      // Animación al hacer scroll
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("animate");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document
+          .querySelectorAll(
+            ".slide h1, .slide h2, .slide h3, .slide p, .slide ul, .slide li, .regla, .tabla, .grafico-container, .fase, .servicio, .empresa, .icon-item"
+          )
+          .forEach((el) => {
+            observer.observe(el);
+          });
+
+        // Animar barras del gráfico
+        const grafico = document.querySelector(".grafico-container");
+        const observerGrafico = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const barras = entry.target.querySelectorAll(".barra");
+              barras.forEach((barra) => {
+                barra.style.height =
+                  barra.getAttribute("data-height") || barra.style.height;
+              });
+            }
+          });
+        });
+
+        if (grafico) observerGrafico.observe(grafico);
+      });
+
+      //   Nuevo codigo
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.3 }
+        );
+
+        const imageContainer = document.querySelector(".image-container");
+        if (imageContainer) {
+          observer.observe(imageContainer);
+        }
+      });
+      // Función para abrir el modal (mejorada)
+  function abrirModalVideo() {
+    const modal = document.getElementById('modalVideo');
+    const iframe = document.getElementById('videoIframe');
+    
+    // Convertir la URL de YouTube a formato embed (sin autoplay inicial)
+    const videoId = "mlrzkxylE4E";
+    const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+    iframe.src = embedUrl;
+    
+    // Mostrar el modal con transición
+    modal.style.display = "block";
+    setTimeout(() => {
+      modal.classList.add('modal-abierto');
+    }, 10);
+    
+    // Bloquear el scroll del body temporalmente
+    document.body.style.overflow = 'hidden';
+  }
+  
+  // Función para cerrar el modal (mejorada)
+  function cerrarModalVideo() {
+    const modal = document.getElementById('modalVideo');
+    const iframe = document.getElementById('videoIframe');
+    
+    // Ocultar con transición
+    modal.classList.remove('modal-abierto');
+    
+    setTimeout(() => {
+      modal.style.display = "none";
+      iframe.src = ""; // Detener el video
+      // Restaurar el scroll del body
+      document.body.style.overflow = 'auto';
+    }, 300);
+  }
+  
+  // Cerrar modal al hacer clic fuera del contenido
+  window.addEventListener('click', function(event) {
+    const modal = document.getElementById('modalVideo');
+    if (event.target === modal) {
+      cerrarModalVideo();
+    }
+  });
+  
+  // Cerrar modal con ESC
+  document.addEventListener('keydown', function(event) {
+    const modal = document.getElementById('modalVideo');
+    if (event.key === 'Escape' && modal.style.display === "block") {
+      cerrarModalVideo();
+    }
+  });
+    </script>
+  </body>
+</html>

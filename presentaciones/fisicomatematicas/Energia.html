@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Energía: Precisión 1%</title>
+    <style>
+        :root {
+            --primary: #8e44ad; /* Tono morado para el tema de energía */
+            --success: #16a34a;
+            --error: #dc2626;
+            --bg: #fdfaf6;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #334155;
+        }
+
+        .game-container {
+            background-color: var(--card);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            width: 90%;
+            max-width: 650px;
+            text-align: center;
+            border-top: 6px solid var(--primary);
+        }
+
+        h1 { color: var(--primary); margin-top: 0; margin-bottom: 5px; }
+        .subtitle { color: #64748b; font-size: 0.95rem; margin-bottom: 2rem; }
+
+        .scenario-box {
+            background-color: #f4ecf7;
+            border-left: 5px solid var(--primary);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            font-size: 1.1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        
+        .formula-hint {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #555;
+            background: #eee;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-group { margin-bottom: 1.5rem; }
+        
+        label { display: block; margin-bottom: 0.8rem; font-weight: 600; font-size: 1.1rem;}
+        
+        input[type="number"] {
+            padding: 0.8rem;
+            font-size: 1.2rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 0.5rem;
+            width: 180px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        button:hover { background-color: #732d91; }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .feedback.correct { 
+            background-color: #dcfce7; 
+            color: var(--success); 
+            display: block;
+            border-left: 4px solid var(--success);
+        }
+        
+        .feedback.wrong { 
+            background-color: #fee2e2; 
+            color: var(--error); 
+            display: block;
+            border-left: 4px solid var(--error);
+        }
+
+        .progress {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>Laboratorio de Energía</h1>
+    <p class="subtitle">Conservación de Energía: Caída Libre (Tolerancia ±1%)<br>Usa gravedad (g) = 9.8 m/s²</p>
+
+    <div id="game-ui">
+        <div class="scenario-box" id="scenario-text">
+            Cargando simulación...
+        </div>
+        
+        <div class="formula-hint" id="formula-hint">
+            Fórmulas: Ep = m·g·h | Ek = ½·m·v²
+        </div>
+
+        <div class="question-group">
+            <label id="question-label">Pregunta...</label>
+            <input type="number" id="user-input" step="any" placeholder="0.00">
+            <br>
+            <button onclick="checkAnswer()">Verificar Respuesta</button>
+        </div>
+
+        <div class="feedback" id="feedback-msg"></div>
+    </div>
+
+    <div id="end-screen" style="display: none;">
+        <h2 style="color: var(--success);">¡Simulación Completada!</h2>
+        <p>Has demostrado con éxito que la Energía Potencial se convierte en Energía Cinética al caer un objeto, sin importar su masa.</p>
+        <button onclick="location.reload()">Reiniciar Laboratorio</button>
+    </div>
+
+    <div class="progress" id="progress-display">Nivel 1 de 4</div>
+</div>
+
+<script>
+    // Base de datos de ejercicios de caída libre
+    const exercises = [
+        {
+            title: "La Manzana de Newton",
+            mass: 0.2, // kg
+            height: 5,  // metros
+            desc: "Una manzana de 0.2 kg se suelta desde una rama a 5 metros de altura."
+        },
+        {
+            title: "El Gato Saltador",
+            mass: 4.5, // kg
+            height: 2, // metros
+            desc: "Un gato de 4.5 kg salta desde un muro de 2 metros de altura hacia el suelo."
+        },
+        {
+            title: "El Yunque",
+            mass: 50,  // kg
+            height: 10, // metros
+            desc: "Un yunque de 50 kg es dejado caer desde un balcón a 10 metros del suelo."
+        },
+        {
+            title: "El Clavadista",
+            mass: 75, // kg
+            height: 10, // metros
+            desc: "Un clavadista de 75 kg se deja caer desde la plataforma de 10 metros."
+        }
+    ];
+
+    const GRAVITY = 9.8;
+    let currentLevel = 0;
+    let currentStep = 0; 
+    // Pasos: 
+    // 0: Calcular Ep inicial
+    // 1: Deducir Ek final (basado en conservación)
+    // 2: Calcular velocidad final
+
+    // Elementos UI
+    const scenarioText = document.getElementById('scenario-text');
+    const questionLabel = document.getElementById('question-label');
+    const userInput = document.getElementById('user-input');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const progressDisplay = document.getElementById('progress-display');
+    const gameUI = document.getElementById('game-ui');
+    const endScreen = document.getElementById('end-screen');
+
+    function loadLevel() {
+        if (currentLevel >= exercises.length) {
+            gameUI.style.display = 'none';
+            endScreen.style.display = 'block';
+            progressDisplay.innerText = "Finalizado";
+            return;
+        }
+
+        const ex = exercises[currentLevel];
+        scenarioText.innerHTML = `<strong>Nivel ${currentLevel + 1} - ${ex.title}:</strong><br>${ex.desc}`;
+        progressDisplay.innerText = `Nivel ${currentLevel + 1} de ${exercises.length}`;
+        
+        currentStep = 0;
+        askQuestion();
+    }
+
+    function askQuestion() {
+        userInput.value = '';
+        userInput.focus();
+        feedbackMsg.className = 'feedback'; 
+        feedbackMsg.innerText = '';
+
+        switch(currentStep) {
+            case 0:
+                questionLabel.innerText = "1. ¿Cuál es su Energía Potencial (Ep) inicial en Joules?";
+                break;
+            case 1:
+                questionLabel.innerText = "2. Justo antes de tocar el suelo, ¿Cuál es su Energía Cinética (Ek) en Joules?";
+                break;
+            case 2:
+                questionLabel.innerText = "3. Con esa Energía Cinética, ¿Cuál es su Velocidad final (v) en m/s?";
+                break;
+        }
+    }
+
+    function checkAnswer() {
+        const val = parseFloat(userInput.value);
+        if (isNaN(val)) {
+            feedbackMsg.innerText = "Por favor ingresa un número válido.";
+            feedbackMsg.className = "feedback wrong";
+            return;
+        }
+
+        const ex = exercises[currentLevel];
+        
+        // CÁLCULOS INTERNOS
+        const ep_inicial = ex.mass * GRAVITY * ex.height;
+        const ek_final = ep_inicial; // Conservación de la energía
+        const velocidad = Math.sqrt((2 * ek_final) / ex.mass); 
+
+        let expected = 0;
+        let hint = "";
+
+        switch(currentStep) {
+            case 0:
+                expected = ep_inicial;
+                hint = `Fórmula: masa (${ex.mass}) × gravedad (${GRAVITY}) × altura (${ex.height})`;
+                break;
+            case 1:
+                expected = ek_final;
+                hint = "Principio de conservación: Toda la Energía Potencial inicial se transforma en...";
+                break;
+            case 2:
+                expected = velocidad;
+                hint = "Despeja v de Ek = 1/2·m·v²  -->  v = √(2·Ek / m)";
+                break;
+        }
+
+        // LÓGICA DE TOLERANCIA PORCENTUAL (1%)
+        if (isCorrect(val, expected)) {
+            feedbackMsg.innerText = "¡Excelente deducción! Avanzando...";
+            feedbackMsg.className = "feedback correct";
+            
+            setTimeout(() => {
+                currentStep++;
+                if (currentStep > 2) {
+                    currentLevel++;
+                    loadLevel();
+                } else {
+                    askQuestion();
+                }
+            }, 1800); 
+        } else {
+            const formattedExpected = expected.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+            feedbackMsg.innerHTML = `<strong>Revisa tus cálculos.</strong><br>Pista: ${hint}<br><small>Valor esperado aprox: ${formattedExpected}</small>`;
+            feedbackMsg.className = "feedback wrong";
+        }
+    }
+
+    function isCorrect(input, actual) {
+        if (Math.abs(actual) < 0.000001) return Math.abs(input) < 0.1; 
+        const difference = Math.abs(input - actual);
+        const tolerance = Math.abs(actual * 0.01); 
+        return difference <= tolerance;
+    }
+
+    userInput.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") checkAnswer();
+    });
+
+    loadLevel();
+
+</script>
+
+</body>
+</html>

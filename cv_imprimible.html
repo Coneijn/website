@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Imprimible | Alexis Armando Vargas Cerda</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Screen Styles --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* gray-900 */
+            color: #d1d5db; /* gray-300 */
+        }
+        .printable-area {
+            background-color: #1f2937; /* gray-800 */
+            border: 1px solid #374151; /* gray-700 */
+        }
+        h1, h2, h3, h4 {
+            color: #f9fafb; /* gray-50 */
+        }
+        .section-title {
+            border-bottom: 1px solid #4b5563; /* gray-600 */
+        }
+        .contact-link {
+            color: #9ca3af; /* gray-400 */
+        }
+        .contact-link:hover {
+            color: #60a5fa; /* blue-400 */
+        }
+        .highlight {
+            color: #60a5fa; /* blue-400 */
+        }
+
+        /* --- Print Styles --- */
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000000;
+            }
+            .no-print {
+                display: none;
+            }
+            .printable-area {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin: 0;
+                background-color: #ffffff;
+            }
+            h1, h2, h3, h4, p, li, span, a {
+                color: #000000 !important;
+                text-align: left !important;
+            }
+            .section-title {
+                 border-bottom: 1px solid #000000;
+            }
+             .contact-link {
+                text-decoration: none;
+            }
+            /* Ensure font sizes are legible */
+            html {
+                font-size: 10pt;
+            }
+        }
+        @page {
+            margin: 0.75in;
+        }
+    </style>
+</head>
+<body class="antialiased p-4 md:p-8">
+    <!-- Botón para imprimir (no se imprimirá) -->
+    <div class="max-w-4xl mx-auto mb-4 text-right no-print">
+        <button onclick="window.print()" class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+            <i class="fas fa-print mr-2"></i>Imprimir / Guardar como PDF
+        </button>
+         <a href="cv.html" class="bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-gray-700 transition-colors ml-2">
+            <i class="fas fa-arrow-left mr-2"></i>Volver al CV Digital
+        </a>
+    </div>
+
+    <!-- Contenedor del CV -->
+    <div id="cv-content" class="printable-area max-w-4xl mx-auto p-8 md:p-12 rounded-lg shadow-2xl">
+
+        <!-- 1. Encabezado -->
+        <header class="text-center border-b border-gray-700 pb-6 mb-6">
+            <h1 class="text-4xl font-bold tracking-tight">Alexis Armando Vargas Cerda</h1>
+            <h2 class="text-xl font-light text-gray-300 mt-2">Full-Stack Developer & GoHighLevel Specialist | Científico de Sistemas para el Impacto Social</h2>
+            <div class="flex justify-center flex-wrap gap-x-6 gap-y-2 mt-4 text-sm">
+                <a href="mailto:alexis@alexiscerda.com.mx" class="contact-link"><i class="fas fa-envelope mr-1.5"></i>alexis@alexiscerda.com.mx</a>
+                <a href="https://alexiscerda.com.mx" target="_blank" class="contact-link"><i class="fas fa-globe mr-1.5"></i>alexiscerda.com.mx</a>
+                <a href="https://mx.linkedin.com/in/AlexisVargas23" target="_blank" class="contact-link"><i class="fab fa-linkedin mr-1.5"></i>LinkedIn AlexisVargas23</a>
+            </div>
+        </header>
+
+        <!-- 2. Perfil Profesional -->
+        <section class="mb-6">
+            <h3 class="section-title text-xl font-semibold pb-2 mb-3">Perfil Profesional</h3>
+            <p class="text-base leading-relaxed">
+                Me defino como un Filósofo Digital, un Arquitecto de Ecosistemas y un Científico de Sistemas para el Impacto Social. Mi trabajo se sitúa en la intersección de la tecnología, la pedagogía, la psicología profunda y la crítica cultural, impulsado por una visión central: la humanidad se encuentra en una transición evolutiva hacia una simbiosis consciente con la tecnología.
+            </p>
+        </section>
+
+        <!-- 3. Proyectos de Investigación e Innovación -->
+        <section class="mb-6">
+            <h3 class="section-title text-xl font-semibold pb-2 mb-3">Proyectos de Investigación e Innovación</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+                <div>
+                    <strong class="highlight">MayaMat:</strong> Autor de un artículo académico (en revisión) y diseñador de una metodología pedagógica innovadora para la enseñanza de la aritmética utilizando la etnomatemática.
+                </div>
+                <div>
+                    <strong class="highlight">Academia de Pilotos Espaciales (Tesis):</strong> Creador de un videojuego educativo para la enseñanza de física orbital, desde el marco teórico hasta el prototipo funcional y el estudio piloto.
+                </div>
+                <div>
+                    <strong class="highlight">El Cruce de los Ecos Antiguos:</strong> Diseñador de una propuesta de investigación para la creación de un instrumento de evaluación gamificado para la detección de altas capacidades.
+                </div>
+                <div>
+                    <strong class="highlight">Coloquio Interdisciplinario de IA:</strong> Fundador de un foro de diálogo sobre IA en la UMSNH, logrando la colaboración de ponentes internacionales y editoriales como McGraw Hill.
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Competencias Clave -->
+        <section class="mb-6">
+            <h3 class="section-title text-xl font-semibold pb-2 mb-3">Competencias Clave</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+                <ul class="space-y-1 list-disc list-inside">
+                    <li>Liderazgo y Diseño de Ecosistemas</li>
+                    <li>Investigación y Síntesis de Conocimiento</li>
+                    <li>Desarrollo con Impacto Social (IA, GIS, Web)</li>
+                </ul>
+                <ul class="space-y-1 list-disc list-inside">
+                    <li>Comunicación Científica y Divulgación</li>
+                    <li>Análisis Sociopolítico y Geopolítico</li>
+                    <li>Iniciativa y Aprendizaje Continuo</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5. Educación -->
+        <section class="mb-6">
+            <h3 class="section-title text-xl font-semibold pb-2 mb-3">Educación</h3>
+            <p><strong>Licenciatura en Ciencias Físico-Matemáticas</strong> (2014 - 2025)</p>
+            <p class="text-sm text-gray-400">Universidad Michoacana de San Nicolás de Hidalgo (UMSNH)</p>
+        </section>
+
+        <!-- 6. Reconocimientos Selectos -->
+        <section>
+            <h3 class="section-title text-xl font-semibold pb-2 mb-3">Reconocimientos Selectos</h3>
+             <ul class="space-y-1 list-disc list-inside text-sm">
+                <li>3er Lugar, Certamen Nicolaita de Proyectos de Innovación (UMSNH, 2018)</li>
+                <li>Participante NASA International Space Apps Challenge (2019)</li>
+                <li>2º y 3er Lugar, Olimpiadas Estatales de Informática (2011-2012)</li>
+            </ul>
+        </section>
+
+    </div>
+</body>
+</html>
+

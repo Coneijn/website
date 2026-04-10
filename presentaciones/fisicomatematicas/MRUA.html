@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: MRUA</title>
+
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Swiper.js (CSS y JS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- 3. KaTeX (CSS y JS) para Fórmulas Matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-YiSSGkknmFqcZ/jz2LluL4PqW0a/jSgvK/a+D2EWUiQWpGQSJg11/o1m0xLMUv/p" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoIeI+K0Lk+M/SfrA1NFVga+HBrDk1J/KxjQ8iA/gT+RjaeYvUnJjSjS/aGgr4w" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-4SBlhIoaKnhMcuYJ0zVOPG/RSI+NPvLxeKGmyRUn+dnGgatGGMdbA/vfilfKiMe/S" crossorigin="anonymous"></script>
+
+    <!-- 4. Estilos personalizados -->
+    <style>
+        /* Usar la fuente Inter de Tailwind */
+        html, body {
+            font-family: "Inter", sans-serif;
+            position: relative;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Fondo de la presentación */
+        body {
+            background: linear-gradient(135deg, #4f46e5 0%, #a855f7 100%);
+            color: white;
+        }
+
+        /* Contenedor principal de Swiper */
+        .swiper-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Estilo de cada diapositiva */
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            box-sizing: border-box;
+        }
+
+        /* Tarjeta de contenido en cada diapositiva */
+        .slide-content {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 20px;
+            padding: 2.5rem 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Estilo de las flechas de navegación */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #ffffff;
+            transform: scale(0.8);
+            transition: opacity 0.3s;
+        }
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            opacity: 0.7;
+        }
+
+        /* Estilo de la paginación (puntitos) */
+        .swiper-pagination-bullet {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .swiper-pagination-bullet-active {
+            background: #ffffff;
+        }
+
+        /* Ajuste de tamaño para KaTeX */
+        .katex {
+            font-size: 1.5rem !important; /* Hacer las fórmulas más grandes */
+            text-shadow: none; /* Asegurar legibilidad */
+        }
+        
+        .katex-display {
+            margin: 1rem 0; /* Espaciado para fórmulas de bloque */
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+
+    <!-- Contenedor de Swiper -->
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+
+            <!-- Diapositiva 1: Título y Problema -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h3 class="text-2xl font-light opacity-80 mb-2">Bloque 3</h3>
+                    <h1 class="text-5xl font-bold mb-6">El Pedal del Movimiento</h1>
+                    <p class="text-xl leading-relaxed">
+                        Nuestra vieja herramienta $d = v \cdot t$ es genial, pero...
+                        ¡está rota! No funciona para un coche que arranca o una piedra que cae.
+                        <br/><br/>
+                        Necesitamos una idea más poderosa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Diapositiva 2: La Metáfora de Anclaje -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-6">La Metáfora: El "Pedal"</h2>
+                    <p class="text-xl leading-relaxed mb-4">
+                        ¡No confundas velocidad y aceleración!
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-4 text-left">
+                        <div class="flex-1 p-6 bg-black bg-opacity-20 rounded-lg">
+                            <h3 class="text-2xl font-semibold mb-2">Velocidad</h3>
+                            <p class="text-lg">Es tu posición actual en el velocímetro.<br/>(Ej. 100 km/h)</p>
+                        </div>
+                        <div class="flex-1 p-6 bg-black bg-opacity-20 rounded-lg">
+                            <h3 class="text-2xl font-semibold mb-2">Aceleración</h3>
+                            <p class="text-lg">Es *cuánto estás pisando el pedal* para cambiar esa velocidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 3: Desmitificando la Unidad -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-6">Desmitificando la Unidad "Fea"</h2>
+                    <p class="text-2xl leading-relaxed mb-4">
+                        La unidad $m/s^2$ asusta, pero es pura lógica.
+                    </p>
+                    <p class="text-2xl font-bold text-cyan-300 mb-4">
+                        No leas "metros por segundo al cuadrado".
+                    </p>
+                    <p class="text-2xl font-bold text-green-300 mb-6">
+                        Léelo como: "(Metros por Segundo) ... por cada Segundo"
+                    </p>
+                    <p class="text-xl leading-relaxed">
+                        Si un coche acelera a $5 m/s^2$, significa que su velocidad aumenta en 5 m/s... ¡cada segundo!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Diapositiva 4: Las Nuevas Herramientas (1/2) -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-4">Las Nuevas Herramientas (1/2)</h2>
+                    
+                    <p class="text-xl opacity-90 mt-4 mb-2">Para encontrar la **nueva velocidad**:</p>
+                    <p class="text-gray-300 text-lg">(Tu velocidad inicial + el empuje acumulado)</p>
+                    $$v_f = v_0 + a \cdot t$$
+                    
+                    <p class="text-xl opacity-90 mt-8 mb-2">Para encontrar la **distancia total**:</p>
+                    <p class="text-gray-300 text-lg">(Lo que ya tenías + el "bonus" por acelerar)</p>
+                    $$d = v_0t + \frac{1}{2}at^2$$
+                </div>
+            </div>
+            
+            <!-- Diapositiva 5: Las Nuevas Herramientas (2/2) -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-4">Las Nuevas Herramientas (2/2)</h2>
+                    
+                    <p class="text-xl opacity-90 mt-4 mb-2">El "Atajo" (si no te dan el tiempo $t$):</p>
+                    <p class="text-gray-300 text-lg mb-4">Relaciona velocidades, aceleración y distancia.</p>
+                    $$v_f^2 = v_0^2 + 2ad$$
+
+                    <p class="text-xl mt-12">¡Estas 3 fórmulas (o "herramientas") resuelven CUALQUIER problema de MRUA!</p>
+                </div>
+            </div>
+
+            <!-- Diapositiva 6: El Momento "Aha!" (Interconexión) -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-6 text-yellow-300">¡El Momento "Aha!"</h2>
+                    <p class="text-xl leading-relaxed mb-4">
+                        ¿Qué pasa si usamos la fórmula "grande" en un problema de MRU (donde el "pedal" $a = 0$)?
+                    </p>
+                    
+                    $$d = v_0t + \frac{1}{2}(0)t^2$$
+                    $$d = v_0t + 0$$
+                    <div class="mt-4 p-4 bg-white text-purple-700 rounded-lg inline-block">
+                        <span class="text-3xl font-bold">$d = v_0t$</span>
+                    </div>
+
+                    <p class="text-2xl font-bold mt-6">
+                        ¡ES LA MISMA FÓRMULA ANTIGUA!
+                    </p>
+                    <p class="text-xl leading-relaxed mt-2">
+                        No es una regla nueva, es una herramienta *mejorada*.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Diapositiva 7: Destruyendo Silos -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl font-bold mb-8">Destruyendo Silos</h2>
+                    
+                    <div class="text-left w-full space-y-6">
+                        <div class="p-4 bg-black bg-opacity-20 rounded-lg">
+                            <h3 class="text-2xl font-semibold mb-2 text-green-300">Conexión con Álgebra:</h3>
+                            <p class="text-lg">"Despejar" $v_f = v_0 + at$ para encontrar el tiempo $t$ es el mismo "Juego de los Disfraces" y "La Balanza" que ya sabes jugar.</p>
+                        </div>
+                        
+                       
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- Flechas de Navegación -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        
+        <!-- Paginación (puntitos) -->
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Inicializar KaTeX para renderizar matemáticas
+            // Busca todos los delimitadores $$...$$ (bloque) y $...$ (en línea)
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ],
+                throwOnError: false // No detener la página si hay un error de sintaxis
+            });
+
+            // 2. Inicializar Swiper
+            const swiper = new Swiper('.swiper-container', {
+                // Opciones
+                loop: false, // Poner en 'true' si quieres que sea un carrusel infinito
+                autoplay: {
+                    delay: 15000, // Cambia de diapositiva cada 15 segundos
+                    disableOnInteraction: true,
+                },
+                
+                // Navegación (flechas)
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+
+                // Paginación (puntitos)
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+
+                // Control por teclado
+                keyboard: {
+                    enabled: true,
+                },
+            });
+        });
+    </script>
+
+</body>
+</html>

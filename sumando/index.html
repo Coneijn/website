@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input {
+            margin: 10px;
+            padding: 10px;
+            font-size: 1em;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Cuántos años tienes?</h1>
+        <input type="number" id="age" placeholder="Edad" min="1" required>
+        <button onclick="submitAge()">Enviar</button>
+    </div>
+
+    <script>
+    async function submitAge() {
+        const age = document.getElementById('age').value;
+
+        if (age) {
+            try {
+                // Enviar la edad al script PHP
+                const formData = new FormData();
+                formData.append('age', age);
+
+                const response = await fetch('guardar_edad.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const id = data.id;
+
+                    // Redirigir a la página correspondiente usando el id
+                    const currentPage = (id % 2 === 1) ? 'sumadecimal.html' : 'sumamaya.html';
+                    window.location.href = `${currentPage}?id=${id}`;
+                } else {
+                    alert('Error al guardar la edad.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Ocurrió un error al intentar guardar la edad.');
+            }
+        } else {
+            alert('Por favor, ingrese una edad válida.');
+        }
+    }
+</script>
+
+</body>
+</html>

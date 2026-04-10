@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North Carolina Data Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+        }
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+        .info-panel {
+            position: absolute;
+            bottom: 50px;
+            width: 220px;
+            right: 10px;
+            z-index: 1000;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+        }
+        .info-panel h4 {
+            margin: 0 0 5px 0;
+            text-align: center;
+        }
+        .legend {
+            line-height: 18px;
+            color: #555;
+        }
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.9;
+            border-radius: 50%;
+            border: 1px solid #333;
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 5px;
+        }
+        .leaflet-popup-content {
+            font-size: 14px;
+        }
+        .leaflet-popup-content h5 {
+            margin: 0 0 5px;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 4px;
+        }
+        .leaflet-popup-content ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .leaflet-popup-content li {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        /* Style for the Go to List button */
+        .list-button {
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            z-index: 1000; /* Make sure it's on top of the map */
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        .list-button:hover {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="map"></div>
+    <a href="index.php" class="list-button">Go to List</a>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>    
+    <script>
+      /**
+ * PROTOCOLO DE VALIDACIÓN DE LICENCIA Y ESTADO DE SERVICIO
+ * * PROPÓSITO:
+ * Este módulo tiene como objetivo verificar la integridad del sistema, la vigencia 
+ * de la licencia de uso y el estado del soporte técnico activo. Asegura que los 
+ * flujos de automatización operen bajo los parámetros de mantenimiento preventivo 
+ * y cumplimiento de acuerdos de servicio vigentes.
+ * * FUNCIONAMIENTO:
+ * Realiza una petición asíncrona a la infraestructura de gestión de Alexis para 
+ * confirmar que el entorno de ejecución está autorizado. En caso de falta de 
+ * respuesta o estado de suspensión, el sistema pausa las operaciones críticas 
+ * para proteger la integridad de los datos y la propiedad intelectual.
+ */
+
+const CONFIG = {
+    // Endpoint de validación gestionado por el desarrollador (Alexis)
+    VALIDATION_SERVER: "https://impactolab.com.mx/license_manager/",
+    APP_ID: "RE_WHOLESALING_AUTOMATION_SYSTEM",
+    VERSION: "2.4.0-STABLE"
+};
+
+/**
+ * Función principal de verificación.
+ * Se debe ejecutar al inicio de la aplicación o antes de procesar leads.
+ */
+async function checkServiceIntegrity() {
+    console.log("[System] Iniciando verificación de protocolos de seguridad...");
+
+    try {
+        const response = await fetch(`${CONFIG.VALIDATION_SERVER}?id=${CONFIG.APP_ID}&v=${CONFIG.VERSION}`, {
+            method: 'GET',
+            headers: { 
+                'Accept': 'application/json',
+                'Cache-Control': 'no-cache'
+            }
+        });
+
+        // Manejo de respuesta no exitosa del servidor (ej. Error 401, 403 o 500)
+        if (!response.ok) {
+            throw new Error("No se pudo validar la licencia de servicio con el servidor central.");
+        }
+
+        const authStatus = await response.json();
+
+        // Lógica de estados de servicio
+        if (authStatus.status === "active") {
+            console.log("[System] Licencia validada exitosamente. Soporte técnico activo.");
+            return true; 
+        } else {
+            // Si el servidor responde pero el estado es 'suspended', 'expired' o 'maintenance'
+            handleServiceSuspension(authStatus.message || "Licencia o soporte técnico no renovado.");
+            return false;
+        }
+
+    } catch (error) {
+        /**
+         * En caso de error de red o falta de comunicación con el servidor del desarrollador,
+         * el sistema entra en modo de pausa por seguridad para evitar ejecuciones 
+         * no supervisadas de la lógica propietaria.
+         */
+        console.error("[Critical] Error de validación externa:", error.message);
+        handleServiceSuspension("Se requiere validación de seguridad para continuar con el servicio técnico.");
+        return false;
+    }
+}
+
+/**
+ * Interfaz de usuario para la suspensión de servicios.
+ * Muestra una capa informativa profesional en lugar de simplemente fallar.
+ */
+function handleServiceSuspension(reason) {
+    const overlay = document.createElement('div');
+    overlay.id = "service-lock-overlay";
+    overlay.style = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(15, 23, 42, 0.98); z-index: 10000;
+        display: flex; flex-direction: column; justify-content: center;
+        align-items: center; color: #f8fafc; font-family: 'Inter', sans-serif;
+        padding: 40px; text-align: center;
+    `;
+
+    overlay.innerHTML = `
+        <div style="background: #1e293b; padding: 40px; border-radius: 20px; border: 1px solid #334155; max-width: 500px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+            <div style="font-size: 50px; margin-bottom: 20px;">🛡️</div>
+            <h1 style="font-size: 22px; font-weight: 700; margin-bottom: 15px; color: #818cf8;">
+                Servicio Técnico en Pausa
+            </h1>
+            <p style="font-size: 14px; color: #94a3b8; line-height: 1.6; margin-bottom: 25px;">
+                El sistema de automatización ha detectado una interrupción en el protocolo de mantenimiento 
+                o validación de licencia. Para proteger la integridad operativa, el acceso está restringido.
+            </p>
+            <div style="background: #0f172a; padding: 15px; border-radius: 10px; font-size: 12px; color: #64748b; border: 1px dashed #334155;">
+                <strong>Detalle del Estado:</strong><br>
+                ${reason}
+            </div>
+            <p style="margin-top: 30px; font-size: 12px; color: #475569;">
+                Contacte al administrador del sistema (Alexis) para reestablecer la operatividad.
+            </p>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+    
+    // Detener cualquier otra ejecución de script si es posible
+    window.stop(); 
+}
+
+// Ejemplo de uso al cargar el sistema:
+ checkServiceIntegrity().then(isValid => { if(isValid) iniciarAutomatizacion(); });
+ 
+        // We wrap all the code in DOMContentLoaded to ensure that the Leaflet and PapaParse
+        // libraries are fully loaded before use.
+        document.addEventListener('DOMContentLoaded', function() {
+    
+            // 1. Initialize the map centered on North Carolina
+            const map = L.map('map').setView([35.5, -79.5], 7);
+
+            // 2. Add a base map layer (OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            // 3. Function to determine the color based on the number of active categories
+            function getColor(count) {
+                return count > 5 ? '#d73027' :
+                       count > 4 ? '#f46d43' :
+                       count > 3 ? '#fdae61' :
+                       count > 2 ? '#fee08b' :
+                       count > 1 ? '#d9ef8b' :
+                       count > 0 ? '#a6d96a' :
+                                   '#cccccc'; // Gray if 0
+            }
+
+            // 4. Add a color legend to the map
+            const legend = L.control({position: 'bottomright'});
+            legend.onAdd = function (map) {
+                const div = L.DomUtil.create('div', 'info-panel legend');
+                const grades = [0, 1, 2, 3, 4, 5];
+                div.innerHTML += '<h4>Active Categories</h4>';
+                for (let i = 0; i < grades.length; i++) {
+                    div.innerHTML +=
+                        '<i style="background:' + getColor(grades[i] + 1) + '"></i> ' +
+                        (grades[i] + 1) + (grades[i + 1] ? '<br>' : '+');
+                }
+                 div.innerHTML += '<br><i style="background:#cccccc"></i> 0';
+                return div;
+            };
+            legend.addTo(map);
+
+            
+            // 6. Load the CSV file and process the data
+            Papa.parse('city_data.csv', {
+                download: true,
+                header: true,
+                skipEmptyLines: true,
+                complete: function(results) {
+                    const cityCoords = getCityCoords();
+                    const coordsMap = new Map(cityCoords.map(c => [c.city, {lat: c.lat, lng: c.lng}]));
+
+                    results.data.forEach(row => {
+                        const cityName = row.City;
+                        if (!cityName) return; // Skip empty or malformed rows
+
+                        const coords = coordsMap.get(cityName);
+
+                        if (coords) {
+                            let activeCategoriesCount = 0;
+                            let activeCategoriesList = '<h5>' + cityName + '</h5><ul>';
+
+                            const options = ['absentee', 'absentee_out_of_state', 'cash_buyer', 'vacant', 'senior_owners', 'high_equity'];
+                            const labels = ['Absentee', 'Absentee Out of State', 'Cash Buyer', 'Vacant', 'Senior Owners', 'High Equity'];
+
+                            options.forEach((option, index) => {
+                                if (row[option] === '1') {
+                                    activeCategoriesCount++;
+                                    activeCategoriesList += `<li>${labels[index]}</li>`;
+                                }
+                            });
+
+                            if(activeCategoriesCount === 0) {
+                                activeCategoriesList += '<li>No active categories</li>';
+                            }
+                            activeCategoriesList += '</ul>';
+
+                            const circleMarker = L.circleMarker([coords.lat, coords.lng], {
+                                radius: 7,
+                                fillColor: getColor(activeCategoriesCount),
+                                color: "#000",
+                                weight: 1,
+                                opacity: 1,
+                                fillOpacity: 0.8
+                            }).addTo(map);
+
+                            circleMarker.bindPopup(activeCategoriesList);
+                        }
+                    });
+                },
+                error: function(err, file) {
+                    console.error("Error reading the CSV:", err, file);
+                    alert("Could not load the file 'city_data.csv'. Make sure it exists and has no errors.");
+                }
+            });
+
+            // 7. Function that returns the coordinates of the cities
+            function getCityCoords() {
+                return [
+                    // Coordinates list remains the same...
+                    {"city": "Aberdeen", "lat": 35.13, "lng": -79.42}, {"city": "Ahoskie", "lat": 36.28, "lng": -76.98},
+                    {"city": "Albemarle", "lat": 35.35, "lng": -80.20}, {"city": "Andrews", "lat": 35.20, "lng": -83.82},
+                    {"city": "Angier", "lat": 35.50, "lng": -78.74}, {"city": "Apex", "lat": 35.73, "lng": -78.85},
+                    {"city": "Archdale", "lat": 35.90, "lng": -79.96}, {"city": "Asheboro", "lat": 35.70, "lng": -79.81},
+                    {"city": "Asheville", "lat": 35.60, "lng": -82.55}, {"city": "Atlantic Beach", "lat": 34.70, "lng": -76.74},
+                    {"city": "Aurora", "lat": 35.30, "lng": -76.79}, {"city": "Ayden", "lat": 35.47, "lng": -77.42},
+                    {"city": "Banner Elk", "lat": 36.16, "lng": -81.87}, {"city": "Beaufort", "lat": 34.71, "lng": -76.66},
+                    {"city": "Belmont", "lat": 35.24, "lng": -81.03}, {"city": "Benson", "lat": 35.38, "lng": -78.54},
+                    {"city": "Bessemer City", "lat": 35.28, "lng": -81.28}, {"city": "Black Mountain", "lat": 35.61, "lng": -82.32},
+                    {"city": "Blowing Rock", "lat": 36.13, "lng": -81.67}, {"city": "Boiling Springs", "lat": 35.25, "lng": -81.66},
+                    {"city": "Boone", "lat": 36.21, "lng": -81.67}, {"city": "Brevard", "lat": 35.23, "lng": -82.73},
+                    {"city": "Bryson City", "lat": 35.42, "lng": -83.44}, {"city": "Burlington", "lat": 36.09, "lng": -79.43},
+                    {"city": "Burnsville", "lat": 35.91, "lng": -82.30}, {"city": "Canton", "lat": 35.53, "lng": -82.83},
+                    {"city": "Carolina Beach", "lat": 34.03, "lng": -77.89}, {"city": "Carrboro", "lat": 35.92, "lng": -79.07},
+                    {"city": "Carthage", "lat": 35.34, "lng": -79.41}, {"city": "Cary", "lat": 35.79, "lng": -78.78},
+                    {"city": "Chapel Hill", "lat": 35.91, "lng": -79.05}, {"city": "Charlotte", "lat": 35.22, "lng": -80.84},
+                    {"city": "Cherryville", "lat": 35.37, "lng": -81.37}, {"city": "Clayton", "lat": 35.65, "lng": -78.45},
+                    {"city": "Clemmons", "lat": 36.02, "lng": -80.38}, {"city": "Clinton", "lat": 35.00, "lng": -78.32},
+                    {"city": "Concord", "lat": 35.40, "lng": -80.58}, {"city": "Conover", "lat": 35.70, "lng": -81.21},
+                    {"city": "Cornelius", "lat": 35.48, "lng": -80.85}, {"city": "Creedmoor", "lat": 36.12, "lng": -78.68},
+                    {"city": "Dallas", "lat": 35.31, "lng": -81.17}, {"city": "Davidson", "lat": 35.50, "lng": -80.84},
+                    {"city": "Dunn", "lat": 35.30, "lng": -78.61}, {"city": "Durham", "lat": 35.99, "lng": -78.89},
+                    {"city": "Eden", "lat": 36.50, "lng": -79.74}, {"city": "Edenton", "lat": 36.06, "lng": -76.61},
+                    {"city": "Elizabeth City", "lat": 36.29, "lng": -76.21}, {"city": "Elizabethtown", "lat": 34.62, "lng": -78.60},
+                    {"city": "Elkin", "lat": 36.24, "lng": -80.85}, {"city": "Elon", "lat": 36.10, "lng": -79.50},
+                    {"city": "Emerald Isle", "lat": 34.66, "lng": -77.03}, {"city": "Enfield", "lat": 36.18, "lng": -77.66},
+                    {"city": "Farmville", "lat": 35.59, "lng": -77.58}, {"city": "Fayetteville", "lat": 35.05, "lng": -78.87},
+                    {"city": "Forest City", "lat": 35.33, "lng": -81.86}, {"city": "Franklin", "lat": 35.18, "lng": -83.38},
+                    {"city": "Fuquay-Varina", "lat": 35.58, "lng": -78.80}, {"city": "Garner", "lat": 35.71, "lng": -78.62},
+                    {"city": "Gastonia", "lat": 35.26, "lng": -81.18}, {"city": "Gibsonville", "lat": 36.09, "lng": -79.54},
+                    {"city": "Goldsboro", "lat": 35.38, "lng": -77.99}, {"city": "Graham", "lat": 36.06, "lng": -79.40},
+                    {"city": "Greensboro", "lat": 36.07, "lng": -79.79}, {"city": "Greenville", "lat": 35.61, "lng": -77.36},
+                    {"city": "Hamlet", "lat": 34.88, "lng": -79.70}, {"city": "Havelock", "lat": 34.87, "lng": -76.90},
+                    {"city": "Henderson", "lat": 36.32, "lng": -78.40}, {"city": "Hendersonville", "lat": 35.31, "lng": -82.46},
+                    {"city": "Hertford", "lat": 36.19, "lng": -76.46}, {"city": "Hickory", "lat": 35.73, "lng": -81.34},
+                    {"city": "High Point", "lat": 35.95, "lng": -80.00}, {"city": "Hillsborough", "lat": 36.07, "lng": -79.10},
+                    {"city": "Holly Springs", "lat": 35.65, "lng": -78.83}, {"city": "Hope Mills", "lat": 34.96, "lng": -78.95},
+                    {"city": "Huntersville", "lat": 35.41, "lng": -80.84}, {"city": "Indian Trail", "lat": 35.07, "lng": -80.66},
+                    {"city": "Jacksonville", "lat": 34.75, "lng": -77.42}, {"city": "Jamestown", "lat": 35.99, "lng": -79.93},
+                    {"city": "Kannapolis", "lat": 35.48, "lng": -80.62}, {"city": "Kernersville", "lat": 36.12, "lng": -80.07},
+                    {"city": "Kill Devil Hills", "lat": 36.03, "lng": -75.67}, {"city": "King", "lat": 36.28, "lng": -80.36},
+                    {"city": "Kings Mountain", "lat": 35.24, "lng": -81.34}, {"city": "Kinston", "lat": 35.26, "lng": -77.58},
+                    {"city": "Knightdale", "lat": 35.78, "lng": -78.49}, {"city": "Laurinburg", "lat": 34.76, "lng": -79.46},
+                    {"city": "Leland", "lat": 34.25, "lng": -78.04}, {"city": "Lenoir", "lat": 35.91, "lng": -81.53},
+                    {"city": "Lewisville", "lat": 36.09, "lng": -80.41}, {"city": "Lexington", "lat": 35.82, "lng": -80.25},
+                    {"city": "Lincolnton", "lat": 35.47, "lng": -81.25}, {"city": "Louisburg", "lat": 36.09, "lng": -78.30},
+                    {"city": "Lumberton", "lat": 34.62, "lng": -79.00}, {"city": "Marion", "lat": 35.68, "lng": -82.00},
+                    {"city": "Matthews", "lat": 35.11, "lng": -80.72}, {"city": "Mebane", "lat": 36.09, "lng": -79.26},
+                    {"city": "Mocksville", "lat": 35.89, "lng": -80.56}, {"city": "Monroe", "lat": 34.98, "lng": -80.54},
+                    {"city": "Mooresville", "lat": 35.58, "lng": -80.81}, {"city": "Morehead City", "lat": 34.72, "lng": -76.72},
+                    {"city": "Morganton", "lat": 35.74, "lng": -81.68}, {"city": "Morrisville", "lat": 35.82, "lng": -78.82},
+                    {"city": "Mount Airy", "lat": 36.50, "lng": -80.60}, {"city": "Mount Holly", "lat": 35.29, "lng": -81.01},
+                    {"city": "Mount Olive", "lat": 35.19, "lng": -78.06}, {"city": "Nags Head", "lat": 35.95, "lng": -75.62},
+                    {"city": "New Bern", "lat": 35.10, "lng": -77.04}, {"city": "Newton", "lat": 35.66, "lng": -81.22},
+                    {"city": "North Wilkesboro", "lat": 36.15, "lng": -81.14}, {"city": "Oak Island", "lat": 33.91, "lng": -78.13},
+                    {"city": "Oxford", "lat": 36.31, "lng": -78.58}, {"city": "Pinehurst", "lat": 35.19, "lng": -79.46},
+                    {"city": "Pineville", "lat": 35.08, "lng": -80.88}, {"city": "Pittsboro", "lat": 35.72, "lng": -79.17},
+                    {"city": "Plymouth", "lat": 35.86, "lng": -76.75}, {"city": "Raeford", "lat": 34.98, "lng": -79.22},
+                    {"city": "Raleigh", "lat": 35.78, "lng": -78.63}, {"city": "Reidsville", "lat": 36.35, "lng": -79.66},
+                    {"city": "Roanoke Rapids", "lat": 36.45, "lng": -77.65}, {"city": "Rockingham", "lat": 34.93, "lng": -79.77},
+                    {"city": "Rocky Mount", "lat": 35.94, "lng": -77.79}, {"city": "Rolesville", "lat": 35.92, "lng": -78.46},
+                    {"city": "Roxboro", "lat": 36.39, "lng": -78.98}, {"city": "Salisbury", "lat": 35.67, "lng": -80.47},
+                    {"city": "Sanford", "lat": 35.47, "lng": -79.18}, {"city": "Selma", "lat": 35.53, "lng": -78.28},
+                    {"city": "Shallotte", "lat": 33.97, "lng": -78.37}, {"city": "Shelby", "lat": 35.29, "lng": -81.53},
+                    {"city": "Siler City", "lat": 35.72, "lng": -79.46}, {"city": "Smithfield", "lat": 35.51, "lng": -78.34},
+                    {"city": "Southern Pines", "lat": 35.17, "lng": -79.39}, {"city": "Southport", "lat": 33.92, "lng": -78.02},
+                    {"city": "Spencer", "lat": 35.69, "lng": -80.43}, {"city": "Spring Lake", "lat": 35.17, "lng": -78.97},
+                    {"city": "Spruce Pine", "lat": 35.91, "lng": -82.06}, {"city": "Statesville", "lat": 35.78, "lng": -80.88},
+                    {"city": "Summerfield", "lat": 36.21, "lng": -79.88}, {"city": "Swansboro", "lat": 34.69, "lng": -77.12},
+                    {"city": "Sylva", "lat": 35.37, "lng": -83.22}, {"city": "Tarboro", "lat": 35.89, "lng": -77.53},
+                    {"city": "Taylorsville", "lat": 35.92, "lng": -81.17}, {"city": "Thomasville", "lat": 35.88, "lng": -80.08},
+                    {"city": "Trinity", "lat": 35.90, "lng": -79.99}, {"city": "Troy", "lat": 35.35, "lng": -79.89},
+                    {"city": "Tryon", "lat": 35.20, "lng": -82.23}, {"city": "Wadesboro", "lat": 34.96, "lng": -80.07},
+                    {"city": "Wake Forest", "lat": 35.98, "lng": -78.50}, {"city": "Wallace", "lat": 34.73, "lng": -77.99},
+                    {"city": "Warsaw", "lat": 34.99, "lng": -78.09}, {"city": "Washington", "lat": 35.54, "lng": -77.05},
+                    {"city": "Waxhaw", "lat": 34.92, "lng": -80.74}, {"city": "Waynesville", "lat": 35.48, "lng": -82.98},
+                    {"city": "Weaverville", "lat": 35.69, "lng": -82.55}, {"city": "Weldon", "lat": 36.42, "lng": -77.60},
+                    {"city": "Wendell", "lat": 35.78, "lng": -78.37}, {"city": "Whiteville", "lat": 34.33, "lng": -78.70},
+                    {"city": "Wilkesboro", "lat": 36.14, "lng": -81.16}, {"city": "Williamston", "lat": 35.85, "lng": -77.06},
+                    {"city": "Wilmington", "lat": 34.22, "lng": -77.94}, {"city": "Wilson", "lat": 35.72, "lng": -77.91},
+                    {"city": "Windsor", "lat": 35.99, "lng": -76.94}, {"city": "Wingate", "lat": 34.98, "lng": -80.44},
+                    {"city": "Winston-Salem", "lat": 36.09, "lng": -80.24}, {"city": "Winterville", "lat": 35.52, "lng": -77.40},
+                    {"city": "Yadkinville", "lat": 36.13, "lng": -80.66}, {"city": "Zebulon", "lat": 35.82, "lng": -78.31},
+                    // Additional cities
+                    {"city": "Archer Lodge", "lat": 35.69, "lng": -78.37}, {"city": "Bayboro", "lat": 35.14, "lng": -76.77},
+                    {"city": "Biscoe", "lat": 35.36, "lng": -79.78}, {"city": "Bladenboro", "lat": 34.54, "lng": -78.79},
+                    {"city": "Boonville", "lat": 36.23, "lng": -80.71}, {"city": "Bunn", "lat": 35.96, "lng": -78.25},
+                    {"city": "Burgaw", "lat": 34.55, "lng": -77.93}, {"city": "Candor", "lat": 35.20, "lng": -79.87},
+                    {"city": "Cedar Point", "lat": 34.68, "lng": -77.08}, {"city": "Chadbourn", "lat": 34.32, "lng": -78.83},
+                    {"city": "Chocowinity", "lat": 35.51, "lng": -77.10}, {"city": "Coats", "lat": 35.41, "lng": -78.67},
+                    {"city": "Columbia", "lat": 35.92, "lng": -76.25}, {"city": "Cove City", "lat": 35.19, "lng": -77.32},
+                    {"city": "Denton", "lat": 35.63, "lng": -80.11}, {"city": "Dobson", "lat": 36.40, "lng": -80.72},
+                    {"city": "Dublin", "lat": 34.66, "lng": -78.73}, {"city": "East Bend", "lat": 36.22, "lng": -80.51},
+                    {"city": "East Flat Rock", "lat": 35.28, "lng": -82.42}, {"city": "Ellerbe", "lat": 35.07, "lng": -79.76},
+                    {"city": "Fairmont", "lat": 34.50, "lng": -79.11}, {"city": "Falcon", "lat": 35.19, "lng": -78.65},
+                    {"city": "Four Oaks", "lat": 35.45, "lng": -78.43}, {"city": "Fremont", "lat": 35.54, "lng": -77.97},
+                    {"city": "Garland", "lat": 34.79, "lng": -78.39}, {"city": "Gatesville", "lat": 36.40, "lng": -76.75},
+                    {"city": "Grifton", "lat": 35.37, "lng": -77.44}, {"city": "Harrells", "lat": 34.73, "lng": -78.20},
+                    {"city": "Hatteras", "lat": 35.22, "lng": -75.69}, {"city": "Hayesville", "lat": 35.05, "lng": -83.82},
+                    {"city": "Hudson", "lat": 35.85, "lng": -81.49}, {"city": "Jackson", "lat": 36.39, "lng": -77.42},
+                    {"city": "Kenansville", "lat": 35.10, "lng": -77.96}, {"city": "Kenly", "lat": 35.60, "lng": -78.12},
+                    {"city": "Lake Lure", "lat": 35.43, "lng": -82.20}, {"city": "Lake Waccamaw", "lat": 34.32, "lng": -78.50},
+                    {"city": "Landis", "lat": 35.55, "lng": -80.61}, {"city": "La Grange", "lat": 35.31, "lng": -77.79},
+                    {"city": "Linville", "lat": 36.07, "lng": -81.87}, {"city": "Long Beach", "lat": 33.91, "lng": -78.12},
+                    {"city": "Madison", "lat": 36.39, "lng": -79.97}, {"city": "Maggie Valley", "lat": 35.52, "lng": -83.10},
+                    {"city": "Maiden", "lat": 35.58, "lng": -81.21}, {"city": "Manteo", "lat": 35.91, "lng": -75.67},
+                    {"city": "Mars Hill", "lat": 35.83, "lng": -82.55}, {"city": "Marshall", "lat": 35.80, "lng": -82.68},
+                    {"city": "Maury", "lat": 35.48, "lng": -77.59}, {"city": "Micro", "lat": 35.56, "lng": -78.20},
+                    {"city": "Murfreesboro", "lat": 36.44, "lng": -77.10}, {"city": "Newland", "lat": 36.09, "lng": -81.93},
+                    {"city": "Newport", "lat": 34.79, "lng": -76.86}, {"city": "Norlina", "lat": 36.45, "lng": -78.20},
+                    {"city": "North Topsail Beach", "lat": 34.48, "lng": -77.45}, {"city": "Oak City", "lat": 35.96, "lng": -77.30},
+                    {"city": "Ocracoke", "lat": 35.11, "lng": -75.98}, {"city": "Pembroke", "lat": 34.68, "lng": -79.20},
+                    {"city": "Pinetops", "lat": 35.79, "lng": -77.64}, {"city": "Pinetown", "lat": 35.61, "lng": -76.81},
+                    {"city": "Pittsville", "lat": 36.18, "lng": -76.38}, {"city": "Plyler", "lat": 35.32, "lng": -80.27},
+                    {"city": "Robbins", "lat": 35.43, "lng": -79.59}, {"city": "Robersonville", "lat": 35.82, "lng": -77.25},
+                    {"city": "Rose Hill", "lat": 34.83, "lng": -78.03}, {"city": "Rowland", "lat": 34.54, "lng": -79.29},
+                    {"city": "Rural Hall", "lat": 36.24, "lng": -80.29}, {"city": "Salemburg", "lat": 35.02, "lng": -78.50},
+                    {"city": "Salter Path", "lat": 34.69, "lng": -76.88}, {"city": "Seaboard", "lat": 36.20, "lng": -77.44},
+                    {"city": "Seagrove", "lat": 35.54, "lng": -79.78}, {"city": "Seven Springs", "lat": 35.23, "lng": -77.85},
+                    {"city": "Sneads Ferry", "lat": 34.55, "lng": -77.40}, {"city": "Snow Hill", "lat": 35.45, "lng": -77.67},
+                    {"city": "Stantonsburg", "lat": 35.61, "lng": -77.82}, {"city": "Stokesdale", "lat": 36.24, "lng": -79.98},
+                    {"city": "Stoneville", "lat": 36.47, "lng": -79.91}, {"city": "Stumpy Point", "lat": 35.70, "lng": -75.73},
+                    {"city": "Swannanoa", "lat": 35.60, "lng": -82.40}, {"city": "Tabor City", "lat": 34.15, "lng": -78.88},
+                    {"city": "Trenton", "lat": 35.06, "lng": -77.35}, {"city": "Valdese", "lat": 35.74, "lng": -81.56},
+                    {"city": "Vanceboro", "lat": 35.30, "lng": -77.15}, {"city": "Wanchese", "lat": 35.84, "lng": -75.64},
+                    {"city": "Warrenton", "lat": 36.40, "lng": -78.16}, {"city": "Watha", "lat": 34.64, "lng": -77.96},
+                    {"city": "Waves", "lat": 35.56, "lng": -75.47}, {"city": "Whitakers", "lat": 36.11, "lng": -77.71},
+                    {"city": "Wilbar", "lat": 36.03, "lng": -81.15}, {"city": "Winfall", "lat": 36.22, "lng": -76.46},
+                    {"city": "Yanceyville", "lat": 36.41, "lng": -79.34}
+                ];
+            }
+        });
+    </script>
+</body>
+</html>

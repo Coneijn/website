@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen: Wholesaling 2026</title>
+    
+    <!-- 1. Carga de Tailwind CSS para estilos rápidos y responsivos --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Carga de la librería QR 'qrious' -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+    <!-- 3. Carga de Swiper CSS --><link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    
+    <!-- Estilos personalizados y configuración de fuente --><style>
+        /* Usamos la fuente Inter, recomendada para UI modernas */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Evita scroll en el body por Swiper */
+        }
+        
+        /* Contenedor principal para Swiper */
+        .swiper-container {
+            width: 100vw; /* Ocupa el ancho completo de la ventana */
+            height: 100vh; /* Ocupa el alto completo de la ventana */
+            /* El color de fondo por defecto se establece en el primer slide */
+        }
+
+        /* Estilo para cada slide */
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            text-align: center;
+            height: 100vh;
+        }
+
+        /* Título de la presentación */
+        .main-title {
+            text-shadow: 0 0 10px rgba(45, 212, 191, 0.4);
+        }
+
+        /* Estilo para las tarjetas dentro de los slides */
+        .card {
+            /* bg-gray-800 o bg-gray-700 */
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid #374151; /* Borde base */
+            max-width: 800px;
+            margin: 0 auto; /* Centrar la tarjeta */
+            opacity: 0; /* Por defecto invisible para la animación */
+            transform: translateY(20px); /* Por defecto ligeramente hacia abajo */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out; /* Transición suave */
+        }
+        
+        .card.bg-gray-700 {
+            border-color: #4b5563; /* Borde ligeramente más claro */
+        }
+
+        /* Animación para el slide activo */
+        .swiper-slide-active .card,
+        .swiper-slide-active .intro-content,
+        .swiper-slide-active .silhouette-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Animación para elementos dentro de la tarjeta (títulos, listas) */
+        .swiper-slide-active h2,
+        .swiper-slide-active ul,
+        .swiper-slide-active p,
+        .swiper-slide-active .diagram-flow { /* Añadido para animar el diagrama */
+            animation: fadeInSlide 1s ease-out forwards;
+            animation-delay: 0.3s; /* Retraso para que aparezcan después de la tarjeta */
+        }
+        
+        /* Animación específica para la silueta e intro */
+        .swiper-slide-active .intro-content {
+            animation: fadeInSlide 0.8s ease-out 0.2s forwards;
+        }
+        .swiper-slide-active .silhouette-content {
+            opacity: 0; /* Asegura que la animación de fade-in ocurra */
+            transform: translateY(20px);
+            animation: fadeInSlide 0.8s ease-out 0.4s forwards;
+        }
+
+
+        /* Keyframe para la animación de aparición */
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Paginación de Swiper */
+        .swiper-pagination-bullet {
+            background: #6b7280;
+            opacity: 1;
+        }
+        .swiper-pagination-bullet-active {
+            background: #2dd4bf; /* Color cyan para el bullet activo */
+        }
+
+        /* Flechas de navegación de Swiper */
+        .swiper-button-prev, .swiper-button-next {
+            color: #2dd4bf; /* Color cyan para las flechas */
+            z-index: 50; /* AÑADIDO: Asegura que estén al frente */
+        }
+        .swiper-button-prev:hover, .swiper-button-next:hover {
+            color: #2dd4bf; /* Mantener color al hacer hover */
+            opacity: 0.8;
+        }
+        .swiper-button-prev::after, .swiper-button-next::after {
+            font-size: 1.5rem; /* Tamaño de las flechas */
+        }
+
+        /* --- ESTILOS MODIFICADOS: Paleta de Azules/Oscuros --- */
+        
+        /* Estilos para el diagrama en la tarjeta bg-gray-700 */
+        .card-diagram .diagram-node {
+            background-color: #1f2937; /* bg-gray-800 */
+            border: 2px solid #2dd4bf; /* border-cyan-400 */
+            color: #2dd4bf; /* text-cyan-400 */
+        }
+        
+        .card-diagram .diagram-arrow {
+            color: #2dd4bf; /* text-cyan-400 */
+        }
+
+        /* Estilos para los QR en la tarjeta bg-gray-700 */
+        .card-qr h2 {
+            color: #2dd4bf; /* text-cyan-400 */
+        }
+        .card-qr p {
+            color: #d1d5db; /* text-gray-300 */
+        }
+        /* --- FIN DE ESTILOS MODIFICADOS --- */
+
+
+        /* Estilos específicos para la slide de los QR */
+        #qr-slide .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            max-width: 900px;
+        }
+        #qr-slide .qr-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <!-- Swiper --><div class="swiper-container">
+        <div class="swiper-wrapper">
+
+            <!-- SLIDE 1: Título y Silueta (Fondo 1: bg-gray-900) -->
+            <!-- ESTRUCTURA MODIFICADA: Lado a Lado -->
+            <div class="swiper-slide bg-gray-900">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-10 w-full max-w-4xl mx-auto">
+                    
+                    <!-- Título (Izquierda) -->
+                    <div class="text-center md:text-left intro-content" style="opacity: 0;"> <!-- style="opacity: 0" para animación -->
+                        <h1 class="text-5xl md:text-7xl font-black text-white mb-4 main-title">
+                            RESUMEN PROFESIONAL
+                        </h1>
+                        <p class="text-3xl font-bold text-cyan-400">Wholesaling 2026</p>
+                    </div>
+
+                    <!-- Imagen (Silueta - Derecha) -->
+                    <div class="w-64 md:w-80 flex-shrink-0 z-0 silhouette-content" style="opacity: 0;"> <!-- style="opacity: 0" para animación -->
+                        <img src="https://alexiscerda.com.mx/presentaciones/wholesaling/luis-silhouette.png" 
+                             alt="Silueta" 
+                             class="w-full h-auto object-contain" 
+                             onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Mindset & Diagrama (Fondo 2: bg-gray-800) -->
+            <!-- MODIFICADO: De slide-light a bg-gray-800 / bg-gray-700 -->
+            <div class="swiper-slide bg-gray-800">
+                <section class="card bg-gray-700 card-diagram">
+                    <!-- Contenido del Mindset -->
+                    <h2 class="text-3xl font-bold text-cyan-400 mb-6 flex items-center justify-center">
+                        <span class="text-4xl mr-3">1️⃣</span>
+                        Mindset & Dirección
+                    </h2>
+                    <ul class="space-y-4 list-disc list-inside text-xl text-left mb-8 text-gray-300">
+                        <li>En 2026 gana el inversor que se adapta rápido.</li>
+                        <li>El negocio se basa en <strong class="font-bold text-white">tres métricas clave...</strong></li>
+                        <li>Sin estas, no hay consistencia ni crecimiento.</li>
+                    </ul>
+
+                    <hr class="border-gray-500 my-8"> <!-- Borde más claro para fondo más claro -->
+
+                    <!-- Contenido del Diagrama -->
+                    <h2 class="text-3xl font-bold text-cyan-400 mb-8">
+                        Las 3 Métricas Clave del Negocio
+                    </h2>
+                    <!-- Contenedor del diagrama -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 w-full p-4 diagram-flow">
+                        
+                        <!-- Nodo 1 -->
+                        <div class="diagram-node p-6 rounded-xl shadow-lg text-center w-full md:w-auto">
+                            <span class="text-2xl font-bold">Leads Diarios</span>
+                        </div>
+                        
+                        <!-- Flecha 1 -->
+                        <div class="diagram-arrow text-5xl font-light transform rotate-90 md:rotate-0">→</div>
+                        
+                        <!-- Nodo 2 -->
+                        <div class="diagram-node p-6 rounded-xl shadow-lg text-center w-full md:w-auto">
+                            <span class="text-2xl font-bold">Conversaciones</span>
+                        </div>
+                        
+                        <!-- Flecha 2 -->
+                        <div class="diagram-arrow text-5xl font-light transform rotate-90 md:rotate-0">→</div>
+                        
+                        <!-- Nodo 3 -->
+                        <div class="diagram-node p-6 rounded-xl shadow-lg text-center w-full md:w-auto">
+                            <span class="text-2xl font-bold">Ofertas</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- SLIDE 3: Lead Generation (Fondo 1: bg-gray-900) -->
+            <div class="swiper-slide bg-gray-900">
+                <section class="card bg-gray-800"> <!-- Tarjeta bg-gray-800 -->
+                    <h2 class="text-3xl font-bold text-cyan-400 mb-6 flex items-center justify-center">
+                        <span class="text-4xl mr-3">2️⃣</span>
+                        Lead Generation
+                    </h2>
+                    <ul class="space-y-5 list-disc list-inside text-xl text-gray-300 text-left">
+                        <li>Enfócate en listas con motivación REAL: vacantes, herencias, high equity, absentee owners.</li>
+                        <li>No necesitas miles de leads, necesitas <strong class="text-white">buenos leads filtrados.</strong></li>
+                        <li>La clave es consistencia diaria: si no generas leads todos los días, dependes de la suerte, no de un sistema.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- SLIDE 4: Cómo Escalar tu Negocio (Fondo 2: bg-gray-800) -->
+            <div class="swiper-slide bg-gray-800">
+                <section class="card bg-gray-700"> <!-- Tarjeta bg-gray-700 -->
+                    <h2 class="text-3xl font-bold text-cyan-400 mb-6 flex items-center justify-center">
+                        <span class="text-4xl mr-3">3️⃣</span>
+                        Cómo Escalar tu Negocio
+                    </h2>
+                    <ul class="space-y-5 list-disc list-inside text-xl text-left text-gray-300">
+                        <li>Crea <strong class="font-bold text-white">SOPs</strong> para todo lo repetitivo: hablar con sellers, análisis, ofertas, follow-up.</li>
+                        <li>Automatiza lo operacional con <strong class="font-bold text-white">CRM</strong> y pipelines claros.</li>
+                        <li>El crecimiento real viene de delegar: VAs.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- SLIDE 5: Rol del Cold Caller (Fondo 1: bg-gray-900) -->
+            <div class="swiper-slide bg-gray-900">
+                <section class="card bg-gray-800"> <!-- Tarjeta bg-gray-800 -->
+                    <h2 class="text-3xl font-bold text-cyan-400 mb-6 flex items-center justify-center">
+                        <span class="text-4xl mr-3">4️⃣</span>
+                        Rol del Cold Caller
+                    </h2>
+                    <ul class="space-y-5 list-disc list-inside text-xl text-gray-300 text-left">
+                        <li>Un buen cold caller es el <strong class="text-white">motor del negocio.</strong></li>
+                        <li>Llama a miles por día, identifica motivación, filtra leads basura y te deja solo los prospectos calientes.</li>
+                        <li>Sin un cold caller, tú te conviertes en el operador y no en el inversionista.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- SLIDE 6: Códigos QR (Fondo 2: bg-gray-800) -->
+            <div class="swiper-slide bg-gray-800" id="qr-slide">
+                <footer class="card bg-gray-700 card-qr"> <!-- Tarjeta bg-gray-700 -->
+                    <h2 class="text-3xl font-bold mb-8">Conecta con Nosotros</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-10 md:gap-16 w-full">
+
+                        <!-- QR para YouTube --><div class="qr-item">
+                            <p class="text-xl font-semibold mb-3">Canal de YouTube</p>
+                            <div class="bg-white p-3 rounded-lg shadow-lg">
+                                <canvas id="qr-youtube-canvas"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- QR para Sitio Web VAs --><div class="qr-item">
+                            <p class="text-xl font-semibold mb-3">Sitio Web VAs</p>
+                            <div class="bg-white p-3 rounded-lg shadow-lg">
+                                <canvas id="qr-va-canvas"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+                </footer>
+            </div>
+
+        </div>
+        <!-- Add Pagination --><div class="swiper-pagination"></div>
+        <!-- Add Navigation --><div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <!-- 4. Carga de Swiper JS --><script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- 5. Script para inicializar Swiper y generar los Códigos QR --><script>
+        // Inicializar Swiper
+        const swiper = new Swiper('.swiper-container', {
+            loop: false, // Puedes cambiar a true si quieres que sea infinito
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            keyboard: { // AÑADIDO: Habilita navegación por teclado
+                enabled: true,
+            },
+            // Evento que se dispara cuando un slide cambia
+            on: {
+                slideChangeTransitionEnd: function () {
+                    // Si el slide activo es el de los QRs, los generamos
+                    if (swiper.realIndex === (swiper.slides.length - 1)) { // Último slide
+                        generateQRCodes();
+                    }
+                },
+                // Generar QRs también al cargar si el slide inicial es el de los QRs
+                init: function() {
+                    // FIX: 'this' se refiere a la instancia de swiper durante la inicialización.
+                    if (this.realIndex === (this.slides.length - 1)) {
+                        generateQRCodes();
+                    }
+                    // Pequeño truco para forzar la animación en el primer slide al cargar
+                    const firstSlide = this.slides[0];
+                    if (firstSlide) {
+                        const intro = firstSlide.querySelector('.intro-content');
+                        const silhouette = firstSlide.querySelector('.silhouette-content');
+                        if (intro) intro.classList.add('swiper-slide-active');
+                        if (silhouette) silhouette.classList.add('swiper-slide-active');
+                    }
+                }
+            }
+        });
+
+        // Función para generar los códigos QR
+        function generateQRCodes() {
+            // Asegurarse de que los QRs no se generen múltiples veces
+            if (document.getElementById('qr-youtube-canvas').hasAttribute('data-generated')) {
+                return;
+            }
+
+            const youtubeUrl = "https://youtube.com/@luisramirezwholesaling?si=SE5SETLEPKIMY6wg";
+            const vaUrl = "https://tikalhomebuyer.com/VA/";
+            
+            try {
+                const youtubeCanvas = document.getElementById('qr-youtube-canvas');
+                const vaCanvas = document.getElementById('qr-va-canvas');
+
+                if (youtubeCanvas && vaCanvas) { // Asegúrate de que los canvas existan
+                    
+                    // Generar QR de YouTube con QRious
+                    new QRious({
+                        element: youtubeCanvas,
+                        value: youtubeUrl,
+                        size: 200,
+                        padding: 10, // Relleno blanco alrededor
+                        level: 'H' // Alta corrección de errores
+                    });
+                    youtubeCanvas.setAttribute('data-generated', 'true');
+                    
+                    // Generar QR de VAs con QRious
+                    new QRious({
+                        element: vaCanvas,
+                        value: vaUrl,
+                        size: 190,
+                        padding: 10,
+                        level: 'H'
+                    });
+                    vaCanvas.setAttribute('data-generated', 'true');
+
+                } else {
+                    console.warn("Elementos canvas para QR no encontrados al intentar generar.");
+                }
+
+            } catch (err) {
+                console.error("Error al iniciar la generación de QRs:", err);
+                const qrContainer = document.getElementById('qr-slide');
+                if (qrContainer) {
+                    qrContainer.innerHTML = '<p class="text-red-400 text-center text-xl">No se pudieron cargar los códigos QR. Por favor, recargue la página.</p>';
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

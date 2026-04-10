@@ -1,0 +1,102 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "email": "vigilante@residencial.com",
+            "password": "password123",
+            "role": "guard",
+            "name": "Carlos P\u00e9rez"
+        },
+        {
+            "id": 2,
+            "email": "residente@residencial.com",
+            "password": "password123",
+            "role": "resident",
+            "name": "Ana Garc\u00eda",
+            "address": "Casa 12B"
+        },
+        {
+            "id": 3,
+            "email": "proveedor@jardineria.com",
+            "password": "proveedor123",
+            "role": "frequent_visitor",
+            "name": "Jardiner\u00eda Flores",
+            "resident_id_associated": 2
+        }
+    ],
+    "visitors": [
+        {
+            "id": 101,
+            "name": "Juan Rodr\u00edguez",
+            "phone": "555-1234"
+        },
+        {
+            "id": 102,
+            "name": "Mar\u00eda L\u00f3pez",
+            "phone": "555-5678"
+        },
+        {
+            "id": 103,
+            "name": "Juancho",
+            "phone": "2222222222"
+        },
+        {
+            "id": 104,
+            "name": "Juan Ortiz",
+            "phone": "asdas"
+        }
+    ],
+    "visits": [
+        {
+            "id": 201,
+            "visitor_id": 101,
+            "resident_address": "Casa 12B",
+            "scheduled_entry": "2025-10-23T12:19:04-06:00",
+            "status": "pending_approval",
+            "requested_by": 2,
+            "notes": "Entrega de paquete."
+        },
+        {
+            "id": 202,
+            "visitor_id": 102,
+            "resident_address": "Casa 12B",
+            "scheduled_entry": "2025-10-23T14:19:04-06:00",
+            "status": "approved",
+            "entry_time": null,
+            "license_plate": null,
+            "notes": null,
+            "qr_code": "valid-qr-code-123"
+        },
+        {
+            "id": 203,
+            "visitor_id": 103,
+            "resident_address": "Casa 12B",
+            "scheduled_entry": "2025-10-24T11:42:32-06:00",
+            "status": "approved",
+            "requested_by": 2,
+            "notes": "Agendado por residente.",
+            "qr_code": "VISIT-203-68fbba8866527"
+        },
+        {
+            "id": 204,
+            "visitor_id": 104,
+            "resident_address": "Casa 12B",
+            "scheduled_entry": "2025-10-24T11:42:48-06:00",
+            "status": "approved",
+            "requested_by": 2,
+            "notes": "Agendado por residente.",
+            "qr_code": "VISIT-204-68fbba988ac6f"
+        }
+    ],
+    "qrCodes": {
+        "valid-qr-code-123": {
+            "visit_id": 202
+        },
+        "VISIT-203-68fbba8866527": {
+            "visit_id": 203
+        },
+        "VISIT-204-68fbba988ac6f": {
+            "visit_id": 204
+        }
+    }
+}

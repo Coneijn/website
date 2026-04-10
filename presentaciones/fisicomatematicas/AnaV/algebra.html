@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor: Lenguaje Algebraico</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            /* Colores por operación */
+            --col-suma: #2ecc71;
+            --col-resta: #e74c3c;
+            --col-mult: #3498db;
+            --col-div: #9b59b6;
+            --col-pot: #f1c40f;
+            --col-igual: #34495e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        /* --- GRID CONTAINER --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- TARJETAS (CARDS) --- */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 6px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Colores específicos para bordes e iconos */
+        .card.suma { border-color: var(--col-suma); }
+        .card.resta { border-color: var(--col-resta); }
+        .card.mult { border-color: var(--col-mult); }
+        .card.div { border-color: var(--col-div); }
+        .card.pot { border-color: var(--col-pot); }
+        .card.igual { border-color: var(--col-igual); }
+
+        .icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .suma .icon { color: var(--col-suma); }
+        .resta .icon { color: var(--col-resta); }
+        .mult .icon { color: var(--col-mult); }
+        .div .icon { color: var(--col-div); }
+        .pot .icon { color: var(--col-pot); }
+        .igual .icon { color: var(--col-igual); }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- LISTAS Y CONTENIDO --- */
+        h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #95a5a6;
+            margin-top: 20px;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        ul.examples {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        ul.examples li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        ul.examples li:last-child {
+            border-bottom: none;
+        }
+
+        .math {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #fdf2e9; /* Fondo suave para resaltar fórmula */
+            color: #d35400;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Traductor Algebraico</h1>
+        <p class="subtitle">Guía visual para pasar de lenguaje común a matemáticas</p>
+    </header>
+
+    <main class="grid-container">
+        
+        <article class="card suma">
+            <span class="icon">+</span>
+            <h2>Suma</h2>
+            
+            <h3>Palabras Clave</h3>
+            <div class="keywords">
+                <span class="tag">Aumentado</span>
+                <span class="tag">Más</span>
+                <span class="tag">Incrementado</span>
+                <span class="tag">Sumado</span>
+                <span class="tag">Exceder</span>
+            </div>
+
+            <h3>Ejemplos</h3>
+            <ul class="examples">
+                <li>Un número aumentado en 5 <span class="math">x + 5</span></li>
+                <li>La suma de dos números <span class="math">x + y</span></li>
+                <li>Ocho más que un número <span class="math">n + 8</span></li>
+            </ul>
+        </article>
+
+        <article class="card resta">
+            <span class="icon">&minus;</span>
+            <h2>Resta</h2>
+
+            <h3>Palabras Clave</h3>
+            <div class="keywords">
+                <span class="tag">Diferencia</span>
+                <span class="tag">Disminuido</span>
+                <span class="tag">Menos</span>
+                <span class="tag">Sustraer</span>
+                <span class="tag">Perder</span>
+            </div>
+
+            <h3>Ejemplos</h3>
+            <ul class="examples">
+                <li>Un número disminuido en 4 <span class="math">x - 4</span></li>
+                <li>La diferencia de a y b <span class="math">a - b</span></li>
+                <li>Siete menos que un número <span class="math">x - 7</span></li>
+            </ul>
+        </article>
+
+        <article class="card mult">
+            <span class="icon">&times;</span>
+            <h2>Multiplicación</h2>
+
+            <h3>Palabras Clave</h3>
+            <div class="keywords">
+                <span class="tag">Producto</span>
+                <span class="tag">Veces</span>
+                <span class="tag">Doble</span>
+                <span class="tag">Triple</span>
+                <span class="tag">Factor</span>
+            </div>
+
+            <h3>Ejemplos</h3>
+            <ul class="examples">
+                <li>El producto de dos números <span class="math">x &cdot; y</span></li>
+                <li>El doble de un número <span class="math">2x</span></li>
+                <li>Cinco veces un número <span class="math">5n</span></li>
+            </ul>
+        </article>
+
+        <article class="card div">
+            <span class="icon">&divide;</span>
+            <h2>División</h2>
+
+            <h3>Palabras Clave</h3>
+            <div class="keywords">
+                <span class="tag">Cociente</span>
+                <span class="tag">Entre</span>
+                <span class="tag">Razón</span>
+                <span class="tag">Mitad</span>
+                <span class="tag">Tercera parte</span>
+            </div>
+
+            <h3>Ejemplos</h3>
+            <ul class="examples">
+                <li>El cociente de dos números <span class="math">x / y</span></li>
+                <li>La mitad de un número <span class="math">x / 2</span></li>
+                <li>Un tercio de x <span class="math">x / 3</span></li>
+            </ul>
+        </article>
+
+        <article class="card pot">
+            <span class="icon">x&sup2;</span>
+            <h2>Potencias</h2>
+
+            <h3>Palabras Clave</h3>
+            <div class="keywords">
+                <span class="tag">Cuadrado</span>
+                <span class="tag">Cubo</span>
+                <span class="tag">Elevado a</span>
+                <span class="tag">Raíz</span>
+            </div>
+
+            <h3>Ejemplos</h3>
+            <ul class="examples">
+                <li>El cuadrado de un número <span class="math">x&sup2;</span></li>
+                <li>El cubo de un número <span class="math">x&sup3;</span></li>
+                <li>Suma de cuadrados <span class="math">x&sup2; + y&sup2;</span></li>
+            </ul>
+        </article>
+
+        <article class="card igual">
+            <span class="icon">=</span>
+            <h2>Igualdad</h2>
+
+            <h3>Palabras Clave</h3>
+            <div class="keywords">
+                <span class="tag">Es</span>
+                <span class="tag">Equivale</span>
+                <span class="tag">Resulta</span>
+                <span class="tag">Se obtiene</span>
+            </div>
+
+            <h3>Ejemplos</h3>
+            <ul class="examples">
+                <li>El doble de x es 10 <span class="math">2x = 10</span></li>
+                <li>Aumentado en 5 resulta 20 <span class="math">x + 5 = 20</span></li>
+            </ul>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>Herramienta de estudio creada con HTML & CSS</p>
+    </footer>
+
+</body>
+</html>

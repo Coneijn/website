@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Institucionalización: Misión Órbita Cero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0e1a; /* Deep space blue */
+            color: #e0e0e0; /* Light gray text */
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #4f46e5; /* Indigo */
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .accordion-question {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-question:hover {
+            background-color: #1e293b; /* Slate 800 */
+        }
+        .accordion-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .accordion-answer.open {
+            max-height: 500px; /* Adjust as needed */
+            padding: 1rem 1.5rem 1.5rem;
+        }
+        .diagram {
+            border: 2px solid #334155; /* Slate 600 */
+            background-color: #0f172a; /* Slate 900 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+        <aside class="w-full md:w-64 bg-[#111827] p-6 flex-shrink-0">
+            <h1 class="text-2xl font-bold text-white mb-2">Misión: Órbita Cero</h1>
+            <h2 class="text-md text-indigo-400 mb-8">Guía de Institucionalización</h2>
+            <nav id="main-nav" class="space-y-2">
+                <button data-target="fundamentos" class="nav-button active w-full text-left px-4 py-2 rounded-lg text-lg">🚀 Fundamentos</button>
+                <button data-target="maniobras" class="nav-button w-full text-left px-4 py-2 rounded-lg text-lg">🕹️ Maniobras</button>
+                <button data-target="nomenclatura" class="nav-button w-full text-left px-4 py-2 rounded-lg text-lg">🪐 Nomenclatura</button>
+                <button data-target="limites" class="nav-button w-full text-left px-4 py-2 rounded-lg text-lg">🌌 Límites</button>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-6 sm:p-8 md:p-10">
+            
+            <section id="fundamentos" class="content-section active">
+                <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2">🚀 Fundamentos: "¿Por qué pasa esto?"</h2>
+                <div class="space-y-4">
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>¿Por qué la nave se mueve en curva y no en línea recta?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">Por la batalla constante entre su <strong>inercia</strong> (que la quiere llevar en línea recta) y la <strong>gravedad</strong> del planeta (que la jala hacia el centro). La curva es el resultado de ese equilibrio.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>¿Por qué la nave no se cae si la gravedad la está jalando?</span>
+                             <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg mb-4">Porque tiene muchísima <strong>velocidad horizontal</strong>. Está en un estado de "caer y errar" constantemente. La velocidad es tan alta que la curvatura de su caída coincide con la curvatura del planeta.</p>
+                            <canvas id="newtonCannonCanvas" width="600" height="300" class="w-full max-w-md mx-auto rounded-lg diagram"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>¿Tengo que mantener el motor encendido para quedarme en órbita?</span>
+                             <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">No. Una vez que estás en una órbita estable, como no hay fricción en el espacio, la <strong>conservación de la energía</strong> y la inercia te mantienen en movimiento "gratis". Solo usas el motor para <strong>cambiar</strong> tu órbita.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>¿Qué significa que la energía orbital sea negativa?</span>
+                             <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">Significa que la nave está gravitacionalmente <strong>atada</strong> al planeta. Su energía total (la suma de su energía de movimiento y su energía potencial por la gravedad) no es suficiente para escapar. Mientras la energía sea negativa, la nave está en una órbita cerrada (una elipse o un círculo). Para alcanzar la velocidad de escape, la energía total debe volverse cero o positiva.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="maniobras" class="content-section">
+                <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2">🕹️ Maniobras: "¿Cómo hago para...?"</h2>
+                 <div class="space-y-4">
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>...hacer la órbita más grande / llegar más alto?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">Tienes que hacer un <strong>encendido progrado</strong> (acelerar en la misma dirección de tu movimiento). Esto añade energía a la órbita y eleva la altitud en el <strong>lado opuesto</strong> de la misma.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>...hacer la órbita más pequeña / bajar de forma controlada?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">Haces un <strong>encendido retrógrado</strong> (acelerar en la dirección contraria a tu movimiento). Esto quita energía y reduce la altitud en el <strong>lado opuesto</strong> de la órbita.</p>
+                        </div>
+                    </div>
+                     <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>...lograr que la órbita sea un círculo perfecto?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">Debes hacer un encendido en el punto más alto (apoapsis) para elevar el punto más bajo (periapsis), o viceversa. Para pasar de una órbita circular a otra, necesitas dos encendidos, lo que se conoce como una Transferencia de Hohmann.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="nomenclatura" class="content-section">
+                <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2">🪐 Nomenclatura: "¿Cómo se llama...?"</h2>
+                <div class="space-y-4">
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>...el punto más alto y el más bajo de la órbita?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg mb-4">El punto más lejano se llama <strong>Apoapsis</strong> (donde la nave va más lento) y el más cercano se llama <strong>Periapsis</strong> (donde la nave va más rápido).</p>
+                             <canvas id="orbitPointsCanvas" width="600" height="300" class="w-full max-w-md mx-auto rounded-lg diagram"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>...esa maniobra de dos pasos para ir de una órbita a otra?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg mb-4">¡Lo que descubriste se llama una <strong>Transferencia de Hohmann</strong>! Es la manera más eficiente de viajar entre dos órbitas y es lo que se usa en las misiones espaciales reales.</p>
+                             <canvas id="hohmannCanvas" width="600" height="300" class="w-full max-w-md mx-auto rounded-lg diagram"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="limites" class="content-section">
+                <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2">🌌 Límites: "¿Qué pasa si...?"</h2>
+                <div class="space-y-4">
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>...acelero sin parar?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">Si alcanzas una velocidad crítica llamada <strong>velocidad de escape</strong>, tu órbita pasará de ser una elipse (cerrada) a una hipérbola (abierta) y te escaparás de la gravedad del planeta para no volver.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 rounded-lg">
+                        <h3 class="accordion-question text-xl font-semibold p-6 flex justify-between items-center">
+                            <span>...quiero volar por encima del ecuador planeta?</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </h3>
+                        <div class="accordion-answer">
+                            <p class="text-lg">¡Excelente pregunta! Nuestro juego es en 2D, así que estamos en un solo <strong>plano orbital</strong>. En la realidad, cambiar la <strong>inclinación</strong> de ese plano es una de las maniobras que más combustible gasta, mucho más que simplemente hacer la órbita más grande.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const nav = document.getElementById('main-nav');
+            const navButtons = nav.querySelectorAll('.nav-button');
+            const contentSections = document.querySelectorAll('.content-section');
+            const accordions = document.querySelectorAll('.accordion-question');
+
+            // --- Navigation Logic ---
+            nav.addEventListener('click', (e) => {
+                if (e.target.classList.contains('nav-button')) {
+                    const targetId = e.target.dataset.target;
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    contentSections.forEach(section => {
+                        section.classList.toggle('active', section.id === targetId);
+                    });
+                }
+            });
+
+            // --- Accordion Logic ---
+            accordions.forEach(accordion => {
+                accordion.addEventListener('click', () => {
+                    const answer = accordion.nextElementSibling;
+                    const icon = accordion.querySelector('span:last-child');
+                    const parentSection = accordion.closest('.content-section');
+                    
+                    parentSection.querySelectorAll('.accordion-answer.open').forEach(openAnswer => {
+                        if (openAnswer !== answer) {
+                            openAnswer.classList.remove('open');
+                            openAnswer.previousElementSibling.querySelector('span:last-child').style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    answer.classList.toggle('open');
+                    icon.style.transform = answer.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+                });
+            });
+
+            // --- Canvas Drawing Functions ---
+            const drawNewtonCannon = (ctx) => {
+    const { width, height } = ctx.canvas;
+    const centerX = width / 2;
+    const centerY = height / 2 + 30;
+    const planetRadius = 80;
+    const mountainHeight = 30;
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Dibuja el Planeta
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, planetRadius, 0, Math.PI * 2);
+    ctx.fillStyle = '#4f46e5';
+    ctx.fill();
+
+    // Dibuja la Montaña (el "cañón")
+    const mountainTopX = centerX;
+    // Esta es la coordenada Y de la superficie del planeta en la parte superior
+    const planetSurfaceY = centerY - planetRadius;
+    ctx.beginPath();
+    // La punta de la montaña está 'mountainHeight' por encima de la superficie
+    ctx.moveTo(mountainTopX, planetSurfaceY - mountainHeight);
+    ctx.lineTo(centerX - 20, planetSurfaceY);
+    ctx.lineTo(centerX + 20, planetSurfaceY);
+    ctx.closePath();
+    ctx.fillStyle = '#94a3b8'; // Un gris para la montaña/cañón
+    ctx.fill();
+
+    // Punto de partida para todos los disparos (la punta de la montaña)
+    const startX = mountainTopX;
+    const startY = planetSurfaceY - mountainHeight;
+
+    // --- Trayectorias ---
+    ctx.lineWidth = 2;
+
+    // 1. Trayectoria corta (cae rápido)
+    // Usa una curva que termina claramente en la superficie del planeta.
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.strokeStyle = '#e0e0e0'; // Blanco/Gris claro
+    // El punto de control (1er y 2do arg) y el punto final (3er y 4to arg) definen la curva.
+    ctx.quadraticCurveTo(startX + 60, startY + 50, centerX + 55, centerY - 25);
+    ctx.stroke();
+    
+    // 2. Trayectoria que llega más lejos pero sigue cayendo
+    // En el dibujo de referencia, esta es la trayectoria blanca que se muestra.
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.strokeStyle = '#FFFFFF'; // Blanco brillante para destacar
+    ctx.quadraticCurveTo(startX + 180, startY + 110, centerX, centerY + planetRadius);
+    ctx.stroke();
+
+    // 3. Trayectoria de Órbita
+    // CORRECCIÓN: El radio ahora coincide exactamente con la altura del cañón.
+    const orbitRadius = planetRadius + mountainHeight;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, orbitRadius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#6ee7b7'; // Verde para la órbita estable
+    ctx.stroke();
+};
+
+            const drawApoapsisPeriapsis = (ctx) => {
+                const { width, height } = ctx.canvas;
+                const centerX = width / 2;
+                const centerY = height / 2;
+                const planetRadius = 20;
+                const ellipseFocus = 60;
+
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw Planet
+                ctx.beginPath();
+                ctx.arc(centerX - ellipseFocus, centerY, planetRadius, 0, Math.PI * 2);
+                ctx.fillStyle = '#4f46e5';
+                ctx.fill();
+
+                // Draw Elliptical Orbit
+                ctx.beginPath();
+                ctx.ellipse(centerX, centerY, 120, 80, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Mark points
+                const periapsisX = centerX - 120;
+                const apoapsisX = centerX + 120;
+                
+                ctx.fillStyle = '#f87171'; // Red 400
+                ctx.beginPath();
+                ctx.arc(periapsisX, centerY, 5, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = '#60a5fa'; // Blue 400
+                ctx.beginPath();
+                ctx.arc(apoapsisX, centerY, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Add labels
+                ctx.fillStyle = '#e0e0e0';
+                ctx.font = '14px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText('Periapsis (más rápido)', periapsisX, centerY + 25);
+                ctx.fillText('Apoapsis (más lento)', apoapsisX, centerY - 15);
+            };
+
+            const drawHohmannTransfer = (ctx) => {
+                const { width, height } = ctx.canvas;
+                const centerX = width / 2;
+                const centerY = height / 2;
+                
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw Planet
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 25, 0, Math.PI * 2);
+                ctx.fillStyle = '#4f46e5';
+                ctx.fill();
+
+                // Draw Orbits
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.lineWidth = 2;
+                // Inner orbit
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 60, 0, Math.PI * 2);
+                ctx.stroke();
+                // Outer orbit
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 110, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Draw Transfer Orbit
+                ctx.beginPath();
+                ctx.ellipse(centerX - 25, centerY, 85, 80, 0, Math.PI, 0); 
+                ctx.setLineDash([5, 5]);
+                ctx.strokeStyle = '#facc15'; // Yellow 400
+                ctx.stroke();
+                ctx.setLineDash([]); // Reset dash
+
+                // Add labels
+                ctx.fillStyle = '#e0e0e0';
+                ctx.font = '14px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText('Encendido 1', centerX + 60, centerY + 15);
+                ctx.fillText('Encendido 2', centerX - 110, centerY + 15);
+            };
+
+            // --- Initial Drawing ---
+            const newtonCanvas = document.getElementById('newtonCannonCanvas');
+            if (newtonCanvas) drawNewtonCannon(newtonCanvas.getContext('2d'));
+
+            const orbitPointsCanvas = document.getElementById('orbitPointsCanvas');
+            if (orbitPointsCanvas) drawApoapsisPeriapsis(orbitPointsCanvas.getContext('2d'));
+            
+            const hohmannCanvas = document.getElementById('hohmannCanvas');
+            if (hohmannCanvas) drawHohmannTransfer(hohmannCanvas.getContext('2d'));
+        });
+    </script>
+</body>
+</html>

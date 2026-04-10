@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro para el Evento - FP Network Global</title>
+    <!-- Tailwind CSS CDN para estilos rápidos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        .message-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            display: none;
+        }
+        .message-box.success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .message-box.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Regístrate para generar tu Boleto</h1>
+        <p class="text-gray-600 mb-8">Ingresa tus datos para crear y descargar tu boleto de acceso.</p>
+
+        <form id="registroForm" class="space-y-4">
+            <div>
+                <label for="nombre_completo" class="block text-sm font-medium text-gray-700 text-left mb-1">Nombre Completo:</label>
+                <input type="text" id="nombre_completo" name="nombre_completo" required
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 text-left mb-1">Correo Electrónico:</label>
+                <input type="email" id="email" name="email" required
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <button type="submit"
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Generar y Descargar mi Boleto
+            </button>
+        </form>
+
+        <div id="responseMessage" class="message-box"></div>
+
+        <div id="loadingMessage" class="mt-6 hidden">
+            <div class="flex justify-center items-center">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Generando tu boleto, por favor espera...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL_REGISTRO = 'api2.php/registro_invitado_publico';
+
+        const registroForm = document.getElementById('registroForm');
+        const responseMessage = document.getElementById('responseMessage');
+        const loadingMessage = document.getElementById('loadingMessage');
+
+        function showMessage(message, typeClass) {
+            responseMessage.textContent = message;
+            responseMessage.className = `message-box ${typeClass}`;
+            responseMessage.style.display = 'block';
+        }
+
+        function hideMessage() {
+            responseMessage.style.display = 'none';
+        }
+
+        registroForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessage();
+            loadingMessage.classList.remove('hidden');
+
+            const nombre_completo = document.getElementById('nombre_completo').value;
+            const email = document.getElementById('email').value;
+
+            try {
+                const response = await fetch(API_URL_REGISTRO, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre_completo, email })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage(result.message, 'success');
+                    // Abrir el boleto en una nueva pestaña para su descarga
+                    if (result.pdf_public_url) {
+                        window.open(result.pdf_public_url, '_blank');
+                    }
+                    registroForm.reset();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error en el registro:', error);
+                showMessage('Error de conexión o del servidor. Inténtalo de nuevo.', 'error');
+            } finally {
+                loadingMessage.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

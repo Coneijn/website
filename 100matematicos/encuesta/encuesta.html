@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario - 100 Matemáticos Dijeron</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .section {
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    /* Colores pastel llamativos para cada sección */
+    .section:nth-child(1) {
+      background: #FFD1DC; /* Rosa pastel */
+    }
+
+    .section:nth-child(2) {
+      background: #B5EAD7; /* Verde menta pastel */
+    }
+
+    .section:nth-child(3) {
+      background: #C7CEEA; /* Azul lila pastel */
+    }
+
+    h2 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .question {
+      margin-bottom: 20px;
+      margin-left: 20px; /* Margen izquierdo igual al alto del input */
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px; /* Aumentado para mejor espaciado */
+      color: #333;
+    }
+
+    input[type="text"], textarea {
+      width: calc(100% - 40px); /* Ajuste para el margen izquierdo */
+      padding: 20px; /* Doble de alto (10px original × 2) */
+      border: 1px solid #ccc;
+      border-radius: 20px; /* Bordes redondeados */
+      font-size: 1em;
+      background-color: rgba(255, 255, 255, 0.7);
+      margin-left: 20px; /* Margen izquierdo */
+      height: 20px; /* Altura base aumentada */
+      line-height: 20px; /* Para centrar el texto verticalmente */
+    }
+
+    .submit-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      padding: 15px 30px; /* Un poco más grande */
+      font-size: 1.1em;
+      background: #FF9AA2; /* Coral pastel */
+      color: white;
+      border: none;
+      border-radius: 30px; /* Más redondeado */
+      cursor: pointer;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra suave */
+    }
+
+    button:hover {
+      background: #FF7782; /* Coral más intenso */
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* Sombra más pronunciada al hover */
+    }
+  </style>
+</head>
+<body>
+<form class="container" method="POST" action="guardar_respuestas.php">
+  <!-- Ronda 1 -->
+  <div class="section">
+    <h2>Ronda 1</h2>
+    <div class="question"><label>1. Nombra un tipo de cuadrilátero.</label><input type="text" name="q1" /></div>
+    <div class="question"><label>2. Menciona un objeto geométrico.</label><input type="text" name="q2" /></div>
+    <div class="question"><label>3. Menciona un lenguaje de programación.</label><input type="text" name="q3" /></div>
+    <div class="question"><label>4. Nombra un matemático famoso.</label><input type="text" name="q4" /></div>
+    <div class="question"><label>5. Nombra un físico famoso.</label><input type="text" name="q5" /></div>
+    <div class="question"><label>6. Nombra una operación matemática básica.</label><input type="text" name="q6" /></div>
+    <div class="question"><label>7. Menciona un tipo de triángulo.</label><input type="text" name="q7" /></div>
+    <div class="question"><label>8. Nombra una constante matemática.</label><input type="text" name="q8" /></div>
+  </div>
+
+  <!-- Ronda 2 -->
+  <div class="section">
+    <h2>Ronda 2</h2>
+    <div class="question"><label>9. Menciona un Teorema de Cálculo.</label><input type="text" name="q9" /></div>
+    <div class="question"><label>10. Menciona un Teorema de Álgebra.</label><input type="text" name="q10" /></div>
+    <div class="question"><label>11. Menciona un tipo de función matemática.</label><input type="text" name="q11" /></div>
+    <div class="question"><label>12. Menciona un símbolo matemático.</label><input type="text" name="q12" /></div>
+    <div class="question"><label>13. Nombra un tipo de cónica.</label><input type="text" name="q13" /></div>
+    <div class="question"><label>14. Menciona un tipo de número.</label><input type="text" name="q14" /></div>
+    <div class="question"><label>15. Nombra un tipo de matriz.</label><input type="text" name="q15" /></div>
+    <div class="question"><label>16. Menciona un concepto que aprendes en cálculo diferencial.</label><input type="text" name="q16" /></div>
+    <div class="question"><label>17. Menciona una función trigonométrica.</label><input type="text" name="q17" /></div>
+  </div>
+
+  <!-- Ronda 3 -->
+  <div class="section submit-section">
+    <h2>Ronda 3</h2>
+    <div class="question"><label>18. Menciona un Teorema de Ecuaciones Diferenciales.</label><input type="text" name="q18" /></div>
+    <div class="question"><label>19. Menciona un concepto que aprendes en cálculo integral.</label><input type="text" name="q19" /></div>
+    <div class="question"><label>20. Menciona un Teorema de Análisis Matemático.</label><input type="text" name="q20" /></div>
+    <div class="question"><label>21. Menciona una materia donde se usen matrices.</label><input type="text" name="q21" /></div>
+    <div class="question"><label>22. Nombra un tipo de transformación geométrica.</label><input type="text" name="q22" /></div>
+    <div class="question"><label>23. Menciona un concepto de probabilidad.</label><input type="text" name="q23" /></div>
+    <div class="question"><label>24. Menciona un espacio de funciones.</label><input type="text" name="q24" /></div>
+    <div class="question"><label>25. Nombra un espacio vectorial específico.</label><input type="text" name="q25" /></div>
+    <button type="submit">Enviar respuestas</button>
+  </div>
+</form>
+
+<script>
+document.querySelector('form').addEventListener('submit', function(event) {
+  const inputs = document.querySelectorAll('input[type="text"]');
+  let todasRespondidas = true;
+  
+  inputs.forEach(input => {
+    if (input.value.trim() === '') {
+      todasRespondidas = false;
+      input.style.border = "2px solid red";
+    } else {
+      input.style.border = "1px solid #ccc";
+    }
+  });
+  
+  if (!todasRespondidas) {
+    event.preventDefault();
+    alert("Por favor responde todas las preguntas antes de enviar.");
+  }
+});
+</script>
+</body>
+</html>

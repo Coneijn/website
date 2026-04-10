@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 3: Creando las recetas del universo, Algoritmos</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Tone.js para sonidos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            position: relative;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0a09; /* stone-950 */
+            color: #f8fafc; /* slate-50 */
+            overflow: hidden;
+        }
+        .swiper {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: #6ee7b7; /* emerald-300 */
+        }
+        .gradient-text {
+            background: -webkit-linear-gradient(45deg, #6ee7b7, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse-green 5s infinite ease-in-out;
+        }
+        .prompt-box {
+            background-color: rgba(20, 30, 29, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #166534; /* green-800 */
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            max-width: 800px;
+            width: 90%;
+            line-height: 1.6;
+            z-index: 2;
+        }
+        .icon {
+            width: 4rem;
+            height: 4rem;
+            margin-bottom: 1rem;
+            stroke-width: 1.5;
+            animation: float-green 6s infinite ease-in-out;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            z-index: 2;
+            background-color: rgba(20, 30, 29, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #15803d; /* green-700 */
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.2);
+            border-color: #34d399; /* emerald-400 */
+        }
+        
+        /* Animaciones de fondo "Blueprint" */
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .shape {
+            position: absolute;
+            list-style: none;
+            display: block;
+            background: rgba(110, 231, 183, 0.4); /* emerald-300 */
+            animation: animate-grid 20s linear infinite;
+            bottom: -200px;
+        }
+        .shape.line { width: 1px; }
+        .shape.dot { width: 4px; height: 4px; border-radius: 50%;}
+        
+        .shape1 { left: 10%; height: 80px; animation-delay: 0s; }
+        .shape2 { left: 20%; width: 30px; height: 1px; animation-delay: 2s; animation-duration: 12s; }
+        .shape3 { left: 25%; height: 100px; animation-delay: 4s; }
+        .shape4 { left: 40%; width: 60px; height: 1px; animation-delay: 0s; animation-duration: 18s; }
+        .shape5 { left: 65%; animation-delay: 0s; }
+        .shape6 { left: 75%; height: 110px; animation-delay: 3s; }
+        .shape7 { left: 90%; width: 150px; height: 1px; animation-delay: 7s; }
+        .shape8 { left: 50%; animation-delay: 5s; animation-duration: 15s; }
+        .shape9 { left: 80%; animation-delay: 10s; }
+
+        @keyframes animate-grid {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-120vh); opacity: 0; }
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.4); }
+        }
+
+        @keyframes float-green {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de formas de fondo -->
+    <ul class="background-shapes">
+        <li class="shape line shape1"></li>
+        <li class="shape line shape2"></li>
+        <li class="shape line shape3"></li>
+        <li class="shape line shape4"></li>
+        <li class="shape dot shape5"></li>
+        <li class="shape line shape6"></li>
+        <li class="shape line shape7"></li>
+        <li class="shape dot shape8"></li>
+        <li class="shape dot shape9"></li>
+    </ul>
+
+    <!-- Contenedor de Swiper -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Título -->
+            <div class="swiper-slide">
+                <h1 class="text-5xl md:text-7xl font-black mb-4">Módulo 3</h1>
+                <p class="text-3xl md:text-5xl font-bold gradient-text">Las Recetas Secretas del Universo</p>
+            </div>
+
+            <!-- Slide 2: Ya Usas Algoritmos -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8">Ya Usas Algoritmos Todos los Días</h2>
+                <div class="flex flex-col md:flex-row gap-8 w-full max-w-6xl">
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <p class="text-xl text-slate-300">Seguir una receta de cocina</p>
+                    </div>
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <p class="text-xl text-slate-300">Armar un mueble de IKEA</p>
+                    </div>
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <p class="text-xl text-slate-300">Seguir una ruta en un mapa</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: ¿Qué es un Algoritmo? -->
+            <div class="swiper-slide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">¿Qué es un Algoritmo?</h2>
+                <p class="text-2xl text-slate-300 max-w-3xl">Una serie de pasos <strong class="text-white">ordenados</strong> y <strong class="text-white">precisos</strong> para lograr un fin, que <strong class="text-white">siempre termina</strong>.</p>
+            </div>
+
+            <!-- Slide 4: Ejercicio 1 -->
+            <div class="swiper-slide">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Taller Práctico: El Algoritmo del Café</h2>
+                <div class="prompt-box text-lg md:text-xl text-slate-300">
+                   <span class="text-emerald-400">Actúa como</span> un instructor muy metódico. <span class="text-emerald-400">Escribe un algoritmo</span> paso a paso, en lenguaje natural, para la tarea de "hacer una taza de café con una cafetera de filtro". Asegúrate de que sea muy detallado y fácil de seguir para alguien que nunca ha hecho café.
+                </div>
+            </div>
+
+            <!-- Slide 5: Pseudocódigo -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">El Borrador del Programador</h2>
+                <p class="text-3xl md:text-5xl font-bold gradient-text mb-8">Pseudocódigo</p>
+                <div class="prompt-box text-lg text-slate-300">
+<pre>
+INICIO
+  VERIFICAR si hay café
+  SI NO HAY, FIN
+  
+  AÑADIR filtro a la cafetera
+  AÑADIR café al filtro
+  ...
+FIN
+</pre>
+                </div>
+            </div>
+
+            <!-- Slide 6: Ejercicio 2 -->
+            <div class="swiper-slide">
+                 <h2 class="text-3xl md:text-4xl font-bold mb-6">Taller Práctico: Traduciendo</h2>
+                 <p class="text-xl text-slate-300 max-w-3xl mb-6">Ahora, pídele a la IA que convierta el algoritmo anterior en un borrador.</p>
+                 <div class="prompt-box text-lg text-slate-300">
+                    Toma el algoritmo anterior para hacer café y <span class="text-cyan-400">conviértelo en un pseudocódigo</span> muy simple para un principiante.
+                 </div>
+            </div>
+
+            <!-- Slide 7: ¡Misión Cumplida! -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">¡Misión Cumplida!</h2>
+                <p class="text-2xl text-slate-300">Hoy aprendimos:</p>
+                <ul class="text-xl md:text-2xl text-white list-disc list-inside mt-4 space-y-2">
+                    <li>Qué es un Algoritmo (una receta)</li>
+                    <li>Qué es el Pseudocódigo (un borrador)</li>
+                </ul>
+            </div>
+
+            <!-- Slide 8: Próxima Clase -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">Próxima Clase: Sábado</h2>
+                <p class="text-2xl md:text-4xl font-bold gradient-text">Los ingredientes de la información: Datos</p>
+            </div>
+        </div>
+        <!-- Botones de Navegación -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script>
+        // --- Inicialización de Sonidos con Tone.js ---
+
+        // Armonía de fondo ambiental y suave
+        const padSynth = new Tone.PolySynth(Tone.FMSynth, {
+            harmonicity: 0.5,
+            modulationIndex: 1.2,
+            envelope: { attack: 2, decay: 1, sustain: 1, release: 4 },
+            volume: -20 // Volumen bajo para ser ambiental
+        }).toDestination();
+
+        // Progresión de acordes simple y lenta
+        const ambientChords = [
+            { time: "0:0", note: ["C3", "E3", "G3"], duration: "2m" },
+            { time: "2:0", note: ["G3", "B3", "D4"], duration: "2m" },
+            { time: "4:0", note: ["A3", "C4", "E4"], duration: "2m" },
+            { time: "6:0", note: ["F3", "A3", "C4"], duration: "2m" },
+        ];
+
+        let backgroundHarmonyPart = new Tone.Part((time, value) => {
+            padSynth.triggerAttackRelease(value.note, value.duration, time);
+        }, ambientChords).start(0);
+        backgroundHarmonyPart.loop = true;
+        backgroundHarmonyPart.loopEnd = "8m";
+        
+        // Efectos de sonido específicos para slides
+        const sounds = {
+            0: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["C4", "E4", "G4"], "1n"),
+            1: { 
+                card1: () => new Tone.PluckSynth().toDestination().triggerAttackRelease("C4", "4n"),
+                card2: () => new Tone.PluckSynth().toDestination().triggerAttackRelease("E4", "4n"),
+                card3: () => new Tone.PluckSynth().toDestination().triggerAttackRelease("G4", "4n"),
+            },
+            7: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["C5", "E5", "G5"], "4n"),
+        };
+
+        // --- Inicialización de Swiper ---
+        const swiper = new Swiper('.swiper', {
+            direction: 'horizontal',
+            loop: false,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            keyboard: {
+                enabled: true,
+            },
+            on: {
+                slideChange: function () {
+                    Tone.start(); 
+                    const slideIndex = this.realIndex;
+                    const hasSpecificSound = typeof sounds[slideIndex] === 'function';
+                    const isInteractiveSlide = typeof sounds[slideIndex] === 'object';
+
+                    if (hasSpecificSound || isInteractiveSlide) {
+                        if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                    } else {
+                        if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                    }
+
+                    if (hasSpecificSound) {
+                        sounds[slideIndex]();
+                    }
+                },
+                init: function () {
+                    const initAudio = () => {
+                        const slideIndex = this.realIndex;
+                         if (typeof sounds[slideIndex] === 'function') {
+                            if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                            sounds[slideIndex]();
+                        } else {
+                            if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                        }
+                    };
+                    document.body.addEventListener('click', () => Tone.start().then(initAudio), { once: true });
+                }
+            },
+        });
+
+        // Eventos para los sonidos interactivos del slide 2
+        document.querySelectorAll('.swiper-slide:nth-child(2) > div > div').forEach((el, index) => {
+            el.addEventListener('click', () => {
+                Tone.start();
+                const componentSounds = sounds[1];
+                if (index === 0 && componentSounds.card1) componentSounds.card1();
+                if (index === 1 && componentSounds.card2) componentSounds.card2();
+                if (index === 2 && componentSounds.card3) componentSounds.card3();
+            });
+        });
+
+    </script>
+</body>
+</html>

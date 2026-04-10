@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicación Trigonométrica - Tiro Parabólico</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- KaTeX para fórmulas matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        .katex { 
+            font-size: 1.2rem !important; 
+        }
+        
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+        
+        .step-number {
+            background: #fbbf24;
+            color: #0f172a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        #trigCanvas {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .formula-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #fbbf24;
+        }
+        
+        .color-key {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+        
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .v0-color { background-color: #fbbf24; }
+        .vx-color { background-color: #3b82f6; }
+        .vy-color { background-color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-green-400 mb-4">Descomposición Trigonométrica de la Velocidad</h1>
+            <p class="text-xl opacity-80">Explicación paso a paso de cómo descomponer la velocidad inicial en el tiro parabólico</p>
+        </header>
+        
+        <div class="card">
+            <h2 class="text-2xl font-bold text-cyan-300 mb-4">Introducción</h2>
+            <p class="text-lg mb-4">
+                En el tiro parabólico, la velocidad inicial ($v_0$) forma un ángulo ($\theta$) con la horizontal. 
+                Para analizar el movimiento, necesitamos descomponer esta velocidad en sus componentes horizontal ($v_{0x}$) y vertical ($v_{0y}$).
+            </p>
+            <p class="text-lg">
+                Esta descomposición se realiza utilizando las funciones trigonométricas seno y coseno, que relacionan los lados de un triángulo rectángulo con sus ángulos.
+            </p>
+        </div>
+        
+        <div class="card">
+            <h2 class="text-2xl font-bold text-cyan-300 mb-6">Explicación Paso a Paso</h2>
+            
+            <div class="step-container">
+                <!-- Paso 1 -->
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="text-xl font-bold text-yellow-300 mb-2">Identificar el triángulo rectángulo</h3>
+                        <p class="mb-4">
+                            Cuando lanzamos un objeto con velocidad $v_0$ formando un ángulo $\theta$ con la horizontal, 
+                            podemos visualizar un triángulo rectángulo donde:
+                        </p>
+                        <ul class="list-disc pl-6 mb-4 space-y-2">
+                            <li>La <span class="highlight">hipotenusa</span> es la velocidad inicial $v_0$</li>
+                            <li>El <span class="highlight">cateto adyacente</span> al ángulo $\theta$ es la componente horizontal $v_{0x}$</li>
+                            <li>El <span class="highlight">cateto opuesto</span> al ángulo $\theta$ es la componente vertical $v_{0y}$</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Paso 2 -->
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="text-xl font-bold text-yellow-300 mb-2">Visualización gráfica</h3>
+                        <p class="mb-4">
+                            A continuación, se muestra la representación gráfica de esta descomposición:
+                        </p>
+                        
+                        <div class="canvas-container">
+                            <canvas id="trigCanvas" width="600" height="400"></canvas>
+                        </div>
+                        
+                        <div class="color-key">
+                            <div class="color-item">
+                                <div class="color-box v0-color"></div>
+                                <span>Velocidad inicial ($v_0$)</span>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-box vx-color"></div>
+                                <span>Componente horizontal ($v_{0x}$)</span>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-box vy-color"></div>
+                                <span>Componente vertical ($v_{0y}$)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Paso 3 -->
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="text-xl font-bold text-yellow-300 mb-2">Aplicar trigonometría</h3>
+                        <p class="mb-4">
+                            En un triángulo rectángulo, las funciones trigonométricas relacionan los ángulos con las longitudes de los lados:
+                        </p>
+                        
+                        <div class="formula-box">
+                            <p class="mb-2">
+                                <span class="text-blue-400 font-bold">Coseno del ángulo:</span> Relación entre el cateto adyacente y la hipotenusa
+                            </p>
+                            $$\cos(\theta) = \frac{\text{cateto adyacente}}{\text{hipotenusa}} = \frac{v_{0x}}{v_0}$$
+                        </div>
+                        
+                        <div class="formula-box">
+                            <p class="mb-2">
+                                <span class="text-red-400 font-bold">Seno del ángulo:</span> Relación entre el cateto opuesto y la hipotenusa
+                            </p>
+                            $$\sin(\theta) = \frac{\text{cateto opuesto}}{\text{hipotenusa}} = \frac{v_{0y}}{v_0}$$
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Paso 4 -->
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="text-xl font-bold text-yellow-300 mb-2">Despejar las componentes</h3>
+                        <p class="mb-4">
+                            A partir de las relaciones trigonométricas, podemos despejar las componentes de la velocidad:
+                        </p>
+                        
+                        <div class="formula-box">
+                            <p class="mb-2">
+                                <span class="text-blue-400 font-bold">Componente horizontal:</span> Multiplicamos ambos lados por $v_0$
+                            </p>
+                            $$v_{0x} = v_0 \cdot \cos(\theta)$$
+                        </div>
+                        
+                        <div class="formula-box">
+                            <p class="mb-2">
+                                <span class="text-red-400 font-bold">Componente vertical:</span> Multiplicamos ambos lados por $v_0$
+                            </p>
+                            $$v_{0y} = v_0 \cdot \sin(\theta)$$
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Paso 5 -->
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 class="text-xl font-bold text-yellow-300 mb-2">Interpretación física</h3>
+                        <p class="mb-4">
+                            Ahora tenemos las dos componentes que describen completamente el movimiento:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-blue-900/40 p-4 rounded-xl border border-blue-500">
+                                <h4 class="font-bold text-lg mb-2 text-blue-300">Movimiento Horizontal</h4>
+                                <p>
+                                    La componente $v_{0x}$ permanece constante durante todo el movimiento (MRU) porque no hay aceleración horizontal.
+                                </p>
+                            </div>
+                            <div class="bg-red-900/40 p-4 rounded-xl border border-red-500">
+                                <h4 class="font-bold text-lg mb-2 text-red-300">Movimiento Vertical</h4>
+                                <p>
+                                    La componente $v_{0y}$ cambia debido a la aceleración de la gravedad (MRUA), lo que produce la trayectoria parabólica.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="text-2xl font-bold text-purple-400 mb-4">Resumen</h2>
+            <p class="text-lg mb-4">
+                La descomposición trigonométrica de la velocidad inicial es fundamental para analizar el tiro parabólico. 
+                Al separar el movimiento en componentes horizontal y vertical, podemos aplicar las ecuaciones del MRU y MRUA por separado.
+            </p>
+            
+            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                <p class="text-xl font-bold text-green-400">
+                    $$v_{0x} = v_0 \cdot \cos(\theta) \quad \text{y} \quad v_{0y} = v_0 \cdot \sin(\theta)$$
+                </p>
+                <p class="mt-2 text-gray-300">
+                    Estas son las ecuaciones clave para descomponer la velocidad inicial en el tiro parabólico.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Inicializar KaTeX
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+            
+            // Dibujar el canvas con la explicación trigonométrica
+            const canvas = document.getElementById('trigCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Parámetros del dibujo
+            const originX = 100;
+            const originY = 300;
+            const v0 = 150; // Longitud del vector v0
+            const angle = 45 * Math.PI / 180; // 45 grados en radianes
+            
+            // Calcular componentes
+            const vx = v0 * Math.cos(angle);
+            const vy = v0 * Math.sin(angle);
+            
+            // Dibujar ejes coordenados
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 1;
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(50, originY);
+            ctx.lineTo(550, originY);
+            ctx.stroke();
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(originX, 50);
+            ctx.lineTo(originX, 350);
+            ctx.stroke();
+            
+            // Etiquetas de ejes
+            ctx.fillStyle = 'white';
+            ctx.font = '16px Arial';
+            ctx.fillText('x', 555, originY - 5);
+            ctx.fillText('y', originX - 15, 45);
+            
+            // Dibujar vector de velocidad inicial (v0)
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(originX, originY);
+            ctx.lineTo(originX + v0 * Math.cos(angle), originY - v0 * Math.sin(angle));
+            ctx.stroke();
+            
+            // Flecha para v0
+            drawArrowhead(
+                originX + v0 * Math.cos(angle), 
+                originY - v0 * Math.sin(angle),
+                angle,
+                '#fbbf24'
+            );
+            
+            // Etiqueta para v0
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 18px Arial';
+            ctx.fillText(
+                'v₀', 
+                originX + (v0 * Math.cos(angle)) / 2 - 10, 
+                originY - (v0 * Math.sin(angle)) / 2 - 10
+            );
+            
+            // Dibujar componente horizontal (v0x)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(originX, originY);
+            ctx.lineTo(originX + vx, originY);
+            ctx.stroke();
+            
+            // Flecha para v0x
+            drawArrowhead(originX + vx, originY, 0, '#3b82f6');
+            
+            // Etiqueta para v0x
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('v₀ₓ', originX + vx / 2, originY + 20);
+            
+            // Dibujar componente vertical (v0y)
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(originX + vx, originY);
+            ctx.lineTo(originX + vx, originY - vy);
+            ctx.stroke();
+            
+            // Flecha para v0y
+            drawArrowhead(originX + vx, originY - vy, -Math.PI/2, '#ef4444');
+            
+            // Etiqueta para v0y
+            ctx.fillStyle = '#ef4444';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('v₀ᵧ', originX + vx + 10, originY - vy / 2);
+            
+            // Dibujar línea punteada para completar el triángulo
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(originX, originY);
+            ctx.lineTo(originX + vx, originY - vy);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Dibujar el ángulo
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.lineWidth = 1;
+            const arcRadius = 30;
+            ctx.beginPath();
+            ctx.arc(originX, originY, arcRadius, 0, -angle, true);
+            ctx.stroke();
+            
+            // Etiqueta del ángulo
+            ctx.fillStyle = 'white';
+            ctx.font = '16px Arial';
+            ctx.fillText('θ', originX + arcRadius * Math.cos(-angle/2) - 5, originY - arcRadius * Math.sin(-angle/2) + 5);
+            
+            // Añadir anotaciones trigonométricas
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.font = '14px Arial';
+            
+            // Anotación para coseno
+            ctx.fillText(
+                'cos(θ) = v₀ₓ/v₀', 
+                originX + 200, 
+                originY - 50
+            );
+            
+            // Anotación para seno
+            ctx.fillText(
+                'sin(θ) = v₀ᵧ/v₀', 
+                originX + 200, 
+                originY - 20
+            );
+            
+            // Función para dibujar flechas
+            function drawArrowhead(x, y, angle, color) {
+                const headLength = 10;
+                
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(-headLength, -headLength/2);
+                ctx.lineTo(-headLength, headLength/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.restore();
+            }
+        });
+    </script>
+</body>
+</html>

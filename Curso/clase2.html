@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 2: Conoce a tu copiloto, los LLMs</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Tone.js para sonidos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            position: relative;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #1c1917; /* stone-900 */
+            color: #f8fafc; /* slate-50 */
+            overflow: hidden;
+        }
+        .swiper {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: #fcd34d; /* amber-300 */
+        }
+        .gradient-text {
+            background: -webkit-linear-gradient(45deg, #fcd34d, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse-warm 5s infinite ease-in-out;
+        }
+        .prompt-box {
+            background-color: rgba(41, 37, 36, 0.8); /* stone-800 con transparencia */
+            backdrop-filter: blur(10px);
+            border: 1px solid #57534e; /* stone-600 */
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            max-width: 800px;
+            width: 90%;
+            line-height: 1.6;
+            z-index: 2;
+        }
+        .icon {
+            width: 4rem;
+            height: 4rem;
+            margin-bottom: 1rem;
+            stroke-width: 1.5;
+            animation: float-warm 6s infinite ease-in-out;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            z-index: 2;
+            background-color: rgba(41, 37, 36, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #57534e;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.2);
+            border-color: #fbbf24; /* amber-400 */
+        }
+        
+        /* Animaciones de fondo cálidas */
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .shape {
+            position: absolute;
+            list-style: none;
+            display: block;
+            animation: animate-sunrise 25s linear infinite;
+            bottom: -200px;
+        }
+        .shape.circle { border-radius: 50%; }
+        .shape-amber { background: rgba(251, 191, 36, 0.4); }
+        .shape-orange { background: rgba(249, 115, 22, 0.4); }
+        .shape-red { background: rgba(239, 68, 68, 0.4); }
+        
+        .shape1 { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
+        .shape2 { left: 20%; width: 30px; height: 30px; animation-delay: 2s; animation-duration: 12s; }
+        .shape3 { left: 25%; width: 100px; height: 100px; animation-delay: 4s; }
+        .shape4 { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .shape5 { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .shape6 { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .shape7 { left: 90%; width: 150px; height: 150px; animation-delay: 7s; }
+
+        @keyframes animate-sunrise {
+            0% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-60vh) scale(1.2); opacity: 0.3; }
+            100% { transform: translateY(-120vh) scale(1); opacity: 0; }
+        }
+
+        @keyframes pulse-warm {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        @keyframes float-warm {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de formas de fondo -->
+    <ul class="background-shapes">
+        <li class="shape shape-amber shape1"></li>
+        <li class="shape shape-orange shape2 circle"></li>
+        <li class="shape shape-red shape3"></li>
+        <li class="shape shape-amber shape4 circle"></li>
+        <li class="shape shape-red shape5"></li>
+        <li class="shape shape-orange shape6 circle"></li>
+        <li class="shape shape-amber shape7"></li>
+    </ul>
+
+    <!-- Contenedor de Swiper -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Título -->
+            <div class="swiper-slide">
+                <h1 class="text-5xl md:text-7xl font-black mb-4">Módulo 2</h1>
+                <p class="text-3xl md:text-5xl font-bold gradient-text">Conoce a tu copiloto, el LLM</p>
+            </div>
+
+            <!-- Slide 2: ¿Qué es esta "cosa"? -->
+            <div class="swiper-slide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 4.33 21.17 8l-6.17 3.67-6.17-3.67L15 4.33z"/><path d="m21.17 8-6.17 3.67v7.33l6.17-3.67V8z"/><path d="M8.83 11.67 2.66 8l6.17-3.67v7.34z"/><path d="M15 19.33V12l-6.17-3.67"/></svg>
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">¿Qué es esta "cosa"?</h2>
+                <p class="text-2xl text-slate-300 max-w-3xl">No es magia, son matemáticas y muchísimos datos. <br><strong class="text-white mt-4 block">Un "loro superdotado" que predice la siguiente palabra.</strong></p>
+            </div>
+
+            <!-- Slide 3: El Arte del Prompt -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8">El Arte de Dar Instrucciones</h2>
+                <div class="flex flex-col md:flex-row gap-8 w-full max-w-6xl">
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <h3 class="text-3xl font-bold text-amber-400 mb-4">ROL</h3>
+                        <p class="text-xl text-slate-300">¿Quién quieres que sea?</p>
+                    </div>
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <h3 class="text-3xl font-bold text-orange-400 mb-4">TAREA</h3>
+                        <p class="text-xl text-slate-300">¿Qué quieres que haga?</p>
+                    </div>
+                    <div class="flex-1 p-6 rounded-2xl card">
+                        <h3 class="text-3xl font-bold text-red-400 mb-4">FORMATO</h3>
+                        <p class="text-xl text-slate-300">¿Cómo lo quieres?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Mal vs. Bien -->
+            <div class="swiper-slide">
+                 <h2 class="text-4xl md:text-6xl font-bold mb-8">Ejemplo: Mal vs. Bien</h2>
+                 <div class="flex flex-col md:flex-row gap-8 w-full max-w-5xl">
+                    <div class="flex-1 p-6 rounded-xl bg-red-900/50 border border-red-700">
+                        <h3 class="text-xl font-bold mb-2">MAL ❌</h3>
+                        <p class="font-mono text-lg">dime sobre perros</p>
+                    </div>
+                    <div class="flex-1 p-6 rounded-xl bg-green-900/50 border border-green-700">
+                         <h3 class="text-xl font-bold mb-2">BIEN ✅</h3>
+                        <p class="font-mono text-lg text-left"><span class="text-amber-400">ROL:</span> Actúa como veterinario.<br><span class="text-orange-400">TAREA:</span> Explícame cómo cuidar a un cachorro.<br><span class="text-red-400">FORMATO:</span> En 3 puntos clave.</p>
+                    </div>
+                 </div>
+            </div>
+
+            <!-- Slide 5: Ejercicio 1 -->
+            <div class="swiper-slide">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Taller Práctico: El Helado Galáctico</h2>
+                <div class="prompt-box text-lg md:text-xl text-slate-300">
+                   Quiero que generes <span class="text-orange-400">tres descripciones</span> diferentes para un nuevo sabor de helado llamado "Niebla Galáctica".
+                   <ul class="list-disc list-inside mt-2">
+                       <li>La primera para un <span class="text-red-400">menú gourmet</span> (sofisticada).</li>
+                       <li>La segunda para <span class="text-red-400">Instagram</span> (divertida y con emojis).</li>
+                       <li>La tercera para un <span class="text-red-400">niño</span> (simple y emocionante).</li>
+                   </ul>
+                </div>
+            </div>
+
+            <!-- Slide 6: ¡Tu Turno de Experimentar! -->
+            <div class="swiper-slide">
+                 <h2 class="text-4xl md:text-6xl font-bold mb-6">¡Ahora tú!</h2>
+                 <p class="text-2xl text-slate-300 max-w-3xl mb-6">Modifica el prompt anterior. Pídele que añada un ingrediente secreto y que lo describa en formato de <strong class="gradient-text">haiku</strong>.</p>
+                 <div class="prompt-box text-lg text-slate-400">
+                    ... y ahora, describe el ingrediente secreto, "polvo de cometa", en formato de haiku.
+                 </div>
+            </div>
+
+            <!-- Slide 7: ¡Misión Cumplida! -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">¡Misión Cumplida!</h2>
+                <p class="text-2xl text-slate-300">Hoy aprendimos:</p>
+                <ul class="text-xl md:text-2xl text-white list-disc list-inside mt-4 space-y-2">
+                    <li>Qué es un LLM (un predictor de texto)</li>
+                    <li>Los 3 pilares del Prompt: Rol, Tarea y Formato</li>
+                </ul>
+            </div>
+
+            <!-- Slide 8: Próxima Clase -->
+            <div class="swiper-slide">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4">Próxima Clase: Miércoles</h2>
+                <p class="text-2xl md:text-4xl font-bold gradient-text">Creando las recetas del universo: Algoritmos</p>
+            </div>
+        </div>
+        <!-- Botones de Navegación -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script>
+        // --- Inicialización de Sonidos con Tone.js ---
+
+        // Composición Original: "El Despertar de la Creatividad"
+        const padSynth = new Tone.PolySynth(Tone.FMSynth, {
+            harmonicity: 1,
+            modulationIndex: 1.5,
+            envelope: { attack: 1, decay: 0.5, sustain: 1, release: 3 },
+            volume: -20
+        }).toDestination();
+
+        const arpSynth = new Tone.AMSynth({
+            harmonicity: 1.5,
+            envelope: { attack: 0.01, decay: 0.3, sustain: 0.1, release: 0.8 },
+            volume: -15
+        }).toDestination();
+
+        const chordProgression = [
+            { time: "0:0", note: ["C3", "E3", "G3", "B3"], duration: "1m" }, // Cmaj7
+            { time: "2:0", note: ["F2", "A2", "C3", "E3"], duration: "1m" }, // Fmaj7
+            { time: "4:0", note: ["G2", "B2", "D3", "F#3"], duration: "1m" }, // G
+            { time: "6:0", note: ["A2", "C3", "E3", "G3"], duration: "1m" }, // Am7
+        ];
+
+        const arpeggioNotes = ["C4", "E4", "G4", "C5", "G4", "E4"];
+
+        const backgroundChords = new Tone.Part((time, value) => {
+            padSynth.triggerAttackRelease(value.note, value.duration, time);
+        }, chordProgression).start(0);
+        backgroundChords.loop = true;
+        backgroundChords.loopEnd = "8m";
+
+        const backgroundArpeggio = new Tone.Sequence((time, note) => {
+            arpSynth.triggerAttackRelease(note, "8n", time);
+        }, arpeggioNotes, "16n").start(0);
+        backgroundArpeggio.loop = true;
+
+        // Efectos de sonido específicos para slides
+        const sounds = {
+            0: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["C4", "E4", "G4"], "2n"),
+            2: { 
+                rol: () => new Tone.Synth({oscillator:{type:'triangle'}}).toDestination().triggerAttackRelease("C4", "8n"),
+                tarea: () => new Tone.Synth({oscillator:{type:'triangle'}}).toDestination().triggerAttackRelease("E4", "8n"),
+                formato: () => new Tone.Synth({oscillator:{type:'triangle'}}).toDestination().triggerAttackRelease("G4", "8n"),
+            },
+            7: () => new Tone.PolySynth(Tone.Synth).toDestination().triggerAttackRelease(["C5", "E5", "G5"], "4n"),
+        };
+
+        // --- Inicialización de Swiper ---
+        const swiper = new Swiper('.swiper', {
+            direction: 'horizontal',
+            loop: false,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            keyboard: {
+                enabled: true,
+            },
+            on: {
+                slideChange: function () {
+                    Tone.start(); 
+                    const slideIndex = this.realIndex;
+                    const hasSpecificSound = typeof sounds[slideIndex] === 'function';
+                    const isInteractiveSlide = typeof sounds[slideIndex] === 'object';
+
+                    if (hasSpecificSound || isInteractiveSlide) {
+                        if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                    } else {
+                        if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                    }
+
+                    if (hasSpecificSound) {
+                        sounds[slideIndex]();
+                    }
+                },
+                init: function () {
+                    const initAudio = () => {
+                        const slideIndex = this.realIndex;
+                         if (typeof sounds[slideIndex] === 'function') {
+                            if (Tone.Transport.state === 'started') Tone.Transport.pause();
+                            sounds[slideIndex]();
+                        } else {
+                            if (Tone.Transport.state !== 'started') Tone.Transport.start();
+                        }
+                    };
+                    document.body.addEventListener('click', () => Tone.start().then(initAudio), { once: true });
+                }
+            },
+        });
+
+        // Eventos para los sonidos interactivos del slide 3
+        document.querySelectorAll('.swiper-slide:nth-child(3) > div > div').forEach((el, index) => {
+            el.addEventListener('click', () => {
+                Tone.start();
+                const componentSounds = sounds[2];
+                if (index === 0 && componentSounds.rol) componentSounds.rol();
+                if (index === 1 && componentSounds.tarea) componentSounds.tarea();
+                if (index === 2 && componentSounds.formato) componentSounds.formato();
+            });
+        });
+
+    </script>
+</body>
+</html>

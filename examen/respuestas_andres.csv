@@ -1,0 +1,30 @@
+"¿Qué framework principal y enrutador (router) utiliza este proyecto para el frontend según la estructura de carpetas?","se usa node.js y el approut"
+"¿Qué ORM (Object-Relational Mapping) se está utilizando para definir la base de datos y hacer consultas?",prisma
+"Menciona al menos tres tipos de paneles de control (dashboards) orientados a diferentes roles de usuario que existen en la estructura de rutas (app/).","sellerDashboard, buyers, agentDashboard y el de admin"
+"¿En qué archivo se define la estructura y los esquemas de las tablas de la base de datos principal?","en schema.prisma"
+"¿Qué servicio o infraestructura en la nube sugiere el uso de lib/s3-actions.ts para el almacenamiento de archivos?","el de amazon"
+"¿Dónde se almacenan y gestionan los archivos de migración que actualizan la base de datos a lo largo del tiempo?","en el orm de ghl"
+"¿Qué archivo se encarga de definir la configuración de ESLint para mantener los estándares de código en el proyecto?","el de tsconfig.json"
+"¿Para qué crees que sirve el directorio app/blog/ en la aplicación y qué indica sobre las capacidades de la plataforma?","sirve para dar avisos  y promocionar la pagina con información que pudiera ser de interes para los usuarios"
+"¿Qué biblioteca de CSS o motor de estilos parece estar utilizando el proyecto al tener un archivo postcss.config.mjs y globals.css?","usa tailwind"
+"Menciona el directorio donde se ubican la mayoría de los componentes reutilizables de la interfaz de usuario.",app/components
+"¿Cómo maneja la aplicación las rutas dinámicas para visualizar los detalles de una propiedad o un artículo del blog (qué sintaxis de carpeta se usa)?","son las que usan etiquetas tipo [slug] para diferenciar entre elementos"
+"Explica el propósito probable del componente app/components/LanguageSwitch.tsx en la interfaz.","pasar la propiedad language para que la pagina decida el lenguaje en que se mostrara al usuario"
+"Según los nombres de las carpetas y archivos como app/map/MapClient.tsx y app/map/MapSplitView.tsx, ¿qué funcionalidad principal de búsqueda ofrece la plataforma?","una vista lateral con las tarjetas y una principal de mapa donde coloca los pines que tengan ciertas caracteristicas que se le haya indicado"
+"¿Qué indican las funciones ubicadas en app/actions/ sobre cómo interactúa el cliente con el servidor en Next.js?","no se"
+"¿Qué función parece cumplir la ruta dinámica app/access/[token]/page.tsx y app/welcome/[token]/page.tsx en el flujo de los usuarios?","es el comienzo de sus seciones, donde se genera un enlace para que puedan acceder y personalizar sus cuentas"
+"Al revisar app/api/webhoooks/crm-account-creation/route.ts, ¿qué patrón de integración se está utilizando para comunicarse con plataformas externas?",desconozco
+"¿Qué tipo de funcionalidad financiera expone la plataforma a los usuarios a través del componente MortgageCalculator.tsx?","calculadora de amortizacion de creditos"
+"Según los archivos en prisma/migrations/, ¿cómo se evidencia que se ha implementado la funcionalidad de seguimiento de precios?","porque se genera un historial de cambios"
+"¿Cuál es la diferencia entre el renderizado de StaticPropertyMap.tsx y MapClient.tsx dentro de los componentes del proyecto?","que uno solo te muestra la localizacion pero no tiene la interactividad del otro"
+"¿Qué propósito tiene el archivo prisma/seed.ts en el ciclo de vida del desarrollo del proyecto?","es el que nos comunica con la base de datos y nos dice que tipos de modelos tenemos con sus caracteristicas"
+"Analizando el archivo lib/ghl-actions.ts y los webhooks asociados, ¿con qué CRM externo está fuertemente acoplada esta plataforma?","con GO HIGH LEVEL"
+"¿Cómo interactúan los archivos auth.ts y auth.config.ts para gestionar la sesión del usuario y proteger las rutas privadas como los dashboards?","son los encargados de hacer autentificadores de usuarios comparando id's de usuarios y haciendo las 2 ways auth"
+"Explica el flujo lógico que probablemente ocurre en lib/otp.ts. ¿Para qué procesos críticos se utiliza la generación de contraseñas de un solo uso en esta aplicación?","es para el primer ingreso a un dashboard, o para cuando se les cambia la contraseña como administradores cuando se les olvida"
+"En relación con el componente app/components/ui/image-upload.tsx y lib/s3-actions.ts, ¿cómo debería manejarse la seguridad para evitar subidas de archivos maliciosos al bucket de AWS S3?","se obliga a la carga de archivos con un formato particular, impidiendo que se pongan urls de imagenes que puedan tener contenido malicioso"
+"Al observar migraciones como add_onboarding_agents_and_lockbox, ¿cómo crees que el modelo de datos relaciona físicamente a los agentes con el acceso seguro a las propiedades?","es que le dan un codigo de seguridad en caso de que las casas tengan la necesidad de un codigo de acceso"
+"¿Qué función de trazabilidad y seguridad cumple el directorio app/admin/audit-logs/ dentro de la arquitectura de administración?","mapea quien y cuando hizo cambios en las propiedades"
+"Al revisar proxy.ts, ¿por qué un proyecto de Next.js moderno necesitaría un proxy inverso personalizado a nivel de código y qué problemas de CORS o enrutamiento podría estar resolviendo?","porque estamos haciendo uso de una base de datos y no queremos que se este preguntando a cada rato si hay cambios, entonces el proxy se usa cuando hay algo que mover, avisa para que se haga y despues deja como en modo de espera"
+"Si estuvieras realizando una auditoría de rendimiento en app/inventory/inventory-client.tsx, ¿cómo afecta el patrón 'use client' a la carga útil de JavaScript enviada al navegador frente a los componentes de servidor?",desconozco
+"Detalla cómo el sistema gestiona la concurrencia o los permisos cuando un administrador intenta importar contratos mediante app/actions/import-contract.ts o app/admin/import-contract/page.tsx.",desconozco
+"Basándote en el historial de migraciones, ¿cómo está diseñada la máquina de estados de una propiedad desde su borrador hasta su publicación final en el ecosistema de la base de datos?",desconozco

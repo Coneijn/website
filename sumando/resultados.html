@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizaci贸n de Resultados</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Visualizaci贸n de Resultados</h1>
+    <canvas id="resultadosChart"></canvas>
+<div id="graficasContainer"></div>
+
+<script>
+    // Función para calcular la diferencia en minutos entre timestamp y timestamp2
+    function calcularDiferenciaTiempo(timestamp, timestamp2) {
+        const fecha1 = new Date(timestamp);
+        const fecha2 = new Date(timestamp2);
+        const diferenciaMs = fecha2 - fecha1;
+        // Convertir milisegundos a minutos
+        return Math.round(diferenciaMs / 60000);
+    }
+
+    // Función para crear un gráfico dinámicamente
+    function crearGrafico(labels, correctas, incorrectas, titulo, contenedorId) {
+        const contenedor = document.getElementById(contenedorId);
+
+        // Crear un nuevo canvas para la gráfica
+        const canvas = document.createElement('canvas');
+           // Ajustar tamaño del canvas a 700x700 píxeles
+    canvas.width = 400;
+    canvas.height = 400;
+
+    // Establecer un estilo fijo para mantener las proporciones
+    canvas.style.width = '400px';
+    canvas.style.height = '400px';
+
+        canvas.id = `chart${titulo.replace(/\s+/g, '')}`;
+        contenedor.appendChild(canvas);
+
+        // Crear gráfico
+        const ctx = canvas.getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Correctas',
+                        data: correctas,
+                        backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Incorrectas',
+                        data: incorrectas,
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                plugins: {
+                    title: {
+                        display: true,
+                        text: titulo
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+
+    // Obtener datos desde el servidor
+    fetch('get_registros.php')
+        .then(response => response.json())
+        .then(data => {
+            // Definir grupos de edades en rangos
+            const gruposEdades = {
+                '5-6': [],
+                '7-8': [],
+                '9-10': [],
+                '11-12': [],
+                '13-14': [],
+                '15-16': [],
+                '17': []
+            };
+
+            // Agrupar registros por rango de edad
+            data.forEach(registro => {
+                const diferenciaTiempo = calcularDiferenciaTiempo(registro.timestamp, registro.timestamp2);
+
+                if (diferenciaTiempo >= 0) {
+                    const edad = registro.edad;
+                    let grupo;
+
+                    if (edad >= 5 && edad <= 6) grupo = '5-6';
+                    else if (edad >= 7 && edad <= 8) grupo = '7-8';
+                    else if (edad >= 9 && edad <= 10) grupo = '9-10';
+                    else if (edad >= 11 && edad <= 12) grupo = '11-12';
+                    else if (edad >= 13 && edad <= 14) grupo = '13-14';
+                    else if (edad >= 15 && edad <= 16) grupo = '15-16';
+                    else if (edad === 17) grupo = '17';
+
+                    if (grupo) {
+                        gruposEdades[grupo].push({
+                            id: registro.Id,
+                            diferenciaTiempo: diferenciaTiempo,
+                            resultados: registro.resultados
+                        });
+                    }
+                }
+            });
+
+            // Crear gráficas por rango de edad
+            const contenedorId = 'graficasContainer';
+
+            Object.keys(gruposEdades).forEach(rangoEdad => {
+                const registros = gruposEdades[rangoEdad];
+                if (registros.length > 0) {
+                    const pares = [];
+                    const impares = [];
+
+                    // Separar los registros en pares e impares
+                    registros.forEach(registro => {
+                        const id = parseInt(registro.id, 10); // Convertir ID a número entero
+                        if (id % 2 === 0) {
+                            pares.push(registro);
+                        } else {
+                            impares.push(registro);
+                        }
+                    });
+
+                    // Procesar datos para gráficos de pares
+                    if (pares.length > 0) {
+                        const labelsPares = [];
+                        const correctasPares = [];
+                        const incorrectasPares = [];
+
+                        pares.forEach(registro => {
+                            labelsPares.push(`ID: ${registro.id}, Tiempo: ${registro.diferenciaTiempo} min`);
+                            const numCorrectas = (registro.resultados.match(/C/g) || []).length;
+                            const numIncorrectas = (registro.resultados.match(/I/g) || []).length;
+
+                            correctasPares.push(numCorrectas);
+                            incorrectasPares.push(numIncorrectas);
+                        });
+
+                        crearGrafico(
+                            labelsPares,
+                            correctasPares,
+                            incorrectasPares,
+                            `Grafico maya Edad ${rangoEdad}`,
+                            contenedorId
+                        );
+                    }
+
+                    // Procesar datos para gráficos de impares
+                    if (impares.length > 0) {
+                        const labelsImpares = [];
+                        const correctasImpares = [];
+                        const incorrectasImpares = [];
+
+                        impares.forEach(registro => {
+                            labelsImpares.push(`ID: ${registro.id}, Tiempo: ${registro.diferenciaTiempo} min`);
+                            const numCorrectas = (registro.resultados.match(/C/g) || []).length;
+                            const numIncorrectas = (registro.resultados.match(/I/g) || []).length;
+
+                            correctasImpares.push(numCorrectas);
+                            incorrectasImpares.push(numIncorrectas);
+                        });
+
+                        crearGrafico(
+                            labelsImpares,
+                            correctasImpares,
+                            incorrectasImpares,
+                            `Grafico decimal Edad ${rangoEdad}`,
+                            contenedorId
+                        );
+                    }
+                }
+            });
+        })
+        .catch(error => console.error('Error al obtener los datos:', error));
+</script>
+
+</body>
+</html>

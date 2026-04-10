@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física para Bachillerato | Temario Interactivo</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Física <span>Bachillerato</span></h1>
+            <p>Temario completo con enlaces interactivos</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Índice de Contenidos -->
+        <section class="toc-section">
+            <h2><i class="fas fa-book-open"></i> Índice de Contenidos</h2>
+            <nav class="toc-grid">
+                <!-- Sección 1 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#intro"><i class="fas fa-atom"></i> 1. Introducción</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#magnitudes">Magnitudes físicas</a></li>
+                        <li><a href="#vectores">Vectores</a></li>
+                        <li><a href="#analisis-dim">Análisis dimensional</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 2 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#cinematica"><i class="fas fa-running"></i> 2. Cinemática</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#mru">MRU</a></li>
+                        <li><a href="#mrua">MRUA</a></li>
+                        <li><a href="#parabolico">Mov. parabólico</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 3 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#dinamica"><i class="fas fa-weight-hanging"></i> 3. Dinámica</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#newton">Leyes de Newton</a></li>
+                        <li><a href="#rozamiento">Fuerza de rozamiento</a></li>
+                        <li><a href="#planos-inclinados">Planos inclinados</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 4 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#energia"><i class="fas fa-bolt"></i> 4. Energía</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#trabajo">Trabajo mecánico</a></li>
+                        <li><a href="#energia-cinetica">Energía cinética</a></li>
+                        <li><a href="#conservacion-energia">Conservación</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 5 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#momento"><i class="fas fa-project-diagram"></i> 5. Cantidad de Movimiento</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#impulso">Impulso mecánico</a></li>
+                        <li><a href="#choques">Choques</a></li>
+                        <li><a href="#conservacion-momento">Conservación</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 6 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#gravitacion"><i class="fas fa-globe-americas"></i> 6. Gravitación</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#ley-gravitacion">Ley de Newton</a></li>
+                        <li><a href="#kepler">Leyes de Kepler</a></li>
+                        <li><a href="#energia-gravitatoria">Energía potencial</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 7 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#fluidos"><i class="fas fa-tint"></i> 7. Fluidos</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#hidrostatica">Hidrostática</a></li>
+                        <li><a href="#arquimedes">Principio de Arquímedes</a></li>
+                        <li><a href="#bernoulli">Ecuación de Bernoulli</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 8 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#termodinamica"><i class="fas fa-temperature-high"></i> 8. Termodinámica</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#calor">Calor y temperatura</a></li>
+                        <li><a href="#leyes-termodinamica">Leyes</a></li>
+                        <li><a href="#maquinas-termicas">Máquinas térmicas</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 9 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#ondas"><i class="fas fa-wave-square"></i> 9. Ondas</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#tipos-ondas">Tipos de ondas</a></li>
+                        <li><a href="#sonido">Sonido</a></li>
+                        <li><a href="#doppler">Efecto Doppler</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 10 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#optica"><i class="fas fa-lightbulb"></i> 10. Óptica</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#reflexion">Reflexión</a></li>
+                        <li><a href="#refraccion">Refracción</a></li>
+                        <li><a href="#lentes">Lentes</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 11 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#electromagnetismo"><i class="fas fa-magnet"></i> 11. Electromagnetismo</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#campo-electrico">Campo eléctrico</a></li>
+                        <li><a href="#corriente">Corriente eléctrica</a></li>
+                        <li><a href="#magnetismo">Magnetismo</a></li>
+                    </ul>
+                </article>
+
+                <!-- Sección 12 -->
+                <article class="toc-card">
+                    <header>
+                        <h3><a href="#moderna"><i class="fas fa-atom"></i> 12. Física Moderna</a></h3>
+                    </header>
+                    <ul class="lesson-links">
+                        <li><a href="#cuantica">Teoría cuántica</a></li>
+                        <li><a href="#relatividad">Relatividad</a></li>
+                        <li><a href="#fisica-nuclear">Física nuclear</a></li>
+                    </ul>
+                </article>
+            </nav>
+        </section>
+
+        <!-- Contenido detallado -->
+        <!-- Sección 1 -->
+        <section id="intro" class="content-section">
+            <header class="section-header">
+                <h2><i class="fas fa-atom"></i> 1. Introducción a la Física</h2>
+            </header>
+            
+            <article id="magnitudes" class="lesson-card">
+                <h3>Magnitudes físicas</h3>
+                <div class="lesson-content">
+                    <p>El Sistema Internacional de Unidades (SI) define 7 magnitudes fundamentales: longitud (m), masa (kg), tiempo (s), corriente eléctrica (A), temperatura (K), cantidad de sustancia (mol) e intensidad luminosa (cd).</p>
+                    <div class="formula-box">
+                        <p>Ejemplo de notación científica: <span class="formula">3 × 10<sup>8</sup> m/s</span></p>
+                    </div>
+                    <a href="presentacion-metrologia" class="btn">Ir a la lección <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article id="vectores" class="lesson-card">
+                <h3>Vectores</h3>
+                <div class="lesson-content">
+                    <p>Entidades matemáticas con magnitud, dirección y sentido. Operaciones básicas:</p>
+                    <ul class="lesson-list">
+                        <li>Suma: Regla del paralelogramo</li>
+                        <li>Resta: Inversión de sentido</li>
+                        <li>Producto escalar: <span class="formula">A · B = |A||B|cosθ</span></li>
+                    </ul>
+                    <a href="vectores.html" class="btn">Simulador interactivo <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </section>
+
+        <!-- Sección 2 -->
+        <section id="cinematica" class="content-section">
+            <header class="section-header">
+                <h2><i class="fas fa-running"></i> 2. Cinemática</h2>
+            </header>
+            
+            <article id="mru" class="lesson-card">
+                <h3>Movimiento Rectilíneo Uniforme (MRU)</h3>
+                <div class="lesson-content">
+                    <p>Movimiento a velocidad constante sin aceleración:</p>
+                    <div class="formula-box">
+                        <p class="formula">x = x<sub>0</sub> + v · t</p>
+                    </div>
+                    <div class="graph-box">
+                        <img src="assets/mru-graph.png" alt="Gráfica MRU" class="graph-img">
+                    </div>
+                </div>
+            </article>
+
+            <article id="mrua" class="lesson-card">
+                <h3>Movimiento Rectilíneo Uniformemente Acelerado (MRUA)</h3>
+                <div class="lesson-content">
+                    <p>Movimiento con aceleración constante:</p>
+                    <div class="formula-box">
+                        <p class="formula">x = x<sub>0</sub> + v<sub>0</sub>t + ½at<sup>2</sup></p>
+                    </div>
+                    <a href="#" class="btn">Problemas resueltos <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </section>
+<!-- Sección 3 -->
+<section id="dinamica" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-weight-hanging"></i> 3. Dinámica</h2>
+    </header>
+    
+    <article id="newton" class="lesson-card">
+        <h3>Leyes de Newton</h3>
+        <div class="lesson-content">
+            <ol class="lesson-list">
+                <li><strong>Primera Ley (Inercia):</strong> Todo cuerpo permanece en reposo o MRU a menos que una fuerza neta actúe sobre él.</li>
+                <li><strong>Segunda Ley:</strong> F = m · a</li>
+                <li><strong>Tercera Ley (Acción-Reacción):</strong> Las fuerzas ocurren en pares iguales y opuestos.</li>
+            </ol>
+            <div class="formula-box">
+                <p class="formula">ΣF = m · a</p>
+            </div>
+            <a href="#" class="btn">Ejemplos prácticos <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </article>
+
+    <article id="rozamiento" class="lesson-card">
+        <h3>Fuerza de Rozamiento</h3>
+        <div class="lesson-content">
+            <p>Fuerza que se opone al movimiento relativo entre superficies:</p>
+            <div class="formula-box">
+                <p class="formula">F<sub>r</sub> = μ · N</p>
+                <p>Donde μ es el coeficiente de rozamiento y N la fuerza normal.</p>
+            </div>
+        </div>
+    </article>
+</section>
+<!-- Sección 4 -->
+<section id="energia" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-bolt"></i> 4. Energía</h2>
+    </header>
+    
+    <article id="trabajo" class="lesson-card">
+        <h3>Trabajo Mecánico</h3>
+        <div class="lesson-content">
+            <p>Transferencia de energía mediante una fuerza:</p>
+            <div class="formula-box">
+                <p class="formula">W = F · d · cosθ</p>
+            </div>
+            <div class="graph-box">
+                <img src="assets/trabajo-graph.png" alt="Diagrama trabajo" class="graph-img">
+            </div>
+        </div>
+    </article>
+
+    <article id="energia-cinetica" class="lesson-card">
+        <h3>Energía Cinética</h3>
+        <div class="lesson-content">
+            <p>Energía debida al movimiento:</p>
+            <div class="formula-box">
+                <p class="formula">E<sub>c</sub> = ½mv<sup>2</sup></p>
+            </div>
+            <a href="#" class="btn">Problemas resueltos <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </article>
+</section>
+<!-- Sección 5 -->
+<section id="momento" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-project-diagram"></i> 5. Cantidad de Movimiento</h2>
+    </header>
+    
+    <article id="impulso" class="lesson-card">
+        <h3>Impulso Mecánico</h3>
+        <div class="lesson-content">
+            <p>Cambio en la cantidad de movimiento:</p>
+            <div class="formula-box">
+                <p class="formula">I = F · Δt = Δp</p>
+            </div>
+        </div>
+    </article>
+
+    <article id="choques" class="lesson-card">
+        <h3>Choques Elásticos e Inelásticos</h3>
+        <div class="lesson-content">
+            <table class="physics-table">
+                <tr>
+                    <th>Tipo</th>
+                    <th>Conservación Energía</th>
+                    <th>Conservación Momento</th>
+                </tr>
+                <tr>
+                    <td>Elástico</td>
+                    <td>Sí</td>
+                    <td>Sí</td>
+                </tr>
+                <tr>
+                    <td>Inelástico</td>
+                    <td>No</td>
+                    <td>Sí</td>
+                </tr>
+            </table>
+        </div>
+    </article>
+</section>
+<!-- Sección 6 -->
+<section id="gravitacion" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-globe-americas"></i> 6. Gravitación</h2>
+    </header>
+    
+    <article id="ley-gravitacion" class="lesson-card">
+        <h3>Ley de Gravitación Universal</h3>
+        <div class="lesson-content">
+            <div class="formula-box">
+                <p class="formula">F = G · <sup>m<sub>1</sub>m<sub>2</sub></sup>/<sub>r<sup>2</sup></sub></p>
+                <p>G = 6.674 × 10<sup>-11</sup> N·m<sup>2</sup>/kg<sup>2</sup></p>
+            </div>
+        </div>
+    </article>
+
+    <article id="kepler" class="lesson-card">
+        <h3>Leyes de Kepler</h3>
+        <div class="lesson-content">
+            <ol class="lesson-list">
+                <li><strong>Órbitas elípticas</strong> con el Sol en un foco</li>
+                <li><strong>Ley de áreas:</strong> Igual área en igual tiempo</li>
+                <li><strong>Ley armónica:</strong> T<sup>2</sup> ∝ a<sup>3</sup></li>
+            </ol>
+        </div>
+    </article>
+</section>
+ <section id="fluidos" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-tint"></i> 7. Fluidos</h2>
+    </header>
+    
+    <article id="hidrostatica" class="lesson-card">
+        <h3>Hidrostática</h3>
+        <div class="lesson-content">
+            <p><strong>Presión en fluidos:</strong></p>
+            <div class="formula-box">
+                <p class="formula">P = ρ · g · h</p>
+                <p>Donde <em>ρ</em> es densidad, <em>g</em> gravedad y <em>h</em> profundidad.</p>
+            </div>
+            <a href="#" class="btn">Simulador de presión <i class="fas fa-water"></i></a>
+        </div>
+    </article>
+
+    <article id="arquimedes" class="lesson-card">
+        <h3>Principio de Arquímedes</h3>
+        <div class="lesson-content">
+            <p>"Todo cuerpo sumergido experimenta un empuje vertical igual al peso del fluido desalojado":</p>
+            <div class="formula-box">
+                <p class="formula">E = ρ<sub>fluido</sub> · V<sub>sumergido</sub> · g</p>
+            </div>
+            <div class="graph-box">
+                <img src="assets/arquimedes-diagram.png" alt="Diagrama de fuerzas en flotación" class="graph-img">
+            </div>
+        </div>
+    </article>
+</section>
+<section id="termodinamica" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-temperature-high"></i> 8. Termodinámica</h2>
+    </header>
+    
+    <article id="calor" class="lesson-card">
+        <h3>Calor y Temperatura</h3>
+        <div class="lesson-content">
+            <ul class="lesson-list">
+                <li><strong>Calor (Q):</strong> Transferencia de energía térmica (unidad: Joule).</li>
+                <li><strong>Temperatura:</strong> Medida de la energía cinética media de partículas.</li>
+            </ul>
+            <div class="formula-box">
+                <p class="formula">Q = m · c · ΔT</p>
+                <p><em>c</em> = calor específico (J/kg·K)</p>
+            </div>
+        </div>
+    </article>
+
+    <article id="leyes-termodinamica" class="lesson-card">
+        <h3>Leyes de la Termodinámica</h3>
+        <div class="lesson-content">
+            <ol class="lesson-list">
+                <li><strong>Conservación de la energía:</strong> ΔU = Q - W</li>
+                <li><strong>Entropía:</strong> En un sistema aislado, la entropía nunca disminuye.</li>
+                <li><strong>Tercera ley:</strong> Cero absoluto es inalcanzable.</li>
+            </ol>
+        </div>
+    </article>
+</section>
+<section id="ondas" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-wave-square"></i> 9. Ondas</h2>
+    </header>
+    
+    <article id="tipos-ondas" class="lesson-card">
+        <h3>Tipos de Ondas</h3>
+        <div class="lesson-content">
+            <table class="physics-table">
+                <tr>
+                    <th>Tipo</th>
+                    <th>Ejemplo</th>
+                    <th>Dirección de propagación</th>
+                </tr>
+                <tr>
+                    <td>Longitudinal</td>
+                    <td>Sonido</td>
+                    <td>Paralela</td>
+                </tr>
+                <tr>
+                    <td>Transversal</td>
+                    <td>Luz</td>
+                    <td>Perpendicular</td>
+                </tr>
+            </table>
+        </div>
+    </article>
+
+    <article id="doppler" class="lesson-card">
+        <h3>Efecto Doppler</h3>
+        <div class="lesson-content">
+            <p>Cambio en la frecuencia percibida debido al movimiento relativo entre fuente y observador:</p>
+            <div class="formula-box">
+                <p class="formula">f' = f · <sup>v ± v<sub>o</sub></sup>/<sub>v ∓ v<sub>s</sub></sub></p>
+            </div>
+            <a href="#" class="btn">Simulador de ondas <i class="fas fa-sliders-h"></i></a>
+        </div>
+    </article>
+</section>
+<section id="optica" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-lightbulb"></i> 10. Óptica</h2>
+    </header>
+    
+    <article id="refraccion" class="lesson-card">
+        <h3>Ley de Snell (Refracción)</h3>
+        <div class="lesson-content">
+            <div class="formula-box">
+                <p class="formula">n<sub>1</sub> · senθ<sub>1</sub> = n<sub>2</sub> · senθ<sub>2</sub></p>
+                <p><em>n</em> = índice de refracción</p>
+            </div>
+            <div class="graph-box">
+                <img src="assets/snell-law.png" alt="Diagrama refracción" class="graph-img">
+            </div>
+        </div>
+    </article>
+
+    <article id="lentes" class="lesson-card">
+        <h3>Lentes Delgadas</h3>
+        <div class="lesson-content">
+            <p>Ecuación fundamental:</p>
+            <div class="formula-box">
+                <p class="formula"><sup>1</sup>/<sub>f</sub> = <sup>1</sup>/<sub>s</sub> + <sup>1</sup>/<sub>s'</sub></p>
+                <p>Donde <em>f</em> es distancia focal, <em>s</em> distancia al objeto y <em>s'</em> distancia a la imagen.</p>
+            </div>
+        </div>
+    </article>
+</section>
+<section id="electromagnetismo" class="content-section">
+    <header class="section-header">
+        <h2><i class="fas fa-magnet"></i> 11. Electromagnetismo</h2>
+    </header>
+    
+    <article id="campo-electrico" class="lesson-card">
+        <h3>Campo Eléctrico</h3>
+        <div class="lesson-content">
+            <p>Fuerza por unidad de carga:</p>
+            <div class="formula-box">
+                <p class="formula">E = <sup>F</sup>/<sub>q</sub> = k · <sup>Q</sup>/<sub>r<sup>2</sup></sub></p>
+            </div>
+            <p><em>k</em> = 9 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup> (Constante de Coulomb)</p>
+        </div>
+    </article>
+
+    <article id="magnetismo" class="lesson-card">
+        <h3>Ley de Lorentz</h3>
+        <div class="lesson-content">
+            <p>Fuerza sobre una carga en movimiento en campo magnético:</p>
+            <div class="formula-box">
+                <p class="formula">F = q · v · B · senθ</p>
+            </div>
+            <a href="#" class="btn">Regla de la mano derecha <i class="fas fa-hand-paper"></i></a>
+        </div>
+    </article>
+</section>
+        <!-- Sección 12 -->
+        <section id="moderna" class="content-section">
+            <header class="section-header">
+                <h2><i class="fas fa-atom"></i> 12. Física Moderna</h2>
+            </header>
+            
+            <article id="cuantica" class="lesson-card">
+                <h3>Teoría Cuántica</h3>
+                <div class="lesson-content">
+                    <p>Dualidad onda-partícula y efecto fotoeléctrico:</p>
+                    <div class="formula-box">
+                        <p class="formula">E = h · f</p>
+                    </div>
+                    <p>Donde h es la constante de Planck (6.626 × 10<sup>-34</sup> J·s)</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>© 2025 Temario Interactivo de Física</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

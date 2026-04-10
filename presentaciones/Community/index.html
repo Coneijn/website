@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación FP Network</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      background: #0a0a0a;
+      overflow-x: hidden;
+    }
+    .slide {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 2rem;
+      scroll-snap-align: start;
+    }
+    .slide:nth-child(even) {
+      background: #111;
+    }
+    .title {
+      font-size: 3rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .content {
+      max-width: 800px;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+    .bg-animate {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at center, rgba(255,215,0,0.2), transparent);
+      animation: pulse 6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+    }
+    .silhouette {
+      position: absolute;
+      bottom: 0;
+      right: 2rem;
+      max-height: 60vh;
+      opacity: 0.8;
+      z-index: 1;
+    }
+    iframe.embed {
+      width: 90%;
+      height: 60vh;
+      border: 2px solid gold;
+      border-radius: 1rem;
+      margin-top: 2rem;
+      z-index: 1;
+    }
+    section {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+<section>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">¿Tu primer deal de Wholesaling en 30 días?</div>
+    <div class="content">
+      Evento 100% en línea | Miércoles 18 de junio – 9:30 PM (GMT-4)<br>
+      Presentado por Luis Ramírez · +100 deals cerrados
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">¡Bienvenidos al Lanzamiento Oficial de FP Network!</div>
+    <div class="content">
+      Gracias por estar aquí. Hoy damos inicio a algo grande.<br>
+      Esta comunidad fue creada para ayudarte a cerrar tu primer deal, y muchos más.<br>
+      <strong>“Todo comienza con una decisión.”</strong>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">🔥 ¿Qué es FP Network?</div>
+    <div class="content">
+      FP Network es una comunidad exclusiva diseñada para inversores, wholesalers y emprendedores inmobiliarios que buscan acceso directo a capital privado, herramientas prácticas y conexiones reales para escalar sus negocios.
+      <br><br>
+      <strong>"El lugar donde las oportunidades se convierten en realidades"</strong>
+    </div>
+</div><!-- Slide 1 - Buffet de Dinero Privado -->
+<div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">✨ FP Network: Tu Ventaja Competitiva</div>
+    <div class="content-container">
+        <div class="text-content">
+            <div class="highlight-box">
+                ✅ <strong>Buffet de Dinero Privado:</strong> 
+            </div>
+            <div class="description">
+                <em>"El doble cierre es el arte de hacer posible lo imposible"</em><br>
+            </div>
+            <div class="motivation">
+                🚀 <strong>"Cuando el capital fluye, las oportunidades crecen"</strong>
+            </div>
+        </div>
+        <div class="screenshot">
+            <!-- Reemplazar con imagen real -->
+            <img src="https://alexiscerda.com.mx/presentaciones/Community/uc.jpg" alt="Sección de financiamiento FP Network" style="width:475px; height:280px; border: 1px solid #eee; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2 - Envía Tu Trato -->
+<div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">✨ FP Network: Acelera Tus Transacciones</div>
+    <div class="content-container reverse">
+        <div class="screenshot">
+            <img src="https://alexiscerda.com.mx/presentaciones/Community/1.png" style="width:475px; height:280px; border: 1px solid #eee; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <div class="caption">Proceso rápido de envío de propiedades</div>
+        </div>
+        <div class="text-content">
+            <div class="highlight-box">
+                ✅ <strong>Envía Tu Trato:</strong> Presenta propiedades bajo contrato en minutos
+            </div>
+            <div class="description">
+                <em>"Las mejores oportunidades no esperan"</em><br>
+                Sistema para validar tus deals.
+            </div>
+            <div class="motivation">
+                💎 <strong>"En bienes raíces, la velocidad se paga con ganancias"</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3 - Herramientas Clave -->
+<div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">✨ FP Network: Tu Caja de Herramientas</div>
+    <div class="content-container">
+        <div class="text-content">
+            <div class="highlight-box">
+                ✅ <strong>Herramientas Clave:</strong> Software, calculadoras y plantillas
+            </div>
+            <div class="description">
+                <em>"Los profesionales usan las mejores herramientas"</em><br>
+                Todo lo que necesitas para analizar, presentar y cerrar tratos con confianza.
+            </div>
+            <div class="motivation">
+                ⚡ <strong>"La precisión en tus números se convierte en dólares en tu cuenta"</strong>
+            </div>
+        </div>
+        <div class="screenshot">
+            <img src="https://alexiscerda.com.mx/presentaciones/Community/2.png" alt="Dashboard de herramientas" style="width:475px; height:280px; border: 1px solid #eee; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <div class="caption">Panel de herramientas integradas</div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4 - Documentos Listos -->
+<div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">✨ FP Network: Eficiencia Garantizada</div>
+    <div class="content-container reverse">
+        <div class="screenshot">
+            <img src="https://alexiscerda.com.mx/presentaciones/Community/3.png" alt="Biblioteca de documentos" style="width:475px; height:280px; border: 1px solid #eee; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <div class="caption">Biblioteca de scripts y plantillas descargables</div>
+        </div>
+        <div class="text-content">
+            <div class="highlight-box">
+                ✅ <strong>Documentos Listos:</strong> Cold calling scripts probados
+            </div>
+            <div class="description">
+                <em>"Palabras probadas = Resultados comprobados"</em><br>
+                Guiones conversacionales optimizados para convertir llamadas en citas.
+            </div>
+            <div class="motivation">
+                📞 <strong>"Cada llamada es una mina de oro esperando ser descubierta"</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5 - Capacitación -->
+<div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">✨ FP Network: Domina el Juego</div>
+    <div class="content-container">
+        <div class="text-content">
+            <div class="highlight-box">
+                ✅ <strong>Capacitación Gratuita:</strong> Videos y webinars especializados
+            </div>
+            <div class="description">
+                <em>"El conocimiento se convierte en cash flow"</em><br>
+                Aprende las estrategias que están generando resultados hoy mismo.
+            </div>
+            <div class="motivation">
+                🔥 <strong>"Cuando dejas de aprender, dejas de ganar"</strong>
+            </div>
+        </div>
+        <div class="screenshot">
+            <img src="https://alexiscerda.com.mx/presentaciones/Community/4.png" alt="Sección de capacitación" style="width:475px; height:280px; border: 1px solid #eee; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <div class="caption">Plataforma de capacitación con cursos en video</div>
+        </div>
+    </div>
+    <div class="closing-text">
+        <strong>"Todo lo que necesitas para sobresalir, en un solo lugar"</strong>
+    </div>
+</div>
+<div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">🚀 ¿Por Qué Unirte?</div>
+    <div class="content">
+      🔹 <strong>Sin Barreras:</strong> Ideal para principiantes y expertos<br>
+      🔹 <strong>Networking Real:</strong> Accede a inversionistas y mentores<br>
+      🔹 <strong>Recursos 24/7:</strong> Disponible cuando lo necesites<br>
+      <br>
+      <strong>"Transforma tu estrategia con una comunidad que cierra tratos"</strong>
+      <br><br>
+      ¿Listo para empezar?
+    </div>
+    <img src="https://alexiscerda.com.mx/presentaciones/Community/silhouette-luis.png" alt="Luis Ramírez" class="silhouette">
+</div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Únete a la Plataforma FP Network</div>
+    <div class="content">
+      Todo lo que necesitas para empezar está aquí:<br>
+      <strong>Contratos, mentorías, y una red activa.</strong>
+    </div>
+    <iframe style="width:1200px; height:700px"
+      src="https://flipeandopapeles.com/communities/groups/fp-network/home" 
+      class="platform-iframe" 
+      frameborder="0"
+      allowfullscreen>
+    </iframe>
+</div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Ejemplo real: propiedad en Raleigh</div>
+    <div class="content">
+      Propiedad fuera del mercado, contrato firmado y asignado a un comprador.<br>
+      Ganancia sin comprar el inmueble.
+    </div>
+  </div>
+  
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">El Plan de Acción en 30 Días</div>
+    <div class="content">
+      Con enfoque, disciplina y guía… ¡sí es posible!<br><br>
+      Días 1–5: Preparación<br>
+      Días 6–10: Investigación<br>
+      Días 11–20: Leads<br>
+      Días 21–25: Contrato<br>
+      Días 26–30: Cierre
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Días 1–5: Preparación</div>
+    <div class="content">
+      Mentalidad, objetivos claros y fundamentos del Wholesaling.<br>
+      Definir zonas, entender al vendedor y comprometerse con el proceso.
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Días 6–10: Investigación de mercado</div>
+    <div class="content">
+      Analiza zonas, compara precios, identifica tendencias.<br>
+      Usa <strong>Legacy Fusion CRM</strong> para identificar vendedores motivados, automatizar seguimientos y gestionar leads.
+    </div>
+    <div class="video-container">
+      <iframe style="width:1200px; height:700px" class="embed" src="https://www.youtube.com/embed/qDOWgp75ZCY"  ></iframe>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Días 11–20: Generación de Leads</div>
+    <div class="content">
+      Publica en redes, habla con dueños, toca puertas.<br>
+      "Los deals no llegan solos, tú los construyes."
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Días 21–25: Firma del Contrato</div>
+    <div class="content">
+      Cierra con el dueño, valida condiciones y prepara el cierre legal.<br>
+      Sé claro, profesional y ético.
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Días 26–30: Asignación y Cierre</div>
+    <div class="content">
+      Encuentra al comprador correcto, asigna el contrato y gana tu comisión.<br>
+      "El primer cierre cambia tu vida."
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Casos de Éxito</div>
+    <div class="content">
+      ¿Ya hiciste tu primer deal? ¡Compártelo en vivo!<br>
+    </div>
+    <img src="https://alexiscerda.com.mx/presentaciones/Community/silhouette-luis.png" alt="Luis Ramírez" class="silhouette">
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">¿Dudas? ¡Este es el momento!</div>
+    <div class="content">
+      Pregúntame lo que quieras:<br>
+      ❓¿Es legal el wholesaling?<br>
+      ❓¿Cómo encuentro compradores?<br>
+      ❓¿Qué pasa si el dueño se echa para atrás?<br><br>
+      <em>“Las preguntas te acercan a tu primer deal.”</em>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Conviértete en parte de FP Network</div>
+    <div class="content">
+      💼 Entrenamientos paso a paso<br>
+      🔧 Herramientas como Legacy Fusion<br>
+      🤝 Comunidad activa que te apoya<br>
+      📊 Recursos exclusivos para miembros<br><br>
+      <em>“No tienes que hacerlo solo. Aquí, caminamos contigo.”</em>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="bg-animate"></div>
+    <div class="title">Hazlo con miedo, pero hazlo</div>
+    <div class="content">
+      FP Network es tu próxima comunidad.<br>
+      Únete, aprende, cierra tu primer deal.<br><br>
+      
+      <div class="qr-container">
+        <img src="https://alexiscerda.com.mx/presentaciones/Community/qr.png" alt="Escanea para unirte a FP Network" class="qr-code">
+        <p class="qr-caption">Escanea este código QR<br>para acceder ahora</p>
+      </div>
+    </div>
+</div>
+</section>
+</body>
+</html>

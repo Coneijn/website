@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios: Tiro Parabólico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX CSS y JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body { background-color: #111827; color: #E5E7EB; font-family: "Inter", sans-serif; }
+        .solution { display: none; border-left: 4px solid #4f46e5; background-color: #1F2937; padding: 1rem; margin-top: 1rem; border-radius: 0 8px 8px 0; }
+        .katex { font-size: 1.15rem !important; }
+    </style>
+</head>
+<body class="py-12 px-4 md:px-8">
+
+    <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-4 text-white">Hoja de Entrenamiento</h1>
+        <h2 class="text-2xl text-green-400 text-center mb-12">Bloque 5: Tiro Parabólico</h2>
+
+        <!-- Ejercicio 1: Conceptual - Velocidad X -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-green-400">1. Conceptual:</span> El Eje X</h3>
+            <p class="mb-4">Un proyectil se lanza a $20 \text{ m/s}$ en el eje $x$. ¿Cuál será su velocidad horizontal ($v_x$) después de 5 segundos? (Ignora la resistencia del aire).</p>
+            <button onclick="toggleSolution('sol1')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol1" class="solution">
+                <p><b>Respuesta:</b> $20 \text{ m/s}$.</p>
+                <p><b>Explicación:</b> El movimiento horizontal ($x$) es MRU (Movimiento Rectilíneo Uniforme). Por definición, la velocidad en este eje siempre es <b>constante</b>, ya que la gravedad solo afecta el eje vertical ($y$).</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 2: Conceptual - Altura Máxima -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-yellow-400">2. Punto Clave:</span> La Altura Cero</h3>
+            <p class="mb-4">Si un objeto es lanzado y alcanza su altura máxima, ¿cuál es el valor de su componente vertical de velocidad ($v_y$) en ese instante?</p>
+            <button onclick="toggleSolution('sol2')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol2" class="solution">
+                <p><b>Respuesta:</b> $v_y = 0 \text{ m/s}$.</p>
+                <p><b>Explicación:</b> En la altura máxima, el objeto se detiene momentáneamente en el eje vertical antes de empezar a caer. Por lo tanto, su velocidad vertical es cero.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 3: Aplicación - Descomposición -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-orange-400">3. El Descomponedor:</span> Componentes</h3>
+            <p class="mb-4">Se lanza un balón con una velocidad inicial de $v_0 = 50 \text{ m/s}$ y un ángulo $\theta = 30^\circ$. Calcula las componentes iniciales $v_{0x}$ y $v_{0y}$.</p>
+            <p class="text-sm italic text-gray-400">Usa $\cos(30^\circ) \approx 0.866$ y $\sin(30^\circ) = 0.5$.</p>
+            <button onclick="toggleSolution('sol3')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol3" class="solution">
+                <p><b>Componente Horizontal ($v_{0x}$):</b></p>
+                $$v_{0x} = v_0 \cdot \cos(\theta) = 50 \cdot 0.866 = 43.3 \text{ m/s}$$
+                <p><b>Componente Vertical ($v_{0y}$):</b></p>
+                $$v_{0y} = v_0 \cdot \sin(\theta) = 50 \cdot 0.5 = 25 \text{ m/s}$$
+                <p class="text-green-300 font-bold mt-2">Solución: $v_{0x} = 43.3 \text{ m/s}$, $v_{0y} = 25 \text{ m/s}$</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 4: Aplicación - Alcance -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-blue-400">4. El Viaje:</span> Alcance</h3>
+            <p class="mb-4">Si $v_{0x} = 15 \text{ m/s}$ y el tiempo total de vuelo fue de $t = 6 \text{ s}$, ¿cuál fue el alcance horizontal ($x$) del proyectil?</p>
+            <button onclick="toggleSolution('sol4')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol4" class="solution">
+                <p><b>Fórmula de Alcance Horizontal (MRU):</b></p>
+                $$x = v_{0x} \cdot t$$
+                $$x = 15 \text{ m/s} \cdot 6 \text{ s}$$
+                $$x = 90 \text{ m}$$
+                <p class="text-green-300 font-bold mt-2">Solución: El alcance fue de $90 \text{ metros}$.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 5: Conceptual - Tiempo de Vuelo -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-red-400">5. Conceptual:</span> Tiempo de Vuelo</h3>
+            <p class="mb-4">¿Por qué el tiempo que tarda un proyectil en alcanzar su altura máxima es exactamente igual al tiempo que tarda en caer desde esa altura hasta el suelo (cuando se lanza y cae desde la misma altura)?</p>
+            <button onclick="toggleSolution('sol5')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol5" class="solution">
+                <p><b>Explicación Conceptual:</b></p>
+                <p>Esto se debe a la <b>simetría del movimiento parabólico</b> y al hecho de que la aceleración gravitatoria es constante:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>La aceleración vertical es constante ($g = 9.8 \text{ m/s}^2$ hacia abajo)</li>
+                    <li>La velocidad vertical disminuye uniformemente durante el ascenso</li>
+                    <li>La velocidad vertical aumenta uniformemente durante el descenso</li>
+                    <li>Las distancias y tiempos son simétricos respecto al punto de altura máxima</li>
+                </ul>
+                <p class="mt-2">Matemáticamente, las ecuaciones de movimiento son idénticas en magnitud pero con signos opuestos para el ascenso y descenso.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 6: Aplicación - Altura Máxima -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-indigo-400">6. Aplicación:</span> Altura Máxima</h3>
+            <p class="mb-4">Un proyectil se lanza con $v_{0y} = 30 \text{ m/s}$. Calcula la altura máxima que alcanza. (Usa $g = 10 \text{ m/s}^2$)</p>
+            <button onclick="toggleSolution('sol6')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol6" class="solution">
+                <p><b>Fórmula de Altura Máxima:</b></p>
+                $$y_{max} = \frac{v_{0y}^2}{2g}$$
+                <p><b>Sustitución:</b></p>
+                $$y_{max} = \frac{(30)^2}{2 \cdot 10} = \frac{900}{20} = 45 \text{ m}$$
+                <p class="text-green-300 font-bold mt-2">Solución: La altura máxima es de $45 \text{ metros}$.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 7: Conceptual - Independencia de Movimientos -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-pink-400">7. Conceptual:</span> Independencia de Movimientos</h3>
+            <p class="mb-4">Si dos balas idénticas se lanzan simultáneamente desde la misma altura, una horizontalmente y la otra se deja caer libremente, ¿cuál llega primero al suelo? Explica por qué.</p>
+            <button onclick="toggleSolution('sol7')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol7" class="solution">
+                <p><b>Respuesta:</b> Ambas llegan al mismo tiempo.</p>
+                <p><b>Explicación Conceptual:</b></p>
+                <p>Este es un ejemplo clásico que demuestra la <b>independencia de los movimientos horizontal y vertical</b>:</p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>El movimiento horizontal (MRU) no afecta al movimiento vertical (MRUV)</li>
+                    <li>Ambas balas tienen la misma aceleración vertical ($g$)</li>
+                    <li>Ambas comienzan con velocidad vertical inicial cero</li>
+                    <li>Por lo tanto, su movimiento vertical es idéntico</li>
+                </ul>
+                <p class="mt-2">La bala lanzada horizontalmente recorre más distancia horizontal, pero ambas caen verticalmente de la misma manera.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 8: Aplicación Compleja - Tiempo de Vuelo -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-teal-400">8. Aplicación Compleja:</span> Tiempo Total</h3>
+            <p class="mb-4">Un cañón lanza un proyectil con $v_{0y} = 40 \text{ m/s}$ desde una altura de 20 m. Calcula el tiempo total de vuelo hasta que impacta en el suelo. (Usa $g = 10 \text{ m/s}^2$)</p>
+            <button onclick="toggleSolution('sol8')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol8" class="solution">
+                <p><b>Ecuación de Movimiento Vertical:</b></p>
+                $$y = y_0 + v_{0y}t - \frac{1}{2}gt^2$$
+                <p><b>Cuando impacta: $y = 0$, $y_0 = 20 \text{ m}$</b></p>
+                $$0 = 20 + 40t - 5t^2$$
+                <p><b>Reorganizando:</b></p>
+                $$5t^2 - 40t - 20 = 0$$
+                $$t^2 - 8t - 4 = 0$$
+                <p><b>Resolviendo la ecuación cuadrática:</b></p>
+                $$t = \frac{8 \pm \sqrt{64 + 16}}{2} = \frac{8 \pm \sqrt{80}}{2} = \frac{8 \pm 4\sqrt{5}}{2}$$
+                <p>Tomamos la solución positiva: $t = 4 + 2\sqrt{5} \approx 8.47 \text{ s}$</p>
+                <p class="text-green-300 font-bold mt-2">Solución: El tiempo total de vuelo es aproximadamente $8.47 \text{ segundos}$.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 9: Conceptual - Ángulo Óptimo -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-amber-400">9. Conceptual:</span> Ángulo de Alcance Máximo</h3>
+            <p class="mb-4">¿Por qué el ángulo de 45° produce el máximo alcance horizontal en el tiro parabólico (sin considerar resistencia del aire)?</p>
+            <button onclick="toggleSolution('sol9')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol9" class="solution">
+                <p><b>Explicación Conceptual:</b></p>
+                <p>El alcance horizontal está dado por:</p>
+                $$R = \frac{v_0^2 \sin(2\theta)}{g}$$
+                <p><b>Análisis:</b></p>
+                <ul class="list-disc ml-6 mt-2">
+                    <li>La función $\sin(2\theta)$ alcanza su valor máximo cuando $2\theta = 90^\circ$</li>
+                    <li>Por lo tanto, $\theta = 45^\circ$ maximiza el alcance</li>
+                    <li>Con ángulos menores, hay más velocidad horizontal pero menos tiempo de vuelo</li>
+                    <li>Con ángulos mayores, hay más tiempo de vuelo pero menos velocidad horizontal</li>
+                </ul>
+                <p class="mt-2">El ángulo de 45° representa el <b>equilibrio perfecto</b> entre velocidad horizontal y tiempo de vuelo.</p>
+            </div>
+        </div>
+
+        <!-- Ejercicio 10: Aplicación Compleja - Problema Integrado -->
+        <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+            <h3 class="text-xl font-semibold mb-3"><span class="text-rose-400">10. Problema Integrado:</span> Lanzamiento Completo</h3>
+            <p class="mb-4">Un proyectil se lanza con $v_0 = 50 \text{ m/s}$ y $\theta = 37^\circ$ desde el suelo. Calcula:
+                <br>(a) Altura máxima
+                <br>(b) Tiempo total de vuelo  
+                <br>(c) Alcance horizontal
+                <br>Usa: $\sin(37^\circ) \approx 0.6$, $\cos(37^\circ) \approx 0.8$, $g = 10 \text{ m/s}^2$
+            </p>
+            <button onclick="toggleSolution('sol10')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">Ver Solución</button>
+            <div id="sol10" class="solution">
+                <p><b>Paso 1: Componentes de velocidad inicial</b></p>
+                $$v_{0x} = 50 \cdot 0.8 = 40 \text{ m/s}$$
+                $$v_{0y} = 50 \cdot 0.6 = 30 \text{ m/s}$$
+                
+                <p><b>Paso 2: Altura máxima (a)</b></p>
+                $$y_{max} = \frac{v_{0y}^2}{2g} = \frac{30^2}{2 \cdot 10} = \frac{900}{20} = 45 \text{ m}$$
+                
+                <p><b>Paso 3: Tiempo total de vuelo (b)</b></p>
+                $$t_{total} = \frac{2v_{0y}}{g} = \frac{2 \cdot 30}{10} = 6 \text{ s}$$
+                
+                <p><b>Paso 4: Alcance horizontal (c)</b></p>
+                $$x_{max} = v_{0x} \cdot t_{total} = 40 \cdot 6 = 240 \text{ m}$$
+                
+                <p class="text-green-300 font-bold mt-2">Solución completa:
+                    <br>(a) Altura máxima: $45 \text{ m}$
+                    <br>(b) Tiempo total: $6 \text{ s}$  
+                    <br>(c) Alcance: $240 \text{ m}$
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Función para mostrar/ocultar soluciones
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === "block" ? "none" : "block";
+        }
+        // Inicializar KaTeX
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, { 
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ] 
+            });
+        });
+    </script>
+</body>
+</html>

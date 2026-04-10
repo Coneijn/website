@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fondos de Transacción | Luis Ramírez</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563EB; /* Azul vibrante */
+            --secondary: #10B981; /* Verde esmeralda */
+            --accent: #F59E0B; /* Ámbar */
+            --dark: #1E293B;
+            --light: #F8FAFC;
+            --error: #EF4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 100vh;
+        }
+        
+        .slide {
+            padding: 80px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .estrategia-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        border-top: 4px solid #7C3AED;
+    }
+    
+    .estrategia-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    
+    .estrategia-number {
+        background-color: #7C3AED;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 15px;
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    .estrategia-card h3 {
+        color: #7C3AED;
+        font-size: 1.2rem;
+        margin: 0;
+    }
+    
+    .estrategia-body p {
+        margin-bottom: 10px;
+        line-height: 1.5;
+    }
+    
+    .estrategia-details {
+        background: rgba(124, 58, 237, 0.05);
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 10px;
+        border-left: 3px solid #7C3AED;
+    }
+    
+    .estrategia-details p {
+        font-size: 0.9rem;
+        margin-bottom: 8px !important;
+    }
+    
+      .cost-section {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    
+    .section-header {
+        color: white;
+        padding: 12px 15px;
+    }
+    
+    .section-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    
+    .cost-item {
+        padding: 15px;
+        border-bottom: 1px solid #F3F4F6;
+    }
+    
+    .cost-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        color: #1F2937;
+    }
+    
+    .cost-input {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .cost-input input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 2px solid #E5E7EB;
+        border-radius: 6px;
+        font-family: monospace;
+    }
+    
+    .cost-hint {
+        font-size: 0.75rem;
+        color: #6B7280;
+        margin-top: 5px;
+    }
+    
+    .cost-total {
+        padding: 12px 15px;
+        font-weight: bold;
+        background: #F9FAFB;
+        text-align: right;
+        font-size: 0.9rem;
+    }
+    
+    .validation-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: bold;
+    }
+    
+    /* Scroll personalizado para secciones */
+    ::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #D1D5DB;
+        border-radius: 3px;
+    }
+        /* Silueta de Luis con efecto */
+        .luis-silhouette {
+            position: absolute;
+            right: -50px;
+            bottom: -50px;
+            width: 400px;
+            height: 400px;
+            background-image: url('silueta-luis.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            z-index: 1;
+            filter: drop-shadow(0 0 20px rgba(37, 99, 235, 0.3));
+            transition: transform 0.5s ease;
+        }
+        
+        .slide:hover .luis-silhouette {
+            transform: translate(-10px, -10px);
+        }
+        
+        /* Elementos decorativos dinámicos */
+        .decoracion {
+            position: absolute;
+            opacity: 0.15;
+            z-index: 0;
+            animation: flotar 12s infinite linear;
+        }
+        
+        .decoracion-1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .decoracion-2 {
+            width: 200px;
+            height: 200px;
+            background: conic-gradient(var(--secondary), var(--accent), var(--primary), var(--secondary));
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 1s;
+        }
+        
+        .decoracion-3 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            top: 30%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+        
+        @keyframes flotar {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 30px) rotate(5deg); }
+            50% { transform: translate(0, 60px) rotate(0deg); }
+            75% { transform: translate(-50px, 30px) rotate(-5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        .slide-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .highlight {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .highlight-accent {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .lista-pasos {
+            text-align: left;
+            margin: 40px auto;
+            max-width: 700px;
+        }
+        
+        .lista-pasos li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            list-style: none;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .lista-pasos li:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 25px;
+            height: 25px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .boton {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .boton:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+        
+        .tarjeta {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+            text-align: left;
+        }
+        
+        .tarjeta h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .swiper-pagination-bullet {
+            background: var(--dark);
+            opacity: 0.3;
+            width: 12px;
+            height: 12px;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: var(--primary);
+            opacity: 1;
+        }
+        
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary);
+            background: rgba(255,255,255,0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+        
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .luis-silhouette {
+                width: 250px;
+                height: 250px;
+                right: -80px;
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            
+            <!-- Portada -->
+            <div class="slide swiper-slide" style="background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);">
+                <div class="decoracion decoracion-1"></div>
+                <div class="decoracion decoracion-2"></div>
+                <div class="luis-silhouette"></div>
+                <div class="slide-content">
+                    <h1>Fondos de Transacción Inmobiliaria</h1>
+                    <h2>Domina los costos ocultos de cada operación</h2>
+                    <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Con <span class="highlight">Luis Ramírez</span> - Experto con +100 operaciones cerradas</p>
+<a href="javascript:void(0)" class="boton" onclick="mySwiper.slideNext()">Iniciar Masterclass</a>                </div>
+            </div>
+            
+            <!-- Objetivos -->
+            <div class="slide swiper-slide" style="background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);">
+                <div class="decoracion decoracion-3"></div>
+                <div class="luis-silhouette"></div>
+                <div class="slide-content">
+                    <h1>Objetivos de la Clase</h1>
+                    <h2>Lo que aprenderás hoy</h2>
+                    
+                    <ul class="lista-pasos">
+                        <li>Identificar <span class="highlight">todos los componentes</span> de los fondos de transacción</li>
+                        <li>Calcular costos exactos para <span class="highlight">compradores y vendedores</span></li>
+                        <li>Evitar los <span class="highlight-accent">5 errores más comunes</span> en el cierre</li>
+                        <li>Aplicar <span class="highlight">estrategias de negociación</span> para reducir costos</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Definición -->
+            <div class="slide swiper-slide" style="background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);">
+                <div class="decoracion decoracion-1"></div>
+                <div class="decoracion decoracion-2"></div>
+                <div class="luis-silhouette"></div>
+                <div class="slide-content">
+                    <h1>¿Qué son los fondos de transacción?</h1>
+                    <h2>Los costos que hacen posible la operación</h2>
+                    
+                    <div class="tarjeta">
+                        <h3>Definición clave</h3>
+                        <p>Son los pagos necesarios para <span class="highlight">formalizar la compraventa</span>, incluyendo impuestos, honorarios legales, registros y ajustes de gastos.</p>
+                    </div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px;">
+                        <div style="flex: 1; min-width: 200px; background: rgba(16, 185, 129, 0.1); padding: 20px; border-radius: 10px;">
+                            <h3 style="color: var(--secondary); font-size: 1.2rem;">Comprador</h3>
+                            <p>Asume ~80% de los costos</p>
+                        </div>
+                        <div style="flex: 1; min-width: 200px; background: rgba(245, 158, 11, 0.1); padding: 20px; border-radius: 10px;">
+                            <h3 style="color: var(--accent); font-size: 1.2rem;">Vendedor</h3>
+                            <p>Paga comisiones + ajustes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          
+<!-- Componentes - Versión USA -->
+<div class="slide swiper-slide" style="background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);">
+    <div class="decoracion decoracion-3"></div>
+    <div class="luis-silhouette"></div>
+    <div class="slide-content">
+        <h1>Costos de Cierre </h1>
+        <h2>Desglose para compradores</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 5px 0;">
+            <div style="background: white; border-radius: 10px; padding: 10px; box-shadow: 0 5px 5px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary);">📝 Honorarios</h3>
+                <p>Loan origination: 0.5-1%</p>
+                <p>Attorney/Title: $1,500-$3,000</p>
+                <p>Appraisal: $300-$600</p>
+            </div>
+            <div style="background: white; border-radius: 10px; padding: 10px; box-shadow: 0 5px 5px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary);">🏛️ Impuestos/Seguros</h3>
+                <p>Property taxes: 1-3 meses</p>
+                <p>Home insurance: 1 año</p>
+                <p>Mortgage insurance: Varía</p>
+            </div>
+            <div style="background: white; border-radius: 10px; padding: 10px; box-shadow: 0 5px 5px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary);">📜 Title/Recording</h3>
+                <p>Title search: $200-$400</p>
+                <p>Recording fees: $100-$300</p>
+                <p>Transfer tax: 0.1-1%</p>
+            </div>
+        </div>
+        
+        <p class="highlight-accent" style="font-weight: 700;">Total estimado: 2-5% del valor de la propiedad</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">*Vendedores pagan comisiones de agente (5-6%)</p>
+    </div>
+</div>
+
+<!-- Ejemplo Práctico USA -->
+<div class="slide swiper-slide" style="background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);">
+    <div class="decoracion decoracion-1"></div>
+    <div class="decoracion decoracion-2"></div>
+    <div class="luis-silhouette"></div>
+    <div class="slide-content">
+        <h1>Ejemplo en Florida</h1>
+        <h2>Propiedad de $350,000</h2>
+        
+        <div style="background: white; border-radius: 15px; padding: 30px; margin: 30px auto; max-width: 700px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #EEE;">
+                <span>Concepto</span>
+                <span>Costo</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                <span>Loan origination (1%)</span>
+                <span class="highlight">$3,500</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                <span>Title insurance</span>
+                <span class="highlight">$1,200</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                <span>Property taxes (2 meses)</span>
+                <span class="highlight">$1,800</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                <span>Homeowners insurance</span>
+                <span class="highlight">$1,500</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin: 15px 0; font-weight: 700;">
+                <span>Total estimado</span>
+                <span class="highlight-accent">$8,000+</span>
+            </div>
+        </div>
+        
+        <p style="font-style: italic;">"En Miami, los vendedores pagan hasta 6% en comisiones"</p>
+    </div>
+</div>
+
+<!-- Errores Comunes USA -->
+<div class="slide swiper-slide" style="background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);">
+    <div class="decoracion decoracion-3"></div>
+    <div class="luis-silhouette"></div>
+    <div class="slide-content">
+        <h1>Errores en Transacciones </h1>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin: 20px 0;">
+    <div class="error-card-compact">
+        <div class="error-number">1</div>
+        <h3>No comparar lenders</h3>
+        <p>Los fees varían entre bancos</p>
+        <div class="consecuencia-compact">
+            <p><strong>🔻 Costo:</strong> $2k-$5k extra</p>
+        </div>
+    </div>
+    
+    <div class="error-card-compact">
+        <div class="error-number">2</div>
+        <h3>Ignorar title insurance</h3>
+        <p>Protección contra gravámenes</p>
+        <div class="consecuencia-compact">
+            <p><strong>🔻 Riesgo:</strong> Problemas legales futuros</p>
+        </div>
+    </div>
+    
+    <div class="error-card-compact">
+        <div class="error-number">3</div>
+        <h3>No negociar seller concessions</h3>
+        <p>Vendedor puede cubrir parte</p>
+        <div class="consecuencia-compact">
+            <p><strong>🔻 Pérdida:</strong> Hasta 3% del valor</p>
+        </div>
+    </div>
+    
+    <div class="error-card-compact">
+        <div class="error-number">4</div>
+        <h3>Olvidar escrow</h3>
+        <p>Impuestos/seguros mensuales</p>
+        <div class="consecuencia-compact">
+            <p><strong>🔻 Sorpresa:</strong> Pago inicial alto</p>
+        </div>
+    </div>
+
+    <div class="error-card-compact">
+        <div class="error-number">5</div>
+        <h3>Subestimar HOA fees</h3>
+        <p>En condominios o comunidades</p>
+        <div class="consecuencia-compact">
+            <p><strong>🔻 Impacto:</strong> $200-$800/mes adicionales</p>
+            <p><strong>🔺 Consejo:</strong> Verificar special assessments</p>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+<!-- Slide: Estrategias de Negociación USA -->
+<div class="slide swiper-slide" style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);">
+    <div class="decoracion decoracion-1" style="background-color: #8B5CF6;"></div>
+    <div class="decoracion decoracion-2" style="background-color: #EC4899;"></div>
+    <div class="luis-silhouette"></div>
+    <div class="slide-content">
+        <h1 style="color: #7C3AED;">Estrategias de Negociación</h1>
+        <h2 style="color: #4B5563;">Tácticas comprobadas para reducir costos</h2>
+        
+        <!-- Estrategia 1 -->
+        <div class="estrategia-card">
+            <div class="estrategia-header">
+                <span class="estrategia-number">1</span>
+                <h3>Negociar Seller Concessions</h3>
+            </div>
+            <div class="estrategia-body">
+                <p><strong>Cómo funciona:</strong> Pedir al vendedor que pague parte de tus closing costs (hasta 3-6% del valor)</p>
+                <div class="estrategia-details">
+                    <p>📌 <strong>Ejemplo:</strong> "Ofrezco el precio completo si usted cubre $10,000 de mis costos de cierre"</p>
+                    <p>💡 <strong>Mejor momento:</strong> Cuando la propiedad lleva más de 30 días en el mercado</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Estrategia 2 -->
+        <div class="estrategia-card">
+            <div class="estrategia-header">
+                <span class="estrategia-number">2</span>
+                <h3>Usar Lender Credits</h3>
+            </div>
+            <div class="estrategia-body">
+                <p><strong>Cómo funciona:</strong> Aceptar tasa de interés más alta a cambio de créditos para cubrir closing costs</p>
+                <div class="estrategia-details">
+                    <p>📌 <strong>Ejemplo:</strong> Tasa de 6.5% con $5,000 en créditos vs 6.0% sin créditos</p>
+                    <p>💡 <strong>Beneficio:</strong> Reduce dinero necesario al cierre</p>
+                </div>
+            </div>
+        </div>
+      
+    </div>
+</div>
+
+<!-- Ejercicio Closing Costs - Versión Horizontal -->
+<div class="slide swiper-slide" style="background: linear-gradient(135deg, #F8FAFC 0%, #ECFDF5 100%);">
+    <div class="slide-content" style="padding: 20px;">
+        <h1 style="font-size: 2.2rem;">Closing Costs</h1>
+        <h2 style="font-size: 1.3rem; margin-bottom: 25px;">Propiedad de $425,000 en Texas</h2>
+        
+        <div style="display: flex; overflow-x: auto; gap: 15px; padding-bottom: 20px; scrollbar-width: thin;">
+            <!-- Sección 1: Lender Fees -->
+            <div class="cost-section" style="min-width: 280px;">
+                <div class="section-header" style="background-color: #2563EB;">
+                    <h3>🏦 Lender Fees</h3>
+                </div>
+                <div class="cost-item" id="row-origination">
+                    <p class="cost-label">Origination (0.75%)</p>
+                    <div class="cost-input">
+                        <input type="text" id="origination" placeholder="$0.00" oninput="validarInput(this, 3187.5)">
+                        <span class="validation-icon" id="icon-origination"></span>
+                    </div>
+                    <p class="cost-hint">Correcto: $3,187.50</p>
+                </div>
+                <div class="cost-item" id="row-appraisal">
+                    <p class="cost-label">Appraisal Fee</p>
+                    <div class="cost-input">
+                        <input type="text" id="appraisal" placeholder="$0.00" oninput="validarInput(this, 550, 450, 650)">
+                        <span class="validation-icon" id="icon-appraisal"></span>
+                    </div>
+                    <p class="cost-hint">Rango: $450-$650</p>
+                </div>
+                <div class="cost-total" id="lender-total">Subtotal: $0.00</div>
+            </div>
+            
+            <!-- Sección 2: Title & Escrow -->
+            <div class="cost-section" style="min-width: 280px;">
+                <div class="section-header" style="background-color: #10B981;">
+                    <h3>📑 Title & Escrow</h3>
+                </div>
+                <div class="cost-item" id="row-title">
+                    <p class="cost-label">Title Insurance</p>
+                    <div class="cost-input">
+                        <input type="text" id="title" placeholder="$0.00" oninput="validarInput(this, 637.5)">
+                        <span class="validation-icon" id="icon-title"></span>
+                    </div>
+                    <p class="cost-hint">$1.50/$1000 = $637.50</p>
+                </div>
+                <div class="cost-item" id="row-escrow">
+                    <p class="cost-label">Escrow Deposit</p>
+                    <div class="cost-input">
+                        <input type="text" id="escrow" placeholder="$0.00" oninput="validarInput(this, 1800, 1500, 2100)">
+                        <span class="validation-icon" id="icon-escrow"></span>
+                    </div>
+                    <p class="cost-hint">2 meses ≈ $1,800</p>
+                </div>
+                <div class="cost-total" id="title-total">Subtotal: $0.00</div>
+            </div>
+            
+            <!-- Sección 3: Prepaids -->
+            <div class="cost-section" style="min-width: 280px;">
+                <div class="section-header" style="background-color: #7C3AED;">
+                    <h3>📆 Prepaid Items</h3>
+                </div>
+                <div class="cost-item">
+                    <p class="cost-label">Home Insurance</p>
+                    <div class="cost-input">
+                        <input type="text" id="insurance" value="$1,200.00" disabled>
+                    </div>
+                    <p class="cost-hint">1 año de cobertura</p>
+                </div>
+                <div class="cost-item">
+                    <p class="cost-label">Property Taxes</p>
+                    <div class="cost-input">
+                        <input type="text" id="taxes" value="$900.00" disabled>
+                    </div>
+                    <p class="cost-hint">Prorrateados</p>
+                </div>
+                <div class="cost-total" id="prepaid-total">Subtotal: $2,100.00</div>
+            </div>
+        </div>
+        
+        <!-- Total y Botón -->
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="calcularTotal()" class="boton" style="padding: 12px 30px; font-size: 1rem;">
+                Calcular Total Closing Costs
+            </button>
+            <div id="final-total" style="font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-top: 15px;">
+                Total estimado: <span id="total-amount">$0.00</span>
+            </div>
+            <div id="feedback" style="margin-top: 15px; padding: 12px; border-radius: 8px; display: none;"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+            <!-- Cierre -->
+            <div class="slide swiper-slide" style="background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%); color: white;">
+                <div class="decoracion decoracion-1" style="opacity: 0.1;"></div>
+                <div class="decoracion decoracion-2" style="opacity: 0.1;"></div>
+                <div class="luis-silhouette" style="filter: brightness(0) invert(1) opacity(0.8);"></div>
+                <div class="slide-content">
+                    <h1 style="color: white;">¿Listo para dominar los fondos de transacción?</h1>
+                    <div class="qr-container">
+        <img src="https://alexiscerda.com.mx/presentaciones/Community/qr.png" alt="Escanea para unirte a FP Network" class="qr-code">
+        <p class="qr-caption">Escanea este código QR<br>para acceder ahora a FPNetwork</p>
+      </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Paginación y navegación -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+      function calcularTotal() {
+        // Obtener valores
+        const valorPropiedad = 2750000;
+        const isai = valorPropiedad * 0.025;
+        const notaria = valorPropiedad * 0.012;
+        const registro = valorPropiedad * 0.008;
+        const total = isai + notaria + registro;
+        
+        // Mostrar solución
+        document.getElementById('isai').value = isai.toLocaleString('es-MX');
+        document.getElementById('notaria').value = notaria.toLocaleString('es-MX');
+        document.getElementById('registro').value = registro.toLocaleString('es-MX');
+        document.getElementById('total').textContent = '$' + total.toLocaleString('es-MX');
+        
+        // Revelar solución detallada
+        document.getElementById('solucion').style.display = 'block';
+    }
+       // Declara swiper como variable global
+    var mySwiper;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        mySwiper = new Swiper('.swiper', {
+            loop: false,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            keyboard: true,
+            effect: 'slide',
+            speed: 800,
+        });
+    });
+      function mostrarConsecuencia(id) {
+        const elemento = document.getElementById(id);
+        elemento.classList.toggle('visible');
+    }
+      function validarInput(input, valorCorrecto, min, max) {
+        const valor = parseFloat(input.value.replace(/[^0-9.]/g, '')) || 0;
+        const icon = document.getElementById(`icon-${input.id}`);
+        
+        // Validación con rango o valor exacto
+        const esCorrecto = min !== undefined ? 
+            (valor >= min && valor <= max) : 
+            Math.abs(valor - valorCorrecto) < 5;
+        
+        // Estilos visuales
+        input.style.borderColor = esCorrecto ? '#34D399' : '#F87171';
+        input.style.backgroundColor = esCorrecto ? '#F0FDF4' : '#FEF2F2';
+        
+        if (icon) {
+            icon.textContent = esCorrecto ? '✓' : '✗';
+            icon.style.color = esCorrecto ? '#34D399' : '#F87171';
+        }
+        
+        // Formatear como moneda
+        if (input.value) {
+            input.value = valor.toLocaleString('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            });
+        }
+    }
+    
+    function calcularTotal() {
+        const valores = {
+            origination: 3187.50,
+            appraisal: 550,
+            title: 637.50,
+            escrow: 1800,
+            insurance: 1200,
+            taxes: 900
+        };
+        
+        // Calcular subtotales
+        const lenderTotal = valores.origination + valores.appraisal;
+        const titleTotal = valores.title + valores.escrow;
+        const prepaidTotal = valores.insurance + valores.taxes;
+        const totalClosing = lenderTotal + titleTotal + prepaidTotal;
+        
+        // Actualizar UI
+        document.getElementById('lender-total').textContent = `Subtotal: ${lenderTotal.toLocaleString('en-US', {style: 'currency', currency: 'USD'})}`;
+        document.getElementById('title-total').textContent = `Subtotal: ${titleTotal.toLocaleString('en-US', {style: 'currency', currency: 'USD'})}`;
+        document.getElementById('total-amount').textContent = totalClosing.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+        
+        // Feedback
+        const porcentaje = ((totalClosing / 425000) * 100).toFixed(1);
+        const feedback = document.getElementById('feedback');
+        
+        feedback.style.display = 'block';
+        feedback.innerHTML = `
+            <p style="margin-bottom: 5px;"><strong>${porcentaje}% del valor de la propiedad</strong></p>
+            <p style="font-size: 0.9rem;">
+                ${porcentaje <= 3 ? '✅ Dentro del rango ideal (2-3%)' : '⚠️ Considera negociar seller concessions'}
+            </p>
+        `;
+        feedback.style.background = porcentaje <= 3 ? '#ECFDF5' : '#FFFBEB';
+        feedback.style.borderLeft = `4px solid ${porcentaje <= 3 ? '#10B981' : '#F59E0B'}`;
+    }
+     function calcularUS() {
+        const homeValue = 425000;
+        const origination = homeValue * 0.0075;
+        const title = homeValue * 0.0015;
+        const total = origination + title + 2500;
+        
+        document.getElementById('origination').value = origination.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+        document.getElementById('title').value = title.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+        document.getElementById('resultadoUS').textContent = total.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+        document.getElementById('totalUS').style.display = 'block';
+    }
+    </script>
+</body>
+</html>

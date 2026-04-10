@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Tiro Parabólico</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- KaTeX para fórmulas matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        
+        .katex { 
+            font-size: 1.2rem !important; 
+        }
+        
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+            position: relative;
+        }
+        
+        canvas {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .control-group {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .control-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+        
+        .control-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .control-value {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #d1d5db;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .data-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .data-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .data-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+        
+        .data-label {
+            font-size: 0.9rem;
+            color: #d1d5db;
+        }
+        
+        .explanation {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #fbbf24;
+        }
+        
+        .color-key {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .trajectory-color { background-color: #fbbf24; }
+        .horizontal-color { background-color: #3b82f6; }
+        .vertical-color { background-color: #ef4444; }
+        .components-color { background-color: #10b981; }
+        
+        .tab-container {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid #fbbf24;
+            color: #fbbf24;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-green-400 mb-2">Simulador de Tiro Parabólico</h1>
+            <p class="text-xl opacity-80">Visualiza cómo el movimiento parabólico se compone de MRU (horizontal) y MRUA (vertical)</p>
+        </header>
+        
+        <div class="card">
+            <div class="tab-container">
+                <div class="tab active" data-tab="simulation">Simulación</div>
+                <div class="tab" data-tab="explanation">Explicación</div>
+                <div class="tab" data-tab="formulas">Fórmulas</div>
+            </div>
+            
+            <!-- Pestaña de Simulación -->
+            <div class="tab-content active" id="simulation">
+                <div class="controls">
+                    <div class="control-group">
+                        <label class="control-label" for="velocity">Velocidad Inicial (v₀) [m/s]</label>
+                        <input type="range" id="velocity" class="control-input" min="10" max="100" value="50" step="1">
+                        <div class="control-value">Valor: <span id="velocity-value">50</span> m/s</div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label" for="angle">Ángulo de Lanzamiento (θ) [°]</label>
+                        <input type="range" id="angle" class="control-input" min="0" max="90" value="45" step="1">
+                        <div class="control-value">Valor: <span id="angle-value">45</span>°</div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label" for="gravity">Gravedad (g) [m/s²]</label>
+                        <input type="range" id="gravity" class="control-input" min="1" max="20" value="9.8" step="0.1">
+                        <div class="control-value">Valor: <span id="gravity-value">9.8</span> m/s²</div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="start-btn" class="btn btn-primary">Iniciar Simulación</button>
+                    <button id="reset-btn" class="btn btn-secondary">Reiniciar</button>
+                    <button id="step-btn" class="btn btn-secondary">Paso a Paso</button>
+                </div>
+                
+                <div class="color-key">
+                    <div class="color-item">
+                        <div class="color-box trajectory-color"></div>
+                        <span>Trayectoria Parabólica</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box horizontal-color"></div>
+                        <span>Movimiento Horizontal (MRU)</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box vertical-color"></div>
+                        <span>Movimiento Vertical (MRUA)</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box components-color"></div>
+                        <span>Componentes de Velocidad</span>
+                    </div>
+                </div>
+                
+                <div class="canvas-container">
+                    <canvas id="simulationCanvas" width="800" height="500"></canvas>
+                </div>
+                
+                <div class="data-display">
+                    <div class="data-item">
+                        <div class="data-value" id="time-value">0.00</div>
+                        <div class="data-label">Tiempo (s)</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="x-value">0.00</div>
+                        <div class="data-label">Posición X (m)</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="y-value">0.00</div>
+                        <div class="data-label">Posición Y (m)</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="vx-value">0.00</div>
+                        <div class="data-label">Velocidad X (m/s)</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="vy-value">0.00</div>
+                        <div class="data-label">Velocidad Y (m/s)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña de Explicación -->
+            <div class="tab-content" id="explanation">
+                <div class="explanation">
+                    <h2 class="text-2xl font-bold text-cyan-300 mb-4">¿Qué es el Tiro Parabólico?</h2>
+                    <p class="mb-4">
+                        El tiro parabólico es un movimiento que resulta de la composición de dos movimientos independientes:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-blue-900/40 p-4 rounded-xl border border-blue-500">
+                            <h3 class="font-bold text-xl mb-2 text-blue-300">Movimiento Horizontal (MRU)</h3>
+                            <p>
+                                En el eje horizontal, el objeto se mueve con velocidad constante ($v_x$), ya que no hay aceleración en esta dirección.
+                                $$x = v_{0x} \cdot t$$
+                            </p>
+                        </div>
+                        <div class="bg-red-900/40 p-4 rounded-xl border border-red-500">
+                            <h3 class="font-bold text-xl mb-2 text-red-300">Movimiento Vertical (MRUA)</h3>
+                            <p>
+                                En el eje vertical, el objeto experimenta aceleración constante debido a la gravedad ($g$).
+                                $$y = v_{0y} \cdot t - \frac{1}{2}gt^2$$
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-yellow-300 mb-2">Descomposición de la Velocidad</h3>
+                    <p class="mb-4">
+                        La velocidad inicial ($v_0$) se descompone en sus componentes horizontal ($v_{0x}$) y vertical ($v_{0y}$) usando trigonometría:
+                    </p>
+                    
+                    <div class="flex justify-center gap-8 mb-6">
+                        <div class="text-center">
+                            <p class="font-bold text-blue-400">Componente Horizontal</p>
+                            $$v_{0x} = v_0 \cdot \cos(\theta)$$
+                        </div>
+                        <div class="text-center">
+                            <p class="font-bold text-red-400">Componente Vertical</p>
+                            $$v_{0y} = v_0 \cdot \sin(\theta)$$
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-yellow-300 mb-2">Puntos Clave de la Trayectoria</h3>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><span class="highlight">Altura Máxima:</span> Ocurre cuando la velocidad vertical se hace cero ($v_y = 0$)</li>
+                        <li><span class="highlight">Alcance Máximo:</span> Distancia horizontal cuando el objeto regresa a la altura inicial</li>
+                        <li><span class="highlight">Tiempo de Vuelo:</span> Tiempo total que el objeto permanece en el aire</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Pestaña de Fórmulas -->
+            <div class="tab-content" id="formulas">
+                <div class="explanation">
+                    <h2 class="text-2xl font-bold text-purple-400 mb-4">Fórmulas del Tiro Parabólico</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gray-800 p-4 rounded-lg">
+                            <h3 class="font-bold text-lg mb-2 text-green-400">Descomposición de Velocidad</h3>
+                            <div class="space-y-2">
+                                <p>$$v_{0x} = v_0 \cdot \cos(\theta)$$</p>
+                                <p>$$v_{0y} = v_0 \cdot \sin(\theta)$$</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-4 rounded-lg">
+                            <h3 class="font-bold text-lg mb-2 text-blue-400">Posición</h3>
+                            <div class="space-y-2">
+                                <p>$$x(t) = v_{0x} \cdot t$$</p>
+                                <p>$$y(t) = v_{0y} \cdot t - \frac{1}{2}gt^2$$</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-4 rounded-lg">
+                            <h3 class="font-bold text-lg mb-2 text-red-400">Velocidad</h3>
+                            <div class="space-y-2">
+                                <p>$$v_x(t) = v_{0x}$$</p>
+                                <p>$$v_y(t) = v_{0y} - g \cdot t$$</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-4 rounded-lg">
+                            <h3 class="font-bold text-lg mb-2 text-yellow-400">Puntos Especiales</h3>
+                            <div class="space-y-2">
+                                <p>$$t_{vuelo} = \frac{2v_{0y}}{g}$$</p>
+                                <p>$$x_{max} = \frac{v_0^2 \cdot \sin(2\theta)}{g}$$</p>
+                                <p>$$y_{max} = \frac{v_{0y}^2}{2g}$$</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Inicializar KaTeX
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+            
+            // Elementos del DOM
+            const velocitySlider = document.getElementById('velocity');
+            const angleSlider = document.getElementById('angle');
+            const gravitySlider = document.getElementById('gravity');
+            const velocityValue = document.getElementById('velocity-value');
+            const angleValue = document.getElementById('angle-value');
+            const gravityValue = document.getElementById('gravity-value');
+            const startBtn = document.getElementById('start-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const stepBtn = document.getElementById('step-btn');
+            const timeValue = document.getElementById('time-value');
+            const xValue = document.getElementById('x-value');
+            const yValue = document.getElementById('y-value');
+            const vxValue = document.getElementById('vx-value');
+            const vyValue = document.getElementById('vy-value');
+            const canvas = document.getElementById('simulationCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Variables de simulación
+            let simulationRunning = false;
+            let animationId = null;
+            let time = 0;
+            let trajectoryPoints = [];
+            let horizontalPoints = [];
+            let verticalPoints = [];
+            
+            // Parámetros iniciales
+            let v0 = parseFloat(velocitySlider.value);
+            let angle = parseFloat(angleSlider.value) * Math.PI / 180; // Convertir a radianes
+            let g = parseFloat(gravitySlider.value);
+            
+            // Actualizar valores mostrados
+            velocityValue.textContent = v0;
+            angleValue.textContent = angleSlider.value;
+            gravityValue.textContent = g;
+            
+            // Calcular componentes iniciales
+            let v0x = v0 * Math.cos(angle);
+            let v0y = v0 * Math.sin(angle);
+            
+            // Escalas para el canvas
+            const scaleX = 5; // metros por píxel en X
+            const scaleY = 5; // metros por píxel en Y
+            const originX = 50;
+            const originY = canvas.height - 50;
+            
+            // Event listeners para los controles
+            velocitySlider.addEventListener('input', function() {
+                v0 = parseFloat(this.value);
+                velocityValue.textContent = v0;
+                updateComponents();
+                if (!simulationRunning) {
+                    resetSimulation();
+                    drawInitialState();
+                }
+            });
+            
+            angleSlider.addEventListener('input', function() {
+                angle = parseFloat(this.value) * Math.PI / 180;
+                angleValue.textContent = this.value;
+                updateComponents();
+                if (!simulationRunning) {
+                    resetSimulation();
+                    drawInitialState();
+                }
+            });
+            
+            gravitySlider.addEventListener('input', function() {
+                g = parseFloat(this.value);
+                gravityValue.textContent = g;
+                if (!simulationRunning) {
+                    resetSimulation();
+                    drawInitialState();
+                }
+            });
+            
+            startBtn.addEventListener('click', function() {
+                if (simulationRunning) {
+                    pauseSimulation();
+                    startBtn.textContent = 'Continuar';
+                } else {
+                    startSimulation();
+                    startBtn.textContent = 'Pausar';
+                }
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                resetSimulation();
+                startBtn.textContent = 'Iniciar Simulación';
+            });
+            
+            stepBtn.addEventListener('click', function() {
+                if (!simulationRunning) {
+                    stepSimulation();
+                }
+            });
+            
+            // Tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remover clase active de todas las tabs y contenidos
+                    tabs.forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Agregar clase active a la tab y contenido seleccionados
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Funciones de simulación
+            function updateComponents() {
+                v0x = v0 * Math.cos(angle);
+                v0y = v0 * Math.sin(angle);
+            }
+            
+            function startSimulation() {
+                if (!simulationRunning) {
+                    simulationRunning = true;
+                    animate();
+                }
+            }
+            
+            function pauseSimulation() {
+                simulationRunning = false;
+                if (animationId) {
+                    cancelAnimationFrame(animationId);
+                    animationId = null;
+                }
+            }
+            
+            function resetSimulation() {
+                pauseSimulation();
+                time = 0;
+                trajectoryPoints = [];
+                horizontalPoints = [];
+                verticalPoints = [];
+                updateDataDisplay();
+                drawInitialState();
+            }
+            
+            function stepSimulation() {
+                if (!simulationRunning) {
+                    time += 0.1;
+                    updateSimulation();
+                    drawSimulation();
+                }
+            }
+            
+            function animate() {
+                if (!simulationRunning) return;
+                
+                time += 0.05; // Incremento de tiempo por frame
+                updateSimulation();
+                drawSimulation();
+                
+                // Verificar si el objeto ha llegado al suelo
+                const y = v0y * time - 0.5 * g * time * time;
+                if (y < 0) {
+                    pauseSimulation();
+                    startBtn.textContent = 'Iniciar Simulación';
+                    return;
+                }
+                
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            function updateSimulation() {
+                // Calcular posición actual
+                const x = v0x * time;
+                const y = v0y * time - 0.5 * g * time * time;
+                
+                // Calcular velocidades actuales
+                const vx = v0x;
+                const vy = v0y - g * time;
+                
+                // Guardar puntos para las trayectorias
+                trajectoryPoints.push({x, y});
+                horizontalPoints.push({x, y: 0});
+                verticalPoints.push({x: 0, y});
+                
+                // Actualizar display de datos
+                timeValue.textContent = time.toFixed(2);
+                xValue.textContent = x.toFixed(2);
+                yValue.textContent = y.toFixed(2);
+                vxValue.textContent = vx.toFixed(2);
+                vyValue.textContent = vy.toFixed(2);
+            }
+            
+            function updateDataDisplay() {
+                timeValue.textContent = time.toFixed(2);
+                xValue.textContent = '0.00';
+                yValue.textContent = '0.00';
+                vxValue.textContent = v0x.toFixed(2);
+                vyValue.textContent = v0y.toFixed(2);
+            }
+            
+            // Funciones de dibujo
+            function drawInitialState() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawGrid();
+                drawAxes();
+                drawVelocityComponents();
+            }
+            
+            function drawSimulation() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawGrid();
+                drawAxes();
+                
+                // Dibujar trayectorias
+                drawTrajectory();
+                drawHorizontalMovement();
+                drawVerticalMovement();
+                
+                // Dibujar posición actual y componentes de velocidad
+                drawCurrentPosition();
+                drawVelocityComponentsAtTime();
+            }
+            
+            function drawGrid() {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+                
+                // Líneas verticales
+                for (let x = originX; x < canvas.width; x += 50) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, canvas.height);
+                    ctx.stroke();
+                }
+                
+                // Líneas horizontales
+                for (let y = originY; y > 0; y -= 50) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(canvas.width, y);
+                    ctx.stroke();
+                }
+            }
+            
+            function drawAxes() {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+                ctx.lineWidth = 2;
+                
+                // Eje X
+                ctx.beginPath();
+                ctx.moveTo(0, originY);
+                ctx.lineTo(canvas.width, originY);
+                ctx.stroke();
+                
+                // Eje Y
+                ctx.beginPath();
+                ctx.moveTo(originX, canvas.height);
+                ctx.lineTo(originX, 0);
+                ctx.stroke();
+                
+                // Etiquetas
+                ctx.fillStyle = 'white';
+                ctx.font = '14px Arial';
+                ctx.fillText('x (m)', canvas.width - 30, originY - 10);
+                ctx.fillText('y (m)', originX + 10, 20);
+                
+                // Marcas en los ejes
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 1;
+                
+                // Marcas en X
+                for (let x = originX + 50; x < canvas.width; x += 50) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, originY - 5);
+                    ctx.lineTo(x, originY + 5);
+                    ctx.stroke();
+                    
+                    const value = (x - originX) / scaleX;
+                    ctx.fillText(value.toString(), x - 5, originY + 20);
+                }
+                
+                // Marcas en Y
+                for (let y = originY - 50; y > 0; y -= 50) {
+                    ctx.beginPath();
+                    ctx.moveTo(originX - 5, y);
+                    ctx.lineTo(originX + 5, y);
+                    ctx.stroke();
+                    
+                    const value = (originY - y) / scaleY;
+                    ctx.fillText(value.toString(), originX - 30, y + 5);
+                }
+            }
+            
+            function drawTrajectory() {
+                if (trajectoryPoints.length < 2) return;
+                
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                
+                trajectoryPoints.forEach((point, index) => {
+                    const x = originX + point.x * scaleX;
+                    const y = originY - point.y * scaleY;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                
+                ctx.stroke();
+            }
+            
+            function drawHorizontalMovement() {
+                if (horizontalPoints.length < 2) return;
+                
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                horizontalPoints.forEach((point, index) => {
+                    const x = originX + point.x * scaleX;
+                    const y = originY;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            
+            function drawVerticalMovement() {
+                if (verticalPoints.length < 2) return;
+                
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                verticalPoints.forEach((point, index) => {
+                    const x = originX;
+                    const y = originY - point.y * scaleY;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            
+            function drawCurrentPosition() {
+                if (trajectoryPoints.length === 0) return;
+                
+                const currentPoint = trajectoryPoints[trajectoryPoints.length - 1];
+                const x = originX + currentPoint.x * scaleX;
+                const y = originY - currentPoint.y * scaleY;
+                
+                // Dibujar punto de posición actual
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Etiqueta de posición
+                ctx.fillStyle = 'white';
+                ctx.font = '12px Arial';
+                ctx.fillText(`(${currentPoint.x.toFixed(1)}, ${currentPoint.y.toFixed(1)})`, x + 10, y - 10);
+            }
+            
+            function drawVelocityComponents() {
+                // Dibujar vector de velocidad inicial
+                const startX = originX;
+                const startY = originY;
+                const endX = originX + v0x * scaleX;
+                const endY = originY - v0y * scaleY;
+                
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+                
+                // Flecha
+                drawArrowhead(endX, endY, Math.atan2(startY - endY, endX - startX), '#10b981');
+                
+                // Componente horizontal
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, startY);
+                ctx.stroke();
+                
+                // Componente vertical
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(endX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+                
+                // Etiquetas
+                ctx.fillStyle = '#10b981';
+                ctx.font = 'bold 16px Arial';
+                ctx.fillText('v₀', (startX + endX) / 2 - 10, (startY + endY) / 2 - 10);
+                
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillText('v₀ₓ', (startX + endX) / 2, startY + 20);
+                
+                ctx.fillStyle = '#ef4444';
+                ctx.fillText('v₀ᵧ', endX + 10, (startY + endY) / 2);
+            }
+            
+            function drawVelocityComponentsAtTime() {
+                if (trajectoryPoints.length === 0) return;
+                
+                const currentPoint = trajectoryPoints[trajectoryPoints.length - 1];
+                const x = originX + currentPoint.x * scaleX;
+                const y = originY - currentPoint.y * scaleY;
+                
+                // Calcular velocidades actuales
+                const vx = v0x;
+                const vy = v0y - g * time;
+                
+                // Dibujar componentes de velocidad actuales
+                const scaleV = 0.5; // Escala para vectores de velocidad
+                
+                // Componente horizontal
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + vx * scaleV, y);
+                ctx.stroke();
+                drawArrowhead(x + vx * scaleV, y, 0, '#3b82f6');
+                
+                // Componente vertical
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x, y - vy * scaleV);
+                ctx.stroke();
+                drawArrowhead(x, y - vy * scaleV, -Math.PI/2, '#ef4444');
+                
+                // Vector de velocidad resultante
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + vx * scaleV, y - vy * scaleV);
+                ctx.stroke();
+                drawArrowhead(x + vx * scaleV, y - vy * scaleV, Math.atan2(vy, vx), '#10b981');
+            }
+            
+            function drawArrowhead(x, y, angle, color) {
+                const headLength = 8;
+                
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(-headLength, -headLength/2);
+                ctx.lineTo(-headLength, headLength/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.restore();
+            }
+            
+            // Inicializar
+            updateDataDisplay();
+            drawInitialState();
+        });
+    </script>
+</body>
+</html>

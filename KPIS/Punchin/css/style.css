@@ -1,0 +1,314 @@
+/* ---- General & Variables ---- */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --success-color: #2ecc71;
+    --warning-color: #f1c40f;
+    --danger-color: #e74c3c;
+    --light-gray: #ecf0f1;
+    --medium-gray: #bdc3c7;
+    --dark-gray: #7f8c8d;
+    --bg-color: #f4f7f9;
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    margin: 0;
+    color: var(--secondary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#app {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* ---- Formulario de Login ---- */
+#login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+#login-form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+#login-form h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+#login-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--medium-gray);
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    background-color: white;
+    font-size: 16px;
+}
+
+#login-form button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#login-form button:hover {
+    background-color: #2980b9;
+}
+
+.error-message {
+    color: var(--danger-color);
+    margin-top: 15px;
+    min-height: 20px;
+}
+
+/* ---- Layout Principal de la App ---- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+#logout-btn {
+    border: none;
+    background-color: var(--light-gray);
+    color: var(--secondary-color);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+#logout-btn:hover {
+    background-color: var(--medium-gray);
+}
+
+
+/* ---- Sistema de Pestaè´–as ---- */
+.tabs {
+    margin-bottom: 20px;
+}
+
+.tab-link {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.tab-link.active {
+    border-bottom-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.tab-content {
+    display: none;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+
+/* ---- Pestaè´–a "Mi Registro" ---- */
+.status-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.status-display p {
+    font-size: 18px;
+    color: var(--dark-gray);
+}
+
+#current-status-text {
+    font-weight: 700;
+    padding: 5px 15px;
+    border-radius: 20px;
+    color: white;
+    transition: all 0.3s;
+}
+
+#session-timer {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 10px 0;
+    color: var(--secondary-color);
+}
+
+/* Colores de estado */
+.status-badge.status-logged-out { color: var(--dark-gray); background-color: var(--light-gray); }
+.status-badge.status-working { color: white; background-color: var(--success-color); }
+.status-badge.status-on-break { color: var(--secondary-color); background-color: var(--warning-color); }
+
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.action-buttons button {
+    padding: 15px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 700;
+    min-width: 180px;
+}
+
+.action-buttons button:disabled {
+    background-color: var(--light-gray) !important;
+    color: var(--medium-gray);
+    cursor: not-allowed;
+}
+
+#punch-in-btn { background-color: var(--success-color); color: white; }
+#punch-in-btn:hover:not(:disabled) { background-color: #27ae60; }
+
+#break-start-btn { background-color: var(--warning-color); color: var(--secondary-color); }
+#break-start-btn:hover:not(:disabled) { background: #f39c12; }
+
+#break-end-btn { background-color: var(--primary-color); color: white; }
+#break-end-btn:hover:not(:disabled) { background-color: #2980b9; }
+
+#punch-out-btn { background-color: var(--danger-color); color: white; }
+#punch-out-btn:hover:not(:disabled) { background-color: #c0392b; }
+
+
+/* ---- Pestaè´–a "Estado del Equipo" ---- */
+#team-search {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--medium-gray);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+#team-status-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.team-member {
+    background-color: #fdfdfd;
+    padding: 20px;
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.team-member:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+.member-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.member-details {
+    flex-grow: 1;
+}
+
+.member-details .member-name {
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Colores de estado del equipo */
+.team-member[data-status="working"] .member-avatar { background-color: var(--success-color); }
+.team-member[data-status="on_break"] .member-avatar { background-color: var(--warning-color); }
+.team-member[data-status="logged_out"] .member-avatar { background-color: var(--medium-gray); }
+
+.loader {
+    text-align: center;
+    padding: 40px;
+    color: var(--dark-gray);
+    grid-column: 1 / -1;
+}
+
+/* ---- Media Queries para Responsividad ---- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+

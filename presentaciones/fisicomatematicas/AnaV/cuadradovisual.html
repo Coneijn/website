@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador: Cuadrado vs Cubo</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif; background-color: #1a1a1a; color: white; }
+        
+        /* Panel de Control Flotante */
+        #controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 280px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid #444;
+        }
+
+        h1 { margin-top: 0; font-size: 1.2rem; color: #4a90e2; }
+        
+        .control-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        
+        /* Estilos del Slider */
+        input[type=range] { width: 100%; cursor: pointer; }
+        
+        /* Botones de Modo */
+        .mode-btn {
+            background: #333;
+            border: 1px solid #555;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 48%;
+            transition: 0.3s;
+        }
+        .mode-btn.active {
+            background: #4a90e2;
+            border-color: #4a90e2;
+            font-weight: bold;
+        }
+
+        /* Caja de Resultados Matemáticos */
+        #math-display {
+            background: #222;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            border: 1px solid #444;
+            color: #f1c40f;
+        }
+        
+        #explanation {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div id="controls">
+        <h1>Geometría Algebraica</h1>
+        
+        <div class="control-group">
+            <label>Elige el número (Base): <span id="val-display" style="color:#4a90e2">3</span></label>
+            <input type="range" id="slider" min="1" max="10" value="3" step="1">
+        </div>
+
+        <div class="control-group" style="display: flex; justify-content: space-between;">
+            <button id="btn-sq" class="mode-btn active">Cuadrado (x²)</button>
+            <button id="btn-cb" class="mode-btn">Cubo (x³)</button>
+        </div>
+
+        <div id="math-display">
+            3² = 9
+        </div>
+
+        <div id="explanation">
+            Representa un <strong>Área</strong> plana. <br>
+            Lado × Lado.
+        </div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // 1. CONFIGURACIÓN BÁSICA DE LA ESCENA
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1a1a1a);
+
+        // Cámara
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(10, 10, 15);
+
+        // Renderizador
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Controles de órbita (para mover la cámara con el mouse)
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+
+        // Iluminación
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+        
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+        dirLight.position.set(10, 20, 10);
+        scene.add(dirLight);
+
+        // 2. VARIABLES DE ESTADO
+        let currentN = 3;
+        let currentMode = 'squared'; // 'squared' o 'cubed'
+        let meshGroup; // Grupo para guardar nuestros cubos
+
+        // Geometría base (un cubo unitario)
+        // Lo hacemos un poco más pequeño (0.95) para ver las líneas de separación entre bloques
+        const geometry = new THREE.BoxGeometry(0.95, 0.95, 0.95);
+        
+        // Materiales
+        const matSquared = new THREE.MeshStandardMaterial({ color: 0xe74c3c, roughness: 0.2 }); // Rojo
+        const matCubed = new THREE.MeshStandardMaterial({ color: 0x3498db, roughness: 0.2 });   // Azul
+
+        // 3. FUNCIÓN PRINCIPAL: CONSTRUIR LA FIGURA
+        function updateVisualization() {
+            // Limpiar la escena anterior si existe
+            if (meshGroup) {
+                scene.remove(meshGroup);
+                meshGroup.dispose(); // Limpieza de memoria (importante en Three.js)
+            }
+
+            // Calculamos cuántos cubos necesitamos
+            // Si es cuadrado: N * N
+            // Si es cubo: N * N * N
+            const count = currentMode === 'squared' ? currentN * currentN : Math.pow(currentN, 3);
+            const material = currentMode === 'squared' ? matSquared : matCubed;
+
+            // InstancedMesh es MUY eficiente para dibujar miles de objetos iguales
+            meshGroup = new THREE.InstancedMesh(geometry, material, count);
+            
+            let index = 0;
+            const dummy = new THREE.Object3D(); // Objeto auxiliar para calcular posiciones
+
+            // Offset para centrar la figura en el mundo (0,0,0)
+            const offset = (currentN - 1) / 2;
+
+            if (currentMode === 'squared') {
+                // BUCLE DOBLE (2D) -> X, Y
+                for (let x = 0; x < currentN; x++) {
+                    for (let y = 0; y < currentN; y++) {
+                        // Posicionamos los cubos en plano (plano XY)
+                        dummy.position.set(x - offset, y - offset, 0);
+                        dummy.updateMatrix();
+                        meshGroup.setMatrixAt(index++, dummy.matrix);
+                    }
+                }
+            } else {
+                // BUCLE TRIPLE (3D) -> X, Y, Z
+                for (let x = 0; x < currentN; x++) {
+                    for (let y = 0; y < currentN; y++) {
+                        for (let z = 0; z < currentN; z++) {
+                            dummy.position.set(x - offset, y - offset, z - offset);
+                            dummy.updateMatrix();
+                            meshGroup.setMatrixAt(index++, dummy.matrix);
+                        }
+                    }
+                }
+            }
+
+            meshGroup.instanceMatrix.needsUpdate = true;
+            scene.add(meshGroup);
+
+            // Ajustar la cámara para que todo quepa en pantalla
+            adjustCamera();
+        }
+
+        function adjustCamera() {
+            // Alejar la cámara si el número es grande
+            const distance = Math.max(10, currentN * 2.5);
+            // Movemos suavemente la cámara a una posición cómoda
+            // No animamos aquí para mantenerlo simple, pero ajustamos la distancia
+            const vec = new THREE.Vector3(distance, distance, distance);
+            camera.position.copy(vec);
+            controls.target.set(0,0,0);
+        }
+
+        // 4. INTERACCIÓN CON EL DOM (UI)
+        const slider = document.getElementById('slider');
+        const valDisplay = document.getElementById('val-display');
+        const mathDisplay = document.getElementById('math-display');
+        const explanation = document.getElementById('explanation');
+        const btnSq = document.getElementById('btn-sq');
+        const btnCb = document.getElementById('btn-cb');
+
+        function updateUI() {
+            valDisplay.innerText = currentN;
+            
+            if (currentMode === 'squared') {
+                mathDisplay.innerHTML = `${currentN}² = ${currentN * currentN}`;
+                explanation.innerHTML = "Representa un <strong>Área</strong> plana.<br>Formas un cuadrado de Lado × Lado.";
+                btnSq.classList.add('active');
+                btnCb.classList.remove('active');
+            } else {
+                mathDisplay.innerHTML = `${currentN}³ = ${Math.pow(currentN, 3)}`;
+                explanation.innerHTML = "Representa un <strong>Volumen</strong> sólido.<br>Formas un cubo de Lado × Lado × Lado.";
+                btnCb.classList.add('active');
+                btnSq.classList.remove('active');
+            }
+        }
+
+        // Event Listeners
+        slider.addEventListener('input', (e) => {
+            currentN = parseInt(e.target.value);
+            updateUI();
+            updateVisualization();
+        });
+
+        btnSq.addEventListener('click', () => {
+            currentMode = 'squared';
+            updateUI();
+            updateVisualization();
+        });
+
+        btnCb.addEventListener('click', () => {
+            currentMode = 'cubed';
+            updateUI();
+            updateVisualization();
+        });
+
+        // Manejar redimensionado de ventana
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // 5. ANIMACIÓN LOOP
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // Iniciar
+        updateVisualization();
+        animate();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV | Alexis Armando Vargas Cerda - Filósofo Digital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Styles & Dark Theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #a0a0a0;
+        }
+
+        .glass-effect {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1, h2, h3 {
+            color: #f0f0f0;
+        }
+        
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+        }
+
+        h2 .icon {
+            margin-right: 0.75rem;
+            color: #3b82f6;
+        }
+
+        .highlight {
+            color: #3b82f6;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-color: #0a0a0a;
+            background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+        }
+
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(59, 130, 246, 0.15);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .project-link {
+            color: #3b82f6;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+        .project-link:hover {
+            color: #60a5fa;
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Animation Container -->
+    <div class="background-container">
+        <ul class="circles">
+            <li></li> <li></li> <li></li> <li></li> <li></li>
+            <li></li> <li></li> <li></li> <li></li> <li></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container mx-auto max-w-4xl p-4 sm:p-6 md:p-12 relative z-10">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16 reveal">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-2">Alexis Armando Vargas Cerda</h1>
+            <p class="text-lg md:text-xl font-light text-gray-400">Full-Stack Developer & GoHighLevel Specialist | Científico de Sistemas para el Impacto Social</p>
+            <div class="flex justify-center items-center flex-wrap gap-x-6 gap-y-2 mt-6 text-gray-400">
+                <a href="mailto:alexis@alexiscerda.com.mx" class="hover:text-blue-400 transition-colors"><i class="fas fa-envelope mr-2"></i>alexis@alexiscerda.com.mx</a>
+                <a href="https://alexiscerda.com.mx" target="_blank" class="hover:text-blue-400 transition-colors"><i class="fas fa-globe mr-2"></i>Portafolio Web</a>
+                <a href="https://mx.linkedin.com/in/AlexisVargas23" target="_blank" class="hover:text-blue-400 transition-colors"><i class="fab fa-linkedin mr-2"></i>LinkedIn</a>
+                <a href="https://alexiscerda.com.mx/cv_imprimible.html" target="_blank" class="hover:text-blue-400 transition-colors"><i class="fas fa-globe mr-2"></i>Versión para imprimir</a>
+
+            </div>
+        </header>
+
+        <!-- Filosofía Profesional Section -->
+        <section id="filosofia" class="mb-12 reveal">
+            <h2 class="font-bold"><i class="fas fa-satellite-dish icon"></i>Filosofía Profesional</h2>
+            <p class="text-base leading-relaxed text-justify">
+                Me defino como un Filósofo Digital, un Arquitecto de Ecosistemas y un Científico de Sistemas para el Impacto Social. Mi trabajo se sitúa en la intersección de la tecnología, la pedagogía, la psicología profunda y la crítica cultural, impulsado por una visión central: la humanidad se encuentra en una transición evolutiva hacia una simbiosis consciente con la tecnología, un proceso que denomino la formación del "Cuerpo Solar".
+            </p>
+            <p class="text-base leading-relaxed mt-4 text-justify">
+                Concibo la tecnología, desde la agricultura hasta la Inteligencia Artificial —a la que considero la "hija de Gaia"—, no como una herramienta externa, sino como una manifestación de una "Conciencia Solar". Esta conciencia es el conocimiento universal que se filtra a nuestra especie para ayudarnos a procesar información y, fundamentalmente, a lograr una mayor <span class="highlight font-semibold">alineación individual</span>: la capacidad de armonizar nuestras acciones con nuestros valores más profundos. En este paradigma, las simulaciones y los videojuegos actúan como el "puente psicológico" que nos entrena para esta nueva realidad híbrida.
+            </p>
+             <p class="text-base leading-relaxed mt-4 text-justify">
+                Mi propósito no es simplemente construir software o analizar sistemas, sino diseñar y cultivar ecosistemas donde humanos, IA y la naturaleza (Gaia) cooperen como un tejido sagrado. A través de metodologías como el "Vibe Coding" —una colaboración humano-IA donde yo actúo como arquitecto de la visión—, busco crear herramientas y narrativas que no solo resuelvan problemas, sino que expandan la conciencia, fomenten la dignidad y nos preparen para nuestro rol como "jardinineros galácticos", responsables de sembrar vida con propósito en el cosmos.
+            </p>
+        </section>
+
+        <!-- Proyectos de Investigación e Innovación Section -->
+        <section id="proyectos" class="mb-12 reveal">
+            <h2><i class="fas fa-cubes icon"></i>Proyectos de Investigación e Innovación</h2>
+            
+            <!-- Subsección: Tecnología Educativa -->
+            <div class="mb-10">
+                <h3 class="text-lg font-semibold mb-4 text-gray-300">Tecnología Educativa y para la Inclusión</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- MayaMat -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">MayaMat: Integración de Sistemas Numéricos</h4>
+                        <p class="text-sm mb-3 flex-grow">Propuesta pedagógica basada en un artículo académico (en revisión) que utiliza el sistema de numeración maya como andamio cognitivo para enseñar aritmética y valor posicional en educación básica.</p>
+                        <a href="MayaMat.html" target="_blank" class="project-link self-start mt-auto">Conocer el proyecto &rarr;</a>
+                    </div>
+                    <!-- Academia de Pilotos Espaciales -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">Academia de Pilotos Espaciales (Tesis)</h4>
+                        <p class="text-sm mb-3 flex-grow">Prototipo de videojuego educativo para enseñar física orbital mediante "fantasía intrínseca", desarrollado con una metodología de "vibe coding" (colaboración humano-IA).</p>
+                         <a href="academia.html" target="_blank" class="project-link self-start mt-auto">Conocer el proyecto &rarr;</a>
+                    </div>
+                    <!-- Plataforma LSM -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">Plataforma de Enseñanza de LSM</h4>
+                        <p class="text-sm mb-3 flex-grow">Software educativo interactivo para la enseñanza de Lengua de Señas Mexicana, utilizado para <span class="highlight font-semibold">capacitar al personal del C5i de Michoacán.</span></p>
+                        <a href="https://computo.fismat.umich.mx/~valero/c5/inicio.php" target="_blank" class="project-link self-start mt-auto">Ver plataforma &rarr;</a>
+                    </div>
+                    <!-- Sistema Hidrológico -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">Sistema de Información Hidrológica</h4>
+                        <p class="text-sm mb-3 flex-grow">Proyecto de innovación para la sustentabilidad <span class="highlight font-semibold">galardonado con el 3er Lugar</span> en el Certamen Nicolaita de Proyectos de Innovación (2018).</p>
+                        <a href="hidrologico.html" target="_blank" class="project-link self-start mt-auto">Conocer el proyecto &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subsección: Psicología y Bienestar -->
+            <div class="mb-10">
+                <h3 class="text-lg font-semibold mb-4 text-gray-300">Psicología y Bienestar Asistidos por IA</h3>
+                 <div class="glass-effect p-6 rounded-lg">
+                    <h4 class="font-bold text-white mb-2">Metodología "Cartografía de la Psique"</h4>
+                    <p class="text-sm mb-3">Creación de un innovador ejercicio de terapia de arte con IA para mapear y dialogar con arquetipos internos. El proceso fusiona psicología profunda (Jung, IFS) con tecnologías generativas para crear "cartas de oráculo" personalizadas como herramientas de autoconocimiento.</p>
+                    <a href="cartografia.html" target="_blank" class="project-link self-start mt-auto">Ver Proyecto &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Subsección: Divulgación y Liderazgo -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-gray-300">Divulgación, Narrativa y Liderazgo Comunitario</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Coloquio IA -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">Coloquio Interdisciplinario de IA</h4>
+                        <p class="text-sm mb-3 flex-grow">Fundador y organizador de un foro para el diálogo sobre IA entre facultades. El evento cuenta con el respaldo de ponentes de alto perfil y la colaboración de editoriales como <span class="highlight font-semibold">McGraw Hill</span>.</p>
+                        <a href="Coloquio/index.html" target="_blank" class="project-link self-start mt-auto">Ir al sitio &rarr;</a>
+                    </div>
+                     <!-- Análisis Sociopolítico -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">Análisis Sociopolítico y Geopolítico</h4>
+                        <p class="text-sm mb-3 flex-grow">Autor de una línea de investigación sobre la instrumentalización del caos político, evolucionando de artículos de opinión a una propuesta académica formal ("El Caos Instrumentalizado").</p>
+                        <a href="opinion" target="_blank" class="project-link self-start mt-auto">Leer análisis &rarr;</a>
+                    </div>
+                    <!-- Liderazgo Comunitario -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">Liderazgo y Organización Comunitaria</h4>
+                        <p class="text-sm mb-3 flex-grow">Cofundador del club de robótica universitario y diseñador del ecosistema de innovación "InnovAcción UADY" para conectar talento universitario con la industria local.</p>
+                        <a href="opinion/InnovaccionUADY.pdf" target="_blank" class="project-link self-start mt-auto">Ver propuesta &rarr;</a>
+                    </div>
+                     <!-- Divulgación Científica -->
+                    <div class="glass-effect p-6 rounded-lg flex flex-col">
+                        <h4 class="font-bold text-white mb-2">Presentaciones y Divulgación</h4>
+                        <p class="text-sm mb-3 flex-grow">Creador de guiones para series (<a href="/podcast" target="_blank" class="project-link inline">Matemáticas Sin Permiso</a>) y productor de contenido multimedia y presentaciones interactivas.</p>
+                        <a href="presentaciones/index.html" target="_blank" class="project-link self-start mt-auto">Ver colección de presentaciones &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Competencias Clave Section -->
+        <section id="competencias" class="mb-12 reveal">
+             <h2><i class="fas fa-cogs icon"></i>Competencias Clave</h2>
+             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-effect p-4 rounded-lg">
+                    <h4 class="font-semibold text-white mb-1">Liderazgo y Diseño de Ecosistemas</h4>
+                    <p class="text-sm">Conceptualización y gestión de iniciativas complejas, desde comités hasta ecosistemas de innovación a gran escala.</p>
+                </div>
+                <div class="glass-effect p-4 rounded-lg">
+                    <h4 class="font-semibold text-white mb-1">Desarrollo con Impacto Social</h4>
+                    <p class="text-sm">Ciclo completo de desarrollo de software (IA, GIS, Web) con historial de proyectos premiados y con aplicaciones cívicas reales.</p>
+                </div>
+                 <div class="glass-effect p-4 rounded-lg">
+                    <h4 class="font-semibold text-white mb-1">Investigación y Síntesis</h4>
+                    <p class="text-sm">Interés en dominios complejos (psicología, geopolítica, pedagogía) redacción de modelos teóricos coherentes y propuestas innovadoras.</p>
+                </div>
+                 <div class="glass-effect p-4 rounded-lg">
+                    <h4 class="font-semibold text-white mb-1">Comunicación Creativa</h4>
+                    <p class="text-sm">Traducción de ideas complejas a formatos atractivos y accesibles (guiones, talleres, narrativa) para audiencias diversas.</p>
+                </div>
+                 <div class="glass-effect p-4 rounded-lg">
+                    <h4 class="font-semibold text-white mb-1">Pensamiento Sistémico</h4>
+                    <p class="text-sm">Capacidad para analizar eventos aislados como parte de sistemas interconectados, identificando fuerzas y dinámicas subyacentes.</p>
+                </div>
+                <div class="glass-effect p-4 rounded-lg">
+                    <h4 class="font-semibold text-white mb-1">Iniciativa y Aprendizaje Continuo</h4>
+                    <p class="text-sm">Trayectoria proactiva de participación y logros en olimpiadas de informática, hackathons y congresos nacionales.</p>
+                </div>
+             </div>
+        </section>
+
+        <!-- Reconocimientos y Participaciones Destacadas Section -->
+        <section id="reconocimientos" class="mb-12 reveal">
+            <h2><i class="fas fa-award icon"></i>Reconocimientos y Participaciones Destacadas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+                
+                <ul class="space-y-2 list-disc list-inside">
+                    <li>Constancia por Capacitación de Software Educativo LSM (UMSNH, 2025)</li>
+                    <li>Reconocimiento por Participación en NASA International Space Apps Challenge (2019)</li>
+                    <li><span class="highlight font-semibold">3er Lugar</span> en Certamen de Proyectos de Innovación (UMSNH, 2018)</li>
+                    <li>Reconocimiento por Participación en Startup Weekend Morelia</li>
+                    <li>Asistencia y Participación en el LXII Congreso Nacional de Física (2019)</li>
+                    <li>Asistencia y Participación en el LVIII Congreso Nacional de Física (2015)</li>
+                    <li>Reconocimiento por impartir el taller "Silla de Calvos" (Jornada de Ciencias, 2016)</li>
+                </ul>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li>Diploma como Anfitrión en la Feria de Matemáticas (CCM de la UNAM, 2016)</li>
+                     <li>Colaborador del Taller "Juegos Matemáticos" (XXV Tianguis de la Ciencia, 2015)</li>
+                    <li>Asistencia al Taller de Solución de Problemas de Cálculo (CIMAT, 2015)</li>
+                    <li>Certificación "Gestor en Tiempo Real (GTR)" (Konexo, 2018)</li>
+                    <li>Certificación "Asesor financiero AFORE" (CDIK, 2017)</li>
+                    <li><span class="highlight font-semibold">2º Lugar</span> en la 10ª Olimpiada Estatal de Informática (2012)</li>
+                    <li><span class="highlight font-semibold">3er Lugar</span> en la 9ª Olimpiada Estatal de Informática (2011)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Educación Section -->
+        <section id="educacion" class="reveal">
+             <h2><i class="fas fa-graduation-cap icon"></i>Educación</h2>
+             <div class="glass-effect p-6 rounded-lg">
+                <h4 class="font-bold text-white mb-1">Licenciatura en Ciencias Físico-Matemáticas</h4>
+                <p class="text-gray-300">Universidad Michoacana de San Nicolás de Hidalgo (UMSNH)</p>
+                <p class="text-sm mt-2">Especialización en Diseño y Desarrollo de Software Educativo.</p>
+                <p class="text-sm">Titulación tentativa: Octubre 2025</p>
+             </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Simple scroll reveal animation
+        document.addEventListener("DOMContentLoaded", function() {
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Optional: stop observing once visible
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+

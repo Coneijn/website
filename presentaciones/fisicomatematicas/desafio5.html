@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío 7 Días: Tiro Parabólico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+        }
+        .answer-block {
+            background: rgba(4, 120, 87, 0.1);
+            border: 1px solid #047857;
+        }
+        .pending-block {
+            background: rgba(30, 64, 175, 0.1);
+            border: 1px solid #1e40af;
+        }
+        .exercise-question {
+            padding: 10px;
+            font-size: 1.125rem;
+            color: #E5E7EB;
+            line-height: 1.6;
+        }
+        .math-container {
+            padding: 10px;
+            background-color: rgba(17, 24, 39, 0.7);
+            border-radius: 8px;
+            margin: 5px 0;
+            text-align: center;
+        }
+        .katex {
+            font-size: 1.25rem !important;
+        }
+        .parabolic-highlight {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen antialiased">
+
+    <div class="max-w-4xl mx-auto p-4 sm:p-8">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-white mb-2">Desafío de 7 Días: Tiro Parabólico</h1>
+            <p class="text-xl text-orange-400">Dominando "El Movimiento en Dos Dimensiones"</p>
+            <p class="text-gray-400 mt-2">Cada día se desbloquea un nuevo set. Al día siguiente, podrás ver sus respuestas.</p>
+        </header>
+
+        <main id="exercise-container" class="space-y-6">
+            <!-- Los ejercicios se cargarán aquí por JavaScript -->
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- CONFIGURACIÓN ---
+            // Fecha de inicio del desafío (28 de noviembre de 2025)
+            const PROGRAM_START_DATE = new Date('2025-11-28T00:00:00');
+
+            // --- BASE DE DATOS DE EJERCICIOS DE TIRO PARABÓLICO ---
+            const allExerciseData = [
+                {
+                    day: 1,
+                    title: "Día 1: Fundamentos del Tiro Parabólico",
+                    exercises: [
+                        { q: "Un proyectil se lanza con velocidad inicial de 40 m/s con un ángulo de 30° sobre la horizontal. Calcula las componentes horizontal y vertical de la velocidad inicial.", h: "Usa $v_{0x} = v_0 \\cos \\theta$ y $v_{0y} = v_0 \\sin \\theta$.", a: "$$v_{0x} = 40 \\cdot \\cos 30° = 40 \\cdot \\frac{\\sqrt{3}}{2} \\approx 34.64 m/s$$ $$v_{0y} = 40 \\cdot \\sin 30° = 40 \\cdot 0.5 = 20 m/s$$" },
+                        { q: "Explica por qué en el tiro parabólico el movimiento horizontal es MRU y el vertical es MRUA.", h: "Considera las fuerzas que actúan en cada dirección.", a: "En la dirección horizontal no hay aceleración (si despreciamos la resistencia del aire), por lo que es MRU. En la dirección vertical, la aceleración es constante e igual a $g = 9.8 m/s^2$ hacia abajo, por lo que es MRUA." },
+                        { q: "Un balón se patea con velocidad inicial de 15 m/s a 45°. ¿Cuál es su alcance horizontal máximo? (Usa $g=9.8 m/s^2$)", h: "Usa la fórmula $R = \\frac{v_0^2 \\sin 2\\theta}{g}$.", a: "$$R = \\frac{(15)^2 \\cdot \\sin 90°}{9.8} = \\frac{225 \\cdot 1}{9.8} \\approx 22.96 m$$" }
+                    ]
+                },
+                {
+                    day: 2,
+                    title: "Día 2: Altura Máxima y Tiempo de Vuelo",
+                    exercises: [
+                        { q: "Un objeto se lanza con $v_0 = 25 m/s$ y $\\theta = 60°$. Calcula la altura máxima que alcanza.", h: "En la altura máxima, $v_y = 0$. Usa $y_{max} = \\frac{v_0^2 \\sin^2 \\theta}{2g}$.", a: "$$y_{max} = \\frac{(25)^2 \\cdot (\\sin 60°)^2}{2 \\cdot 9.8} = \\frac{625 \\cdot (\\frac{\\sqrt{3}}{2})^2}{19.6} = \\frac{625 \\cdot 0.75}{19.6} \\approx 23.92 m$$" },
+                        { q: "Para el mismo lanzamiento anterior, calcula el tiempo total de vuelo.", h: "Usa $t_{total} = \\frac{2v_0 \\sin \\theta}{g}$.", a: "$$t_{total} = \\frac{2 \\cdot 25 \\cdot \\sin 60°}{9.8} = \\frac{50 \\cdot \\frac{\\sqrt{3}}{2}}{9.8} \\approx \\frac{43.30}{9.8} \\approx 4.42 s$$" },
+                        { q: "Verifica que el tiempo para alcanzar la altura máxima es exactamente la mitad del tiempo total de vuelo.", h: "Usa $t_{max} = \\frac{v_0 \\sin \\theta}{g}$.", a: "$$t_{max} = \\frac{25 \\cdot \\sin 60°}{9.8} = \\frac{25 \\cdot \\frac{\\sqrt{3}}{2}}{9.8} \\approx \\frac{21.65}{9.8} \\approx 2.21 s$$ Efectivamente, $2.21 s$ es la mitad de $4.42 s$." }
+                    ]
+                },
+                {
+                    day: 3,
+                    title: "Día 3: Ecuaciones Paramétricas",
+                    exercises: [
+                        { q: "Escribe las ecuaciones paramétricas de posición para un proyectil lanzado con $v_0 = 30 m/s$ y $\\theta = 37°$.", h: "Recuerda: $x(t) = v_{0x} t$ y $y(t) = v_{0y} t - \\frac{1}{2}gt^2$.", a: "$$v_{0x} = 30 \\cdot \\cos 37° \\approx 30 \\cdot 0.8 = 24 m/s$$ $$v_{0y} = 30 \\cdot \\sin 37° \\approx 30 \\cdot 0.6 = 18 m/s$$ $$x(t) = 24t$$ $$y(t) = 18t - 4.9t^2$$" },
+                        { q: "Para el lanzamiento anterior, ¿cuál es la posición del proyectil a los 2 segundos?", h: "Sustituye $t=2$ en las ecuaciones paramétricas.", a: "$$x(2) = 24 \\cdot 2 = 48 m$$ $$y(2) = 18 \\cdot 2 - 4.9 \\cdot (2)^2 = 36 - 19.6 = 16.4 m$$ Posición: $(48 m, 16.4 m)$" },
+                        { q: "Elimina el parámetro tiempo para obtener la ecuación de la trayectoria $y$ en función de $x$.", h: "Despeja $t$ de $x(t)$ y sustitúyelo en $y(t)$.", a: "De $x = 24t$ tenemos $t = \\frac{x}{24}$. Sustituyendo: $$y = 18 \\cdot \\frac{x}{24} - 4.9 \\cdot \\left(\\frac{x}{24}\\right)^2 = 0.75x - 0.00851x^2$$ Esta es la ecuación de una parábola." }
+                    ]
+                },
+                {
+                    day: 4,
+                    title: "Día 4: Alcance Máximo y Ángulos Complementarios",
+                    exercises: [
+                        { q: "Demuestra que el alcance máximo se obtiene con un ángulo de 45° para una velocidad inicial dada.", h: "Usa $R = \\frac{v_0^2 \\sin 2\\theta}{g}$ y encuentra el valor máximo de $\\sin 2\\theta$.", a: "El alcance $R = \\frac{v_0^2 \\sin 2\\theta}{g}$ es máximo cuando $\\sin 2\\theta$ es máximo. Como $\\sin 2\\theta \\leq 1$, el valor máximo es 1, que ocurre cuando $2\\theta = 90°$, es decir, $\\theta = 45°$." },
+                        { q: "Se lanza un proyectil con $v_0 = 50 m/s$. Calcula el alcance para $\\theta = 30°$ y $\\theta = 60°$. ¿Qué observas?", h: "Usa la fórmula del alcance para ambos ángulos.", a: "Para $\\theta = 30°$: $$R = \\frac{50^2 \\cdot \\sin 60°}{9.8} = \\frac{2500 \\cdot 0.866}{9.8} \\approx 220.92 m$$ Para $\\theta = 60°$: $$R = \\frac{50^2 \\cdot \\sin 120°}{9.8} = \\frac{2500 \\cdot 0.866}{9.8} \\approx 220.92 m$$ Los alcances son iguales. Ángulos complementarios (30° y 60°) producen el mismo alcance." },
+                        { q: "¿Por qué ángulos complementarios producen el mismo alcance?", h: "Examina la fórmula $R = \\frac{v_0^2 \\sin 2\\theta}{g}$.", a: "Porque $\\sin 2\\theta = \\sin 2(90° - \\theta) = \\sin(180° - 2\\theta) = \\sin 2\\theta$. Por ejemplo: $\\sin 60° = \\sin 120°$." }
+                    ]
+                },
+                {
+                    day: 5,
+                    title: "Día 5: Tiro Parabólico con Altura Inicial",
+                    exercises: [
+                        { q: "Se lanza un objeto desde lo alto de un edificio de 20 m de altura, con $v_0 = 15 m/s$ y $\\theta = 25°$ sobre la horizontal. Calcula el tiempo que tarda en llegar al suelo.", h: "Usa $y(t) = y_0 + v_{0y}t - \\frac{1}{2}gt^2$ con $y_0 = 20 m$ y resuelve la ecuación cuadrática cuando $y=0$.", a: "$$v_{0y} = 15 \\cdot \\sin 25° \\approx 15 \\cdot 0.4226 = 6.34 m/s$$ $$0 = 20 + 6.34t - 4.9t^2$$ $$4.9t^2 - 6.34t - 20 = 0$$ $$t = \\frac{6.34 \\pm \\sqrt{(6.34)^2 + 4 \\cdot 4.9 \\cdot 20}}{2 \\cdot 4.9} \\approx \\frac{6.34 \\pm \\sqrt{40.2 + 392}}{9.8} = \\frac{6.34 \\pm 20.8}{9.8}$$ Tomamos la raíz positiva: $t \\approx \\frac{27.14}{9.8} \\approx 2.77 s$" },
+                        { q: "Para el lanzamiento anterior, calcula el alcance horizontal.", h: "Usa $x(t) = v_{0x}t$ con el tiempo calculado.", a: "$$v_{0x} = 15 \\cdot \\cos 25° \\approx 15 \\cdot 0.9063 = 13.59 m/s$$ $$x = 13.59 \\cdot 2.77 \\approx 37.64 m$$" },
+                        { q: "¿Cómo afecta la altura inicial al alcance máximo?", h: "Compara con un lanzamiento desde el suelo con los mismos parámetros.", a: "La altura inicial aumenta el alcance porque el proyectil tiene más tiempo en el aire antes de llegar al suelo." }
+                    ]
+                },
+                {
+                    day: 6,
+                    title: "Día 6: Aplicaciones y Problemas con Objetivos",
+                    exercises: [
+                        { q: "Un jugador de fútbol patea un balón desde el suelo con $v_0 = 20 m/s$. ¿Con qué ángulo debe patear para que el balón caiga a 30 m de distancia?", h: "Usa $R = \\frac{v_0^2 \\sin 2\\theta}{g}$ y despeja $\\theta$.", a: "$$30 = \\frac{20^2 \\cdot \\sin 2\\theta}{9.8} = \\frac{400 \\cdot \\sin 2\\theta}{9.8}$$ $$\\sin 2\\theta = \\frac{30 \\cdot 9.8}{400} = 0.735$$ $$2\\theta = \\arcsin(0.735) \\approx 47.3°$ o $132.7°$$ $$\\theta \\approx 23.65°$ o $66.35°$$" },
+                        { q: "Un cañón dispara un proyectil con $v_0 = 100 m/s$ desde el suelo. Hay un blanco a 800 m de distancia en una colina de 50 m de altura. ¿Logrará impactar?", h: "Calcula la altura del proyectil cuando $x = 800 m$ y compárala con 50 m.", a: "Primero encontramos el tiempo cuando $x=800$: $$800 = 100 \\cdot \\cos \\theta \\cdot t \\rightarrow t = \\frac{8}{\\cos \\theta}$$ La altura en ese instante: $$y = 100 \\cdot \\sin \\theta \\cdot t - 4.9t^2 = 100 \\cdot \\sin \\theta \\cdot \\frac{8}{\\cos \\theta} - 4.9 \\cdot \\frac{64}{\\cos^2 \\theta}$$ $$y = 800 \\cdot \\tan \\theta - \\frac{313.6}{\\cos^2 \\theta}$$ Para impactar, necesitamos $y = 50$. Esto da una ecuación que depende de $\\theta$. Con $\\theta = 45°$: $y = 800 - 627.2 = 172.8 m$ (muy alto). Con $\\theta$ menor, podemos lograr el impacto." },
+                        { q: "Explica cómo resolverías el problema anterior numéricamente.", h: "Plantea la ecuación y describe un método de solución.", a: "Podemos plantear la ecuación $800 \\cdot \\tan \\theta - \\frac{313.6}{\\cos^2 \\theta} = 50$ y resolver numéricamente (por ejemplo, con el método de bisección) o probar ángulos hasta encontrar uno que satisfaga la ecuación." }
+                    ]
+                },
+                {
+                    day: 7,
+                    title: "Día 7: Desafío Final Combinado",
+                    exercises: [
+                        { q: "Un avión vuela horizontalmente a 200 m de altura con velocidad de 250 m/s. Suelta un paquete de ayuda. ¿A qué distancia horizontal del objetivo debe soltarlo para que caiga exactamente en el blanco?", h: "El paquete tiene la velocidad horizontal del avión inicialmente.", a: "Primero, tiempo de caída: $$200 = \\frac{1}{2} \\cdot 9.8 \\cdot t^2 \\rightarrow t^2 = \\frac{400}{9.8} \\approx 40.82 \\rightarrow t \\approx 6.39 s$$ Distancia horizontal: $$x = 250 \\cdot 6.39 \\approx 1597.5 m$$ Debe soltarlo a aproximadamente 1598 m antes del objetivo." },
+                        { q: "Un jugador de baloncesto lanza un tiro libre desde 4.6 m del aro (que está a 3.05 m de altura) con ángulo de 50°. ¿Con qué velocidad mínima debe lanzar para que el balón entre al aro?", h: "Plantea las ecuaciones de movimiento y resuelve para $v_0$.", a: "$$x = v_0 \\cos 50° \\cdot t = 4.6$$ $$y = v_0 \\sin 50° \\cdot t - 4.9t^2 = 3.05$$ De la primera: $t = \\frac{4.6}{v_0 \\cos 50°}$. Sustituyendo en la segunda: $$3.05 = v_0 \\sin 50° \\cdot \\frac{4.6}{v_0 \\cos 50°} - 4.9 \\cdot \\left(\\frac{4.6}{v_0 \\cos 50°}\\right)^2$$ $$3.05 = 4.6 \\cdot \\tan 50° - \\frac{4.9 \\cdot 21.16}{v_0^2 \\cos^2 50°}$$ Resolviendo: $v_0 \\approx 7.5 m/s$" },
+                        { q: "Dos proyectiles se lanzan simultáneamente desde el mismo punto con la misma velocidad inicial pero con ángulos $\\alpha$ y $\\beta$. Demuestra que chocan en el aire si $\\tan \\alpha \\cdot \\tan \\beta = 1$.", h: "Iguala las ecuaciones de posición de ambos proyectiles.", a: "Para el proyectil 1: $$x_1 = v_0 \\cos \\alpha \\cdot t, \\quad y_1 = v_0 \\sin \\alpha \\cdot t - \\frac{1}{2}gt^2$$ Para el proyectil 2: $$x_2 = v_0 \\cos \\beta \\cdot t, \\quad y_2 = v_0 \\sin \\beta \\cdot t - \\frac{1}{2}gt^2$$ Para que choquen: $x_1 = x_2$ y $y_1 = y_2$. De $x_1 = x_2$: $$v_0 \\cos \\alpha \\cdot t = v_0 \\cos \\beta \\cdot t \\rightarrow \\cos \\alpha = \\cos \\beta$$ Esto implica $\\alpha = \\beta$ (caso trivial) o debemos considerar tiempos diferentes. En realidad, para que choquen en algún punto de sus trayectorias, las ecuaciones de trayectoria deben intersectarse: $$\\tan \\alpha - \\frac{g}{2v_0^2 \\cos^2 \\alpha}x^2 = \\tan \\beta - \\frac{g}{2v_0^2 \\cos^2 \\beta}x^2$$ Simplificando se obtiene $\\tan \\alpha \\cdot \\tan \\beta = 1$." }
+                    ]
+                }
+            ];
+
+            // --- FUNCIONES ---
+
+            /**
+             * Calcula el número de días desde la fecha de inicio.
+             */
+            function calculateCurrentDayNumber(startDate, today) {
+                const msPerDay = 1000 * 60 * 60 * 24;
+                const start = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+                const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                const diffTime = end.getTime() - start.getTime();
+                const diffDays = Math.floor(diffTime / msPerDay);
+                return diffDays + 1; // 1-based index (Día 1, Día 2...)
+            }
+
+            /**
+             * Renderiza todos los ejercicios en el contenedor.
+             */
+            function renderExercises() {
+                const container = document.getElementById('exercise-container');
+                if (!container) return;
+                
+                container.innerHTML = ''; // Limpiar contenedor
+                
+                const today = new Date();
+                const currentDayNumber = calculateCurrentDayNumber(PROGRAM_START_DATE, today);
+                const isProgramOver = (currentDayNumber > 7);
+
+                // Iterar por los 7 días
+                for (let i = 1; i <= 7; i++) {
+                    const dayData = allExerciseData.find(d => d.day === i);
+                    if (!dayData) continue;
+
+                    const showAnswers = (i < currentDayNumber) || isProgramOver;
+                    const isLocked = (i > currentDayNumber) && !isProgramOver;
+
+                    if (isLocked) {
+                        // Renderizar tarjeta bloqueada
+                        container.innerHTML += `
+                            <section class="bg-gray-800 rounded-xl shadow-lg p-6 opacity-50 border-2 border-dashed border-gray-700 text-center">
+                                <h2 class="text-2xl font-bold text-gray-500 mb-2">${dayData.title}</h2>
+                                <p class="text-gray-400">Este día se desbloqueará pronto.</p>
+                            </section>
+                        `;
+                    } else {
+                        // Renderizar tarjeta activa (hoy o pasada)
+                        let exercisesHtml = '';
+                        dayData.exercises.forEach(ex => {
+                            
+                            const answerBlock = showAnswers
+                                ? `
+                                <div class="mt-3 answer-block p-3 rounded-lg border border-green-700">
+                                    <span class="font-bold text-green-400">Respuesta: </span>
+                                    <div class="text-gray-100 mt-2">${ex.a}</div>
+                                </div>
+                                `
+                                : `
+                                <div class="mt-3 pending-block p-3 rounded-lg border border-blue-700">
+                                    <p class="text-blue-300 italic">La respuesta estará disponible mañana.</p>
+                                </div>
+                                `;
+
+                            exercisesHtml += `
+                                <article class="bg-gray-700/50 p-4 rounded-lg">
+                                    <p class="exercise-question">${ex.q}</p>
+                                    <p class="text-sm text-gray-400 italic mt-2">${ex.h}</p>
+                                    ${answerBlock}
+                                </article>
+                            `;
+                        });
+
+                        // Botón diario
+                        const dailyButtonHtml = `
+                            <div class="mt-6 text-center pt-6 border-t border-gray-700">
+                                <a href="http://alexiscerda.com.mx/asesorias/" target="_blank" rel="noopener noreferrer" class="inline-block bg-orange-600 text-white font-bold py-2 px-5 rounded-lg text-md hover:bg-orange-700 transition duration-300">
+                                    Enviar Ejercicios (Día ${i})
+                                </a>
+                            </div>
+                        `;
+
+                        container.innerHTML += `
+                            <section class="bg-gray-800 rounded-xl shadow-lg p-6 transition-all duration-300">
+                                <h2 class="text-2xl font-bold text-orange-400 mb-4">${dayData.title}</h2>
+                                <div class="space-y-4">
+                                    ${exercisesHtml}
+                                </div>
+                                ${dailyButtonHtml}
+                            </section>
+                        `;
+                    }
+                }
+                
+                // Reprocesar MathJax después de agregar contenido
+                if (window.MathJax) {
+                    window.MathJax.typesetPromise();
+                }
+            }
+
+            // --- INICIALIZACIÓN ---
+            renderExercises();
+
+        });
+    </script>
+</body>
+</html>

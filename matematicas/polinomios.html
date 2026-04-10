@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resuelve Polinomios ¡Divertido!</title>
+    <!-- MathJax para renderizado de fórmulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #6200ea;
+            --secondary: #03dac6;
+            --dark: #121212;
+            --light: #f5f5f7;
+            --error: #cf6679;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        .polynomial-train {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .term {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            margin: 0.2rem;
+            border-radius: 8px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .term.coef {
+            background: var(--primary);
+            color: white;
+        }
+        canvas {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            margin: 1rem auto;
+            display: block;
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            background-color: white;
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 0.5rem 0;
+        }
+        button:hover {
+            background: #3700b3;
+            transform: translateY(-2px);
+        }
+        input {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin: 0.5rem 0;
+            width: 100%;
+            max-width: 300px;
+        }
+        .solution {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .interactive-box {
+            background: linear-gradient(135deg, #f5f5f7, #e3f2fd);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .history-box {
+    background: linear-gradient(135deg, #fff5f5, #fff);
+    border-left: 4px solid var(--primary);
+    padding: 2rem;
+}
+
+.timeline {
+    position: relative;
+    margin: 2rem 0;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    left: 50px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: var(--primary);
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.timeline-year {
+    background: var(--primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    width: 100px;
+    text-align: center;
+    margin-right: 1rem;
+    z-index: 1;
+}
+
+.timeline-content {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex: 1;
+}
+
+.timeline-item.highlight .timeline-content {
+    background: #e3f2fd;
+    border: 1px dashed var(--primary);
+}
+/* Estilos para la sección numérica */
+.method-explanation {
+    margin: 2rem 0;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.visual-example {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.bisection-steps, .newton-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.controls {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+#bisectionCanvas, #newtonCanvas {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+}
+
+#newtonSlider {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .visual-example {
+        grid-template-columns: 1fr;
+    }
+}
+.formula-box {
+    padding: 1rem;
+    margin-top: 1rem;
+    background: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.fun-fact {
+    font-style: italic;
+    background: #fff9c4;
+    padding: 1rem;
+    border-radius: 8px;
+    display: inline-block;
+}
+/* Estilos para pasos paso a paso */
+.step-by-step {
+    margin: 1.5rem 0;
+}
+.step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+.step-number {
+    background: var(--primary);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+.example {
+    background: #f5f5f5;
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin: 0.5rem 0;
+    overflow-x: auto;
+}
+
+/* Tarjetas de métodos */
+.methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.method-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--secondary);
+}
+
+/* Canvas para cúbicas */
+#cubicCanvas {
+    background: white;
+    border: 1px solid #ddd;
+    margin-top: 1rem;
+}
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--dark);
+            color: white;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .polynomial-train {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>¡Resuelve Polinomios!</h1>
+        <p class="subtitle">Aprende matemáticas de forma divertida y visual</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>¿Qué es un Polinomio?</h2>
+            <p>Un polinomio es como un tren de términos algebraicos. Cada vagón es una potencia de <strong>x</strong>:</p>
+            
+            <div class="polynomial-train">
+                <div class="term coef">3</div>
+                <div class="term">x³</div>
+                <div class="term">-</div>
+                <div class="term coef">2</div>
+                <div class="term">x²</div>
+                <div class="term">+</div>
+                <div class="term coef">5</div>
+                <div class="term">x</div>
+                <div class="term">-</div>
+                <div class="term coef">1</div>
+            </div>
+
+            <p>Las <strong>raíces</strong> son los valores de <strong>x</strong> que hacen que todo el tren valga <strong>cero</strong>.</p>
+        </section>
+        <section class="interactive-box">
+            <h2>🔍 Ecuaciones Lineales (Grado 1)</h2>
+            <p>Las más simples, pero ¡super importantes! Forma general:</p>
+            <div class="formula-box">
+                \[ ax + b = 0 \]
+            </div>
+            
+            <div class="step-by-step">
+                <h3>Pasos para resolver:</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <p><strong>Aísla la x</strong>: Mueve el término constante al otro lado.</p>
+                    <div class="example">
+                        \[a=3; b=6\]
+                        \[ 3x + 6 = 0 \implies 3x = -6 \]
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <p><strong>Despeja x</strong>: Divide por el coeficiente de x.</p>
+                    <div class="example">
+                        \[ x = \frac{-6}{3} = -2 \]
+                    </div>
+                </div>
+            </div>
+        
+            <div class="interactive-tool">
+                <h3>¡Practica tú mismo!</h3>
+                <p>Resuelve: <span id="linearEquation">2x - 4 = 0</span></p>
+                <input type="text" id="linearSolution" placeholder="Respuesta (ej: 2)">
+                <button onclick="checkLinearSolution()">Comprobar</button>
+                <p id="linearFeedback"></p>
+            </div>
+        </section>
+        <section class="interactive-box">
+            <h2>Grafiquemos un Polinomio</h2>
+            <p>Escribe un polinomio y verás su gráfica:</p>
+            <input type="text" id="polynomialInput" placeholder="Ejemplo: x^3 - 2x^2 + 1" value="x^3 - 2x^2 + 1">
+            <button id="drawButton">Dibujar</button>
+            <canvas id="polynomialCanvas"></canvas>
+            <p id="rootsResult"></p>
+        </section>
+
+        <section>
+            <h2>Resuelve Ecuaciones Cuadráticas</h2>
+            <p>Para <strong>ax² + bx + c = 0</strong>, usa la fórmula mágica:</p>
+            <div class="solution">
+                \[ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
+            </div>
+            <p>Prueba con <strong>x² - 5x + 6 = 0</strong>:</p>
+            <div class="solution">
+                \[ x = \frac{5 \pm \sqrt{25 - 24}}{2} = \frac{5 \pm 1}{2} \]
+                <p>¡Las soluciones son <strong>x = 3</strong> y <strong>x = 2</strong>!</p>
+            </div>
+        </section>
+
+        <section class="interactive-box">
+            <h2>Practica con un Ejercicio</h2>
+            <p>Resuelve <strong id="quadraticEquation">x² - 9 = 0</strong>:</p>
+            <input type="text" id="answerInput" placeholder="Escribe las soluciones (ej: 3, -3)">
+            <button id="checkButton" >Comprobar</button>
+            <p id="feedback"></p>
+        </section>
+        
+        <section class="history-box">
+            <h2>📜 La Historia de la "Fórmula Mágica"</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">🎩 2000 a.C.</div>
+                    <div class="timeline-content">
+                        <p><strong>Babilonios</strong> ya resolvían ecuaciones cuadráticas en tablillas de arcilla, ¡pero sin fórmula general!</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">📜 825 d.C.</div>
+                    <div class="timeline-content">
+                        <p><strong>Al-Khwarizmi</strong>, un matemático persa, describió métodos geométricos para resolver ecuaciones cuadráticas en su libro "Al-jabr".</p>
+                    </div>
+                </div>
+                <div class="timeline-item highlight">
+                    <div class="timeline-year">✨ 1545</div>
+                    <div class="timeline-content">
+                        <p><strong>Girolamo Cardano</strong> publicó la fórmula general en su obra "Ars Magna", aunque probablemente la aprendió de Tartaglia y Fibonacci.</p>
+                        <div class="formula-box">
+                            \[ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">🌍 Hoy</div>
+                    <div class="timeline-content">
+                        <p>¡Es la fórmula más famosa del álgebra! Se usa en física, ingeniería, videojuegos y hasta en economía.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="fun-fact">💡 <strong>Sabías que</strong>: El nombre "álgebra" viene del libro de Al-Khwarizmi ("Al-jabr").</p>
+        </section>
+        <section class="interactive-box">
+            <h2>🧩 Ecuaciones Cúbicas y Más (Grado ≥ 3)</h2>
+            <p>¡El territorio de los polinomios avanzados! Forma general:</p>
+            <div class="formula-box">
+                \[ ax^3 + bx^2 + cx + d = 0 \]
+            </div>
+        
+            <div class="methods">
+                <div class="method-card">
+                    <h3>🔍 Método 1: Factorización</h3>
+                    <p>Busca factores comunes o patrones:</p>
+                    <div class="example">
+                        \[ x^3 - x = x(x^2 - 1) = x(x-1)(x+1) \]
+                        <p>Raíces: <strong>0, 1, -1</strong></p>
+                    </div>
+                </div>
+                <div class="method-card">
+                    <h3>🎯 Método 2: Raíces Racionales</h3>
+                    <p>Prueba divisores del término independiente:</p>
+                    <div class="example">
+                        \[ x^3 - 6x^2 + 11x - 6 = 0 \]
+                        <p>Posibles raíces: ±1, ±2, ±3, ±6</p>
+                    </div>
+                </div>
+                <div class="method-card">
+                    <h3>📊 Método 3: Gráficas</h3>
+                    <p>Usa el gráfico interactivo arriba para estimar raíces.</p>
+                    <canvas id="cubicCanvas" width="400" height="200"></canvas>
+                </div>
+            </div>
+        
+            <div class="fun-fact">
+                <p>💡 <strong>Dato curioso</strong>: Las ecuaciones de grado ≥5 no tienen fórmula general, ¡pero podemos usar aproximaciones numéricas!</p>
+            </div>
+        </section>
+        <section class="interactive-box">
+            <h2>🔢 Aproximaciones Numéricas</h2>
+            <p>Cuando las fórmulas exactas no existen (¡o son muy complicadas!), usamos métodos numéricos para encontrar <strong>soluciones aproximadas</strong>.</p>
+            
+            <div class="method-explanation">
+                <h3>Método de Bisección: "Divide y Vencerás"</h3>
+                <div class="visual-example">
+                    <div class="bisection-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <p>Elige un intervalo <strong>[a, b]</strong> donde el polinomio cambie de signo.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <p>Calcula el punto medio <strong>c = (a + b)/2</strong>.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <p>¿El signo de P(c) es igual al de P(a)? Entonces reemplaza <strong>a</strong> por <strong>c</strong>. Si no, reemplaza <strong>b</strong>.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <p>¡Repite hasta que el intervalo sea muy pequeño!</p>
+                        </div>
+                    </div>
+                    <div class="bisection-animation">
+                        <canvas id="bisectionCanvas" width="400" height="250"></canvas>
+                        <div class="controls">
+                            <button id="nextStepBtn">Siguiente Paso</button>
+                            <span id="stepInfo">Paso 0: Elige intervalo [a, b]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="method-explanation">
+                <h3>Método de Newton-Raphson: "Aproximaciones Inteligentes"</h3>
+                <div class="visual-example">
+                    <div class="newton-steps">
+                        <div class="formula-box">
+                            \[ x_{n+1} = x_n - \frac{P(x_n)}{P'(x_n)} \]
+                        </div>
+                        <p>1. Elige un valor inicial <strong>x₀</strong> cercano a la raíz.<br>
+                        2. Usa la fórmula para obtener una mejor aproximación.<br>
+                        3. ¡Repite hasta que la diferencia sea mínima!</p>
+                    </div>
+                    <div class="newton-animation">
+                        <canvas id="newtonCanvas" width="400" height="250"></canvas>
+                        <div class="controls">
+                            <input type="range" id="newtonSlider" min="0" max="5" value="0">
+                            <span id="newtonInfo">Iteración 0: x₀ = 2.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="fun-fact">
+                <p>💡 <strong>Sabías que</strong>: Estos métodos se usan en calculadoras científicas y software como MATLAB para resolver ecuaciones complejas.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 alexiscerda.com.mx - Aprende matemáticas de forma creativa</p>
+    </footer>
+
+    <script>
+        // Esperar a que el DOM esté completamente cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar eventos después de que la página cargue
+            document.getElementById('drawButton').addEventListener('click', drawPolynomial);
+            document.getElementById('checkButton').addEventListener('click', checkAnswer);
+            
+            // Dibujar el polinomio inicial al cargar
+            drawPolynomial();
+        });
+
+        // Función para dibujar el polinomio
+        function drawPolynomial() {
+            const canvas = document.getElementById('polynomialCanvas');
+            const ctx = canvas.getContext('2d');
+            const input = document.getElementById('polynomialInput').value;
+            const rootsResult = document.getElementById('rootsResult');
+
+            // Ajustar tamaño del canvas (importante para calidad)
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Configuración del gráfico
+            const width = canvas.width;
+            const height = canvas.height;
+            const scale = 20;
+            const originX = width / 2;
+            const originY = height / 2;
+
+            // Dibujar ejes
+            ctx.strokeStyle = '#888';
+            ctx.lineWidth = 1;
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(0, originY);
+            ctx.lineTo(width, originY);
+            ctx.stroke();
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(originX, 0);
+            ctx.lineTo(originX, height);
+            ctx.stroke();
+
+            // Evaluar el polinomio (versión simplificada)
+            function evalPolynomial(x) {
+                try {
+                    // Convertir entrada a formato evaluable
+                    let expr = input
+                        .replace(/\^/g, '**')  // x^2 → x**2
+                        .replace(/(\d+)x/g, '$1*x'); // 2x → 2*x
+
+                    // Función de evaluación segura
+                    return new Function('x', `return ${expr}`)(x);
+                } catch (e) {
+                    console.error("Error al evaluar:", e);
+                    return 0;
+                }
+            }
+
+            // Dibujar la gráfica
+            ctx.strokeStyle = '#6200ea';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            let points = [];
+            for (let px = 0; px < width; px++) {
+                const x = (px - originX) / scale;
+                const y = evalPolynomial(x);
+                const py = originY - y * scale;
+
+                if (isFinite(py)) {
+                    points.push({px, py});
+                }
+            }
+
+            // Dibujar solo si hay puntos válidos
+            if (points.length > 0) {
+                ctx.moveTo(points[0].px, points[0].py);
+                for (let i = 1; i < points.length; i++) {
+                    ctx.lineTo(points[i].px, points[i].py);
+                }
+                ctx.stroke();
+            }
+
+            // Marcar raíces aproximadas (puntos donde cruza el eje X)
+            ctx.fillStyle = '#ff3d00';
+            for (let i = 1; i < points.length; i++) {
+                if ((points[i-1].py - originY) * (points[i].py - originY) < 0) {
+                    const rootX = (points[i].px - originX) / scale;
+                    ctx.beginPath();
+                    ctx.arc(points[i].px, originY, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            rootsResult.innerHTML = "<strong>Consejo:</strong> Las raíces son donde la gráfica cruza el eje X (puntos naranjas).";
+        }
+        let correctAnswer=2;
+    let correctSolutions = [3, -3]; // inicial
+
+    function checkAnswer() {
+        const input = document.getElementById('answerInput').value.trim();
+        const feedback = document.getElementById('feedback');
+
+        // Normalizamos la entrada del usuario
+        const userSolutions = input.split(',').map(s => parseInt(s.trim())).sort((a, b) => a - b);
+        const correctSorted = [...correctSolutions].sort((a, b) => a - b);
+        if (
+            userSolutions.length === 2 &&
+            userSolutions[0] === correctSorted[0] &&
+            userSolutions[1] === correctSorted[1]
+        ) {
+            const equation = document.getElementById('quadraticEquation').textContent;
+
+            feedback.innerHTML = `¡Correcto! 🎉 Las soluciones de la ecuación <strong>${equation}</strong> son x = ${correctSorted[1]} y x = ${correctSorted[0]}.`;
+            feedback.style.color = 'green';
+
+            // Generar nueva ecuación
+            generateNewQuadratic();
+        } else {
+            feedback.innerHTML = '¡Casi! Recuerda que x² - a² = (x + a)(x - a). Inténtalo de nuevo.';
+            feedback.style.color = 'red';
+        }
+    }
+
+    function generateNewQuadratic() {
+        const a = getRandomInt(1, 12); // raíz positiva
+        correctSolutions = [a, -a];
+
+        const equationText = `x² - ${a * a} = 0`;
+        document.getElementById('quadraticEquation').textContent = equationText;
+        document.getElementById('answerInput').value = '';
+    }
+
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Generar una ecuación inicial al cargar
+    generateNewQuadratic();
+
+        
+        // Función para comprobar solución de ecuación lineal
+        function checkLinearSolution() {
+        const solution = document.getElementById('linearSolution').value.trim();
+        const feedback = document.getElementById('linearFeedback');
+
+        if (solution === correctAnswer.toString()) {
+            const equation = document.getElementById('linearEquation').textContent;
+feedback.innerHTML = `¡Correcto! 🎉 Las soluciones de la ecuación <strong>${equation}</strong> son x = ${correctAnswer}.`;
+
+            feedback.style.color = 'green';
+
+            // Generar nueva ecuación
+            generateNewEquation();
+        } else {
+            feedback.innerHTML = 'Intenta de nuevo. Pista: Despeja x.';
+            feedback.style.color = 'red';
+        }
+    }
+
+    function generateNewEquation() {
+        const a = getRandomInt(1, 10); // coeficiente de x
+        const x = getRandomInt(-10, 10); // nueva solución
+        const b = -a * x; // para que ax + b = 0 tenga solución x
+
+        const equationText = `${a}x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)} = 0`;
+        document.getElementById('linearEquation').textContent = equationText;
+        correctAnswer = x; // actualizar respuesta correcta
+        document.getElementById('linearSolution').value = '';
+    }
+
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+// Dibujar ejemplo cúbico al cargar
+function drawCubicExample() {
+    const canvas = document.getElementById('cubicCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Configuración del gráfico
+    const width = canvas.width;
+    const height = canvas.height;
+    const scale = 15;
+    const originX = width / 2;
+    const originY = height / 2;
+    
+    // Dibujar ejes
+    ctx.strokeStyle = '#888';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, originY);
+    ctx.lineTo(width, originY);
+    ctx.moveTo(originX, 0);
+    ctx.lineTo(originX, height);
+    ctx.stroke();
+    
+    // Dibujar cúbica: x^3 - 6x^2 + 11x - 6
+    ctx.strokeStyle = '#6200ea';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    
+    for (let px = 0; px < width; px++) {
+        const x = (px - originX) / scale;
+        const y = Math.pow(x, 3) - 6 * Math.pow(x, 2) + 11 * x - 6;
+        const py = originY - y * scale;
+        
+        if (px === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    
+    // Marcar raíces conocidas (1, 2, 3)
+    [1, 2, 3].forEach(root => {
+        const px = originX + root * scale;
+        ctx.fillStyle = '#ff3d00';
+        ctx.beginPath();
+        ctx.arc(px, originY, 4, 0, Math.PI * 2);
+        ctx.fill();
+    });
+}
+// Método de Bisección (Animación)
+const bisectionCanvas = document.getElementById('bisectionCanvas');
+const bisectionCtx = bisectionCanvas.getContext('2d');
+let currentStep = 0;
+let a = 0.50, b = 2.50; // Intervalo inicial para P(x) = x^2 - 2
+
+function drawBisection() {
+    bisectionCtx.clearRect(0, 0, bisectionCanvas.width, bisectionCanvas.height);
+    
+    // Configuración
+    const width = bisectionCanvas.width;
+    const height = bisectionCanvas.height;
+    const scale = 50;
+    const originX = width / 2;
+    const originY = height / 2;
+    
+    // Ejes
+    bisectionCtx.strokeStyle = '#888';
+    bisectionCtx.beginPath();
+    bisectionCtx.moveTo(0, originY);
+    bisectionCtx.lineTo(width, originY);
+    bisectionCtx.moveTo(originX, 0);
+    bisectionCtx.lineTo(originX, height);
+    bisectionCtx.stroke();
+    
+    // Gráfica de P(x) = x^2 - 2
+    bisectionCtx.strokeStyle = '#6200ea';
+    bisectionCtx.beginPath();
+    for (let px = 0; px < width; px++) {
+        const x = (px - originX) / scale;
+        const y = x * x - 2;
+        const py = originY - y * scale;
+        if (px === 0) bisectionCtx.moveTo(px, py);
+        else bisectionCtx.lineTo(px, py);
+    }
+    bisectionCtx.stroke();
+    
+    // Intervalo [a, b]
+    if (currentStep >= 1) {
+        const pxA = originX + a * scale;
+        const pxB = originX + b * scale;
+        
+        // Líneas verticales
+        bisectionCtx.strokeStyle = '#ff3d00';
+        bisectionCtx.setLineDash([5, 3]);
+        bisectionCtx.beginPath();
+        bisectionCtx.moveTo(pxA, 0);
+        bisectionCtx.lineTo(pxA, height);
+        bisectionCtx.moveTo(pxB, 0);
+        bisectionCtx.lineTo(pxB, height);
+        bisectionCtx.stroke();
+        bisectionCtx.setLineDash([]);
+        
+        // Punto medio (a partir del paso 2)
+        if (currentStep >= 2) {
+            const c = (a + b) / 2;
+            const pxC = originX + c * scale;
+            bisectionCtx.fillStyle = '#00c853';
+            bisectionCtx.beginPath();
+            bisectionCtx.arc(pxC, originY, 5, 0, Math.PI * 2);
+            bisectionCtx.fill();
+        }
+    }
+}
+
+// Método de Newton (Animación)
+const newtonCanvas = document.getElementById('newtonCanvas');
+const newtonCtx = newtonCanvas.getContext('2d');
+let iteration = 0;
+
+function drawNewton() {
+    newtonCtx.clearRect(0, 0, newtonCanvas.width, newtonCanvas.height);
+    
+    // Configuración
+    const width = newtonCanvas.width;
+    const height = newtonCanvas.height;
+    const scale = 50;
+    const originX = width / 2;
+    const originY = height / 2;
+    
+    // Ejes
+    newtonCtx.strokeStyle = '#888';
+    newtonCtx.beginPath();
+    newtonCtx.moveTo(0, originY);
+    newtonCtx.lineTo(width, originY);
+    newtonCtx.moveTo(originX, 0);
+    newtonCtx.lineTo(originX, height);
+    newtonCtx.stroke();
+    
+    // Gráfica de P(x) = x^2 - 2
+    newtonCtx.strokeStyle = '#6200ea';
+    newtonCtx.beginPath();
+    for (let px = 0; px < width; px++) {
+        const x = (px - originX) / scale;
+        const y = x * x - 2;
+        const py = originY - y * scale;
+        if (px === 0) newtonCtx.moveTo(px, py);
+        else newtonCtx.lineTo(px, py);
+    }
+    newtonCtx.stroke();
+    
+    // Iteraciones de Newton
+    let x = 2.0; // Valor inicial
+    newtonCtx.fillStyle = '#ff3d00';
+    
+    for (let i = 0; i <= iteration; i++) {
+        const px = originX + x * scale;
+        const y = x * x - 2;
+        const py = originY - y * scale;
+        
+        // Punto actual
+        newtonCtx.beginPath();
+        newtonCtx.arc(px, py, 4, 0, Math.PI * 2);
+        newtonCtx.fill();
+        
+        // Tangente (línea hasta el eje x)
+        if (i < iteration) {
+            const slope = 2 * x; // Derivada P'(x) = 2x
+            const nextX = x - y / slope;
+            const nextPx = originX + nextX * scale;
+            
+            newtonCtx.strokeStyle = '#ff3d00';
+            newtonCtx.setLineDash([3, 3]);
+            newtonCtx.beginPath();
+            newtonCtx.moveTo(px, py);
+            newtonCtx.lineTo(nextPx, originY);
+            newtonCtx.stroke();
+            newtonCtx.setLineDash([]);
+            
+            x = nextX;
+        }
+    }
+    
+    document.getElementById('newtonInfo').textContent = 
+        `Iteración ${iteration}: x ≈ ${x.toFixed(4)}`;
+}
+
+// Event Listeners
+document.getElementById('nextStepBtn').addEventListener('click', () => {
+    if (currentStep < 10) {
+        currentStep++;
+        console.log(currentStep+","+a+","+b)
+        if (currentStep > 3 ){
+            // Actualizar intervalo en el paso 3
+            const c = (a + b) / 2;
+            if ((c * c - 2) * (a * a - 2) > 0) a = c;
+            else b = c;
+        }
+        document.getElementById('stepInfo').textContent = 
+            [`Paso 0: Elige intervalo [a, b]`, 
+             `Paso 1: Intervalo [${a.toFixed(2)}, ${b.toFixed(2)}]`, 
+             `Paso 2: Punto medio c = ${((a + b) / 2).toFixed(2)}`, 
+             `Paso 3: Nuevo intervalo [${a.toFixed(2)}, ${b.toFixed(2)}]`, 
+             `¡Primera aproximación ≈ ${((a + b) / 2).toFixed(4)}!`,
+             `¡Segunda aproximación ≈ ${((a + b) / 2).toFixed(4)}!`,
+             `¡Tercera aproximación ≈ ${((a + b) / 2).toFixed(4)}!`,
+             `¡Cuarta aproximación ≈ ${((a + b) / 2).toFixed(4)}!`,
+             `¡Quinta aproximación ≈ ${((a + b) / 2).toFixed(4)}!`,
+             `¡Sexta aproximación ≈ ${((a + b) / 2).toFixed(4)}!`,
+             `¡Septima aproximación ≈ ${((a + b) / 2).toFixed(4)}!`
+            ][currentStep];
+        drawBisection();
+    }
+});
+
+document.getElementById('newtonSlider').addEventListener('input', (e) => {
+    iteration = parseInt(e.target.value);
+    drawNewton();
+});
+
+// Inicializar
+drawBisection();
+drawNewton();
+// Llamar al cargar
+window.addEventListener('load', drawCubicExample);
+    </script>
+</body>
+</html>

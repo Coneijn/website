@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas Reales a Ecuaciones</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        :root {
+            /* Paleta Sunset/Energía */
+            --primary-color: #ff5722; /* Naranja fuerte */
+            --secondary-color: #ff9800; /* Ámbar */
+            --highlight-color: #ffe0b2; /* Fondo claro */
+            --text-color: #2c3e50;
+            --bg-grad-start: #fff3e0;
+            --bg-grad-end: #ffccbc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            color: #d84315;
+            font-size: 2.2rem;
+            margin: 0;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #5d4037;
+            margin-top: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(216, 67, 21, 0.15);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .scenario-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .scenario-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .btn-solve {
+            background: linear-gradient(45deg, var(--primary-color), #f4511e);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: opacity 0.3s;
+        }
+
+        .btn-solve:hover {
+            opacity: 0.9;
+        }
+
+        .solution-box {
+            margin-top: 15px;
+            background-color: var(--highlight-color);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            display: none;
+            font-size: 0.95rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .solution-box.show {
+            display: block;
+        }
+
+        .variable-def {
+            color: #6d4c41;
+            font-style: italic;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+
+        .final-equation {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            color: #bf360c;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #795548;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Modelado Matemático</h1>
+        <p class="subtitle">De situaciones de la vida real al lenguaje del álgebra</p>
+    </header>
+
+    <div class="grid-container" id="exercises-container">
+        </div>
+
+    <footer>
+        <p>Aplicaciones Reales &bull; Planteamiento de Ecuaciones</p>
+    </footer>
+
+    <script>
+        // --- DATOS: 10 SITUACIONES REALES ---
+        const problems = [
+            {
+                id: 1,
+                icon: "🚕",
+                text: "Un taxi cobra una tarifa base de $5.00 por subirse y luego $2.00 por cada kilómetro recorrido. ¿Cuánto cuesta un viaje de 'x' kilómetros?",
+                variables: "C = Costo total, x = kilómetros",
+                equation: "C = 5 + 2x"
+            },
+            {
+                id: 2,
+                icon: "👕",
+                text: "Compré una camisa con un 20% de descuento. Si el precio original era 'p', ¿cuánto pagué finalmente?",
+                variables: "P_final = Precio final, p = precio original",
+                equation: "P_{final} = p - 0.20p \\text{ o } 0.80p"
+            },
+            {
+                id: 3,
+                icon: "👨‍👦",
+                text: "La edad de un padre es el triple que la de su hijo. Si la suma de ambas edades es 60 años.",
+                variables: "x = edad del hijo",
+                equation: "x + 3x = 60"
+            },
+            {
+                id: 4,
+                icon: "rectangle_outline", // Simulado
+                text: "El largo de un terreno rectangular es el doble que su ancho. Necesitamos calcular el perímetro (P).",
+                variables: "x = ancho, 2x = largo",
+                equation: "P = 2(x + 2x)"
+            },
+            {
+                id: 5,
+                icon: "💰",
+                text: "Ana tiene $500 y ahorra $25 cada semana. ¿Cuánto dinero tendrá después de 't' semanas?",
+                variables: "A = Ahorro total, t = semanas",
+                equation: "A = 500 + 25t"
+            },
+            {
+                id: 6,
+                icon: "🍬",
+                text: "Compro 3 bolsas de dulces y pago con un billete de $20. Me devuelven $2 de cambio. Plantea la igualdad.",
+                variables: "x = precio de cada bolsa",
+                equation: "20 - 3x = 2"
+            },
+            {
+                id: 7,
+                icon: "🍕",
+                text: "Repartimos una cuenta de pizza entre 4 amigos, pero hay un cargo extra de envío de $3 que pagamos entre todos. Total a pagar por persona.",
+                variables: "C = Costo pizza, P = pago por persona",
+                equation: "P = \\frac{C + 3}{4}"
+            },
+            {
+                id: 8,
+                icon: "📱",
+                text: "Un plan de celular cuesta $30 al mes e incluye 1GB. Cada GB extra cuesta $5. Costo total usando 'g' gigas extra.",
+                variables: "C = Costo, g = Gigas extra",
+                equation: "C = 30 + 5g"
+            },
+            {
+                id: 9,
+                icon: "🐄",
+                text: "En una granja hay gallinas y vacas. En total hay 20 cabezas y 64 patas.",
+                variables: "g = gallinas, v = vacas",
+                equation: "\\begin{cases} g + v = 20 \\\\ 2g + 4v = 64 \\end{cases}"
+            },
+            {
+                id: 10,
+                icon: "🔢",
+                text: "La suma de tres números consecutivos (como las casas de una calle) es igual a 90.",
+                variables: "x = primer número",
+                equation: "x + (x+1) + (x+2) = 90"
+            }
+        ];
+
+        const container = document.getElementById('exercises-container');
+
+        // Formateador visual simple para LaTeX básico
+        function formatMath(latex) {
+            return latex
+                .replace(/\\frac{(.+?)}{(.+?)}/g, '<sup>$1</sup>&frasl;<sub>$2</sub>')
+                .replace(/\\text{ o }/g, ' o ')
+                .replace(/\\begin{cases} (.+?) \\\\ (.+?) \\end{cases}/g, '<span style="display:inline-block; text-align:left; vertical-align:middle; border-left:2px solid black; padding-left:5px; font-size:0.8em; line-height:1.2;">$1<br>$2</span>');
+        }
+
+        problems.forEach(prob => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            // Si el ícono es texto (emoji) lo ponemos, si no, uno genérico
+            const iconDisplay = prob.icon.length < 5 ? prob.icon : '📐'; 
+
+            const visualMath = formatMath(prob.equation);
+
+            card.innerHTML = `
+                <div>
+                    <span class="scenario-icon">${iconDisplay}</span>
+                    <div class="scenario-text">${prob.text}</div>
+                </div>
+                <div>
+                    <button class="btn-solve" onclick="toggleSolution(${prob.id})">Modelar Situación</button>
+                    <div class="solution-box" id="sol-${prob.id}">
+                        <div class="variable-def"><strong>Datos:</strong> ${prob.variables}</div>
+                        <div class="final-equation">${visualMath}</div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        function toggleSolution(id) {
+            const solutionDiv = document.getElementById(`sol-${id}`);
+            const btn = solutionDiv.previousElementSibling;
+            
+            if (solutionDiv.classList.contains('show')) {
+                solutionDiv.classList.remove('show');
+                btn.textContent = "Modelar Situación";
+            } else {
+                solutionDiv.classList.add('show');
+                btn.textContent = "Ocultar Modelo";
+            }
+        }
+    </script>
+</body>
+</html>

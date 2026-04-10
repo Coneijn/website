@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Vectores - Método del Paralelogramo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        canvas {
+            background-color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            cursor: crosshair;
+            touch-action: none;
+        }
+        .controls {
+            max-width: 900px;
+            width: 95%;
+            margin-top: 20px;
+        }
+        .vector-selected {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            ring: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="text-center py-6">
+        <h1 class="text-3xl font-bold text-gray-800">Suma de Vectores</h1>
+        <p class="text-gray-600 mt-2">Método del Paralelogramo con los vectores de tu imagen</p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row items-start justify-center gap-6 w-full px-4">
+        <!-- Canvas Area -->
+        <div class="flex flex-col items-center">
+            <canvas id="vectorCanvas"></canvas>
+            <div id="coordsDisplay" class="mt-4 font-mono text-blue-600 font-bold bg-white px-4 py-2 rounded shadow-sm border">Coord: (0, 0)</div>
+        </div>
+
+        <!-- Controls Area -->
+        <div class="controls bg-white p-6 rounded-lg shadow-md lg:mt-0 flex-1">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold text-gray-700">Selecciona 2 sumandos</h2>
+                <button id="clearBtn" class="text-sm bg-red-100 text-red-600 px-3 py-1 rounded hover:bg-red-200 transition-colors">Limpiar selección</button>
+            </div>
+            
+            <div id="legend" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                <!-- Leyenda generada dinámicamente -->
+            </div>
+            
+            <div id="resultPanel" class="hidden border-t pt-4">
+                <h3 class="font-bold text-gray-800 mb-2">Resultado (Suma vectorial):</h3>
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                    <p id="mathExpression" class="text-lg font-mono text-blue-800"></p>
+                    <p id="resultMagnitude" class="text-sm text-blue-600 mt-1 italic"></p>
+                </div>
+            </div>
+
+            <div class="mt-6 text-sm text-gray-500 italic bg-gray-50 p-3 rounded">
+                <strong>💡 Tip:</strong> El método del paralelogramo traza líneas paralelas a los vectores originales desde sus puntas para encontrar el punto de intersección de la resultante.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('vectorCanvas');
+        const ctx = canvas.getContext('2d');
+        const legendContainer = document.getElementById('legend');
+        const coordsDisplay = document.getElementById('coordsDisplay');
+        const resultPanel = document.getElementById('resultPanel');
+        const mathExpression = document.getElementById('mathExpression');
+        const resultMagnitude = document.getElementById('resultMagnitude');
+        const clearBtn = document.getElementById('clearBtn');
+
+        const vectors = [
+            { id: 'V1', x: -4, y: 3, color: '#3b82f6', label: 'V1' },
+            { id: 'V2', x: -6, y: 0, color: '#ec4899', label: 'V2' },
+            { id: 'V3', x: 1.5, y: 4, color: '#a855f7', label: 'V3' },
+            { id: 'V4', x: 0, y: -2, color: '#1f2937', label: 'V4' },
+            { id: 'V5', x: 6, y: -3, color: '#84cc16', label: 'V5' },
+            { id: 'V6', x: 8, y: 0, color: '#6366f1', label: 'V6' },
+            { id: 'V7', x: 0, y: 5, color: '#000000', label: 'V7' },
+            { id: 'Ve', x: -3.5, y: -3, color: '#10b981', label: 'Ve' }
+        ];
+
+        let selectedIds = [];
+        let scale = 40;
+
+        function init() {
+            resize();
+            window.addEventListener('resize', resize);
+            render();
+            createLegend();
+
+            canvas.addEventListener('mousemove', handleMouseMove);
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                handleMouseMove(e.touches[0]);
+            });
+
+            clearBtn.onclick = () => {
+                selectedIds = [];
+                createLegend();
+                render();
+            };
+        }
+
+        function resize() {
+            const size = Math.min(window.innerWidth * 0.95, 600);
+            canvas.width = size;
+            canvas.height = size;
+            scale = size / 22; 
+            render();
+        }
+
+        function toggleVector(id) {
+            const index = selectedIds.indexOf(id);
+            if (index > -1) {
+                selectedIds.splice(index, 1);
+            } else if (selectedIds.length < 2) {
+                selectedIds.push(id);
+            }
+            createLegend();
+            render();
+        }
+
+        function createLegend() {
+            legendContainer.innerHTML = '';
+            vectors.forEach(v => {
+                const isSelected = selectedIds.includes(v.id);
+                const div = document.createElement('div');
+                div.className = `flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${isSelected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : 'bg-white hover:bg-gray-50'}`;
+                div.onclick = () => toggleVector(v.id);
+                
+                div.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-4 h-4 rounded-full" style="background-color: ${v.color}"></div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold text-gray-700">${v.label}</span>
+                            <span class="text-xs text-gray-400">(${v.x}, ${v.y})</span>
+                        </div>
+                    </div>
+                    <div class="text-xl font-bold ${isSelected ? 'text-blue-600' : 'text-gray-300'}">
+                        ${isSelected ? '✓' : '+'}
+                    </div>
+                `;
+                legendContainer.appendChild(div);
+            });
+        }
+
+        function handleMouseMove(e) {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            const cartX = ((mouseX - canvas.width / 2) / scale).toFixed(1);
+            const cartY = (-(mouseY - canvas.height / 2) / scale).toFixed(1);
+            coordsDisplay.innerText = `Coord: (${cartX}, ${cartY})`;
+        }
+
+        function drawGrid() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.lineWidth = 1;
+            for (let i = -15; i <= 15; i += 0.5) {
+                ctx.moveTo(centerX + i * scale, 0); ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.moveTo(0, centerY + i * scale); ctx.lineTo(canvas.width, centerY + i * scale);
+            }
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1.5;
+            for (let i = -10; i <= 10; i++) {
+                ctx.moveTo(centerX + i * scale, 0); ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.moveTo(0, centerY + i * scale); ctx.lineTo(canvas.width, centerY + i * scale);
+                if (i !== 0) {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '10px Arial';
+                    ctx.fillText(i, centerX + i * scale + 2, centerY - 5);
+                    ctx.fillText(-i, centerX + 5, centerY + i * scale - 2);
+                }
+            }
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, centerY); ctx.lineTo(canvas.width, centerY);
+            ctx.moveTo(centerX, 0); ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+        }
+
+        function drawVector(v, isResultant = false) {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const tx = centerX + v.x * scale;
+            const ty = centerY - v.y * scale;
+
+            ctx.beginPath();
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = isResultant ? 4 : 3;
+            if (isResultant) ctx.setLineDash([]);
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+
+            const angle = Math.atan2(ty - centerY, tx - centerX);
+            const headSize = isResultant ? 15 : 12;
+            ctx.beginPath();
+            ctx.fillStyle = v.color;
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(tx - headSize * Math.cos(angle - Math.PI / 6), ty - headSize * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(tx - headSize * Math.cos(angle + Math.PI / 6), ty - headSize * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = v.color;
+            ctx.font = `bold ${isResultant ? 16 : 14}px sans-serif`;
+            ctx.fillText(v.label, tx + Math.cos(angle) * 15 - 5, ty + Math.sin(angle) * 15 + 5);
+        }
+
+        function drawParallelogram(v1, v2) {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const p1x = centerX + v1.x * scale;
+            const p1y = centerY - v1.y * scale;
+            const p2x = centerX + v2.x * scale;
+            const p2y = centerY - v2.y * scale;
+            const resX = centerX + (v1.x + v2.x) * scale;
+            const resY = centerY - (v1.y + v2.y) * scale;
+
+            ctx.beginPath();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            // Línea de la punta de v1 a la punta de la resultante
+            ctx.moveTo(p1x, p1y);
+            ctx.lineTo(resX, resY);
+            // Línea de la punta de v2 a la punta de la resultante
+            ctx.moveTo(p2x, p2y);
+            ctx.lineTo(resX, resY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Dibujar resultante
+            const resultant = {
+                x: v1.x + v2.x,
+                y: v1.y + v2.y,
+                color: '#ef4444',
+                label: 'Resultante'
+            };
+            drawVector(resultant, true);
+
+            // Actualizar panel de resultados
+            resultPanel.classList.remove('hidden');
+            mathExpression.innerText = `${v1.label} + ${v2.label} = (${resultant.x}, ${resultant.y})`;
+            const mag = Math.sqrt(resultant.x**2 + resultant.y**2).toFixed(2);
+            resultMagnitude.innerText = `Magnitud: ${mag} unidades`;
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawGrid();
+
+            const selected = vectors.filter(v => selectedIds.includes(v.id));
+
+            // Dibujar todos los vectores si no hay suma activa, o solo los seleccionados
+            if (selected.length === 0) {
+                vectors.forEach(v => drawVector(v));
+                resultPanel.classList.add('hidden');
+            } else {
+                selected.forEach(v => drawVector(v));
+                if (selected.length === 2) {
+                    drawParallelogram(selected[0], selected[1]);
+                } else {
+                    resultPanel.classList.add('hidden');
+                }
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

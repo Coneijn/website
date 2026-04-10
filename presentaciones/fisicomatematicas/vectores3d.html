@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suma de Vectores 3D con Three.js</title>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #6366f1; /* Índigo */
+            --secondary: #4f46e5;
+            --accent: #ef4444; /* Rojo para resultante */
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { color: var(--secondary); margin-bottom: 5px; }
+        .instruction { font-size: 0.9rem; color: #64748b; background: #e2e8f0; display: inline-block; padding: 5px 15px; border-radius: 20px;}
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .exercise-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h3 { margin-top: 0; color: var(--primary); }
+
+        /* Contenedor para el canvas 3D */
+        .three-container {
+            width: 100%;
+            height: 300px;
+            background: #0f172a; /* Fondo oscuro para que resalte el 3D */
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .three-container canvas { outline: none; } /* Quitar borde azul al hacer click */
+
+        .vector-data-3d {
+            font-family: 'Courier New', monospace;
+            background: #eef2ff;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            color: #3730a3;
+            text-align: center;
+        }
+
+        .btn-solve {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+            margin-top: auto; /* Empujar al fondo */
+        }
+        .btn-solve:hover { background-color: var(--secondary); }
+        .btn-solve:disabled { background-color: #94a3b8; cursor: not-allowed; }
+
+        .solution-box {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            display: none;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap; /* Respetar saltos de linea */
+        }
+        .solution-box.visible { display: block; animation: slideDown 0.3s ease-out; }
+        @keyframes slideDown { from {opacity:0; transform: translateY(-10px);} to {opacity:1; transform: translateY(0);} }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Suma Vectorial 3D </h1>
+    <p class="instruction">💡 Usa el mouse para rotar y hacer zoom en los diagramas 3D</p>
+</header>
+
+<div class="container" id="exercises-container">
+    </div>
+
+<script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- DATOS DE LOS 3 EJERCICIOS 3D ---
+    const exercises3D = [
+        {
+            title: "1. Básico en el primer octante",
+            vectors: [
+                { x: 5, y: 2, z: 3, label: "A" },
+                { x: 3, y: 6, z: 2, label: "B" }
+            ]
+        },
+        {
+            title: "2. Perpendiculares sobre los ejes",
+            vectors: [
+                { x: 8, y: 0, z: 0, label: "Vx" },
+                { x: 0, y: 8, z: 0, label: "Vy" },
+                { x: 0, y: 0, z: 8, label: "Vz" }
+            ]
+        },
+        {
+            title: "3. Con componentes negativas",
+            vectors: [
+                { x: 5, y: 5, z: 5, label: "P" },
+                { x: -2, y: -8, z: -3, label: "Q" }
+            ]
+        }
+    ];
+
+    const containerDom = document.getElementById('exercises-container');
+    // Almacenaremos las referencias a las escenas 3D para poder añadir la resultante luego
+    const scenesRef = []; 
+
+    // --- INICIALIZACIÓN ---
+    exercises3D.forEach((ex, index) => {
+        createCardHTML(ex, index);
+        // Inicializamos Three.js para esta tarjeta específica y guardamos la referencia
+        const sceneData = init3DScene(`three-cont-${index}`, ex.vectors);
+        scenesRef.push(sceneData);
+    });
+
+    function createCardHTML(ex, index) {
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        
+        const vectorsText = ex.vectors.map(v => 
+            `<strong>${v.label}</strong>=(${v.x}, ${v.y}, ${v.z})`
+        ).join('<br>');
+
+        card.innerHTML = `
+            <h3>${ex.title}</h3>
+            <div class="vector-data-3d">${vectorsText}</div>
+            <div id="three-cont-${index}" class="three-container"></div>
+            
+            <button class="btn-solve" id="btn-${index}">Ver Solución</button>
+            <div id="sol-${index}" class="solution-box"></div>
+        `;
+        containerDom.appendChild(card);
+
+        // Añadir listener al botón (necesario porque estamos en un módulo)
+        document.getElementById(`btn-${index}`).addEventListener('click', () => solve3D(index));
+    }
+
+    // --- FUNCIÓN CORE DE THREE.JS ---
+    function init3DScene(containerId, vectorsData) {
+        const container = document.getElementById(containerId);
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        // 1. Escena, Cámara, Renderizador
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1e293b); // Color de fondo oscuro azulado
+
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+        // Posicionar cámara en diagonal para ver 3D
+        camera.position.set(15, 15, 20); 
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(width, height);
+        container.appendChild(renderer.domElement);
+
+        // 2. Controles y Ayudas
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true; // Movimiento suave
+        controls.dampingFactor = 0.05;
+
+        // Ejes: Rojo(X), Verde(Y), Azul(Z)
+        const axesHelper = new THREE.AxesHelper(10); 
+        scene.add(axesHelper);
+        
+        // Rejilla en el plano XZ (suelo)
+        const gridHelper = new THREE.GridHelper(20, 20, 0x444444, 0x555555);
+        scene.add(gridHelper);
+
+        // Luces (necesarias para que los objetos 3D se vean bien)
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        directionalLight.position.set(10, 20, 10);
+        scene.add(directionalLight);
+
+        // 3. Dibujar Vectores Iniciales (Azules)
+        vectorsData.forEach(v => {
+            addArrowToScene(scene, v.x, v.y, v.z, 0x3b82f6); // Azul
+        });
+
+        // 4. Bucle de renderizado
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Devolvemos la escena para usarla después
+        return { scene };
+    }
+
+    // Función auxiliar para dibujar flechas 3D
+    function addArrowToScene(scene, x, y, z, colorHex) {
+        // Three.js ArrowHelper necesita una dirección NORMALIZADA y una longitud
+        const direction = new THREE.Vector3(x, y, z);
+        const length = direction.length(); // Magnitud
+        direction.normalize(); // Convertir a vector unitario para la dirección
+
+        const origin = new THREE.Vector3(0, 0, 0);
+        
+        // ArrowHelper(dir, origin, length, color, headLength, headWidth)
+        const arrowHelper = new THREE.ArrowHelper(direction, origin, length, colorHex, 1.5, 0.8);
+        scene.add(arrowHelper);
+    }
+
+    // --- LÓGICA DE RESOLUCIÓN ---
+    window.solve3D = function(index) { // Hacemos la función global para el onclick
+        const data = exercises3D[index].vectors;
+        const solutionDiv = document.getElementById(`sol-${index}`);
+        const btn = document.getElementById(`btn-${index}`);
+
+        let Rx = 0, Ry = 0, Rz = 0;
+
+        // Suma algebraica
+        data.forEach(v => {
+            Rx += v.x;
+            Ry += v.y;
+            Rz += v.z;
+        });
+
+        const Rmag = Math.sqrt(Rx*Rx + Ry*Ry + Rz*Ry).toFixed(2);
+
+        const html = `SUMATORIA:
+Rx = (${data.map(v=>v.x).join(' + ')}) = ${Rx}
+Ry = (${data.map(v=>v.y).join(' + ')}) = ${Ry}
+Rz = (${data.map(v=>v.z).join(' + ')}) = ${Rz}
+
+RESULTADO FINAL:
+Vector R = (${Rx}, ${Ry}, ${Rz})
+Magnitud |R| = √(${Rx}² + ${Ry}² + ${Rz}²) ≈ ${Rmag}`;
+
+        solutionDiv.innerHTML = html;
+        solutionDiv.classList.add('visible');
+        btn.disabled = true;
+        btn.textContent = "Resultante Dibujada";
+
+        // AGREGAR LA RESULTANTE ROJA A LA ESCENA 3D CORRESPONDIENTE
+        const targetScene = scenesRef[index].scene;
+        addArrowToScene(targetScene, Rx, Ry, Rz, 0xef4444); // Rojo intenso
+    }
+</script>
+
+</body>
+</html>

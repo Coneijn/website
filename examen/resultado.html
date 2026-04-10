@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de Examen Técnico - Andrés García</title>
+    <style>
+        :root {
+            --bg-color: #f3f4f6;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --white: #ffffff;
+            --success-bg: #def7ec;
+            --success-text: #03543f;
+            --warning-bg: #fdf6b2;
+            --warning-text: #723b13;
+            --info-bg: #e1effe;
+            --info-text: #1e429f;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg-color);
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Colores específicos para cada sección */
+        .section-success h2 { color: var(--success-text); }
+        .section-warning h2 { color: var(--warning-text); }
+        .section-info h2 { color: var(--info-text); }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        /* Viñetas personalizadas */
+        .section-success li::before { content: "✓"; position: absolute; left: 0; color: #10b981; font-weight: bold; }
+        .section-warning li::before { content: "⚠"; position: absolute; left: 0; color: #f59e0b; font-weight: bold; }
+        .section-info li::before { content: "📖"; position: absolute; left: 0; font-size: 0.9em; }
+
+        strong {
+            color: #111827;
+        }
+
+        .correction {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.95em;
+            color: var(--text-muted);
+            background-color: #f9fafb;
+            padding: 8px 12px;
+            border-left: 3px solid #d1d5db;
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Resultados de tu Examen Técnico</h1>
+            <p class="intro-text">
+                Hola <strong>Andrés García</strong>. He analizado tus respuestas. En general, tienes una muy buena intuición sobre la estructura de la aplicación y el propósito de sus vistas. Sin embargo, hay algunos conceptos clave de arquitectura (especialmente sobre bases de datos, rendimiento y Next.js) que vale la pena reforzar. ¡Aquí tienes tu retroalimentación detallada!
+            </p>
+        </header>
+
+        <div class="card section-success">
+            <div class="card-header">
+                <h2>✅ Puntos Fuertes (Conceptos bien dominados)</h2>
+            </div>
+            <p>Demostraste un buen conocimiento de las herramientas y la lógica de negocio orientada al usuario:</p>
+            <ul>
+                <li><strong>Stack Tecnológico:</strong> Identificaste correctamente el uso de Prisma como ORM, Tailwind para los estilos y Amazon S3 para el almacenamiento.</li>
+                <li><strong>Estructura de la Interfaz:</strong> Comprendes bien cómo se organizan los paneles (<code>sellerDashboard</code>, <code>buyers</code>, <code>agentDashboard</code>, <code>admin</code>) y los componentes reutilizables.</li>
+                <li><strong>Lógica de Enrutamiento:</strong> Entiendes el uso de rutas dinámicas mediante etiquetas como <code>[slug]</code> y rutas protegidas por tokens (<code>access/[token]</code>).</li>
+                <li><strong>Integraciones:</strong> Acertaste de forma excelente al identificar <strong>Go High Level (GHL)</strong> como el CRM externo acoplado al sistema.</li>
+                <li><strong>Seguridad y Trazabilidad:</strong> Tienes claras las funciones de los OTP (contraseñas de un solo uso), la auditoría de registros y las prevenciones básicas al subir archivos.</li>
+            </ul>
+        </div>
+
+        <div class="card section-warning">
+            <div class="card-header">
+                <h2>🛠️ Áreas de Mejora y Correcciones</h2>
+            </div>
+            <p>En estas preguntas, el concepto mencionado fue parcial o incorrectamente aplicado a la herramienta equivocada:</p>
+            <ul>
+                <li><strong>Framework principal:</strong> Mencionaste que se usa "node.js y el approut".
+                    <span class="correction"><strong>Corrección:</strong> El framework es <strong>Next.js</strong> (que utiliza Node.js como entorno de ejecución), y efectivamente utiliza el paradigma de "App Router".</span>
+                </li>
+                <li><strong>Gestión de Migraciones:</strong> Respondiste que se gestionan "en el orm de ghl".
+                    <span class="correction"><strong>Corrección:</strong> Las migraciones son manejadas por <strong>Prisma</strong>, no por GHL. Se almacenan físicamente en la carpeta <code>prisma/migrations/</code>.</span>
+                </li>
+                <li><strong>Configuración de ESLint:</strong> Indicaste que se configura en <code>tsconfig.json</code>.
+                    <span class="correction"><strong>Corrección:</strong> <code>tsconfig.json</code> es exclusivo para TypeScript. Las reglas de ESLint se configuran en archivos como <code>eslint.config.mjs</code>.</span>
+                </li>
+                <li><strong>Propósito de <code>seed.ts</code>:</strong> Mencionaste que sirve para definir los esquemas.
+                    <span class="correction"><strong>Corrección:</strong> Quien define los modelos es <code>schema.prisma</code>. El archivo <code>seed.ts</code> sirve exclusivamente para <strong>"sembrar" o poblar</strong> la base de datos con datos iniciales (ej. un usuario administrador).</span>
+                </li>
+                <li><strong>Uso de <code>proxy.ts</code>:</strong> Creíste que se usaba para no preguntar a la base de datos a cada rato.
+                    <span class="correction"><strong>Corrección:</strong> Un proxy a nivel de código sirve para interceptar solicitudes de red. Se usa típicamente para evadir problemas de <strong>CORS</strong> al comunicarse con APIs externas, no para hacer caché de base de datos.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card section-info">
+            <div class="card-header">
+                <h2>📚 Conceptos para Estudiar (Respuestas en blanco)</h2>
+            </div>
+            <p>Aquí tienes la explicación de los temas técnicos más profundos que dejaste sin respuesta:</p>
+            <ul>
+                <li><strong>Server Actions (<code>app/actions/</code>):</strong> En Next.js, son funciones asíncronas que se ejecutan exclusivamente en el servidor. Permiten a los componentes del cliente mutar datos (como guardar un formulario) directamente, sin necesidad de construir manualmente una API.</li>
+                <li><strong>Patrón de Webhooks:</strong> Es un patrón de <em>arquitectura orientada a eventos</em>. En lugar de que tu aplicación pregunte constantemente al CRM si hay cuentas nuevas, el CRM hace una petición HTTP automática a tu ruta en el momento exacto en que ocurre la creación.</li>
+                <li><strong>Rendimiento con <code>'use client'</code>:</strong> En Next.js, los componentes son de servidor por defecto. Al declarar <code>'use client'</code>, obligas a que el código JavaScript de ese componente se empaquete y se envíe al navegador. Si se abusa de esto, el peso de la página aumenta y se vuelve más lenta.</li>
+                <li><strong>Importación y Concurrencia:</strong> Las acciones críticas requieren validación de sesión basada en roles (RBAC). A nivel de concurrencia, Prisma utiliza <strong>Transacciones (Transactions)</strong> para asegurar que si se importan varios contratos, o todos se guardan, o ninguno lo hace, evitando datos corruptos.</li>
+                <li><strong>Máquina de Estados:</strong> En bases de datos, significa que una entidad (ej. Propiedad) transiciona por etapas lógicas (Borrador -> Publicado). Esto se evidencia en Prisma mediante campos tipo <code>Enum</code> que dictan en qué etapa exacta está el registro.</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>Revisión generada automáticamente basándose en la estructura del repositorio analizado.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

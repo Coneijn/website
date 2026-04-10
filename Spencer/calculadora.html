@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Calculators</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #121212; /* Fondo oscuro */
+        color: #e0e0e0; /* Texto claro */
+    }
+    .calculator {
+        background-color: #1e1e1e; /* Fondo más oscuro para la calculadora */
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        border: 1px solid #333;
+    }
+    h1 {
+        color: #ffd700; /* Amarillo dorado para títulos */
+        text-align: center;
+        margin-bottom: 30px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    h2 {
+        color: #ffd700; /* Amarillo dorado */
+        border-bottom: 2px solid #ffd700;
+        padding-bottom: 8px;
+        margin-top: 30px;
+    }
+    .tabs {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .tab {
+        padding: 12px 20px;
+        background-color: #333; /* Fondo oscuro para tabs inactivos */
+        color: #ffd700; /* Texto amarillo */
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: center;
+        flex-grow: 1;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        border: 1px solid #555;
+    }
+    .tab:hover {
+        background-color: #444; /* Fondo más claro al pasar el mouse */
+        box-shadow: 0 2px 8px rgba(255, 215, 0, 0.2);
+    }
+    .tab.active {
+        background-color: #ffd700; /* Amarillo dorado para tab activo */
+        color: #121212; /* Texto oscuro para mejor contraste */
+        box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        border: 1px solid #ffd700;
+        transform: translateY(-2px);
+    }
+    .calculator-section {
+        display: none;
+        animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .calculator-section.active {
+        display: block;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #ffd700; /* Amarillo dorado para labels */
+    }
+    input, select {
+        width: 100%;
+        padding: 12px;
+        background-color: #2d2d2d; /* Fondo oscuro para inputs */
+        border: 1px solid #444;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 16px;
+        color: #fff; /* Texto blanco */
+    }
+    input:focus, select:focus {
+        border-color: #ffd700;
+        outline: none;
+        box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+        background-color: #333;
+    }
+    button {
+        background-color: #ffd700; /* Amarillo dorado */
+        color: #121212; /* Texto oscuro */
+        border: none;
+        padding: 14px 20px;
+        width: 100%;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 15px;
+        transition: all 0.3s;
+        font-weight: bold;
+        border: 1px solid #ffd700;
+    }
+    button:hover {
+        background-color: #ffc800; /* Amarillo más intenso */
+        box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+    }
+    .result-section {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #252525;
+        border-radius: 8px;
+        border-left: 5px solid #ffd700;
+    }
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+    }
+    .result-item {
+        background-color: #2d2d2d;
+        padding: 15px;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        border: 1px solid #333;
+    }
+    .result-item h4 {
+        margin-top: 0;
+        color: #ffd700;
+        border-bottom: 1px solid #444;
+        padding-bottom: 8px;
+    }
+    .result-value {
+        font-size: 18px;
+        font-weight: bold;
+        color: #fff;
+    }
+     .result-value .percent {
+        font-size: 14px;
+        font-weight: normal;
+        color: #aaa;
+        margin-left: 8px;
+    }
+    .description {
+        font-size: 0.85em;
+        color: #aaa;
+        margin-top: 5px;
+    }
+    .two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    @media (max-width: 600px) {
+        .two-columns {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="calculator">
+        
+        <div class="tabs">
+            <div class="tab" data-tab="rehab">Rehab</div>
+            <div class="tab" data-tab="mao">MAO</div>
+            <div class="tab active" data-tab="fix-flip">Fix & Flip</div>
+            <div class="tab" data-tab="mortgage">Mortgage</div>
+            <div class="tab" data-tab="rental">Rental</div>
+            <div class="tab" data-tab="deal-analysis">Deal Analysis</div>
+            <div class="tab" data-tab="cap-rate">Cap Rate Calc</div>
+        </div>
+        
+        <div id="mao-calculator" class="calculator-section">
+            <h2>MAX ALLOWABLE OFFER (MAO) CALCULATOR</h2>
+            
+            <div class="form-group">
+                <label for="arv">After Repair Value (ARV):</label>
+                <input type="number" id="arv" placeholder="Enter ARV">
+                <div class="description">The Estimated Market Value Of The Property After All Repairs And Renovations Are Completed</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="profit-margin">Profit Margin (%):</label>
+                <input type="number" id="profit-margin" placeholder="20-30% recommended" value="20">
+                <div class="description">Investors Typically Target a 20-30% Of ARV. Profit Is Based On Market Conditions And Deal Size</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="repair-costs">Repair Costs:</label>
+                <input type="number" id="repair-costs" placeholder="Enter repair costs">
+                <div class="description">The Total Estimated Cost To Renovate The Property To Market Value. Include All Labor And Material Costs</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="wholesale-fee">Wholesale Fee:</label>
+                <input type="number" id="wholesale-fee" placeholder="Enter wholesale fee" value="0">
+                <div class="description">Enter Your Desired Assignment Fee. (Leave $0 if no wholesaler is involved)</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="additional-discount">Additional Discount:</label>
+                <input type="number" id="additional-discount" placeholder="Enter additional discount" value="0">
+                <div class="description">Include Any Extra Costs (e.g., agent commissions, joint venture splits, or additional wholesale fees)</div>
+            </div>
+            
+            <button id="calculate-mao">Calculate MAO</button>
+            
+            <div id="mao-result" class="result">
+                <h3>MAO Calculation Results</h3>
+                <p>Profit Target: <span id="profit-target">$0</span></p>
+                <p>Total Costs: <span id="total-costs">$0</span></p>
+                <p><strong>MAX ALLOWABLE OFFER: <span id="mao-value">$0</span></strong></p>
+            </div>
+        </div>
+        
+        <div id="rehab-calculator" class="calculator-section">
+            <h2>REHAB CALCULATOR</h2>
+            
+            <div class="form-group">
+                <label for="sqft">Home Square Footage (SQFT):</label>
+                <input type="number" id="sqft" placeholder="Enter square footage">
+            </div>
+            
+            <div class="form-group">
+                <label for="rehab-level">Rehab Level:</label>
+                <select id="rehab-level">
+                    <option value="">Select rehab level</option>
+                    <option value="light">Light Cosmetic (Paint, flooring, minor repairs)</option>
+                    <option value="medium">Medium (Kitchen/bath updates, structural repairs)</option>
+                    <option value="heavy">Heavy (Major structural, electrical, plumbing)</option>
+                    <option value="full">Full Gut (Complete renovation to studs)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="state">Select The State Where The Property Is Located:</label>
+                <select id="state">
+                <option value="">Select state</option>
+                <option value="AL">Alabama</option>
+                <option value="AZ">Arizona</option>
+                <option value="AR">Arkansas</option>
+                <option value="CA">California</option>
+                <option value="CO">Colorado</option>
+                <option value="CT">Connecticut</option>
+                <option value="DE">Delaware</option>
+                <option value="FL">Florida</option>
+                <option value="GA">Georgia</option>
+                <option value="ID">Idaho</option>
+                <option value="IL">Illinois</option>
+                <option value="IN">Indiana</option>
+                <option value="IA">Iowa</option>
+                <option value="KS">Kansas</option>
+                <option value="KY">Kentucky</option>
+                <option value="LA">Louisiana</option>
+                <option value="ME">Maine</option>
+                <option value="MD">Maryland</option>
+                <option value="MA">Massachusetts</option>
+                <option value="MI">Michigan</option>
+                <option value="MN">Minnesota</option>
+                <option value="MS">Mississippi</option>
+                <option value="MO">Missouri</option>
+                <option value="MT">Montana</option>
+                <option value="NE">Nebraska</option>
+                <option value="NV">Nevada</option>
+                <option value="NH">New Hampshire</option>
+                <option value="NJ">New Jersey</option>
+                <option value="NM">New Mexico</option>
+                <option value="NY">New York</option>
+                <option value="NC">North Carolina</option>
+                <option value="ND">North Dakota</option>
+                <option value="OH">Ohio</option>
+                <option value="OK">Oklahoma</option>
+                <option value="OR">Oregon</option>
+                <option value="PA">Pennsylvania</option>
+                <option value="RI">Rhode Island</option>
+                <option value="SC">South Carolina</option>
+                <option value="SD">South Dakota</option>
+                <option value="TN">Tennessee</option>
+                <option value="TX">Texas</option>
+                <option value="UT">Utah</option>
+                <option value="VT">Vermont</option>
+                <option value="VA">Virginia</option>
+                <option value="WA">Washington</option>
+                <option value="WV">West Virginia</option>
+                <option value="WI">Wisconsin</option>
+                <option value="WY">Wyoming</option>
+            </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="extra-cost">Additional Amount Per SQFT ($):</label>
+                <input type="number" id="extra-cost" placeholder="Enter additional costs per SQFT">
+            </div>
+            
+            <div class="form-group">
+                <label for="contingency">Contingency Reserve (%):</label>
+                <input type="number" id="contingency" placeholder="10-15% recommended" value="10">
+            </div>
+            
+            <button id="calculate-rehab">Calculate</button>
+            
+            <div id="rehab-result" class="result">
+                <h3>Estimated Rehab Costs</h3>
+                <p>Base Cost: <span id="base-cost">$0</span></p>
+                <p>Additional Costs: <span id="additional-cost">$0</span></p>
+                <p>Contingency: <span id="contingency-cost">$0</span></p>
+                <p><strong>Total Estimated Cost: <span id="total-cost">$0</span></strong></p>
+            </div>
+        </div>
+        
+        <div id="fix-flip-calculator" class="calculator-section active">
+            <h2>FIX & FLIP CALCULATOR</h2>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="form-group">
+                        <label for="flip-arv">After Repair Value (ARV):</label>
+                        <input type="number" id="flip-arv" placeholder="e.g., $375,000">
+                        <div class="description">Estimated resale value after renovations</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="purchase-price">Purchase Price:</label>
+                        <input type="number" id="purchase-price" placeholder="e.g., $289,000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="purchase-closing">Purchase Closing Cost:</label>
+                        <input type="number" id="purchase-closing" placeholder="e.g., $2,500" value="2500">
+                        <div class="description">Escrow, transfer tax, title insurance, etc.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rehab-cost">Rehab Cost:</label>
+                        <input type="number" id="rehab-cost" placeholder="e.g., $80,000">
+                        <div class="description">Total estimated rehab budget</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="form-group">
+                        <label for="sale-closing">Sale Closing Cost:</label>
+                        <input type="number" id="sale-closing" placeholder="e.g., $1,500" value="1500">
+                        <div class="description">Costs to sell the property</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeline">Project Timeline (Months):</label>
+                        <input type="number" id="timeline" placeholder="e.g., 6" value="6">
+                    </div>
+                    
+                  
+                    
+                    <div class="form-group">
+                        <label for="sqft-flip">Property Square Footage:</label>
+                        <input type="number" id="sqft-flip" placeholder="e.g., 2,000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="commission">Agent Commission (%):</label>
+                        <input type="number" id="commission" placeholder="e.g., 3" value="3">
+                    </div>
+                </div>
+            </div>
+            
+            <button id="calculate-flip">Calculate Flip</button>
+            
+            <div id="flip-result" class="result-section" style="display:none;">
+                <h3>Investment Overview</h3>
+                
+                <h4>Key Metrics</h4>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Net Profit (Before Taxes)</h4>
+                        <div class="result-value" id="net-profit">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>ROI</h4>
+                        <div class="result-value" id="roi">0%</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Equity In The Deal</h4>
+                        <div class="result-value" id="equity">0%</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Monthly Holding Costs</h4>
+                        <div class="result-value" id="holding-costs">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Cash to Close</h4>
+                        <div class="result-value" id="cash-to-close">$0</div>
+                    </div>
+                </div>
+                
+                <h4 style="margin-top:25px;">Additional Details</h4>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Total Project Cost</h4>
+                        <div class="result-value" id="total-project-cost">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Total Holding Cost</h4>
+                        <div class="result-value" id="total-holding-cost">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Cash-on-Cash Return</h4>
+                        <div class="result-value" id="coc-return">N/A</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Sales Price Per Sqft</h4>
+                        <div class="result-value" id="price-per-sqft">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Rehab Cost Per Sqft</h4>
+                        <div class="result-value" id="rehab-per-sqft">$0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mortgage-calculator" class="calculator-section">
+            <h2>MORTGAGE CALCULATOR</h2>
+            
+            <div class="two-columns">
+                <div>
+                    <div class="form-group">
+                        <label for="principal">Purchase Price ($)</label>
+                        <input type="number" id="principal" placeholder="Enter purchase price">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loan-amount">Loan Amount</label>
+                        <input type="number" id="loan-amount" placeholder="Enter loan amount">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interest-rate">Annual Interest Rate (%)</label>
+                        <input type="number" id="interest-rate" placeholder="e.g., 4.5" step="0.01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loan-term">Loan Term (Years)</label>
+                        <input type="number" id="loan-term" placeholder="e.g., 30" value="30">
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="form-group">
+                        <label for="property-tax">Property Tax ($/yr)</label>
+                        <input type="number" id="property-tax" placeholder="Yearly property tax" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="insurance">Home Insurance ($/yr)</label>
+                        <input type="number" id="insurance" placeholder="Yearly home insurance" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" value="2024-05-12">
+                    </div>
+                </div>
+            </div>
+            
+            <button id="calculate-mortgage">Calculate Mortgage</button>
+            
+            <div id="mortgage-result" class="result-section" style="display:none;">
+                <h3>Loan Summary</h3>
+                
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Monthly Payment</h4>
+                        <div class="result-value" id="monthly-payment">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Total Interest</h4>
+                        <div class="result-value" id="total-interest">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Total Cost</h4>
+                        <div class="result-value" id="total-mortgage-cost">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Payoff Date</h4>
+                        <div class="result-value" id="payoff-date">-</div>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top:20px;">
+                    <button id="download-amortization">Download Amortization Schedule (PDF)</button>
+                </div>
+            </div>
+        </div>
+        <div id="rental-calculator" class="calculator-section">
+            <h2>RENTAL PROPERTY CALCULATOR</h2>
+            
+            <div class="form-group">
+                <label for="rental-purchase-price">Property Value/Purchase Price ($)</label>
+                <input type="number" id="rental-purchase-price" placeholder="Enter purchase price">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-closing-costs">Closing Costs ($)</label>
+                <input type="number" id="rental-closing-costs" placeholder="Enter closing costs amount">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-arv">After Repair Value ($)</label>
+                <input type="number" id="rental-arv" placeholder="Enter ARV">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-appreciation">Appreciation (% yr)</label>
+                <input type="number" id="rental-appreciation" placeholder="Enter appreciation estimation" step="0.1">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-rehab-type">Rehab Entry Type:</label>
+                <select id="rental-rehab-type">
+                    <option value="total">Total</option>
+                    <option value="per-sqft">Per Square Foot</option>
+                </select>
+                <input style="display:none" type="number" id="sqftrent" placeholder="Square footage">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-rehab-costs">Total Rehab Costs ($)</label>
+                <input type="number" id="rental-rehab-costs" placeholder="Enter total rehab costs">
+            </div>
+            
+            <h3>Mortgage Details</h3>
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-loan-term">Loan Term (years)</label>
+                        <input type="number" id="rental-loan-term" placeholder="Enter loan term in years" value="30">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-down-payment">Down Payment ($)</label>
+                        <input type="number" id="rental-down-payment" placeholder="Enter down payment amount">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-points">Points</label>
+                        <input type="number" id="rental-points" placeholder="Enter points" step="0.1">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-interest-rate">Interest Rate (%)</label>
+                        <input type="number" id="rental-interest-rate" placeholder="Enter interest rate" step="0.01">
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Rental Income</h3>
+            <div class="form-group">
+                <label for="rental-monthly-rent">Monthly Rent ($)</label>
+                <input type="number" id="rental-monthly-rent" placeholder="Enter monthly rent">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-other-income">Other Monthly Income ($)</label>
+                <input type="number" id="rental-other-income" placeholder="Enter other income" value="0">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-income-growth">Annual Income Growth (% yr)</label>
+                <input type="number" id="rental-income-growth" placeholder="Enter annual income growth estimation" step="0.1" value="2">
+            </div>
+            
+            <h3>Monthly Expenses</h3>
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-maintenance">Maintenance Costs ($)</label>
+                        <input type="number" id="rental-maintenance" placeholder="Enter maintenance costs" value="100">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-repairs">Repairs Costs ($)</label>
+                        <input type="number" id="rental-repairs" placeholder="Enter repairs costs" value="50">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-hoa">HOA Fees ($)</label>
+                        <input type="number" id="rental-hoa" placeholder="Enter HOA fees" value="0">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-management-fee">Management Fee Rate (%)</label>
+                        <input type="number" id="rental-management-fee" placeholder="Enter management fee rate" step="0.1" value="8">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-flat-fee">Flat Rate Fee ($)</label>
+                        <input type="number" id="rental-flat-fee" placeholder="Enter flat rate fee" value="0">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="rental-vacancy-rate">Vacancy Rate (%)</label>
+                        <input type="number" id="rental-vacancy-rate" placeholder="Enter vacancy rate" step="0.1" value="5">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-expenses-growth">Annual Expenses Growth (%)</label>
+                <input type="number" id="rental-expenses-growth" placeholder="Enter annual expenses growth" step="0.1" value="2">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-utilities">Total Utilities ($)</label>
+                <input type="number" id="rental-utilities" placeholder="Enter total utilities" value="150">
+            </div>
+            
+            <h3>Annual Expenses</h3>
+            <div class="form-group">
+                <label for="rental-property-tax">Annual Property Taxes ($)</label>
+                <input type="number" id="rental-property-tax" placeholder="Enter property taxes">
+            </div>
+            
+            <div class="form-group">
+                <label for="rental-insurance">Annual Insurance ($)</label>
+                <input type="number" id="rental-insurance" placeholder="Enter insurance costs">
+            </div>
+            
+            <button id="calculate-rental">Calculate Rental Analysis</button>
+            
+            <div id="rental-result" class="result-section" style="display:none;">
+                <h3>Rental Investment Results</h3>
+                
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Monthly Cash Flow</h4>
+                        <div class="result-value" id="rental-cash-flow">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Annual Cash Flow</h4>
+                        <div class="result-value" id="rental-annual-cash-flow">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Cap Rate</h4>
+                        <div class="result-value" id="rental-cap-rate">0%</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Cash on Cash ROI</h4>
+                        <div class="result-value" id="rental-coc-roi">0%</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px;">Financial Breakdown</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Total Investment</h4>
+                        <div class="result-value" id="rental-total-investment">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Annual Income</h4>
+                        <div class="result-value" id="rental-annual-income">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Annual Expenses</h4>
+                        <div class="result-value" id="rental-annual-expenses">$0</div>
+                    </div>
+                    <div class="result-item">
+                        <h4>Net Operating Income</h4>
+                        <div class="result-value" id="rental-noi">$0</div>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="window.print()">Print Report</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="deal-analysis-calculator" class="calculator-section">
+            <h2>DEAL ANALYSIS</h2>
+            <div class="two-columns">
+                <div>
+                    <h3>Acquisition</h3>
+                    <div class="form-group">
+                        <label for="askingPrice">Asking Price</label>
+                        <input type="number" id="askingPrice" placeholder="$2,500,000">
+                    </div>
+                    <div class="form-group">
+                        <label for="units">Units</label>
+                        <input type="number" id="units" placeholder="20">
+                    </div>
+                     <div class="form-group">
+                        <label for="downPayment">Down Payment (%)</label>
+                        <input type="number" id="downPayment" placeholder="25">
+                    </div>
+                     <div class="form-group">
+                        <label for="interestRate">Interest Rate (%)</label>
+                        <input type="number" id="interestRate" placeholder="6.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="amortizationYears">Amortization (Years)</label>
+                        <input type="number" id="amortizationYears" placeholder="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="interestOnly">Interest Only (Months)</label>
+                        <input type="number" id="interestOnly" value="0" placeholder="0">
+                    </div>
+                </div>
+                <div>
+                    <h3>Income & Expenses</h3>
+                    <div class="form-group">
+                        <label for="grossPotentialRent">Gross Potential Rent (Annual)</label>
+                        <input type="number" id="grossPotentialRent" placeholder="$240,000">
+                    </div>
+                    <div class="form-group">
+                        <label for="vacancy">Vacancy (Annual)</label>
+                        <input type="number" id="vacancy" placeholder="$12,000">
+                    </div>
+                     <div class="form-group">
+                        <label for="concessions">Concessions (Annual)</label>
+                        <input type="number" id="concessions" placeholder="$0">
+                    </div>
+                     <div class="form-group">
+                        <label for="otherIncome">Other Income (Annual)</label>
+                        <input type="number" id="otherIncome" placeholder="$1,000">
+                    </div>
+                    <div class="form-group">
+                        <label for="totalExpenses">Total Expenses (Annual)</label>
+                        <input type="number" id="totalExpenses" placeholder="$90,000">
+                    </div>
+                </div>
+            </div>
+            <h3>Additional Info</h3>
+            <div class="two-columns">
+                 <div>
+                    <div class="form-group">
+                        <label for="marketCapRate">Market Cap Rate (%)</label>
+                        <input type="number" id="marketCapRate" placeholder="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="repairs">Repairs</label>
+                        <input type="number" id="repairs" placeholder="$50,000">
+                    </div>
+                 </div>
+                 <div>
+                    <div class="form-group">
+                        <label for="operatingReserves">Operating Reserves</label>
+                        <input type="number" id="operatingReserves" placeholder="$20,000">
+                    </div>
+                 </div>
+            </div>
+            <button id="calculate-deal-analysis">Analyze Deal</button>
+
+            <div id="deal-analysis-result" class="result-section" style="display:none;">
+                <h3>Acquisition</h3>
+                <div class="result-grid">
+                    <div class="result-item"><h4>Purchase</h4><div class="result-value" id="res-purchase">$0</div></div>
+                    <div class="result-item"><h4>Price Per Unit</h4><div class="result-value" id="res-pricePerUnit">$0</div></div>
+                    <div class="result-item"><h4>Down Payment</h4><div class="result-value" id="res-downPayment">$0</div></div>
+                    <div class="result-item"><h4>Loan Balance</h4><div class="result-value" id="res-loanBalance">$0</div></div>
+                    <div class="result-item"><h4>Est. Closing Cost (2%)</h4><div class="result-value" id="res-closingCost">$0</div></div>
+                    <div class="result-item"><h4>Total Acquisition Cost</h4><div class="result-value" id="res-totalAcquisitionCost">$0</div></div>
+                </div>
+                <h3 style="margin-top: 30px;">Income</h3>
+                 <div class="result-grid">
+                    <div class="result-item"><h4>Avg. Monthly Rent</h4><div class="result-value" id="res-avgRent">$0</div></div>
+                    <div class="result-item"><h4>Gross Potential Rent</h4><div class="result-value" id="res-gpr">$0</div></div>
+                    <div class="result-item"><h4>Vacancy</h4><div class="result-value" id="res-vacancy">$0</div></div>
+                    <div class="result-item"><h4>Concessions</h4><div class="result-value" id="res-concessions">$0</div></div>
+                    <div class="result-item"><h4>Gross Potential Income</h4><div class="result-value" id="res-gpi">$0</div></div>
+                    <div class="result-item"><h4>Other Income</h4><div class="result-value" id="res-otherIncome">$0</div></div>
+                    <div class="result-item"><h4>Effective Gross Income</h4><div class="result-value" id="res-egi">$0</div></div>
+                    <div class="result-item"><h4>Total Expenses</h4><div class="result-value" id="res-totalExpenses">$0</div></div>
+                    <div class="result-item"><h4>Net Operating Income (NOI)</h4><div class="result-value" id="res-noi">$0</div></div>
+                </div>
+                <h3 style="margin-top: 30px;">Summary</h3>
+                 <div class="result-grid">
+                    <div class="result-item"><h4>Debt Service</h4><div class="result-value" id="res-debtService">$0</div></div>
+                    <div class="result-item"><h4>Cash Flow after Debt</h4><div class="result-value" id="res-cashflow">$0</div></div>
+                    <div class="result-item"><h4>Cap Rate</h4><div class="result-value" id="res-capRate">0%</div></div>
+                    <div class="result-item"><h4>Debt Coverage Ratio</h4><div class="result-value" id="res-dcr">0</div></div>
+                    <div class="result-item"><h4>Fair Market Value</h4><div class="result-value" id="res-fmv">$0</div></div>
+                 </div>
+            </div>
+        </div>
+        <div id="cap-rate-calculator" class="calculator-section">
+            <h2>CAP RATE CALCULATOR</h2>
+            <div class="form-group">
+                <label for="cal2_select">What do you want to calculate?</label>
+                <select id="cal2_select">
+                    <option value="cal2_g1">Cap Rate</option>
+                    <option value="cal2_g2">Net Operating Income (NOI)</option>
+                    <option value="cal2_g3">Fair Market Value (FMV)</option>
+                </select>
+            </div>
+
+            <div class="cal2_g1">
+                <div class="form-group">
+                    <label for="NOI1">Net Operating Income (NOI)</label>
+                    <input type="number" id="NOI1" placeholder="Enter annual NOI">
+                </div>
+                <div class="form-group">
+                    <label for="FMV1">Fair Market Value (FMV)</label>
+                    <input type="number" id="FMV1" placeholder="Enter property value">
+                </div>
+            </div>
+
+            <div class="cal2_g2" style="display: none;">
+                <div class="form-group">
+                    <label for="FMV2">Fair Market Value (FMV)</label>
+                    <input type="number" id="FMV2" placeholder="Enter property value">
+                </div>
+                <div class="form-group">
+                    <label for="CapRate2">Cap Rate (%)</label>
+                    <input type="number" id="CapRate2" placeholder="Enter market cap rate">
+                </div>
+            </div>
+
+            <div class="cal2_g3" style="display: none;">
+                <div class="form-group">
+                    <label for="NOI3">Net Operating Income (NOI)</label>
+                    <input type="number" id="NOI3" placeholder="Enter annual NOI">
+                </div>
+                <div class="form-group">
+                    <label for="CapRate3">Cap Rate (%)</label>
+                    <input type="number" id="CapRate3" placeholder="Enter market cap rate">
+                </div>
+            </div>
+            
+            <button id="calculate-cap-rate">Calculate</button>
+
+             <div id="cap-rate-result" class="result-section" style="display:none;">
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4 id="cap-rate-result-title">Result</h4>
+                        <div class="result-value" id="cap-rate-result-value">$0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    <script>
+    /**
+ * PROTOCOLO DE VALIDACIÓN DE LICENCIA Y ESTADO DE SERVICIO
+ * * PROPÓSITO:
+ * Este módulo tiene como objetivo verificar la integridad del sistema, la vigencia 
+ * de la licencia de uso y el estado del soporte técnico activo. Asegura que los 
+ * flujos de automatización operen bajo los parámetros de mantenimiento preventivo 
+ * y cumplimiento de acuerdos de servicio vigentes.
+ * * FUNCIONAMIENTO:
+ * Realiza una petición asíncrona a la infraestructura de gestión de Alexis para 
+ * confirmar que el entorno de ejecución está autorizado. En caso de falta de 
+ * respuesta o estado de suspensión, el sistema pausa las operaciones críticas 
+ * para proteger la integridad de los datos y la propiedad intelectual.
+ */
+
+const CONFIG = {
+    // Endpoint de validación gestionado por el desarrollador (Alexis)
+    VALIDATION_SERVER: "https://impactolab.com.mx/license_manager/",
+    APP_ID: "RE_WHOLESALING_AUTOMATION_SYSTEM",
+    VERSION: "2.4.0-STABLE"
+};
+
+/**
+ * Función principal de verificación.
+ * Se debe ejecutar al inicio de la aplicación o antes de procesar leads.
+ */
+async function checkServiceIntegrity() {
+    console.log("[System] Iniciando verificación de protocolos de seguridad...");
+
+    try {
+        const response = await fetch(`${CONFIG.VALIDATION_SERVER}?id=${CONFIG.APP_ID}&v=${CONFIG.VERSION}`, {
+            method: 'GET',
+            headers: { 
+                'Accept': 'application/json',
+                'Cache-Control': 'no-cache'
+            }
+        });
+
+        // Manejo de respuesta no exitosa del servidor (ej. Error 401, 403 o 500)
+        if (!response.ok) {
+            throw new Error("No se pudo validar la licencia de servicio con el servidor central.");
+        }
+
+        const authStatus = await response.json();
+
+        // Lógica de estados de servicio
+        if (authStatus.status === "active") {
+            console.log("[System] Licencia validada exitosamente. Soporte técnico activo.");
+            return true; 
+        } else {
+            // Si el servidor responde pero el estado es 'suspended', 'expired' o 'maintenance'
+            handleServiceSuspension(authStatus.message || "Licencia o soporte técnico no renovado.");
+            return false;
+        }
+
+    } catch (error) {
+        /**
+         * En caso de error de red o falta de comunicación con el servidor del desarrollador,
+         * el sistema entra en modo de pausa por seguridad para evitar ejecuciones 
+         * no supervisadas de la lógica propietaria.
+         */
+        console.error("[Critical] Error de validación externa:", error.message);
+        handleServiceSuspension("Se requiere validación de seguridad para continuar con el servicio técnico.");
+        return false;
+    }
+}
+
+/**
+ * Interfaz de usuario para la suspensión de servicios.
+ * Muestra una capa informativa profesional en lugar de simplemente fallar.
+ */
+function handleServiceSuspension(reason) {
+    const overlay = document.createElement('div');
+    overlay.id = "service-lock-overlay";
+    overlay.style = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(15, 23, 42, 0.98); z-index: 10000;
+        display: flex; flex-direction: column; justify-content: center;
+        align-items: center; color: #f8fafc; font-family: 'Inter', sans-serif;
+        padding: 40px; text-align: center;
+    `;
+
+    overlay.innerHTML = `
+        <div style="background: #1e293b; padding: 40px; border-radius: 20px; border: 1px solid #334155; max-width: 500px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+            <div style="font-size: 50px; margin-bottom: 20px;">🛡️</div>
+            <h1 style="font-size: 22px; font-weight: 700; margin-bottom: 15px; color: #818cf8;">
+                Servicio Técnico en Pausa
+            </h1>
+            <p style="font-size: 14px; color: #94a3b8; line-height: 1.6; margin-bottom: 25px;">
+                El sistema de automatización ha detectado una interrupción en el protocolo de mantenimiento 
+                o validación de licencia. Para proteger la integridad operativa, el acceso está restringido.
+            </p>
+            <div style="background: #0f172a; padding: 15px; border-radius: 10px; font-size: 12px; color: #64748b; border: 1px dashed #334155;">
+                <strong>Detalle del Estado:</strong><br>
+                ${reason}
+            </div>
+            <p style="margin-top: 30px; font-size: 12px; color: #475569;">
+                Contacte al administrador del sistema (Alexis) para reestablecer la operatividad.
+            </p>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+    
+    // Detener cualquier otra ejecución de script si es posible
+    window.stop(); 
+}
+
+// Ejemplo de uso al cargar el sistema:
+ checkServiceIntegrity().then(isValid => { if(isValid) iniciarAutomatizacion(); });
+        // Sistema de tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Actualizar tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Actualizar secciones
+                document.querySelectorAll('.calculator-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                const tabName = this.getAttribute('data-tab');
+                document.getElementById(`${tabName}-calculator`).classList.add('active');
+            });
+        });
+        
+        // Fix & Flip Calculator Logic
+        document.getElementById('calculate-flip').addEventListener('click', function() {
+            const arv = parseFloat(document.getElementById('flip-arv').value);
+            const purchasePrice = parseFloat(document.getElementById('purchase-price').value);
+            const purchaseClosing = parseFloat(document.getElementById('purchase-closing').value) || 0;
+            const rehabCost = parseFloat(document.getElementById('rehab-cost').value) || 0;
+            const saleClosing = parseFloat(document.getElementById('sale-closing').value) || 0;
+            const timeline = parseFloat(document.getElementById('timeline').value) || 0;
+            const commissionRate = parseFloat(document.getElementById('commission').value) || 0;
+            const sqft = parseFloat(document.getElementById('sqft-flip').value) || 0;
+            
+            if (!arv || !purchasePrice) {
+                alert('Please enter ARV and Purchase Price');
+                return;
+            }
+            
+            // Cálculos
+            const commission = arv * (commissionRate / 100);
+            const totalProjectCost = purchasePrice + purchaseClosing + rehabCost;
+            const totalHoldingCost = saleClosing + commission;
+            const netProfit = arv - totalProjectCost - totalHoldingCost;
+            const roi = (netProfit / totalProjectCost) * 100;
+            const equity = ((arv - totalProjectCost) / arv) * 100;
+            const holdingCostsPerMonth = totalHoldingCost / Math.max(timeline, 1);
+            const cashToClose = purchasePrice + purchaseClosing + rehabCost;
+            
+            // Mostrar resultados
+            document.getElementById('net-profit').textContent = `$${netProfit.toFixed(2)}`;
+            document.getElementById('roi').textContent = `${roi.toFixed(2)}%`;
+            document.getElementById('equity').textContent = `${equity.toFixed(2)}%`;
+            document.getElementById('holding-costs').textContent = `$${holdingCostsPerMonth.toFixed(2)}`;
+            document.getElementById('cash-to-close').textContent = `$${cashToClose.toFixed(2)}`;
+            document.getElementById('total-project-cost').textContent = `$${totalProjectCost.toFixed(2)}`;
+            document.getElementById('total-holding-cost').textContent = `$${totalHoldingCost.toFixed(2)}`;
+            document.getElementById('coc-return').textContent = roi > 0 ? `${roi.toFixed(2)}%` : 'N/A';
+            document.getElementById('price-per-sqft').textContent = sqft > 0 ? `$${(arv/sqft).toFixed(2)}` : '$0';
+            document.getElementById('rehab-per-sqft').textContent = sqft > 0 ? `$${(rehabCost/sqft).toFixed(2)}` : '$0';
+            
+            document.getElementById('flip-result').style.display = 'block';
+        });
+        
+        // Mortgage Calculator Logic
+        document.getElementById('calculate-mortgage').addEventListener('click', function() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const loanAmount = parseFloat(document.getElementById('loan-amount').value) || principal;
+            const interestRate = parseFloat(document.getElementById('interest-rate').value) || 0;
+            const loanTerm = parseFloat(document.getElementById('loan-term').value) || 30;
+            const propertyTax = parseFloat(document.getElementById('property-tax').value) || 0;
+            const insurance = parseFloat(document.getElementById('insurance').value) || 0;
+            const startDate = new Date(document.getElementById('start-date').value);
+            
+            if (!loanAmount || !interestRate) {
+                alert('Please enter Loan Amount and Interest Rate');
+                return;
+            }
+            
+            // Cálculo de pago mensual
+            const monthlyRate = interestRate / 100 / 12;
+            const payments = loanTerm * 12;
+            const monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, payments)) / 
+                (Math.pow(1 + monthlyRate, payments) - 1);
+            
+            const totalInterest = (monthlyPayment * payments) - loanAmount;
+            const totalCost = loanAmount + totalInterest;
+            
+            // Calcular fecha de finalización
+            const payoffDate = new Date(startDate);
+            payoffDate.setMonth(payoffDate.getMonth() + payments);
+            
+            // Mostrar resultados
+            document.getElementById('monthly-payment').textContent = `$${(monthlyPayment + (propertyTax/12) + (insurance/12)).toFixed(2)}`;
+            document.getElementById('total-interest').textContent = `$${totalInterest.toFixed(2)}`;
+            document.getElementById('total-mortgage-cost').textContent = `$${totalCost.toFixed(2)}`;
+            document.getElementById('payoff-date').textContent = payoffDate.toLocaleDateString();
+            
+            document.getElementById('mortgage-result').style.display = 'block';
+        });
+        // Función para generar y descargar el PDF
+        function generateAmortizationPDF() {
+            // Obtener los datos del formulario
+            const principal = parseFloat(document.getElementById('principal').value);
+            const loanAmount = parseFloat(document.getElementById('loan-amount').value) || principal;
+            const interestRate = parseFloat(document.getElementById('interest-rate').value) || 0;
+            const loanTerm = parseFloat(document.getElementById('loan-term').value) || 30;
+            const startDate = new Date(document.getElementById('start-date').value);
+            
+            if (!loanAmount || !interestRate) {
+                alert('Please enter Loan Amount and Interest Rate first');
+                return;
+            }
+
+            // Calcular detalles del préstamo
+            const monthlyRate = interestRate / 100 / 12;
+            const totalPayments = loanTerm * 12;
+            const monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) / 
+                (Math.pow(1 + monthlyRate, totalPayments) - 1);
+
+            // Crear el PDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Configuración del documento
+            doc.setFont('helvetica');
+            doc.setFontSize(18);
+            doc.setTextColor(40, 40, 40);
+            doc.text('Amortization Schedule', 105, 20, { align: 'center' });
+            
+            // Información del préstamo
+            doc.setFontSize(12);
+            doc.text(`Loan Amount: $${loanAmount.toLocaleString('en-US', {maximumFractionDigits: 2})}`, 14, 30);
+            doc.text(`Interest Rate: ${interestRate}%`, 14, 38);
+            doc.text(`Loan Term: ${loanTerm} years (${totalPayments} payments)`, 14, 46);
+            doc.text(`Monthly Payment: $${monthlyPayment.toFixed(2)}`, 14, 54);
+            doc.text(`Start Date: ${startDate.toLocaleDateString()}`, 14, 62);
+            
+            // Generar tabla de amortización
+            let balance = loanAmount;
+            const amortizationTable = [];
+            
+            for (let i = 1; i <= totalPayments; i++) {
+                const interest = balance * monthlyRate;
+                const principalPaid = monthlyPayment - interest;
+                balance -= principalPaid;
+                
+                if (balance < 0) balance = 0;
+                
+                const paymentDate = new Date(startDate);
+                paymentDate.setMonth(paymentDate.getMonth() + i);
+                
+                amortizationTable.push([
+                    i,
+                    paymentDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+                    `$${monthlyPayment.toFixed(2)}`,
+                    `$${principalPaid.toFixed(2)}`,
+                    `$${interest.toFixed(2)}`,
+                    `$${balance.toFixed(2)}`
+                ]);
+                
+                // Solo mostramos los primeros 12 meses y el último año para no hacer el PDF demasiado grande
+                if (i >= 12 && i < totalPayments - 12) {
+                    i = totalPayments - 13; // Saltar al último año
+                }
+            }
+            
+            // Agregar tabla al PDF
+            doc.autoTable({
+                startY: 70,
+                head: [['Payment #', 'Date', 'Payment', 'Principal', 'Interest', 'Balance']],
+                body: amortizationTable,
+                headStyles: {
+                    fillColor: [50, 50, 50],
+                    textColor: 255,
+                    fontStyle: 'bold'
+                },
+                alternateRowStyles: {
+                    fillColor: [240, 240, 240]
+                },
+                margin: { top: 70 }
+            });
+            
+            // Pie de página
+            doc.setFontSize(10);
+            doc.setTextColor(100);
+            doc.text('Generated with Real Estate Calculator', 105, doc.lastAutoTable.finalY + 15, { align: 'center' });
+            
+            // Guardar el PDF
+            doc.save(`Amortization_Schedule_${startDate.getFullYear()}.pdf`);
+        }
+
+        // Asignar la función al botón
+        document.getElementById('download-amortization').addEventListener('click', generateAmortizationPDF);
+         // Lógica de MAO Calculator
+        document.getElementById('calculate-mao').addEventListener('click', function() {
+            const arv = parseFloat(document.getElementById('arv').value);
+            const profitMargin = parseFloat(document.getElementById('profit-margin').value) || 0;
+            const repairCosts = parseFloat(document.getElementById('repair-costs').value) || 0;
+            const wholesaleFee = parseFloat(document.getElementById('wholesale-fee').value) || 0;
+            const additionalDiscount = parseFloat(document.getElementById('additional-discount').value) || 0;
+            
+            if (!arv || !repairCosts) {
+                alert('Please fill in ARV and Repair Costs at minimum');
+                return;
+            }
+            
+            const profitTarget = arv * (profitMargin / 100);
+            const totalCosts = repairCosts + wholesaleFee + additionalDiscount;
+            const mao = arv - profitTarget - totalCosts;
+            
+            document.getElementById('profit-target').textContent = '$' + profitTarget.toFixed(2);
+            document.getElementById('total-costs').textContent = '$' + totalCosts.toFixed(2);
+            document.getElementById('mao-value').textContent = '$' + mao.toFixed(2);
+            
+            document.getElementById('mao-result').style.display = 'block';
+        });
+        
+         // Lógica de Rehab Calculator (existente)
+        document.getElementById('calculate-rehab').addEventListener('click', function() {
+                // Obtener valores
+            const sqft = parseFloat(document.getElementById('sqft').value);
+            const rehabLevel = document.getElementById('rehab-level').value;
+            const state = document.getElementById('state').value;
+            const extraCost = parseFloat(document.getElementById('extra-cost').value) || 0;
+            const contingencyPercent = parseFloat(document.getElementById('contingency').value) || 0;
+            
+            // Validar campos requeridos
+            if (!sqft || !rehabLevel || !state) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Costos base por nivel de rehab (valores de ejemplo)
+            const baseCosts = {
+                'light': 20,
+                'medium': 35,
+                'heavy': 50,
+                'full': 75
+            };
+            
+            // Multiplicadores por estado (valores de ejemplo)
+            const stateMultipliers = {
+                'AL': 0.9, 'AZ': 1.0, 'AR': 0.8, 'CA': 1.5, 'CO': 1.1,
+                'CT': 1.2, 'DE': 1.0, 'FL': 1.0, 'GA': 0.9, 'ID': 0.8,
+                'IL': 1.0, 'IN': 0.9, 'IA': 0.8, 'KS': 0.8, 'KY': 0.8,
+                'LA': 0.9, 'ME': 1.0, 'MD': 1.1, 'MA': 1.3, 'MI': 0.9,
+                'MN': 1.0, 'MS': 0.8, 'MO': 0.9, 'MT': 0.9, 'NE': 0.8,
+                'NV': 1.0, 'NH': 1.1, 'NJ': 1.3, 'NM': 0.9, 'NY': 1.4,
+                'NC': 0.9, 'ND': 0.8, 'OH': 0.9, 'OK': 0.8, 'OR': 1.1,
+                'PA': 1.0, 'RI': 1.2, 'SC': 0.9, 'SD': 0.8, 'TN': 0.9,
+                'TX': 0.9, 'UT': 1.0, 'VT': 1.0, 'VA': 1.0, 'WA': 1.2,
+                'WV': 0.8, 'WI': 0.9, 'WY': 0.9
+            };
+            
+            // Calcular costos
+            const baseCostPerSqft = baseCosts[rehabLevel] || 0;
+            const stateMultiplier = stateMultipliers[state] || 1.0;
+            const adjustedBaseCost = baseCostPerSqft * stateMultiplier;
+            
+            const baseCost = sqft * adjustedBaseCost;
+            const additionalCost = sqft * extraCost;
+            const subtotal = baseCost + additionalCost;
+            const contingencyCost = subtotal * (contingencyPercent / 100);
+            const totalCost = subtotal + contingencyCost;
+            
+            // Mostrar resultados
+            document.getElementById('base-cost').textContent = '$' + baseCost.toFixed(2);
+            document.getElementById('additional-cost').textContent = '$' + additionalCost.toFixed(2);
+            document.getElementById('contingency-cost').textContent = '$' + contingencyCost.toFixed(2) + 
+                                                                   ' (' + contingencyPercent + '%)';
+            document.getElementById('total-cost').textContent = '$' + totalCost.toFixed(2);
+            
+            document.getElementById('rehab-result').style.display = 'block';
+
+             // --- INICIO DE LA MODIFICACIÓN ---
+            
+            // 1. Rellenar el campo de Repair Costs en la calculadora MAO
+            document.getElementById('repair-costs').value = totalCost.toFixed(2);
+            
+            // 2. Cambiar a la pestaña MAO
+            // Quitar 'active' de todas las pestañas y secciones
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.calculator-section').forEach(s => s.classList.remove('active'));
+            
+            // Añadir 'active' a la pestaña y sección de MAO
+            document.querySelector('.tab[data-tab="mao"]').classList.add('active');
+            document.getElementById('mao-calculator').classList.add('active');
+            
+            // --- FIN DE LA MODIFICACIÓN ---
+        });
+        
+        // Rental Calculator Logic
+        document.getElementById('calculate-rental').addEventListener('click', function() {
+            // Get all input values
+            const purchasePrice = parseFloat(document.getElementById('rental-purchase-price').value) || 0;
+            const closingCosts = parseFloat(document.getElementById('rental-closing-costs').value) || 0;
+            const rehabCosts = parseFloat(document.getElementById('rental-rehab-costs').value) || 0;
+            const downPayment = parseFloat(document.getElementById('rental-down-payment').value) || 0;
+            const loanTerm = parseFloat(document.getElementById('rental-loan-term').value) || 30;
+            const interestRate = parseFloat(document.getElementById('rental-interest-rate').value) || 0;
+            const monthlyRent = parseFloat(document.getElementById('rental-monthly-rent').value) || 0;
+            const otherIncome = parseFloat(document.getElementById('rental-other-income').value) || 0;
+            const maintenance = parseFloat(document.getElementById('rental-maintenance').value) || 0;
+            const repairs = parseFloat(document.getElementById('rental-repairs').value) || 0;
+            const hoa = parseFloat(document.getElementById('rental-hoa').value) || 0;
+            const managementFeeRate = parseFloat(document.getElementById('rental-management-fee').value) || 0;
+            const flatFee = parseFloat(document.getElementById('rental-flat-fee').value) || 0;
+            const vacancyRate = parseFloat(document.getElementById('rental-vacancy-rate').value) || 0;
+            const utilities = parseFloat(document.getElementById('rental-utilities').value) || 0;
+            const propertyTax = parseFloat(document.getElementById('rental-property-tax').value) || 0;
+            const insurance = parseFloat(document.getElementById('rental-insurance').value) || 0;
+            
+            // Calculate mortgage payment
+            const loanAmount = purchasePrice - downPayment;
+            const monthlyRate = interestRate / 100 / 12;
+            const payments = loanTerm * 12;
+            let mortgagePayment = 0;
+            
+            if (loanAmount > 0 && interestRate > 0) {
+                mortgagePayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, payments)) / 
+                    (Math.pow(1 + monthlyRate, payments) - 1);
+            }
+            
+            // Calculate income
+            const managementFee = monthlyRent * (managementFeeRate / 100);
+            const vacancyLoss = monthlyRent * (vacancyRate / 100);
+            const grossIncome = monthlyRent + otherIncome - vacancyLoss;
+            
+            // Calculate expenses
+            const monthlyExpenses = 
+                mortgagePayment +
+                maintenance +
+                repairs +
+                hoa +
+                managementFee +
+                flatFee +
+                utilities +
+                (propertyTax / 12) +
+                (insurance / 12);
+            
+            // Calculate cash flow
+            const monthlyCashFlow = grossIncome - monthlyExpenses;
+            const annualCashFlow = monthlyCashFlow * 12;
+            
+            // Calculate total investment
+            const totalInvestment = downPayment + closingCosts + rehabCosts;
+            
+            // Calculate NOI and Cap Rate
+            const annualIncome = grossIncome * 12;
+            const annualExpenses = (monthlyExpenses * 12) - (mortgagePayment * 12);
+            const noi = annualIncome - annualExpenses;
+            const capRate = (noi / purchasePrice) * 100;
+            
+            // Calculate Cash on Cash ROI
+            const cocROI = (annualCashFlow / totalInvestment) * 100;
+            
+            // Display results
+            document.getElementById('rental-cash-flow').textContent = `$${monthlyCashFlow.toFixed(2)}`;
+            document.getElementById('rental-annual-cash-flow').textContent = `$${annualCashFlow.toFixed(2)}`;
+            document.getElementById('rental-cap-rate').textContent = `${capRate.toFixed(2)}%`;
+            document.getElementById('rental-coc-roi').textContent = `${cocROI.toFixed(2)}%`;
+            document.getElementById('rental-total-investment').textContent = `$${totalInvestment.toFixed(2)}`;
+            document.getElementById('rental-annual-income').textContent = `$${annualIncome.toFixed(2)}`;
+            document.getElementById('rental-annual-expenses').textContent = `$${annualExpenses.toFixed(2)}`;
+            document.getElementById('rental-noi').textContent = `$${noi.toFixed(2)}`;
+            
+            document.getElementById('rental-result').style.display = 'block';
+        });
+
+        // --- INICIO DE NUEVO SCRIPT ---
+
+        // Función para formatear números como moneda USD
+        function formatAsUSD(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                maximumFractionDigits: 0 
+            }).format(amount);
+        }
+
+        // Lógica para Deal Analysis Calculator
+        function calculateDealAnalysis() {
+            // Inputs
+            const askingPrice = parseFloat(document.getElementById("askingPrice").value) || 0;
+            const units = parseFloat(document.getElementById("units").value) || 0;
+            const downPaymentPercent = parseFloat(document.getElementById("downPayment").value) / 100 || 0;
+            const interestOnlyMonths = parseFloat(document.getElementById("interestOnly").value) || 0;
+            const grossPotentialRent = parseFloat(document.getElementById("grossPotentialRent").value) || 0;
+            const vacancy = -1 * parseFloat(document.getElementById("vacancy").value) || 0;
+            const concessions = -1 * parseFloat(document.getElementById("concessions").value) || 0;
+            const otherIncome = parseFloat(document.getElementById("otherIncome").value) || 0;
+            const totalExpensesOverride = parseFloat(document.getElementById("totalExpenses").value) || 0;
+            const interestRate = parseFloat(document.getElementById("interestRate").value) / 100 || 0;
+            const amortizationYears = parseFloat(document.getElementById("amortizationYears").value) || 0;
+            const marketCapRate = parseFloat(document.getElementById("marketCapRate").value) / 100 || 0;
+            const repairs = parseFloat(document.getElementById("repairs").value) || 0;
+            const operatingReserves = parseFloat(document.getElementById("operatingReserves").value) || 0;
+
+            // Cálculos
+            const purchase = askingPrice;
+            const pricePerUnit = units === 0 ? 0 : askingPrice / units;
+            const downPayment = askingPrice * downPaymentPercent;
+            const loanBalance = askingPrice - downPayment;
+            const estimatedClosingCost = askingPrice * 0.02;
+            const totalAcquisitionCost = repairs + askingPrice + operatingReserves + estimatedClosingCost;
+            const averageMonthlyRent = grossPotentialRent === 0 ? 0 : grossPotentialRent / 12 / units;
+            const vacancyPercent = grossPotentialRent === 0 ? 0 : -vacancy / grossPotentialRent;
+            const concessionsPercent = grossPotentialRent === 0 ? 0 : -concessions / grossPotentialRent;
+            const grossPotentialIncome = grossPotentialRent + vacancy + concessions;
+            const effectiveGrossIncome = grossPotentialIncome + otherIncome;
+            const totalExpenses = totalExpensesOverride;
+            const totalExpensesPercent = effectiveGrossIncome === 0 ? 0 : totalExpenses / effectiveGrossIncome;
+            const netOperatingIncome = effectiveGrossIncome - totalExpenses;
+            const capRate = askingPrice === 0 ? 0 : netOperatingIncome / askingPrice;
+            const debtService = interestOnlyMonths > 0 ? interestRate * loanBalance : calculatePMT(interestRate, amortizationYears, loanBalance);
+            const cashflowafter_debtService = netOperatingIncome - debtService;
+            const debtCoverageRatio = debtService === 0 ? 0 : netOperatingIncome / debtService;
+            const fairMarketValue = marketCapRate === 0 ? 0 : netOperatingIncome / marketCapRate;
+
+            // Mostrar Resultados
+            document.getElementById('res-purchase').textContent = formatAsUSD(purchase);
+            document.getElementById('res-pricePerUnit').textContent = formatAsUSD(pricePerUnit);
+            document.getElementById('res-downPayment').textContent = formatAsUSD(downPayment);
+            document.getElementById('res-loanBalance').textContent = formatAsUSD(loanBalance);
+            document.getElementById('res-closingCost').textContent = formatAsUSD(estimatedClosingCost);
+            document.getElementById('res-totalAcquisitionCost').textContent = formatAsUSD(totalAcquisitionCost);
+            document.getElementById('res-avgRent').textContent = formatAsUSD(averageMonthlyRent);
+            document.getElementById('res-gpr').textContent = formatAsUSD(grossPotentialRent);
+            document.getElementById('res-vacancy').innerHTML = `${formatAsUSD(vacancy)} <span class="percent">(${(vacancyPercent * 100).toFixed(2)}%)</span>`;
+            document.getElementById('res-concessions').innerHTML = `${formatAsUSD(concessions)} <span class="percent">(${(concessionsPercent * 100).toFixed(2)}%)</span>`;
+            document.getElementById('res-gpi').textContent = formatAsUSD(grossPotentialIncome);
+            document.getElementById('res-otherIncome').textContent = formatAsUSD(otherIncome);
+            document.getElementById('res-egi').textContent = formatAsUSD(effectiveGrossIncome);
+            document.getElementById('res-totalExpenses').innerHTML = `${formatAsUSD(totalExpenses)} <span class="percent">(${(totalExpensesPercent * 100).toFixed(2)}%)</span>`;
+            document.getElementById('res-noi').textContent = formatAsUSD(netOperatingIncome);
+            document.getElementById('res-debtService').textContent = formatAsUSD(debtService);
+            document.getElementById('res-cashflow').textContent = formatAsUSD(cashflowafter_debtService);
+            document.getElementById('res-capRate').textContent = (capRate * 100).toFixed(2) + '%';
+            document.getElementById('res-dcr').textContent = debtCoverageRatio.toFixed(2);
+            document.getElementById('res-fmv').textContent = formatAsUSD(fairMarketValue);
+            
+            document.getElementById('deal-analysis-result').style.display = 'block';
+        }
+
+        function calculatePMT(annualRate, years, loanAmount) {
+            if (years <= 0 || annualRate <= 0) return 0;
+            const monthlyRate = annualRate / 12;
+            const totalPayments = years * 12;
+            const payment = (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -totalPayments));
+            return payment * 12; // Annual payment
+        }
+
+        // Lógica para Cap Rate Calculator
+        function show_selected_group() {
+            let selected_option = document.getElementById('cal2_select').value;
+            document.querySelectorAll('.cal2_g1, .cal2_g2, .cal2_g3').forEach(el => el.style.display = 'none');
+            document.querySelectorAll(`.${selected_option}`).forEach(el => el.style.display = 'block');
+        }
+
+        function calculateCapRate() {
+            const NOI1 = parseFloat(document.getElementById("NOI1").value) || 0;
+            const FMV1 = parseFloat(document.getElementById("FMV1").value) || 0;
+            const FMV2 = parseFloat(document.getElementById("FMV2").value) || 0;
+            const CapRate2 = parseFloat(document.getElementById("CapRate2").value) / 100 || 0;
+            const NOI3 = parseFloat(document.getElementById("NOI3").value) || 0;
+            const CapRate3 = parseFloat(document.getElementById("CapRate3").value) / 100 || 0;
+
+            let resultTitle = '';
+            let resultValue = '';
+            let selected_option = document.getElementById('cal2_select').value;
+
+            if (selected_option == "cal2_g1") {
+                const CapRate1 = FMV1 === 0 ? 0 : NOI1 / FMV1;
+                resultTitle = "Cap Rate";
+                resultValue = (CapRate1 * 100).toFixed(2) + '%';
+            } else if (selected_option == "cal2_g2") {
+                const NOI2 = CapRate2 * FMV2;
+                resultTitle = "Net Operating Income (NOI)";
+                resultValue = formatAsUSD(NOI2);
+            } else if (selected_option == "cal2_g3") {
+                const FMV3 = CapRate3 === 0 ? 0 : NOI3 / CapRate3;
+                resultTitle = "Fair Market Value (FMV)";
+                resultValue = formatAsUSD(FMV3);
+            }
+
+            document.getElementById("cap-rate-result-title").textContent = resultTitle;
+            document.getElementById("cap-rate-result-value").textContent = resultValue;
+            document.getElementById("cap-rate-result").style.display = 'block';
+        }
+        
+        // Asignar eventos
+        document.getElementById('calculate-deal-analysis').addEventListener('click', calculateDealAnalysis);
+        document.getElementById('calculate-cap-rate').addEventListener('click', calculateCapRate);
+        document.getElementById('cal2_select').addEventListener('change', show_selected_group);
+        
+        // Llamada inicial para mostrar el grupo correcto en Cap Rate Calc
+        show_selected_group();
+        
+        // --- FIN DE NUEVO SCRIPT ---
+    </script>
+</body>
+</html>

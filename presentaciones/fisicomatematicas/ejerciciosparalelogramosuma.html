@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Interactivos: Suma de Vectores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f1f5f9; }
+        .exercise-card { transition: transform 0.2s; }
+        .exercise-card:hover { transform: translateY(-2px); }
+        canvas { background: white; border-radius: 8px; width: 100%; height: auto; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-bold text-slate-800 mb-2">Práctica de Suma de Vectores</h1>
+            <p class="text-slate-600">Resuelve los siguientes ejercicios usando el método del paralelogramo y verifica tu respuesta.</p>
+            <div class="mt-4 inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+                Nota: Los ángulos se miden desde el eje X positivo (0°)
+            </div>
+        </header>
+
+        <div id="exercise-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Los ejercicios se generarán aquí -->
+        </div>
+
+        <footer class="mt-16 text-center text-slate-500 text-sm">
+            <p>Sigue esforzándote en tu camino académico. ¡Cada ejercicio dominado es un paso más hacia el éxito!</p>
+        </footer>
+    </div>
+
+    <script>
+        const exercises = [
+            { a: { m: 50, ang: 0 }, b: { m: 50, ang: 90 } },
+            { a: { m: 80, ang: 0 }, b: { m: 40, ang: 60 } },
+            { a: { m: 60, ang: 30 }, b: { m: 60, ang: 150 } },
+            { a: { m: 70, ang: 0 }, b: { m: 30, ang: 120 } },
+            { a: { m: 45, ang: 20 }, b: { m: 55, ang: 70 } },
+            { a: { m: 100, ang: 0 }, b: { m: 60, ang: 180 } },
+            { a: { m: 40, ang: 45 }, b: { m: 40, ang: -45 } },
+            { a: { m: 30, ang: 0 }, b: { m: 90, ang: 90 } },
+            { a: { m: 65, ang: 10 }, b: { m: 45, ang: 160 } },
+            { a: { m: 50, ang: 200 }, b: { m: 50, ang: 340 } }
+        ];
+
+        function createExerciseCards() {
+            const grid = document.getElementById('exercise-grid');
+            exercises.forEach((ex, index) => {
+                const card = document.createElement('div');
+                card.className = "exercise-card bg-white p-6 rounded-2xl shadow-md border border-slate-200";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-slate-800 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">${index + 1}</span>
+                        <div class="text-right">
+                            <p class="text-sm font-semibold text-red-500">Vector A: ${ex.a.m}u, ${ex.a.ang}°</p>
+                            <p class="text-sm font-semibold text-green-600">Vector B: ${ex.b.m}u, ${ex.b.ang}°</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleSolution(${index})" id="btn-${index}" class="w-full bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 font-bold py-2 rounded-lg transition-all mb-4">
+                        Ver Respuesta
+                    </button>
+                    <div id="sol-${index}" class="hidden">
+                        <canvas id="canvas-${index}" width="400" height="300"></canvas>
+                        <div id="data-${index}" class="mt-3 p-3 bg-blue-50 rounded-lg text-xs font-mono text-blue-800">
+                            <!-- Datos calculados -->
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleSolution(index) {
+            const solDiv = document.getElementById(`sol-${index}`);
+            const btn = document.getElementById(`btn-${index}`);
+            
+            if (solDiv.classList.contains('hidden')) {
+                solDiv.classList.remove('hidden');
+                btn.innerText = "Ocultar Respuesta";
+                drawSolution(index);
+            } else {
+                solDiv.classList.add('hidden');
+                btn.innerText = "Ver Respuesta";
+            }
+        }
+
+        function drawSolution(index) {
+            const ex = exercises[index];
+            const canvas = document.getElementById(`canvas-${index}`);
+            const ctx = canvas.getContext('2d');
+            const dataDiv = document.getElementById(`data-${index}`);
+
+            // Cálculos
+            const ax = ex.a.m * Math.cos(ex.a.ang * Math.PI / 180);
+            const ay = ex.a.m * Math.sin(ex.a.ang * Math.PI / 180);
+            const bx = ex.b.m * Math.cos(ex.b.ang * Math.PI / 180);
+            const by = ex.b.m * Math.sin(ex.b.ang * Math.PI / 180);
+            
+            const rx = ax + bx;
+            const ry = ay + by;
+            const rMag = Math.sqrt(rx*rx + ry*ry).toFixed(2);
+            let rAng = (Math.atan2(ry, rx) * 180 / Math.PI).toFixed(2);
+
+            dataDiv.innerHTML = `Resultante (R): ${rMag} unidades | Ángulo: ${rAng}°`;
+
+            // Dibujo
+            const ox = canvas.width / 2;
+            const oy = canvas.height / 2;
+            const scale = 1.2; // Escala para ajustar al canvas
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Ejes guía
+            ctx.strokeStyle = "#f1f5f9";
+            ctx.beginPath();
+            ctx.moveTo(0, oy); ctx.lineTo(canvas.width, oy);
+            ctx.moveTo(ox, 0); ctx.lineTo(ox, canvas.height);
+            ctx.stroke();
+
+            // Función interna para flechas
+            const drawArrow = (x, y, dx, dy, color, dash = false, label = "") => {
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = dash ? 1 : 2;
+                if(dash) ctx.setLineDash([5, 5]);
+                
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + dx * scale, y - dy * scale); // Y invertida en canvas
+                ctx.stroke();
+
+                if(!dash) {
+                    const angle = Math.atan2(-dy, dx);
+                    ctx.translate(x + dx * scale, y - dy * scale);
+                    ctx.rotate(angle);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(-10, -5);
+                    ctx.lineTo(-10, 5);
+                    ctx.fill();
+                    
+                    ctx.rotate(-angle);
+                    ctx.font = "bold 10px sans-serif";
+                    ctx.fillText(label, 5, -5);
+                }
+                ctx.restore();
+            };
+
+            // 1. Líneas del paralelogramo (Dashed)
+            drawArrow(ox + ax * scale, oy - ay * scale, bx, by, "#cbd5e1", true);
+            drawArrow(ox + bx * scale, oy - by * scale, ax, ay, "#cbd5e1", true);
+
+            // 2. Vectores originales
+            drawArrow(ox, oy, ax, ay, "#ef4444", false, "A");
+            drawArrow(ox, oy, bx, by, "#22c55e", false, "B");
+
+            // 3. Resultante
+            drawArrow(ox, oy, rx, ry, "#2563eb", false, "R");
+        }
+
+        window.onload = createExerciseCards;
+    </script>
+</body>
+</html>

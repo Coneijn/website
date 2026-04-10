@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Física Interactivos - Energía</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+        .exercise-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--secondary-color);
+        }
+        .exercise-title {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .formula-box {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 1.1em;
+            display: inline-block;
+            margin: 10px 0;
+            border: 1px solid #bde0ec;
+        }
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .answer {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            background-color: #fcfcfc;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .step {
+            margin-bottom: 8px;
+        }
+        .result {
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Práctica de Física: Energía y Despejes</h1>
+
+    <div class="exercise-card">
+        <h3 class="exercise-title">1. Energía Potencial (Cálculo Directo)</h3>
+        <p>Un bloque de 20 kg se encuentra a 8 metros del suelo. ¿Cuál es la energía potencial del bloque? <em>(Considera la gravedad g = 9.81 m/s<sup>2</sup>)</em></p>
+        <p><strong>Fórmula sin despejar:</strong></p>
+        <div class="formula-box">Ep = m &middot; g &middot; h</div>
+        <br>
+        <button onclick="toggleAnswer('ans1')">Ver Respuesta</button>
+        <div id="ans1" class="answer">
+            <div class="step"><strong>1. Análisis:</strong> No se requiere despeje porque buscamos la energía potencial (Ep).</div>
+            <div class="step"><strong>2. Sustitución:</strong> Ep = 20 &middot; 9.81 &middot; 8</div>
+            <div class="step"><strong>3. Operación:</strong> Ep = 196.2 &middot; 8</div>
+            <div class="result">Resultado: Ep = 1569.6 J</div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <h3 class="exercise-title">2. Energía Cinética (Cálculo Directo)</h3>
+        <p>¿Qué energía tiene un motor de 4.5 kg el cual va a velocidad de 40 m/s?.</p>
+        <p><strong>Fórmula sin despejar:</strong></p>
+        <div class="formula-box">Ec = (m &middot; v<sup>2</sup>) / 2</div>
+        <br>
+        <button onclick="toggleAnswer('ans2')">Ver Respuesta</button>
+        <div id="ans2" class="answer">
+            <div class="step"><strong>1. Análisis:</strong> No se requiere despeje. Solo hay que elevar al cuadrado la velocidad primero.</div>
+            <div class="step"><strong>2. Sustitución:</strong> Ec = (4.5 &middot; 40<sup>2</sup>) / 2</div>
+            <div class="step"><strong>3. Operación:</strong> Ec = (4.5 &middot; 1600) / 2 = 7200 / 2</div>
+            <div class="result">Resultado: Ec = 3600 J</div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <h3 class="exercise-title">3. Gravedad (Despeje de Energía Potencial)</h3>
+        <p>En un planeta desconocido un objeto de 4 kg genera 1000 J de energía. Si el objeto se encuentra a 12 m de altura, ¿cuál es su gravedad?</p>
+        <p><strong>Fórmula sin despejar:</strong></p>
+        <div class="formula-box">Ep = m &middot; g &middot; h</div>
+        <br>
+        <button onclick="toggleAnswer('ans3')">Ver Respuesta</button>
+        <div id="ans3" class="answer">
+            <div class="step"><strong>1. Despeje:</strong> Para encontrar la gravedad (g), pasamos la masa (m) y la altura (h) dividiendo a la energía potencial:<br>
+            <span class="formula-box">g = Ep / (m &middot; h)</span></div>
+            <div class="step"><strong>2. Sustitución:</strong> g = 1000 / (4 &middot; 12)</div>
+            <div class="step"><strong>3. Operación:</strong> g = 1000 / 48</div>
+            <div class="result">Resultado: g = 20.83 m/s<sup>2</sup></div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <h3 class="exercise-title">4. Velocidad (Despeje de Energía Cinética)</h3>
+        <p>Calcula la velocidad con la que cae un objeto de 12 kg si se generaron 5200 J de energía.</p>
+        <p><strong>Fórmula sin despejar:</strong></p>
+        <div class="formula-box">Ec = (m &middot; v<sup>2</sup>) / 2</div>
+        <br>
+        <button onclick="toggleAnswer('ans4')">Ver Respuesta</button>
+        <div id="ans4" class="answer">
+            <div class="step"><strong>1. Despeje:</strong> Pasamos el 2 multiplicando a la Ec, la masa (m) dividiendo, y aplicamos raíz cuadrada para quitar el cuadrado de la velocidad:<br>
+            <span class="formula-box">v = &radic;(2 &middot; Ec / m)</span></div>
+            <div class="step"><strong>2. Sustitución:</strong> v = &radic;(2 &middot; 5200 / 12)</div>
+            <div class="step"><strong>3. Operación:</strong> v = &radic;(10400 / 12) = &radic;(866.67)</div>
+            <div class="result">Resultado: v = 29.44 m/s</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId) {
+            var answerDiv = document.getElementById(answerId);
+            var button = answerDiv.previousElementSibling;
+            
+            if (answerDiv.style.display === "none" || answerDiv.style.display === "") {
+                answerDiv.style.display = "block";
+                button.textContent = "Ocultar Respuesta";
+                button.style.backgroundColor = "#7f8c8d";
+            } else {
+                answerDiv.style.display = "none";
+                button.textContent = "Ver Respuesta";
+                button.style.backgroundColor = "#3498db";
+            }
+        }
+    </script>
+</body>
+</html>

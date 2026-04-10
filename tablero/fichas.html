@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Fichas Aleatorias - El Tablero Multiplicativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .printable-page {
+            width: 21cm; height: 29.7cm; padding: 1.5cm; margin: 2rem auto;
+            background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            page-break-after: always; position: relative;
+        }
+        .printable-page:last-child { page-break-after: avoid; }
+        .cut-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; border: 1px solid #ccc; }
+        .cut-cell {
+            border: 1px dashed #aaa; display: flex; align-items: center;
+            justify-content: center; font-size: 2rem; text-align: center; height: 2.5cm;
+        }
+        .tile-huerto { background-color: #84cc16; color: white; text-shadow: 1px 1px 2px #00000050; }
+        .tile-agua { background-color: #38bdf8; color: white; text-shadow: 1px 1px 2px #00000050; }
+        .tile-jardin { background-color: #f472b6; color: white; text-shadow: 1px 1px 2px #00000050; }
+        .tile-arbol { background-color: #16a34a; color: white; text-shadow: 1px 1px 2px #00000050; }
+        .tile-chocolate { background-color: #78350f; color: white; text-shadow: 1px 1px 2px #00000050; }
+        @media print {
+            body { margin: 0; background: none; }
+            .printable-page { margin: 0; box-shadow: none; height: auto; }
+            #print-controls { display: none; }
+            
+            /* --- CORRECCIÓN AQUÍ --- */
+            /* Forzar la impresión de colores de fondo en los navegadores */
+            .cut-cell {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-200">
+
+    <div id="print-controls" class="p-6 bg-white text-center shadow-md">
+        <div class="flex justify-center items-center mb-4">
+            <img id="logo-header" src="logo.png" alt="Logo Saber en Piezas" class="h-20 mr-4"/>
+            <h1 class="text-3xl font-bold text-slate-800">Generador de Fichas Aleatorias</h1>
+        </div>
+        <p class="text-slate-600 my-2 font-bold">Instrucciones: Imprime una página "Anverso". Luego, reinserta esa misma hoja en tu impresora y en la otra cara imprime la página "Reverso" que le corresponde. ¡Cada vez que actualices esta página se generará una nueva combinación!</p>
+        <button id="print-btn" class="mt-2 bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-lg">�️ Imprimir Fichas</button>
+    </div>
+
+    <!-- El contenido de las páginas se generará aquí con JavaScript -->
+    <div id="printable-container"></div>
+    
+    <script>
+        window.addEventListener('load', () => {
+            // Reemplazar logo.png si es necesario con un Base64 o asegurarse que el archivo está en la misma carpeta
+            // const logoBase64 = "data:image/jpeg;base64,..."; 
+            // document.getElementById('logo-header').src = logoBase64;
+            
+            document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+            // --- Lógica de Generación Aleatoria ---
+            
+            const TILE_DATA = {
+                huerto: { emoji: '&#127793;', class: 'tile-huerto', name: 'Huerto' },
+                agua: { emoji: '&#128167;', class: 'tile-agua', name: 'Agua' },
+                jardin: { emoji: '&#127799;', class: 'tile-jardin', name: 'Jardín' },
+                arbol: { emoji: '&#127794;', class: 'tile-arbol', name: 'Árbol' },
+                chocolate: { emoji: '&#127851;', class: 'tile-chocolate', name: 'Chocolate' }
+            };
+
+            const TILE_TYPES = Object.keys(TILE_DATA);
+            const TILES_PER_SHEET = 70; // 7x10 grid
+            const NUM_SHEETS = 5;
+
+            // Función para barajar un array (Algoritmo Fisher-Yates)
+            function shuffle(array) {
+                let currentIndex = array.length, randomIndex;
+                while (currentIndex != 0) {
+                    randomIndex = Math.floor(Math.random() * currentIndex);
+                    currentIndex--;
+                    [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+                }
+                return array;
+            }
+
+            // Crear las listas de anversos y reversos
+            let fronts = [];
+            let backs = [];
+            for(let i = 0; i < NUM_SHEETS; i++) {
+                for(let j = 0; j < TILES_PER_SHEET; j++) {
+                    fronts.push(TILE_TYPES[i]);
+                    backs.push(TILE_TYPES[i]);
+                }
+            }
+            
+            // Barajar solo la lista de reversos
+            shuffle(backs);
+
+            // Generar el HTML de las páginas
+            let htmlContent = '';
+            let tileIndex = 0;
+
+            for (let i = 0; i < NUM_SHEETS; i++) {
+                let frontPageHTML = `<div class="printable-page"><h2 class="text-2xl font-bold text-center mb-6">Anverso ${i + 1}: ${TILE_DATA[TILE_TYPES[i]].name} (70 Fichas)</h2><div class="cut-grid">`;
+                let backPageHTML = `<div class="printable-page"><h2 class="text-2xl font-bold text-center mb-6">Reverso ${i + 1} (Aleatorio)</h2><div class="cut-grid">`;
+
+                for (let j = 0; j < TILES_PER_SHEET; j++) {
+                    const frontTileKey = fronts[tileIndex];
+                    const backTileKey = backs[tileIndex];
+                    
+                    frontPageHTML += `<div class="cut-cell ${TILE_DATA[frontTileKey].class}">${TILE_DATA[frontTileKey].emoji}</div>`;
+                    backPageHTML += `<div class="cut-cell ${TILE_DATA[backTileKey].class}">${TILE_DATA[backTileKey].emoji}</div>`;
+                    
+                    tileIndex++;
+                }
+
+                frontPageHTML += '</div></div>';
+                backPageHTML += '</div></div>';
+                htmlContent += frontPageHTML + backPageHTML;
+            }
+
+            document.getElementById('printable-container').innerHTML = htmlContent;
+        });
+    </script>
+</body>
+</html>
+

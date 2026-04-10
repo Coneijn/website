@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Por qué 5^0 = 1?</title>
+    <!-- Cargar Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Cargar MathJax -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+    <style>
+        /* Fuente Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full mx-auto p-6 sm:p-8 rounded-xl shadow-lg">
+        
+        <h1 class="text-3xl font-bold text-center text-blue-700 mb-6">
+            ¿Por qué 5^0= 1?
+        </h1>
+        
+        <p class="text-lg text-gray-700 mb-6">
+            Es una regla fundamental en matemáticas: cualquier número (distinto de cero) elevado a la potencia 0 es igual a 1.
+            No es solo $5^0=1$, sino también $3^0=1$, $(0.5)^0=1$ y $(-\pi)^0=1$.
+            Aquí tienes tres formas de entender por qué.
+        </p>
+
+        <!-- Método 1: Siguiendo el Patrón -->
+        <div class="p-6 bg-blue-50 border border-blue-200 rounded-lg mb-6">
+            <h2 class="text-2xl font-semibold text-blue-800 mb-4">Método 1: Siguiendo el Patrón</h2>
+            <p class="text-gray-700 mb-4">
+                Veamos qué pasa si vamos "hacia atrás", dividiendo por 5 cada vez:
+            </p>
+            <div class="text-lg space-y-3 text-center">
+                <p>$$5^4 = 625$$</p>
+                <p>$$5^3 = 125 \quad \color{blue}{(\text{dividimos por 5})}$$</p>
+                <p>$$5^2 = 25 \quad \color{blue}{(\text{dividimos por 5})}$$</p>
+                <p>$$5^1 = 5 \quad \color{blue}{(\text{dividimos por 5})}$$</p>
+                <p class="font-bold">
+                    $$5^0 = 1 \quad \color{blue}{(\text{dividimos por 5})}$$
+                </p>
+            </div>
+            <p class="text-gray-700 mt-4">
+                Para que el patrón continúe lógicamente, $5 \div 5$ nos da 1.
+            </p>
+        </div>
+
+        <!-- Método 2: La Regla de la División de Potencias -->
+        <div class="p-6 bg-green-50 border border-green-200 rounded-lg mb-6">
+            <h2 class="text-2xl font-semibold text-green-800 mb-4">Método 2: La Regla de la División</h2>
+            <p class="text-gray-700 mb-4">
+                Hay una regla clave de los exponentes: 
+                $ \frac{x^a}{x^b} = x^{a-b} $.
+                Veamos qué pasa si $a$ y $b$ son iguales, por ejemplo, $a=3$ y $b=3$.
+            </p>
+            
+            <p class="text-gray-700 mb-4">Por un lado, sabemos que cualquier número (no cero) dividido por sí mismo es 1:</p>
+            <p class="text-lg text-center">$$ \frac{5^3}{5^3} = \frac{125}{125} = 1 $$</p>
+
+            <p class="text-gray-700 my-4">Por otro lado, usando la regla de los exponentes:</p>
+            <p class="text-lg text-center">$$ \frac{5^3}{5^3} = 5^{3-3} = 5^0 $$</p>
+
+            <p class="text-gray-700 mt-4 font-semibold text-lg">
+                Como ambas expresiones son iguales, podemos concluir:
+            </p>
+            <p class="text-xl text-center font-bold mt-2 text-green-700">$$ 5^0 = 1 $$</p>
+        </div>
+
+        <!-- Método 3: La Pista de tu Foto (Identidad Multiplicativa) -->
+        <div class="p-6 bg-purple-50 border border-purple-200 rounded-lg">
+            <h2 class="text-2xl font-semibold text-purple-800 mb-4">Método 3: La Base del Producto</h2>
+            <p class="text-gray-700 mb-4">
+                Podemos pensar en $5^n$ como "empezar con 1 y multiplicarlo por 5, $n$ veces".
+            </p>
+            <div class="text-lg space-y-3 text-left pl-4">
+                <p>$$ 5^4 = 1 \times 5 \times 5 \times 5 \times 5 = 625 $$</p>
+                <p>$$ 5^3 = 1 \times 5 \times 5 \times 5 = 125 $$</p>
+                <p>$$ 5^2 = 1 \times 5 \times 5 = 25 $$</p>
+                <p>$$ 5^1 = 1 \times 5 = 5 $$</p>
+                <p class="font-bold">
+                    $$ 5^0 = 1 \quad (\text{Empiezas con 1 y lo multiplicas por 5, cero veces}) $$
+                </p>
+            </div>
+             <p class="text-gray-700 mt-4">
+                El 1 es el "punto de partida" de la multiplicación (se le llama identidad multiplicativa). Si no multiplicas por 5 ninguna vez (potencia 0), te quedas con el 1 inicial.
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>

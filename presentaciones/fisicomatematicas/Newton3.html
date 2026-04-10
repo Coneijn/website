@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Newton: Precisión 1%</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --error: #dc2626;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #334155;
+        }
+
+        .game-container {
+            background-color: var(--card);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 { color: var(--primary); margin-top: 0; }
+        .subtitle { color: #64748b; font-size: 0.95rem; margin-bottom: 2rem; }
+
+        .scenario-box {
+            background-color: #eff6ff;
+            border-left: 5px solid var(--primary);
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+            font-size: 1.1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        .question-group { margin-bottom: 1.5rem; }
+        
+        label { display: block; margin-bottom: 0.8rem; font-weight: 600; font-size: 1.1rem;}
+        
+        input[type="number"] {
+            padding: 0.8rem;
+            font-size: 1.2rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 0.5rem;
+            width: 180px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        button:hover { background-color: #1d4ed8; }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            display: none; /* Oculto por defecto */
+        }
+        
+        .feedback.correct { 
+            background-color: #dcfce7; 
+            color: var(--success); 
+            display: block;
+        }
+        
+        .feedback.wrong { 
+            background-color: #fee2e2; 
+            color: var(--error); 
+            display: block;
+        }
+
+        .progress {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>Laboratorio de Física</h1>
+    <p class="subtitle">Calculadora de dinámica y cinemática (Tolerancia ±1%)</p>
+
+    <div id="game-ui">
+        <div class="scenario-box" id="scenario-text">
+            Cargando simulación...
+        </div>
+
+        <div class="question-group">
+            <label id="question-label">Pregunta...</label>
+            <input type="number" id="user-input" step="any" placeholder="0.00">
+            <br>
+            <button onclick="checkAnswer()">Verificar Respuesta</button>
+        </div>
+
+        <div class="feedback" id="feedback-msg"></div>
+    </div>
+
+    <div id="end-screen" style="display: none;">
+        <h2 style="color: var(--success);">¡Simulación Completada!</h2>
+        <p>Has dominado los cálculos de fuerza y aceleración con precisión.</p>
+        <button onclick="location.reload()">Nueva Simulación</button>
+    </div>
+
+    <div class="progress" id="progress-display">Ejercicio 1 de 5</div>
+</div>
+
+<script>
+    const exercises = [
+        {
+            title: "El Utilitario",
+            mass: 900,
+            time: 12,
+            velKmh: 80,
+            desc: "Un coche de 900 kg acelera de 0 a 80 km/h en 12 segundos."
+        },
+        {
+            title: "El Deportivo",
+            mass: 1500,
+            time: 4,
+            velKmh: 100,
+            desc: "Un auto de 1,500 kg alcanza los 100 km/h partiendo del reposo en 4 segundos."
+        },
+        {
+            title: "El Camión",
+            mass: 3500,
+            time: 15,
+            velKmh: 60,
+            desc: "Un camión de 3,500 kg parte del reposo y llega a 60 km/h en 15 segundos."
+        },
+        {
+            title: "La Moto",
+            mass: 300,
+            time: 8,
+            velKmh: 120,
+            desc: "Una moto de 300 kg alcanza los 120 km/h en 8 segundos."
+        },
+        {
+            title: "El Eléctrico",
+            mass: 2100,
+            time: 2.5,
+            velKmh: 100,
+            desc: "Un Tesla de 2,100 kg pasa de 0 a 100 km/h en 2.5 segundos."
+        }
+    ];
+
+    let currentLevel = 0;
+    let currentStep = 0; // 0: Vel Inicial, 1: Vel Final (m/s), 2: Aceleración, 3: Fuerza
+
+    // Elementos UI
+    const scenarioText = document.getElementById('scenario-text');
+    const questionLabel = document.getElementById('question-label');
+    const userInput = document.getElementById('user-input');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const progressDisplay = document.getElementById('progress-display');
+    const gameUI = document.getElementById('game-ui');
+    const endScreen = document.getElementById('end-screen');
+
+    function loadLevel() {
+        if (currentLevel >= exercises.length) {
+            gameUI.style.display = 'none';
+            endScreen.style.display = 'block';
+            progressDisplay.innerText = "Finalizado";
+            return;
+        }
+
+        const ex = exercises[currentLevel];
+        scenarioText.innerHTML = `<strong>${ex.title}:</strong> ${ex.desc}`;
+        progressDisplay.innerText = `Ejercicio ${currentLevel + 1} de ${exercises.length}`;
+        
+        currentStep = 0;
+        askQuestion();
+    }
+
+    function askQuestion() {
+        userInput.value = '';
+        userInput.focus();
+        feedbackMsg.className = 'feedback'; // Ocultar feedback
+        feedbackMsg.innerText = '';
+
+        switch(currentStep) {
+            case 0:
+                questionLabel.innerText = "1. Velocidad inicial (Vo) en m/s:";
+                break;
+            case 1:
+                questionLabel.innerText = "2. Velocidad final en m/s (Vf):";
+                break;
+            case 2:
+                questionLabel.innerText = "3. Aceleración (a) en m/s²:";
+                break;
+            case 3:
+                questionLabel.innerText = "4. Fuerza total (F) en Newtons:";
+                break;
+        }
+    }
+
+    function checkAnswer() {
+        const val = parseFloat(userInput.value);
+        if (isNaN(val)) {
+            feedbackMsg.innerText = "Por favor ingresa un número válido.";
+            feedbackMsg.className = "feedback wrong";
+            return;
+        }
+
+        const ex = exercises[currentLevel];
+        
+        // CÁLCULOS INTERNOS DE ALTA PRECISIÓN
+        const v0 = 0;
+        const vf_ms = ex.velKmh / 3.6;
+        const a = (vf_ms - v0) / ex.time;
+        const f = ex.mass * a;
+
+        let expected = 0;
+        let hint = "";
+        let stepName = "";
+
+        switch(currentStep) {
+            case 0:
+                expected = v0;
+                hint = "Si parte del reposo, ¿cuál es su velocidad?";
+                stepName = "Velocidad Inicial";
+                break;
+            case 1:
+                expected = vf_ms;
+                hint = `Recuerda dividir ${ex.velKmh} entre 3.6`;
+                stepName = "Velocidad Final (m/s)";
+                break;
+            case 2:
+                expected = a;
+                hint = "Fórmula: (Vf - Vo) / t";
+                stepName = "Aceleración";
+                break;
+            case 3:
+                expected = f;
+                hint = "Fórmula: Masa × Aceleración";
+                stepName = "Fuerza";
+                break;
+        }
+
+        // LÓGICA DE TOLERANCIA PORCENTUAL (1%)
+        if (isCorrect(val, expected)) {
+            feedbackMsg.innerText = "¡Correcto! Avanzando...";
+            feedbackMsg.className = "feedback correct";
+            
+            setTimeout(() => {
+                currentStep++;
+                if (currentStep > 3) {
+                    currentLevel++;
+                    loadLevel();
+                } else {
+                    askQuestion();
+                }
+            }, 1200); 
+        } else {
+            // Mostrar el valor esperado para aprendizaje
+            const formattedExpected = expected.toLocaleString('es-ES', { maximumFractionDigits: 4 });
+            feedbackMsg.innerHTML = `<strong>Incorrecto.</strong><br>Pista: ${hint}<br><small>Valor esperado aprox: ${formattedExpected}</small>`;
+            feedbackMsg.className = "feedback wrong";
+        }
+    }
+
+    /**
+     * Valida si el input está dentro del 1% del valor esperado.
+     * Maneja el caso especial donde el valor esperado es 0.
+     */
+    function isCorrect(input, actual) {
+        // Caso especial: si la respuesta es 0 (ej. velocidad inicial)
+        if (Math.abs(actual) < 0.000001) {
+            return Math.abs(input) < 0.1; 
+        }
+
+        // Cálculo del error relativo
+        const difference = Math.abs(input - actual);
+        const tolerance = Math.abs(actual * 0.01); // 1% del valor real
+
+        return difference <= tolerance;
+    }
+
+    // Enter para enviar
+    userInput.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            checkAnswer();
+        }
+    });
+
+    loadLevel();
+
+</script>
+
+</body>
+</html>

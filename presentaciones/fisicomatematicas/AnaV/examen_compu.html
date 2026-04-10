@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Estudio: Computación Básica</title>
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A29BFE;
+            --bg: #F8F9FA;
+            --text: #2D3436;
+            --success: #00B894;
+            --error: #D63031;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Navegación */
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Contenedores de modalidades */
+        .mode-container {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .active-mode {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Modalidad 1: Flashcards --- */
+        .flashcard {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s;
+            margin-bottom: 20px;
+        }
+        
+        .flashcard:active {
+            transform: scale(0.98);
+        }
+
+        .flashcard-content {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .flashcard-desc {
+            font-size: 20px;
+            font-weight: normal;
+            color: var(--text);
+        }
+
+        .flashcard-hint {
+            font-size: 12px;
+            color: #b2bec3;
+            margin-top: 20px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* --- Modalidad 2: Match --- */
+        .match-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .match-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-item {
+            padding: 15px;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            font-size: 14px;
+        }
+
+        .match-item:hover {
+            background: #f1f2f6;
+        }
+
+        .match-item.selected {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .match-item.matched {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .match-item.error {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        /* --- Modalidad 3: Quiz --- */
+        .quiz-image {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-image img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            object-fit: contain;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .quiz-btn {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .quiz-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .quiz-btn.correct { background-color: var(--success); color: white; border-color: var(--success); pointer-events: none;}
+        .quiz-btn.wrong { background-color: var(--error); color: white; border-color: var(--error); pointer-events: none;}
+
+    </style>
+</head>
+<body>
+
+    <h1>🧠 App de Estudio: Computación</h1>
+
+    <div class="nav-buttons">
+        <button onclick="switchMode('mode1')">1. Flashcards</button>
+        <button onclick="switchMode('mode2')">2. Modo Match</button>
+        <button onclick="switchMode('mode3')">3. Adivina la Imagen</button>
+    </div>
+
+    <div id="mode1" class="mode-container active-mode">
+        <h2>Repaso: Flashcards</h2>
+        <p>Haz clic en la tarjeta para avanzar: Concepto ➡️ Descripción ➡️ Imagen</p>
+        
+        <div class="flashcard" onclick="advanceFlashcard()">
+            <div id="fc-content" class="flashcard-content">Cargando...</div>
+            <div id="fc-hint" class="flashcard-hint">Clic para ver descripción</div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevCard()">⬅️ Anterior</button>
+            <span id="fc-counter" style="align-self: center; font-weight: bold;">1 / X</span>
+            <button onclick="nextCard()">Siguiente ➡️</button>
+        </div>
+    </div>
+
+    <div id="mode2" class="mode-container">
+        <h2>Juego de Parejas</h2>
+        <p>Selecciona un concepto de la izquierda y su descripción correcta a la derecha.</p>
+        
+        <div class="match-grid">
+            <div class="match-col" id="match-concepts"></div>
+            <div class="match-col" id="match-descs"></div>
+        </div>
+        
+        <br>
+        <button id="btn-reload-match" onclick="initMatch()" style="display: none;">Jugar otra ronda 🔄</button>
+    </div>
+
+    <div id="mode3" class="mode-container">
+        <h2>¿A qué concepto pertenece esta imagen?</h2>
+        <p>Observa la imagen e identifica el concepto correcto.</p>
+        
+        <div id="quiz-image-box" class="quiz-image"></div>
+        
+        <div class="quiz-options" id="quiz-options">
+            </div>
+
+        <br>
+        <button id="btn-next-quiz" onclick="loadQuiz()" style="display: none;">Siguiente Pregunta ➡️</button>
+    </div>
+
+    <script>
+        // --- BASE DE DATOS ACTUALIZADA CON URLs DE IMÁGENES ---
+        const data = [
+            // HARDWARE Y COMPUTADORAS (Imágenes de Wikimedia Commons)
+            {concepto: "Supercomputadora", descripcion: "La más potente y rápida. Se usa para cálculos complejos y pronosticar el clima.", imagen_url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/IBM_Blue_Gene_P_supercomputer.jpg/400px-IBM_Blue_Gene_P_supercomputer.jpg"},
+            {concepto: "Macrocomputadora", descripcion: "También llamadas Mainframes. Equipos potentes para procesar enormes cantidades de datos.", imagen_url: "https://www.testingdocs.com/questions/wp-content/uploads/Mainframe.png"},
+            {concepto: "Minicomputadora", descripcion: "Equipos de tamaño intermedio, usados como servidores de plataformas masivas o locales.", imagen_url: "https://www.noticias3d.com/imagenes/noticias/200812/viaartigo.jpg"},
+            {concepto: "Microcomputadora", descripcion: "Computadoras personales de tamaño reducido, como las Laptops o Notebooks.", imagen_url: "https://http2.mlstatic.com/D_623758-MLA99450767564_112025-C.jpg"},
+            {concepto: "Comp. Propósito General", descripcion: "Caracterizadas por gran velocidad de cálculo y versatilidad para realizar múltiples tareas.", imagen_url: "https://tecnologia-informatica.com/wp-content/uploads/2018/07/tipos-de-computadoras-1.jpeg"},
+            {concepto: "Comp. Propósito Específico", descripcion: "Dedicadas a tareas muy especializadas, por ejemplo, una consola de videojuegos.", imagen_url: "https://ss423.liverpool.com.mx/xl/1162621838.jpg"},
+            {concepto: "Computadora Analógica", descripcion: "Representan los números mediante cantidades físicas en lugar de conteo digital.", imagen_url: "https://upload.wikimedia.org/wikipedia/commons/f/f9/What%27s_That_%2830%29.jpg"},
+            {concepto: "Computadora Híbrida", descripcion: "Combinan la velocidad de las analógicas y la precisión de las digitales.", imagen_url: "https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://avicennacardiology.com/wp-content/uploads/2025/03/1_what-is-an-ecg-machine-complete-guide.jpg"},
+            {concepto: "Hardware", descripcion: "Todos los componentes físicos de una computadora que reciben energía eléctrica.", imagen_url: "https://cdn.shopify.com/s/files/1/0329/9865/3996/t/5/assets/everything_to_know_about_computer_hardware-pgqlmd.True?v=1707732026"},
+            {concepto: "Periféricos de Entrada", descripcion: "Elementos usados para introducir información al dispositivo (teclado, mouse, micrófonos).", imagen_url: "https://redeswd.wordpress.com/wp-content/uploads/2020/02/p-entrada.jpg"},
+            {concepto: "Periféricos de Salida", descripcion: "Permiten a la computadora enviar resultados o señales al usuario (pantalla, bocinas).", imagen_url: "https://www.cavsi.com/espanol/wp-content/uploads/perifericos/perifericos-salida.jpg"},
+            {concepto: "Gabinete", descripcion: "Carcasa o armazón que sirve de soporte a los elementos fundamentales.", imagen_url: "https://www.xtremepc.com.mx/cdn/shop/files/c377a71d-9949-42e6-89cb-d15bd554b428_800x.png?v=1732269565"},
+            {concepto: "Tarjeta Madre", descripcion: "Placa con circuitos impresos donde se conectan los elementos electrónicos.", imagen_url: "https://cdn.pixabay.com/photo/2015/03/21/06/28/motherboard-683247_1280.png"},
+            {concepto: "Procesador (CPU)", descripcion: "Realiza las operaciones lógico-matemáticas. Depende de sus núcleos, frecuencia y caché.", imagen_url: "https://depor.com/resizer/sh3xDHq_n-oG8JNIGSCf76Zc9zY=/1920x1080/smart/filters:format(jpeg):quality(90)/cloudfront-us-east-1.images.arcpublishing.com/elcomercio/FLPYCSJC2NCYLBRA2U6552X7IE.jpg"},
+            {concepto: "Memoria RAM", descripcion: "Memoria temporal donde se escriben instrucciones que ejecuta el procesador.", imagen_url: "https://hardzone.es/app/uploads-hardzone.es/2019/12/infografia-memoria-ram-ddr-ddr2-ddr3-ddr4-ddr5.jpg"},
+            {concepto: "Fuente de Poder", descripcion: "Distribuye la energía, convierte corriente alterna a directa y reduce el voltaje.", imagen_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCWl9EVowXoTwMiCYDFCvSAsREV3zAqquz0w&s"},
+            {concepto: "Tarjetas de Expansión", descripcion: "Elementos opcionales que amplifican funciones específicas (red, video, sonido).", imagen_url: "https://m.media-amazon.com/images/I/61hfKaQs8AL.jpg"},
+            {concepto: "Almacenamiento Magnético", descripcion: "Usa campos electromagnéticos y piezas mecánicas (HDD).", imagen_url: "https://nbaem.com/wp-content/uploads/2025/10/How_do_magnetic_discs_work_jNPRFRpAw.webp"},
+            {concepto: "Almacenamiento Electrónico", descripcion: "Basa su tecnología en circuitos eléctricos (SSD y USB).", imagen_url: "https://m.media-amazon.com/images/I/5169n4UNj5L._AC_SL1200_.jpg"},
+            {concepto: "Almacenamiento Óptico", descripcion: "Escritura de información por medio de haces de luz o patrones ópticos (CD/DVD).", imagen_url: "https://m.media-amazon.com/images/I/71M2kAKI5vL._AC_UF350,350_QL80_.jpg"},
+
+            // SOFTWARE, APLICACIONES Y FORMATOS (Imágenes generadas dinámicamente)
+            {concepto: "Software", descripcion: "Conjunto de instrucciones electrónicas y lógicas que le dicen a la computadora qué hacer.", imagen_url: "https://placehold.co/400x300/6C5CE7/ffffff?text=Software"},
+            {concepto: "Sistema Operativo", descripcion: "Programa de control maestro que coordina el hardware, software y administra la memoria.", imagen_url: "https://oa.ugto.mx/oa/oa-cl-0000001/SistemasOperativos.png"},
+            {concepto: "Interfaz Gráfica", descripcion: "Sistema operativo basado en la metáfora de un escritorio. Utiliza ventanas e iconos.", imagen_url: "https://cyberhoot.com/wp-content/uploads/2020/12/GUI-Examples.png"},
+            {concepto: "Línea de Comandos", descripcion: "Interfaz que requiere conocimiento de comandos. Usa teclado y una línea latente ('prompt').", imagen_url: "https://www.irinadelgado.com/wp-content/uploads/2020/04/irina-delgado-Que-es-interfaz-linea-de-comandos.png"},
+            {concepto: "Ventanas, Iconos y Menús", descripcion: "Herramientas de sistemas gráficos. Representan programas, archivos, recursos y opciones.", imagen_url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Geubuntu_Prima_Luna_Sunshine.jpg/250px-Geubuntu_Prima_Luna_Sunshine.jpg"},
+            {concepto: "Software de Aplicación", descripcion: "Programas diseñados para que el usuario ejecute una tarea específica.", imagen_url: "https://image.jimcdn.com/cdn-cgi/image//app/cms/storage/image/path/scb6b353ff85690a2/image/i32e3a111853f4416/version/1540290060/image.jpg"},
+            {concepto: "Software de Desarrollo", descripcion: "Herramientas e instrucciones para la computadora. Incluye lenguajes de programación.", imagen_url: "https://okhosting.com/wp-content/uploads/2015/12/herramientas-de-desarrollo-de-software.png"},
+            {concepto: "Procesadores de Texto", descripcion: "Aplicaciones para editar, ejecutar y realizar documentos de alta calidad.", imagen_url: "https://i.ytimg.com/vi/USCHXjUgFMQ/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGCwgTih_MA8=&rs=AOn4CLCD0MsNg7dT8dLlrVkhtY4eBcXNQg"},
+            {concepto: "Hojas de Cálculo", descripcion: "Diseñadas para introducir, calcular, manipular y analizar conjuntos de números.", imagen_url: "https://i.ytimg.com/vi/1H1CVsQMVy4/maxresdefault.jpg"},
+            {concepto: "Presentaciones Automatizadas", descripcion: "Permiten crear y editar presentaciones atractivas, incluyendo imágenes y sonidos.", imagen_url: "https://i.ytimg.com/vi/Y1tGa72H4_U/maxresdefault.jpg"},
+            {concepto: "Navegadores de Internet", descripcion: "Aplicaciones diseñadas para acceder a los recursos y servicios en la red.", imagen_url: "https://www.imagar.com/wp-content/uploads/2021/03/analista_programador.png"},
+            {concepto: "Bases de Datos", descripcion: "Diseñadas para almacenar y procesar grandes cantidades de información de forma eficiente.", imagen_url: "https://infase.net/wp-content/uploads/2017/09/bases-de-datos.jpg"},
+            {concepto: "Programas Utilitarios", descripcion: "Programas cuyo propósito es mejorar de alguna forma el desempeño del dispositivo.", imagen_url: "https://image.slidesharecdn.com/programasutilitariosci-ii2020-201114153556/75/Programas-utilitarios-2020-2-2048.jpg"},
+            {concepto: "Antivirus", descripcion: "Prevención, detención y corrección de software malintencionado.", imagen_url: "https://image.slidesharecdn.com/antivirus-141118184048-conversion-gate02/75/ANTIVIRUS-1-2048.jpg"},
+            {concepto: "Compresor de Archivos", descripcion: "Mejora el espacio disponible reduciendo el espacio virtual que utiliza cada archivo.", imagen_url: "https://significado.com/contenido/imp/Compresion-Archivos.jpg"},
+            {concepto: "Desfragmentadores", descripcion: "Dan mayor eficiencia al almacenamiento guardando un archivo de forma continua.", imagen_url: "https://tallerdehardwareutd.wordpress.com/wp-content/uploads/2018/05/defrag_0.jpg?w=672&h=364&crop=1"},
+            {concepto: "Software de Recuperación", descripcion: "Ayuda a restablecer archivos que fueron borrados por error.", imagen_url: "https://geekland.eu/wp-content/uploads/2019/08/analisis-del-software-para-recuperar-datos-easeus.jpg"},
+            {concepto: "Software de Respaldo", descripcion: "Garantiza la disponibilidad de los datos haciendo copias de ellos.", imagen_url: "https://www.qbd.lat/wp-content/uploads/Validacion-software.jpg"},
+            {concepto: "Programas de Privacidad", descripcion: "Facilitan la ejecución de tareas de seguridad para el usuario.", imagen_url: "https://novotech.com/cdn/shop/articles/Untitled-design-35.png?v=1720532612&width=450"},
+            {concepto: "Párrafo", descripcion: "Fragmento de texto entre dos renglones que inicia con mayúscula y tiene punto y aparte.", imagen_url: "https://leo.uniandes.edu.co/wp-content/uploads/212ejemplo4.png"},
+            {concepto: "Alineación Izquierda", descripcion: "Crea una línea ordenada al inicio de cada renglón.", imagen_url: "https://cdn-icons-png.freepik.com/512/84/84343.png"},
+            {concepto: "Alineación Centrada", descripcion: "Crea una línea vertical uniforme con las letras medias de cada renglón.", imagen_url: "https://cdn-icons-png.freepik.com/512/9946/9946831.png"},
+            {concepto: "Alineación Derecha", descripcion: "Crea una línea vertical recta con las últimas letras de cada renglón.", imagen_url: "https://cdn-icons-png.flaticon.com/512/84/84409.png"},
+            {concepto: "Justificado", descripcion: "Crea líneas verticales rectas tanto al inicio como al final de cada renglón.", imagen_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn2JjJv-J5rt2IwCqsUbyNextzVNf-JRd69w&s"},
+            {concepto: "Espaciado", descripcion: "Opción que quita o pone el espacio vertical que queda entre un párrafo y los anteriores.", imagen_url: "https://cdn-icons-png.freepik.com/512/84/84386.png"},
+            {concepto: "Interlineado", descripcion: "Espacio vertical que separa los renglones internos de un mismo párrafo.", imagen_url: "https://cdn-icons-png.flaticon.com/512/1994/1994351.png"},
+            {concepto: "Viñetas", descripcion: "Permiten identificar elementos separados mediante símbolos, sin importar el orden.", imagen_url: "https://cdn-icons-png.flaticon.com/512/59/59091.png"},
+            {concepto: "Numeración", descripcion: "Simplifica párrafos dotándolos de un nombre numérico o alfabético.", imagen_url: "https://cdn-icons-png.freepik.com/512/7181/7181916.png"},
+            {concepto: "Listas Multinivel", descripcion: "Versión ampliada de lista numerada en la que se añaden subelementos o subgrupos.", imagen_url: "https://support.microsoft.com/images/es-es/94bbbcfc-51e4-4d34-b75d-f12b9d332207"},
+            {concepto: "Temas de Página", descripcion: "Conjunto de efectos visuales (colores, fuentes) que guardan armonía.", imagen_url: "https://i.ytimg.com/vi/mUOVCd29D30/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBGfAicnOGdZxgj4k544mWTwYBITw"},
+            {concepto: "Marca de Agua", descripcion: "Añade un elemento reconocible con transparencia en el fondo de la página.", imagen_url: "https://www.ionos.mx/digitalguide/fileadmin/DigitalGuide/Screenshots_2020/open-the-header-area-to-remove-a-watermark-in-word.png"},
+            {concepto: "Fondo de Página", descripcion: "Modifica el color, forma o textura de las hojas.", imagen_url: "https://sistemas.com/wp-content/uploads/2014/11/fondo-word.jpg"},
+            {concepto: "Bordes de Página", descripcion: "Líneas o efectos que remarcan y encuadran los márgenes externos de un documento.", imagen_url: "https://i.blogs.es/c1387f/marco-word/840_560.jpg"},
+            {concepto: "Encabezado y Pie de Página", descripcion: "Secciones al inicio y final donde se agrega información que se repetirá en el documento.", imagen_url: "https://i.ytimg.com/vi/zngyuLazanM/maxresdefault.jpg"},
+            {concepto: "Numeración de Páginas", descripcion: "Herramienta que permite enumerar de forma automática un documento.", imagen_url: "https://www.ionos.mx/digitalguide/fileadmin/DigitalGuide/Screenshots_2024/menu-insertar-numero-pagina-word.png"},
+            {concepto: "Portadas", descripcion: "Herramienta que permite añadir una hoja 'preconfigurada' al inicio del documento.", imagen_url: "https://res-academy.cache.wpscdn.com/images/seo_posts/20240314/27a4c97b1c767799a031efa5fb6181e1.png"}
+        ];
+
+        // Función auxiliar para desordenar arrays
+        function shuffleArray(array) {
+            let curId = array.length;
+            while (0 !== curId) {
+                let randId = Math.floor(Math.random() * curId);
+                curId -= 1;
+                let tmp = array[curId];
+                array[curId] = array[randId];
+                array[randId] = tmp;
+            }
+            return array;
+        }
+
+        // --- NAVEGACIÓN DE MODALIDADES ---
+        function switchMode(modeId) {
+            document.querySelectorAll('.mode-container').forEach(el => el.classList.remove('active-mode'));
+            document.getElementById(modeId).classList.add('active-mode');
+
+            if(modeId === 'mode1') initFlashcards();
+            if(modeId === 'mode2') initMatch();
+            if(modeId === 'mode3') loadQuiz();
+        }
+
+        // --- LÓGICA MODO 1: FLASHCARDS ---
+        let fcIndex = 0;
+        let fcState = 0; // 0: Concepto, 1: Desc, 2: Img
+
+        function initFlashcards() {
+            fcIndex = 0;
+            updateFlashcard();
+        }
+
+        function updateFlashcard() {
+            fcState = 0;
+            renderFlashcardUI();
+            document.getElementById('fc-counter').innerText = `${fcIndex + 1} / ${data.length}`;
+        }
+
+        function renderFlashcardUI() {
+            const card = data[fcIndex];
+            const contentDiv = document.getElementById('fc-content');
+            const hintDiv = document.getElementById('fc-hint');
+
+            if(fcState === 0) {
+                contentDiv.innerHTML = `<span class="flashcard-content">${card.concepto}</span>`;
+                hintDiv.innerText = "Clic para ver la descripción";
+            } else if (fcState === 1) {
+                contentDiv.innerHTML = `<span class="flashcard-desc">${card.descripcion}</span>`;
+                hintDiv.innerText = "Clic para ver la imagen";
+            } else {
+                // Aquí insertamos la etiqueta <img> en lugar de texto
+                contentDiv.innerHTML = `<img src="${card.imagen_url}" alt="${card.concepto}" style="max-width:100%; max-height:200px; border-radius:10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">`;
+                hintDiv.innerText = "Clic para volver al concepto";
+            }
+        }
+
+        function advanceFlashcard() {
+            fcState = (fcState + 1) % 3;
+            renderFlashcardUI();
+        }
+
+        function nextCard() {
+            fcIndex = (fcIndex + 1) % data.length;
+            updateFlashcard();
+        }
+
+        function prevCard() {
+            fcIndex = (fcIndex - 1 + data.length) % data.length;
+            updateFlashcard();
+        }
+
+        // --- LÓGICA MODO 2: MATCH (Se queda con texto para que sea rápido de leer) ---
+        let matchSelectedConcept = null;
+        let matchSelectedDesc = null;
+        let matchesFound = 0;
+        const totalMatches = 5; 
+
+        function initMatch() {
+            document.getElementById('btn-reload-match').style.display = 'none';
+            matchesFound = 0;
+            matchSelectedConcept = null;
+            matchSelectedDesc = null;
+
+            let shuffledData = shuffleArray([...data]);
+            let gameSet = shuffledData.slice(0, totalMatches);
+
+            let concepts = gameSet.map(item => ({id: item.concepto, text: item.concepto}));
+            let descs = gameSet.map(item => ({id: item.concepto, text: item.descripcion}));
+
+            concepts = shuffleArray(concepts);
+            descs = shuffleArray(descs);
+
+            const colConcepts = document.getElementById('match-concepts');
+            const colDescs = document.getElementById('match-descs');
+            colConcepts.innerHTML = '';
+            colDescs.innerHTML = '';
+
+            concepts.forEach(c => {
+                let div = document.createElement('div');
+                div.className = 'match-item concept';
+                div.innerText = c.text;
+                div.dataset.id = c.id;
+                div.onclick = () => handleMatchClick(div, 'concept');
+                colConcepts.appendChild(div);
+            });
+
+            descs.forEach(d => {
+                let div = document.createElement('div');
+                div.className = 'match-item desc';
+                div.innerText = d.text;
+                div.dataset.id = d.id;
+                div.onclick = () => handleMatchClick(div, 'desc');
+                colDescs.appendChild(div);
+            });
+        }
+
+        function handleMatchClick(element, type) {
+            if(element.classList.contains('matched')) return;
+
+            document.querySelectorAll('.match-item.error').forEach(el => el.classList.remove('error'));
+
+            if (type === 'concept') {
+                if(matchSelectedConcept) matchSelectedConcept.classList.remove('selected');
+                matchSelectedConcept = element;
+                element.classList.add('selected');
+            } else {
+                if(matchSelectedDesc) matchSelectedDesc.classList.remove('selected');
+                matchSelectedDesc = element;
+                element.classList.add('selected');
+            }
+
+            if (matchSelectedConcept && matchSelectedDesc) {
+                if (matchSelectedConcept.dataset.id === matchSelectedDesc.dataset.id) {
+                    matchSelectedConcept.classList.replace('selected', 'matched');
+                    matchSelectedDesc.classList.replace('selected', 'matched');
+                    matchSelectedConcept = null;
+                    matchSelectedDesc = null;
+                    matchesFound++;
+                    if(matchesFound === totalMatches) {
+                        setTimeout(() => {
+                            document.getElementById('btn-reload-match').style.display = 'inline-block';
+                        }, 500);
+                    }
+                } else {
+                    matchSelectedConcept.classList.replace('selected', 'error');
+                    matchSelectedDesc.classList.replace('selected', 'error');
+                    setTimeout(() => {
+                        if(matchSelectedConcept) matchSelectedConcept.classList.remove('error');
+                        if(matchSelectedDesc) matchSelectedDesc.classList.remove('error');
+                        matchSelectedConcept = null;
+                        matchSelectedDesc = null;
+                    }, 800);
+                }
+            }
+        }
+
+        // --- LÓGICA MODO 3: QUIZ (Modificado para renderizar la imagen real) ---
+        function loadQuiz() {
+            document.getElementById('btn-next-quiz').style.display = 'none';
+            
+            let shuffled = shuffleArray([...data]);
+            let targetCard = shuffled[0];
+
+            let options = [targetCard];
+            options.push(shuffled[1], shuffled[2], shuffled[3]);
+            options = shuffleArray(options);
+
+            // Insertamos la etiqueta de imagen
+            document.getElementById('quiz-image-box').innerHTML = `<img src="${targetCard.imagen_url}" alt="¿Qué concepto es?">`;
+
+            const btnContainer = document.getElementById('quiz-options');
+            btnContainer.innerHTML = '';
+
+            options.forEach(opt => {
+                let btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.innerText = opt.concepto;
+                btn.onclick = () => checkQuizAnswer(btn, opt.concepto === targetCard.concepto);
+                btnContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(clickedBtn, isCorrect) {
+            const buttons = document.querySelectorAll('.quiz-btn');
+            buttons.forEach(btn => btn.style.pointerEvents = 'none');
+
+            if (isCorrect) {
+                clickedBtn.classList.add('correct');
+            } else {
+                clickedBtn.classList.add('wrong');
+            }
+            
+            document.getElementById('btn-next-quiz').style.display = 'inline-block';
+        }
+
+        // Inicializar
+        initFlashcards();
+
+    </script>
+</body>
+</html>

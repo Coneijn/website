@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experimento: Misión Órbita Cero</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --primary-color: #00ffdd;
+            --background-color: #0c0c1e;
+            --text-color: #e0e0e0;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .hidden {
+            display: none !important;
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+        p {
+            max-width: 600px;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .button:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- ESTILO PARA EL IDENTIFICADOR DEL PARTICIPANTE --- */
+        #participant-id-display {
+            position: fixed;
+            top: 10px;
+            right: 15px;
+            background-color: rgba(0, 20, 40, 0.8);
+            color: var(--primary-color);
+            padding: 8px 12px;
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            font-size: 1em;
+            z-index: 1000;
+        }
+        #game-screen {
+            position: relative; 
+        }
+        
+        #manual-next-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background-color: var(--primary-color);
+        }
+        /* --- ESTILO PARA LOS IFRAMES --- */
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Permite que el contenedor crezca */
+        }
+        iframe {
+            flex-grow: 1;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            background-color: #000;
+            min-height: 400px; /* Asegura una altura mínima para el iframe */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="participant-id-display">ID: Cargando...</div>
+
+    <section id="welcome-screen" class="screen">
+        <h1>Bienvenido al Experimento</h1>
+        <p>Gracias por participar. Tu contribución es muy valiosa. A continuación, te presentaremos los avisos de privacidad y los detalles del estudio.</p>
+        <p>Por favor, lee con atención y, cuando estés listo, haz clic en "Continuar".</p>
+        <button id="welcome-button" class="button">Continuar (Avisos de Privacidad)</button>
+    </section>
+
+    <section id="pre-test-screen" class="screen hidden">
+        <h1>Fase 1: Pre-Test</h1>
+        <div class="iframe-container">
+            <iframe id="pre-test-iframe" src=""></iframe>
+        </div>
+    </section>
+
+    <section id="headphones-screen" class="screen hidden">
+        <h1>¡Prepárate, Piloto!</h1>
+        <p>La siguiente fase es una simulación de vuelo. Para una mejor inmersión, por favor, **ponte tus audífonos**.</p>
+        <p>Cuando estés listo para comenzar, haz clic en el botón.</p>
+        <button id="headphones-button" class="button">Iniciar Simulación</button>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+            <button id="manual-next-button" class="button hidden">Avanzar a la siguiente etapa</button>
+        <div class="iframe-container">
+            <iframe id="game-iframe" src="academia"></iframe>
+        </div>
+    </section>
+
+    <section id="group-session-screen" class="screen hidden">
+        <h1>Fase de Discusión</h1>
+        <p>¡Excelente trabajo en la simulación! Ahora es momento de compartir tus descubrimientos y estrategias.</p>
+        <p>¡Ya puedes quitarte los audífonos! Por favor, **levanta la mano** para avisar al investigador que has terminado esta parte. A continuación, participarás en una breve sesión grupal y finalmente responderás un último cuestionario.</p>
+        <button id="group-session-button" class="button">Continuar</button>
+    </section>
+
+    <section id="presentation-screen" class="screen hidden">
+        <h1>Guía Interactiva</h1>
+        <div class="iframe-container">
+            <iframe id="presentation-iframe" src="https://alexiscerda.com.mx/presentaciones/experimento/"></iframe>
+        </div>
+    </section>
+
+    <section id="post-test-screen" class="screen hidden">
+        <h1>Fase 2: Post-Test</h1>
+        <div class="iframe-container">
+            <iframe id="post-test-iframe" src=""></iframe>
+        </div>
+    </section>
+
+    <section id="thank-you-screen" class="screen hidden">
+        <h1>¡Experimento Finalizado!</h1>
+        <p>Muchísimas gracias por tu tiempo y participación. Tu ayuda ha sido fundamental para esta investigación.</p>
+        <p>Has completado todas las fases. </p>
+    </section>
+
+    <script>
+        // --- LÓGICA DEL EXPERIMENTO ---
+
+const PRE_TEST_URL = "https://forms.gle/L5iZirgihNEZeW2Z8";
+const POST_TEST_URL = "https://forms.gle/YMacJdTNfRnVsGm18";
+
+let gameTimer = null;
+
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.add('hidden');
+    });
+    document.getElementById(screenId).classList.remove('hidden');
+}
+
+const participantId = `P${Date.now().toString().slice(-5)}${Math.floor(Math.random() * 100)}`;
+document.getElementById('participant-id-display').textContent = `ID: ${participantId}`;
+
+document.getElementById('welcome-button').addEventListener('click', () => {
+    document.getElementById('pre-test-iframe').src = PRE_TEST_URL;
+    showScreen('pre-test-screen');
+});
+
+// --- LÓGICA PARA AÑADIR BOTONES DE "HE TERMINADO" DINÁMICAMENTE ---
+
+// Botón para la pantalla de Pre-Test
+const preTestContainer = document.getElementById('pre-test-screen');
+const preTestButton = document.createElement('button');
+preTestButton.textContent = 'He terminado el Cuestionario';
+preTestButton.className = 'button';
+preTestButton.onclick = () => showScreen('headphones-screen');
+preTestContainer.appendChild(preTestButton);
+
+// Botón para la nueva pantalla de Presentación
+const presentationContainer = document.getElementById('presentation-screen');
+const presentationButton = document.createElement('button');
+presentationButton.textContent = 'Continuar al Cuestionario Final';
+presentationButton.className = 'button';
+presentationButton.onclick = () => {
+    document.getElementById('post-test-iframe').src = POST_TEST_URL;
+    showScreen('post-test-screen');
+};
+presentationContainer.appendChild(presentationButton);
+
+
+// Botón para la pantalla de Post-Test
+const postTestContainer = document.getElementById('post-test-screen');
+const postTestButton = document.createElement('button');
+postTestButton.textContent = 'He terminado el Cuestionario';
+postTestButton.className = 'button';
+postTestButton.onclick = () => showScreen('thank-you-screen');
+postTestContainer.appendChild(postTestButton);
+
+
+document.getElementById('headphones-button').addEventListener('click', () => {
+    showScreen('game-screen');
+    const fifteenMinutes = 15 * 60*1000;
+    gameTimer = setTimeout(() => {
+        console.log("El tiempo ha terminado. Mostrando botón de avance.");
+        document.getElementById('manual-next-button').classList.remove('hidden');
+    }, fifteenMinutes);
+});
+
+const gameIframe = document.getElementById('game-iframe');
+let gameLoadCount = 0;
+gameIframe.addEventListener('load', () => {
+    gameLoadCount++;
+    if (gameLoadCount > 1) {
+        clearTimeout(gameTimer); 
+        console.log("Juego terminado antes de tiempo, temporizador cancelado.");
+        showScreen('group-session-screen');
+    }
+});
+
+document.getElementById('manual-next-button').addEventListener('click', () => {
+    clearTimeout(gameTimer);
+    document.getElementById('manual-next-button').classList.add('hidden'); 
+    showScreen('group-session-screen');
+});
+
+// CAMBIO: Ahora el botón de sesión de grupo lleva a la presentación
+document.getElementById('group-session-button').addEventListener('click', () => {
+    showScreen('presentation-screen');
+});
+
+// --- CÓDIGO DE PRE-CARGA (sin cambios) ---
+function preloadGameAssets() {
+    console.log("🚀 Iniciando pre-carga de recursos del juego en segundo plano...");
+    const gameIframe = document.getElementById('game-iframe');
+    if (!gameIframe.src) {
+        gameIframe.src = 'academia'; 
+    }
+    const gameBaseUrl = gameIframe.src;
+
+    const assetsToPreload = [
+        'academia/earth.glb',
+        'academia/nave1.glb',
+        'academia/nave2.glb',
+        'academia/nave3.glb'
+    ];
+
+    assetsToPreload.forEach(assetPath => {
+        const assetUrl = new URL(assetPath, gameBaseUrl).href;
+        fetch(assetUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Error HTTP ${response.status} al pre-cargar ${assetUrl}`);
+                }
+                console.log(`✅ Recurso cacheado: ${assetUrl}`);
+            })
+            .catch(error => console.error(`Falló la pre-carga de ${assetUrl}:`, error));
+    });
+}
+
+window.addEventListener('load', preloadGameAssets);
+
+showScreen('welcome-screen');
+    </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Física: Modo Tarea</title>
+    <style>
+        :root {
+            --primary: #2563eb; 
+            --secondary: #1e40af;
+            --success: #16a34a;
+            --error: #dc2626;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #334155;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .game-container {
+            background-color: var(--card);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            border-top: 6px solid var(--primary);
+        }
+
+        h1 { color: var(--primary); margin-top: 0; margin-bottom: 5px; }
+        .subtitle { color: #64748b; font-size: 0.95rem; margin-bottom: 2rem; }
+
+        .scenario-box {
+            background-color: #eff6ff;
+            border-left: 5px solid var(--primary);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            font-size: 1.1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            line-height: 1.5;
+        }
+
+        .question-group { margin-bottom: 1.5rem; margin-top: 2rem;}
+        
+        label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: 1.1rem; color: #0f172a;}
+        
+        input[type="number"] {
+            padding: 0.8rem;
+            font-size: 1.2rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 0.5rem;
+            width: 200px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        button:hover { background-color: var(--secondary); }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            display: none;
+            text-align: left;
+            line-height: 1.4;
+        }
+        
+        .feedback.correct { 
+            background-color: #dcfce7; 
+            color: var(--success); 
+            display: block;
+            border-left: 4px solid var(--success);
+        }
+        
+        .feedback.wrong { 
+            background-color: #fee2e2; 
+            color: var(--error); 
+            display: block;
+            border-left: 4px solid var(--error);
+        }
+
+        .progress {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>Misiones de Tarea: Física</h1>
+    <p class="subtitle">MRUA, Vectores, Leyes de Newton y Energía<br>Tolerancia de error: ±1% | Usa gravedad (g) = 9.81 m/s²</p>
+
+    <div id="game-ui">
+        <div class="scenario-box" id="scenario-text">
+            Cargando simulación...
+        </div>
+
+        <div class="question-group">
+            <label id="question-label">Pregunta...</label>
+            <input type="number" id="user-input" step="any" placeholder="Tu respuesta...">
+            <br>
+            <button onclick="checkAnswer()">Verificar y Avanzar</button>
+        </div>
+
+        <div class="feedback" id="feedback-msg"></div>
+    </div>
+
+    <div id="end-screen" style="display: none;">
+        <h2 style="color: var(--success);">¡Misiones Completadas!</h2>
+        <p>Has resuelto con éxito los 20 ejercicios de tu guía de estudio. ¡Estás listo para el examen!</p>
+        <button onclick="location.reload()">Reiniciar Práctica</button>
+    </div>
+
+    <div class="progress" id="progress-display">Misión 1 de 20</div>
+</div>
+
+<script>
+    // Función auxiliar para grados a radianes
+    const degToRad = (deg) => deg * (Math.PI / 180);
+    const GRAVITY = 9.81;
+
+    // Base de datos de ejercicios (Estructura Modular)
+    const exercises = [
+        // --- MRUA ---
+        {
+            topic: "Cinemática (MRUA)",
+            desc: "Un tren arranca desde el reposo y después de 4 segundos alcanza una velocidad de 20 m/s.",
+            steps: [{ q: "¿Cuál fue su aceleración en m/s²?", exp: 5, hint: "a = (vf - vi) / t" }]
+        },
+        {
+            topic: "Cinemática (MRUA)",
+            desc: "Un ciclista viaja a 10 m/s y acelera a razón de 2 m/s² durante 5 segundos.",
+            steps: [{ q: "¿Qué distancia en metros recorrió en ese tiempo?", exp: 75, hint: "d = vi·t + 0.5·a·t²" }]
+        },
+        {
+            topic: "Cinemática (MRUA)",
+            desc: "Un auto parte del reposo y acelera a 3 m/s² en una pista recta de 24 metros.",
+            steps: [{ q: "¿Qué velocidad final (en m/s) alcanza al terminar la pista?", exp: 12, hint: "vf = √(vi² + 2·a·d)" }]
+        },
+        {
+            topic: "Cinemática (MRUA)",
+            desc: "Un corredor reduce su velocidad de 25 m/s a 5 m/s con una desaceleración constante de -4 m/s².",
+            steps: [{ q: "¿Cuánto tiempo (en segundos) tardó en reducir su velocidad?", exp: 5, hint: "t = (vf - vi) / a" }]
+        },
+        {
+            topic: "Caída Libre",
+            desc: "Se deja caer una piedra desde un puente y tarda 3 segundos en golpear el agua.",
+            steps: [{ q: "¿Cuál es la altura del puente en metros?", exp: 44.145, hint: "h = vi·t + 0.5·g·t² (Recuerda que vi=0 y g=9.81)" }]
+        },
+        
+        // --- VECTORES ---
+        {
+            topic: "Descomposición de Vectores",
+            desc: "Una fuerza de 100 N se aplica en un ángulo de 60° respecto al eje x positivo.",
+            steps: [
+                { q: "Paso 1: ¿Cuál es la componente en el eje x (Fx)?", exp: 100 * Math.cos(degToRad(60)), hint: "Fx = F · cos(ángulo)" },
+                { q: "Paso 2: ¿Cuál es la componente en el eje y (Fy)?", exp: 100 * Math.sin(degToRad(60)), hint: "Fy = F · sen(ángulo)" }
+            ]
+        },
+        {
+            topic: "Suma de Vectores",
+            desc: "Dos fuerzas perpendiculares actúan sobre un objeto: 6 N hacia el Este (eje x) y 8 N hacia el Norte (eje y).",
+            steps: [{ q: "¿Cuál es la magnitud de la fuerza resultante (en N)?", exp: 10, hint: "Usa el Teorema de Pitágoras: R = √(Fx² + Fy²)" }]
+        },
+        {
+            topic: "Dirección de Vectores",
+            desc: "Del objeto anterior que recibe 6 N al Este y 8 N al Norte.",
+            steps: [{ q: "¿Cuál es el ángulo (en grados) de la fuerza resultante respecto al Este?", exp: 53.13, hint: "Usa la tangente inversa: θ = atan(Fy / Fx)" }]
+        },
+        {
+            topic: "Vectores Colineales",
+            desc: "Dos personas jalan una caja. Una aplica 20 N hacia la derecha (+) y la otra 5 N hacia la izquierda (-).",
+            steps: [{ q: "¿Cuál es la fuerza neta o resultante en N?", exp: 15, hint: "Suma directa respetando los signos." }]
+        },
+        {
+            topic: "Descomposición de Velocidad",
+            desc: "Un avión despega a una velocidad de 50 m/s con un ángulo de elevación de 30°.",
+            steps: [
+                { q: "Paso 1: ¿Cuál es su velocidad horizontal (vx) en m/s?", exp: 50 * Math.cos(degToRad(30)), hint: "vx = v · cos(ángulo)" },
+                { q: "Paso 2: ¿Cuál es su velocidad vertical (vy) en m/s?", exp: 50 * Math.sin(degToRad(30)), hint: "vy = v · sen(ángulo)" }
+            ]
+        },
+
+        // --- LEYES DE NEWTON ---
+        {
+            topic: "Segunda Ley de Newton",
+            desc: "Se necesita empujar un carrito de supermercado de 15 kg para que adquiera una aceleración de 3 m/s².",
+            steps: [{ q: "¿Qué fuerza (en Newtons) debe aplicarse?", exp: 45, hint: "F = m · a" }]
+        },
+        {
+            topic: "Segunda Ley de Newton",
+            desc: "Se aplica una fuerza neta de 120 N a un objeto misterioso y este acelera a 6 m/s².",
+            steps: [{ q: "¿Cuál es la masa del objeto en kg?", exp: 20, hint: "Despeja la masa: m = F / a" }]
+        },
+        {
+            topic: "Segunda Ley de Newton",
+            desc: "Una fuerza constante de 50 N actúa sobre un bloque de 10 kg apoyado en una pista de hielo (sin fricción).",
+            steps: [{ q: "¿Cuál es su aceleración en m/s²?", exp: 5, hint: "Despeja la aceleración: a = F / m" }]
+        },
+        {
+            topic: "Masa y Peso",
+            desc: "Un astronauta tiene una masa de 50 kg.",
+            steps: [{ q: "¿Cuál es su peso en la Tierra (en Newtons)?", exp: 50 * GRAVITY, hint: "Peso (W) = m · g" }]
+        },
+        {
+            topic: "Fuerzas Concurrentes y Fricción",
+            desc: "Se empuja una caja de 8 kg con una fuerza aplicada de 60 N. Sin embargo, el piso ejerce una fuerza de fricción opuesta de 20 N.",
+            steps: [
+                { q: "Paso 1: ¿Cuál es la Fuerza Neta (total) en N?", exp: 40, hint: "F_neta = F_aplicada - F_fricción" },
+                { q: "Paso 2: Con esa fuerza neta, ¿Cuál es la aceleración de la caja?", exp: 5, hint: "a = F_neta / m" }
+            ]
+        },
+
+        // --- ENERGÍA ---
+        {
+            topic: "Energía Cinética",
+            desc: "Un perro de 6 kg corre libremente por el parque a una velocidad de 4 m/s.",
+            steps: [{ q: "¿Cuál es su energía cinética en Joules?", exp: 48, hint: "Ec = (m · v²) / 2" }]
+        },
+        {
+            topic: "Energía Potencial",
+            desc: "Una mochila de 3 kg se encuentra olvidada en un estante a 15 metros de altura.",
+            steps: [{ q: "¿Cuál es su energía potencial gravitacional en Joules?", exp: 3 * GRAVITY * 15, hint: "Ep = m · g · h" }]
+        },
+        {
+            topic: "Despejes de Energía",
+            desc: "Un disco de hockey de 2 kg se desliza acumulando una energía cinética de 400 J.",
+            steps: [{ q: "¿A qué velocidad (en m/s) se desplaza?", exp: 20, hint: "Despeja la velocidad: v = √(2 · Ec / m)" }]
+        },
+        {
+            topic: "Despejes de Energía",
+            desc: "Un yunque de 10 kg acumula una energía potencial de 981 J al ser elevado por una grúa.",
+            steps: [{ q: "¿A qué altura (en metros) se encuentra levantado?", exp: 10, hint: "Despeja la altura: h = Ep / (m · g)" }]
+        },
+        {
+            topic: "Energía Mecánica Total",
+            desc: "Un objeto de 4 kg se sostiene fijo (sin moverse) a 5 metros de altura.",
+            steps: [
+                { q: "Paso 1: Al no haber movimiento, ¿Cuál es su Energía Cinética?", exp: 0, hint: "Si v = 0, entonces Ec = ..." },
+                { q: "Paso 2: ¿Cuál es su Energía Potencial en Joules?", exp: 4 * GRAVITY * 5, hint: "Ep = m · g · h" },
+                { q: "Paso 3: ¿Cuál es su Energía Mecánica Total (Em)?", exp: 4 * GRAVITY * 5, hint: "Em = Ep + Ec" }
+            ]
+        }
+    ];
+
+    let currentLevel = 0;
+    let currentStep = 0; 
+
+    const scenarioText = document.getElementById('scenario-text');
+    const questionLabel = document.getElementById('question-label');
+    const userInput = document.getElementById('user-input');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const progressDisplay = document.getElementById('progress-display');
+    const gameUI = document.getElementById('game-ui');
+    const endScreen = document.getElementById('end-screen');
+
+    function loadLevel() {
+        if (currentLevel >= exercises.length) {
+            gameUI.style.display = 'none';
+            endScreen.style.display = 'block';
+            progressDisplay.innerText = "¡Finalizado!";
+            return;
+        }
+
+        const ex = exercises[currentLevel];
+        scenarioText.innerHTML = `<strong>Misión ${currentLevel + 1} - ${ex.topic}:</strong><br>${ex.desc}`;
+        progressDisplay.innerText = `Misión ${currentLevel + 1} de ${exercises.length}`;
+        
+        currentStep = 0;
+        askQuestion();
+    }
+
+    function askQuestion() {
+        const stepData = exercises[currentLevel].steps[currentStep];
+        questionLabel.innerText = stepData.q;
+        userInput.value = '';
+        userInput.focus();
+        feedbackMsg.className = 'feedback'; 
+        feedbackMsg.innerText = '';
+    }
+
+    function checkAnswer() {
+        const val = parseFloat(userInput.value);
+        if (isNaN(val)) {
+            feedbackMsg.innerText = "Por favor ingresa un número válido.";
+            feedbackMsg.className = "feedback wrong";
+            return;
+        }
+
+        const stepData = exercises[currentLevel].steps[currentStep];
+        const expected = stepData.exp;
+
+        if (isCorrect(val, expected)) {
+            feedbackMsg.innerText = "¡Correcto! Excelente trabajo.";
+            feedbackMsg.className = "feedback correct";
+            
+            setTimeout(() => {
+                currentStep++;
+                if (currentStep >= exercises[currentLevel].steps.length) {
+                    currentLevel++;
+                    loadLevel();
+                } else {
+                    askQuestion();
+                }
+            }, 1500); 
+        } else {
+            const formattedExpected = Number.isInteger(expected) ? expected : expected.toFixed(2);
+            feedbackMsg.innerHTML = `<strong>Revisa tus cálculos.</strong><br>Pista: ${stepData.hint}<br><small>(Respuesta esperada aprox: ${formattedExpected})</small>`;
+            feedbackMsg.className = "feedback wrong";
+        }
+    }
+
+    // LÓGICA DE TOLERANCIA PORCENTUAL (1%)
+    function isCorrect(input, actual) {
+        // Manejo especial para cuando la respuesta es 0 exacto
+        if (Math.abs(actual) < 0.000001) return Math.abs(input) < 0.1; 
+        
+        const difference = Math.abs(input - actual);
+        const tolerance = Math.abs(actual * 0.01); 
+        return difference <= tolerance;
+    }
+
+    userInput.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") checkAnswer();
+    });
+
+    // Iniciar el juego
+    loadLevel();
+
+</script>
+
+</body>
+</html>

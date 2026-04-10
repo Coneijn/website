@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Cards: Proporcionalidad</title>
+    <style>
+        :root {
+            --primary: #8b5cf6; /* Violeta */
+            --secondary: #7c3aed;
+            --accent: #f59e0b; /* Ámbar */
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #f5f3ff;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #334155;
+        }
+
+        .game-container {
+            background-color: var(--card);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.15), 0 8px 10px -6px rgba(139, 92, 246, 0.1);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            border-top: 6px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        h1 { color: var(--primary); margin-top: 0; margin-bottom: 5px; }
+        .subtitle { color: #64748b; font-size: 0.95rem; margin-bottom: 2rem; }
+
+        .scenario-box {
+            background-color: #fffbeb;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+            font-size: 1.2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            color: #78350f;
+        }
+
+        .question-group { margin-bottom: 1.5rem; }
+        
+        label { display: block; margin-bottom: 0.8rem; font-weight: 600; font-size: 1.15rem;}
+        
+        input[type="number"] {
+            padding: 0.8rem;
+            font-size: 1.3rem;
+            border: 2px solid #ddd6fe;
+            border-radius: 0.5rem;
+            width: 180px;
+            text-align: center;
+            outline: none;
+            transition: all 0.2s;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2); }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover { background-color: var(--secondary); transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            display: none; 
+            font-size: 1.1rem;
+        }
+        
+        .feedback.correct { 
+            background-color: #d1fae5; 
+            color: #047857; 
+            border-left: 4px solid var(--success);
+            display: block;
+            animation: popIn 0.3s ease;
+        }
+        
+        .feedback.wrong { 
+            background-color: #fee2e2; 
+            color: #b91c1c; 
+            border-left: 4px solid var(--error);
+            display: block;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+        .progress {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #8b5cf6;
+            font-weight: bold;
+            background: #ede9fe;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container" id="card-container">
+    <h1>Flash Cards: Proporciones</h1>
+    <p class="subtitle">Encuentra la constante (k) y resuelve. Precisión requerida: ±1%</p>
+
+    <div id="game-ui">
+        <div class="scenario-box" id="scenario-text">
+            Cargando tarjeta...
+        </div>
+
+        <div class="question-group">
+            <label id="question-label">Pregunta...</label>
+            <input type="number" id="user-input" step="any" placeholder="0.00">
+            <br>
+            <button onclick="checkAnswer()">Comprobar</button>
+        </div>
+
+        <div class="feedback" id="feedback-msg"></div>
+    </div>
+
+    <div id="end-screen" style="display: none;">
+        <h2 style="color: var(--success); font-size: 2rem;">¡Entrenamiento Completado!</h2>
+        <p style="font-size: 1.2rem; color: #475569;">Has demostrado un dominio excelente calculando constantes de proporcionalidad.</p>
+        <button onclick="location.reload()">Repartir nuevas tarjetas</button>
+    </div>
+
+    <div class="progress" id="progress-display">Tarjeta 1 de 5</div>
+</div>
+
+<script>
+    // Base de datos de las Flash Cards
+    const exercises = [
+        {
+            title: "El Mercado",
+            x: 3, 
+            y: 45, 
+            new_x: 7,
+            desc: "3 kg de manzanas cuestan $45.",
+            q1: "1. ¿Cuál es la constante 'k' (Precio por kg)?",
+            q2: "2. ¿Cuánto costarán 7 kg de manzanas?"
+        },
+        {
+            title: "La Receta",
+            x: 8, 
+            y: 200, 
+            new_x: 12,
+            desc: "Una receta requiere 200 gramos de harina para hacer 8 panqueques.",
+            q1: "1. ¿Cuál es la constante 'k' (Gramos por panqueque)?",
+            q2: "2. ¿Cuánta harina se necesita para hacer 12 panqueques?"
+        },
+        {
+            title: "El Viaje",
+            x: 4, 
+            y: 120, 
+            new_x: 5.5,
+            desc: "Un coche recorre 120 km en 4 horas manteniendo la misma velocidad.",
+            q1: "1. ¿Cuál es la constante 'k' (Velocidad en km/h)?",
+            q2: "2. ¿Cuántos kilómetros recorrerá en 5.5 horas?"
+        },
+        {
+            title: "La Imprenta",
+            x: 5, 
+            y: 500, 
+            new_x: 15,
+            desc: "Una máquina imprime 500 páginas en 5 minutos.",
+            q1: "1. ¿Cuál es la constante 'k' (Páginas por minuto)?",
+            q2: "2. ¿Cuántas páginas imprimirá en 15 minutos?"
+        },
+        {
+            title: "El Mapa",
+            x: 4, 
+            y: 200, 
+            new_x: 9.5,
+            desc: "En un plano a escala, 4 cm representan 200 km en la realidad.",
+            q1: "1. ¿Cuál es la constante 'k' (Kilómetros por cada cm)?",
+            q2: "2. ¿Cuántos kilómetros reales representan 9.5 cm en el plano?"
+        }
+    ];
+
+    let currentLevel = 0;
+    let currentStep = 0; // 0: Pregunta de Constante (k), 1: Pregunta de Aplicación
+
+    // Elementos UI
+    const scenarioText = document.getElementById('scenario-text');
+    const questionLabel = document.getElementById('question-label');
+    const userInput = document.getElementById('user-input');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const progressDisplay = document.getElementById('progress-display');
+    const gameUI = document.getElementById('game-ui');
+    const endScreen = document.getElementById('end-screen');
+    const cardContainer = document.getElementById('card-container');
+
+    function loadLevel() {
+        if (currentLevel >= exercises.length) {
+            gameUI.style.display = 'none';
+            endScreen.style.display = 'block';
+            progressDisplay.innerText = "¡Mazo terminado!";
+            return;
+        }
+
+        // Efecto visual de cambiar de tarjeta
+        cardContainer.style.transform = "scale(0.98)";
+        setTimeout(() => cardContainer.style.transform = "scale(1)", 150);
+
+        const ex = exercises[currentLevel];
+        scenarioText.innerHTML = `<strong>Tarjeta ${currentLevel + 1}: ${ex.title}</strong><br><br>${ex.desc}`;
+        progressDisplay.innerText = `Tarjeta ${currentLevel + 1} de ${exercises.length}`;
+        
+        currentStep = 0;
+        askQuestion();
+    }
+
+    function askQuestion() {
+        userInput.value = '';
+        userInput.focus();
+        feedbackMsg.className = 'feedback'; 
+        feedbackMsg.innerText = '';
+
+        const ex = exercises[currentLevel];
+        if (currentStep === 0) {
+            questionLabel.innerText = ex.q1;
+        } else {
+            questionLabel.innerText = ex.q2;
+        }
+    }
+
+    function checkAnswer() {
+        const val = parseFloat(userInput.value);
+        if (isNaN(val)) {
+            feedbackMsg.innerText = "Por favor ingresa un número.";
+            feedbackMsg.className = "feedback wrong";
+            return;
+        }
+
+        const ex = exercises[currentLevel];
+        
+        // CÁLCULOS
+        const k = ex.y / ex.x;           // Constante de proporcionalidad (y/x)
+        const resultado_nuevo = k * ex.new_x; // Aplicación de la constante
+
+        let expected = 0;
+        let hint = "";
+
+        if (currentStep === 0) {
+            expected = k;
+            hint = `Fórmula de la constante: k = y ÷ x. Divide ${ex.y} entre ${ex.x}.`;
+        } else {
+            expected = resultado_nuevo;
+            hint = `Multiplica la nueva cantidad (${ex.new_x}) por tu constante k (${k}).`;
+        }
+
+        // VALIDACIÓN CON TOLERANCIA 1%
+        if (isCorrect(val, expected)) {
+            feedbackMsg.innerHTML = "<strong>¡Correcto!</strong> ✨";
+            feedbackMsg.className = "feedback correct";
+            
+            setTimeout(() => {
+                currentStep++;
+                if (currentStep > 1) {
+                    currentLevel++;
+                    loadLevel();
+                } else {
+                    askQuestion();
+                }
+            }, 1000); 
+        } else {
+            const formattedExpected = expected.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+            feedbackMsg.innerHTML = `<strong>Casi... revisa tu cálculo.</strong><br>💡 Pista: ${hint}<br><small>(Respuesta esperada: ${formattedExpected})</small>`;
+            feedbackMsg.className = "feedback wrong";
+        }
+    }
+
+    function isCorrect(input, actual) {
+        if (Math.abs(actual) < 0.000001) return Math.abs(input) < 0.1; 
+        const difference = Math.abs(input - actual);
+        const tolerance = Math.abs(actual * 0.01); 
+        return difference <= tolerance;
+    }
+
+    userInput.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") checkAnswer();
+    });
+
+    // Iniciar
+    loadLevel();
+
+</script>
+
+</body>
+</html>

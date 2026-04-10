@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Estratégica | CAI UMSNH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Variables y Estilos Base --- */
+        :root {
+            --azul-principal: #0078AE;
+            --azul-marino: #00598C;
+            --naranja: #EED86F;
+            --verde: #65B995;
+            --blanco: #FFFFFF;
+            --gris-claro: #f4f6f9;
+            --texto-oscuro: #343a40;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--texto-oscuro);
+            line-height: 1.8;
+            background-color: var(--blanco);
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--azul-marino);
+            font-weight: 700;
+        }
+        h1 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 1rem; }
+        h2 { font-size: 2.2rem; text-align: center; margin-bottom: 4rem; position: relative; padding-bottom: 1rem; }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--naranja);
+        }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        p { margin-bottom: 1rem; }
+        section {
+            padding: 6rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        section:last-of-type { border-bottom: none; }
+
+        /* --- Estructura de la Presentación --- */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- Slide de Inicio (Hero) --- */
+        #inicio {
+            background: linear-gradient(rgba(0, 90, 140, 0.8), rgba(0, 90, 140, 0.8)), url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzOTAwNXwwfDF8c2VhcmNofDE0fHx1bml2ZXJzaXR5JTIwY2FtcHVzfGVufDB8fHx8MTcyNDY5MjI0NHww&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center/cover;
+            color: var(--blanco);
+        }
+        #inicio h1, #inicio h3 { color: var(--blanco); }
+        #inicio .umsnh-logo { width: 300px; margin-bottom: 2rem; }
+
+        /* --- Botón de Scroll --- */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .scroll-down::after {
+            content: '⌄';
+            display: block;
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        /* --- Contenido General de Secciones --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+        .text-left { text-align: left; }
+
+        .card {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+        .card .icon {
+            font-size: 2.5rem;
+            color: var(--naranja);
+            margin-bottom: 1rem;
+        }
+        
+        /* --- Estadísticas y Datos --- */
+        #problematica { background-color: var(--gris-claro); }
+        .stat-card {
+            background-color: var(--blanco);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--naranja);
+            display: block;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: var(--texto-oscuro);
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        /* --- Sección de Impacto --- */
+        ul {
+            list-style: none;
+            padding-left: 0;
+            text-align: left;
+        }
+        ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 0.8rem;
+        }
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--verde);
+            font-weight: bold;
+        }
+
+        /* --- Botones --- */
+        .btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            background: var(--naranja);
+            color: var(--blanco);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- Navegación Fija --- */
+        .presentation-nav {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+        .presentation-nav ul { list-style: none; }
+        .presentation-nav li a {
+            display: block;
+            width: 12px;
+            height: 12px;
+            margin: 10px 0;
+            background: #ccc;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        .presentation-nav li a.active, .presentation-nav li a:hover {
+            background: var(--naranja);
+        }
+
+        /* --- Créditos --- */
+        .creditos {
+            background-color: var(--azul-marino);
+            color: var(--blanco);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .creditos p {
+            margin-bottom: 0.5rem;
+        }
+        .creditos-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Responsividad --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 4rem 0; }
+            .presentation-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="presentation-nav">
+        <ul>
+            <li><a href="#inicio" class="nav-dot active" title="Inicio"></a></li>
+            <li><a href="#problematica" class="nav-dot" title="El Desafío"></a></li>
+            <li><a href="#solucion" class="nav-dot" title="Nuestra Solución"></a></li>
+            <li><a href="#impacto" class="nav-dot" title="Impacto"></a></li>
+            <li><a href="#sostenibilidad" class="nav-dot" title="Sostenibilidad"></a></li>
+            <li><a href="#cierre" class="nav-dot" title="Cierre"></a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio" class="slide">
+            <div class="container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Logo_de_la_UMSNH.svg/1913px-Logo_de_la_UMSNH.svg.png" alt="Logo UMSNH" class="umsnh-logo">
+                <h3>Presentación Estratégica</h3>
+                <h1>Centro de Atención Integral (CAI)</h1>
+                <p>Fortaleciendo el pilar del bienestar para el éxito de nuestra comunidad universitaria.</p>
+            </div>
+            <a href="#problematica" class="scroll-down"></a>
+        </section>
+
+        <section id="problematica">
+            <div class="container">
+                <h2>El Desafío: Bienestar y Rendimiento Académico</h2>
+                <p style="text-align: center; max-width: 800px; margin: -3rem auto 4rem;">El éxito estudiantil no depende únicamente de la calidad académica. El bienestar físico y emocional es un factor crítico que impacta directamente en la permanencia y el egreso. Abordarlo es una inversión estratégica.</p>
+                <div class="grid-3">
+                    <div class="stat-card">
+                        <span class="stat-number">~35%</span>
+                        <span class="stat-label">De estudiantes universitarios reportan niveles significativos de ansiedad.</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">Top 5</span>
+                        <span class="stat-label">Razones de deserción escolar incluyen factores de salud mental y estrés.</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">+20%</span>
+                        <span class="stat-label">Mejora en el rendimiento académico con apoyo psicológico oportuno.</span>
+                    </div>
+                </div>
+                 <p style="text-align: center; font-size: 0.9em; margin-top: 2rem; color: #666;">*Datos basados en estudios nacionales e internacionales sobre salud mental en educación superior.</p>
+            </div>
+        </section>
+
+        <section id="solucion">
+            <div class="container">
+                <h2>Nuestra Solución: El Centro de Atención Integral</h2>
+                <div class="grid-2">
+                    <div class="text-left">
+                        <h3>Misión y Visión</h3>
+                        <p><strong>Misión:</strong> Brindar atención psicológica y emocional gratuita, accesible y de calidad a estudiantes, docentes y personal administrativo de la UMSNH, promoviendo el bienestar integral, la salud mental y el desarrollo humano.</p>
+                        <p><strong>Visión:</strong> Consolidar una comunidad universitaria donde cada persona encuentre apoyo, equilibrio, crecimiento y empatía.</p>
+                    </div>
+                    <div>
+                         <div class="card">
+                             <div class="icon">⚕️</div>
+                             <h4>Servicios Ofrecidos</h4>
+                             <p><strong>Psicología:</strong> Acompañamiento individual, intervención en crisis y talleres.</p>
+                             <p><strong>Enfermería:</strong> Atención primaria, primeros auxilios y campañas de prevención.</p>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto" style="background-color: var(--gris-claro);">
+            <div class="container">
+                <h2>Impacto Estratégico en la Universidad</h2>
+                <div class="grid-2">
+                    <div class="text-left">
+                        <h3>Beneficios Directos para la UMSNH</h3>
+                        <ul>
+                            <li><strong>Reducción de la Deserción:</strong> Al atender las causas subyacentes de salud mental y estrés que llevan al abandono escolar.</li>
+                            <li><strong>Mejora del Rendimiento Académico:</strong> Estudiantes con mayor bienestar emocional tienen mejor concentración y desempeño.</li>
+                            <li><strong>Aumento de las Tasas de Titulación:</strong> Acompañamos a los estudiantes en las etapas críticas para que logren concluir sus estudios.</li>
+                            <li><strong>Fortalecimiento del Prestigio Institucional:</strong> Posiciona a la UMSNH como una universidad que cuida de manera integral a su comunidad.</li>
+                        </ul>
+                    </div>
+                    <div style="text-align:center;">
+                        <h4>Invertir en bienestar es invertir en excelencia académica.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sostenibilidad">
+            <div class="container">
+                <h2>Hacia la Sostenibilidad: Un Proyecto Institucional</h2>
+                <p style="text-align: center; max-width: 800px; margin: -3rem auto 4rem;">Para que el CAI sea un pilar permanente y no un esfuerzo aislado, proponemos su plena institucionalización. Esto garantiza su funcionalidad y calidad a largo plazo, independientemente de las personas o administraciones.</p>
+                <div class="grid-3">
+                    <div class="card"><h4>1. Marco Normativo</h4><p>Creación de un Reglamento Interno que blinde la misión y los objetivos del centro.</p></div>
+                    <div class="card"><h4>2. Estructura Organizacional</h4><p>Definición de perfiles y procesos en un Manual de Organización para profesionalizar la operación.</p></div>
+                    <div class="card"><h4>3. Gobernanza y Transparencia</h4><p>Establecimiento de un Consejo Consultivo que supervise y guíe la estrategia del centro.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cierre" style="background-color: var(--azul-marino); color: var(--blanco);">
+            <div class="container" style="text-align:center;">
+                <h2 style="color: var(--blanco);">Un Llamado a la Acción</h2>
+                <p>El Centro de Atención Integral ya está demostrando su valor. Ahora, con su apoyo, podemos consolidarlo como una institución permanente que asegure el bienestar y el éxito de generaciones de Nicolaitas.</p>
+                <p><strong>Solicitamos su respaldo para formalizar los documentos rectores y asignar los recursos necesarios para garantizar su operación sostenible.</strong></p>
+                <a href="index.html" class="btn">Volver a la Página Principal</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="creditos">
+        <div class="creditos-container">
+            <p><strong>Dirección y desarrollo general del proyecto:</strong></p>
+            <p>Lic. Rocio Garcia Villalón</p>
+            <p><strong>Programación y aplicación:</strong></p>
+            <p>Lic. Alexis Armando Vargas Cerda</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navDots = document.querySelectorAll('.nav-dot');
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.6
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navDots.forEach(dot => {
+                            dot.classList.remove('active');
+                            if (dot.getAttribute('href').substring(1) === entry.target.id) {
+                                dot.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

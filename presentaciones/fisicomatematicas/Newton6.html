@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Ejercicios de Dinámica con DCL</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --correct: #10b981;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 { text-align: center; color: var(--primary); margin-bottom: 40px; }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary);
+        }
+
+        .question { font-size: 1.1rem; font-weight: 500; margin-bottom: 15px; }
+        .tag {
+            display: inline-block; background: #e2e8f0; color: #64748b;
+            font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;
+            margin-bottom: 10px; font-weight: bold;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white; border: none; padding: 10px 20px;
+            border-radius: 6px; cursor: pointer; font-weight: bold;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #2563eb; }
+
+        .answer-container {
+            display: none; /* Oculto por defecto */
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #cbd5e1;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .solution-text { white-space: pre-wrap; font-family: monospace; background: #f1f5f9; padding: 10px; border-radius: 6px; }
+        
+        /* SVG Styles */
+        .diagram-box { text-align: center; margin-top: 15px; border: 1px solid #e2e8f0; padding: 10px; background: white; }
+        svg { max-height: 150px; width: 100%; }
+        text { font-size: 12px; font-family: sans-serif; }
+        .force-arrow { stroke: #ef4444; stroke-width: 3; marker-end: url(#arrow-red); } /* Fuerzas */
+        .force-arrow-green { stroke: #10b981; stroke-width: 3; marker-end: url(#arrow-green); } /* Normal/Tension */
+        .obj { fill: #cbd5e1; stroke: #475569; stroke-width: 2; }
+        .ground { stroke: #94a3b8; stroke-width: 2; }
+    </style>
+</head>
+<body>
+
+    <h1>📝 10 Ejercicios de Leyes de Newton</h1>
+
+    <div class="exercise-card">
+        <span class="tag">1ª LEY (EQUILIBRIO)</span>
+        <div class="question">1. Un libro de 2 kg descansa sobre una mesa horizontal. ¿Cuál es la magnitud de la fuerza Normal que ejerce la mesa sobre el libro? (g=9.8 m/s²)</div>
+        <button onclick="toggleAnswer(1)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-1">
+            <div class="solution-text">
+1. Identificamos fuerzas en Y: Peso (W) abajo, Normal (N) arriba.
+2. Como está en reposo, a = 0.
+3. ΣFy = 0  →  N - W = 0  →  N = W
+4. W = m · g = 2 kg · 9.8 m/s² = 19.6 N
+
+Respuesta: La Normal es 19.6 N.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 200 150">
+                    <line x1="20" y1="120" x2="180" y2="120" class="ground"/>
+                    <rect x="80" y="90" width="40" height="30" class="obj"/>
+                    <line x1="100" y1="90" x2="100" y2="50" class="force-arrow-green"/> <text x="105" y="60">N</text>
+                    <line x1="100" y1="120" x2="100" y2="150" class="force-arrow"/> <text x="105" y="145">W</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">2ª LEY (F=ma)</span>
+        <div class="question">2. Empujas una caja de 10 kg sobre hielo (sin fricción) con una fuerza de 50 N. ¿Cuál es su aceleración?</div>
+        <button onclick="toggleAnswer(2)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-2">
+            <div class="solution-text">
+1. Datos: m = 10 kg, F = 50 N.
+2. Como no hay fricción, F_neta = F_aplicada.
+3. Fórmula: a = F / m
+4. Cálculo: a = 50 / 10 = 5 m/s²
+
+Respuesta: 5 m/s².
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 200 100">
+                    <line x1="0" y1="80" x2="200" y2="80" class="ground"/>
+                    <rect x="20" y="40" width="40" height="40" class="obj"/>
+                    <line x1="60" y1="60" x2="120" y2="60" class="force-arrow-green"/> <text x="70" y="55">F=50N</text>
+                    <text x="30" y="30" fill="blue">a →</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">3ª LEY (ACCIÓN-REACCIÓN)</span>
+        <div class="question">3. Un jugador patea un balón con una fuerza de 150 N. ¿Con qué fuerza golpea el balón al pie del jugador?</div>
+        <button onclick="toggleAnswer(3)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-3">
+            <div class="solution-text">
+Según la 3ª Ley de Newton, para cada acción hay una reacción igual y opuesta.
+No se requiere cálculo matemático, es conceptual.
+
+Respuesta: El balón golpea al pie con 150 N (en dirección opuesta).
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 200 100">
+                    <circle cx="120" cy="50" r="20" class="obj"/> <rect x="60" y="30" width="30" height="40" fill="#333"/> <line x1="90" y1="50" x2="110" y2="50" class="force-arrow-green"/> <text x="80" y="40">F(pie)</text>
+                    <line x1="90" y1="50" x2="70" y2="50" class="force-arrow"/> <text x="40" y="40">F(balón)</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">2ª LEY (CON FRICCIÓN)</span>
+        <div class="question">4. Arrastras una caja de 5 kg. Aplicas 40 N a la derecha, pero el suelo ejerce una fricción de 10 N a la izquierda. Calcula la aceleración.</div>
+        <button onclick="toggleAnswer(4)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-4">
+            <div class="solution-text">
+1. Fuerza Neta (ΣFx) = F_aplicada - F_fricción
+2. ΣFx = 40 N - 10 N = 30 N
+3. Aplicamos 2ª Ley: a = F_neta / m
+4. a = 30 N / 5 kg = 6 m/s²
+
+Respuesta: 6 m/s².
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 200 100">
+                    <line x1="0" y1="80" x2="200" y2="80" class="ground"/>
+                    <rect x="80" y="40" width="40" height="40" class="obj"/>
+                    <line x1="120" y1="60" x2="160" y2="60" class="force-arrow-green"/> <text x="130" y="55">F=40</text>
+                    <line x1="80" y1="75" x2="50" y2="75" class="force-arrow"/> <text x="50" y="70">fr=10</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">1ª LEY (TENSIÓN)</span>
+        <div class="question">5. Un semáforo de 15 kg cuelga de dos cables verticales idénticos. ¿Cuánta tensión soporta cada cable?</div>
+        <button onclick="toggleAnswer(5)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-5">
+            <div class="solution-text">
+1. Peso (W) = 15 kg · 9.8 = 147 N (hacia abajo).
+2. Hay dos cables hacia arriba, asumimos tensión T igual en ambos.
+3. Equilibrio: ΣFy = 0
+4. T + T - W = 0  →  2T = 147
+5. T = 147 / 2 = 73.5 N
+
+Respuesta: Cada cable soporta 73.5 N.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 200 150">
+                    <line x1="50" y1="20" x2="150" y2="20" stroke="#333" stroke-width="3"/>
+                    <rect x="85" y="80" width="30" height="40" class="obj"/>
+                    <line x1="90" y1="20" x2="90" y2="80" stroke="#333"/>
+                    <line x1="110" y1="20" x2="110" y2="80" stroke="#333"/>
+                    
+                    <line x1="90" y1="80" x2="90" y2="40" class="force-arrow-green"/>
+                    <line x1="110" y1="80" x2="110" y2="40" class="force-arrow-green"/> <text x="120" y="50">T</text>
+                    <line x1="100" y1="120" x2="100" y2="150" class="force-arrow"/> <text x="110" y="140">W</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">2ª LEY (ENCONTRAR MASA)</span>
+        <div class="question">6. Aplicas una fuerza neta de 20 N a un objeto misterioso y este acelera a 4 m/s². ¿Cuál es la masa del objeto?</div>
+        <button onclick="toggleAnswer(6)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-6">
+            <div class="solution-text">
+1. Fórmula: F = m · a
+2. Despejamos masa: m = F / a
+3. m = 20 N / 4 m/s²
+4. m = 5 kg
+
+Respuesta: 5 kg.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 200 100">
+                    <rect x="80" y="40" width="40" height="40" class="obj"/>
+                    <text x="90" y="65">?</text>
+                    <line x1="120" y1="60" x2="160" y2="60" class="force-arrow-green"/> <text x="130" y="50">F=20</text>
+                    <text x="130" y="80" fill="blue">a=4</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">1ª LEY (VELOCIDAD CONSTANTE)</span>
+        <div class="question">7. Un ascensor de 500 kg sube a velocidad constante. ¿Cuál es la tensión del cable?</div>
+        <button onclick="toggleAnswer(7)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-7">
+            <div class="solution-text">
+1. "Velocidad constante" es la clave. Significa a = 0 (1ª Ley).
+2. Peso W = 500 kg · 9.8 = 4900 N.
+3. ΣFy = 0  →  T - W = 0
+4. T = W
+
+Respuesta: 4900 N. (Igual que si estuviera quieto).
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 100 150">
+                    <rect x="30" y="60" width="40" height="60" class="obj"/>
+                    <line x1="50" y1="60" x2="50" y2="20" class="force-arrow-green"/> <text x="60" y="40">T</text>
+                    <line x1="50" y1="120" x2="50" y2="150" class="force-arrow"/> <text x="60" y="140">W</text>
+                    <text x="10" y="80" font-size="10" fill="blue">v=cte</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">2ª LEY (ASCENSOR ACELERANDO)</span>
+        <div class="question">8. El mismo ascensor (500 kg) ahora empieza a subir acelerando a 2 m/s². ¿Cuál es la tensión ahora?</div>
+        <button onclick="toggleAnswer(8)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-8">
+            <div class="solution-text">
+1. Ahora hay aceleración hacia arriba (+).
+2. ΣFy = m · a
+3. T - W = m · a
+4. T = W + (m · a)
+5. T = 4900 + (500 · 2)
+6. T = 4900 + 1000 = 5900 N
+
+Respuesta: 5900 N (El cable hace más fuerza para arrancarlo).
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 100 150">
+                    <rect x="30" y="60" width="40" height="60" class="obj"/>
+                    <line x1="50" y1="60" x2="50" y2="10" class="force-arrow-green"/> <text x="60" y="30">T</text>
+                    <line x1="50" y1="120" x2="50" y2="150" class="force-arrow"/> <text x="60" y="140">W</text>
+                    <text x="80" y="80" fill="blue" font-weight="bold">↑ a</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">2ª LEY (FRENADO)</span>
+        <div class="question">9. Un auto de 1000 kg avanza hacia la derecha. Frena y desacelera a 5 m/s². ¿Cuál es la fuerza de frenado?</div>
+        <button onclick="toggleAnswer(9)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-9">
+            <div class="solution-text">
+1. Desacelerar significa que la aceleración es opuesta al movimiento.
+2. Si va a la derecha (+), la aceleración es izquierda (-). a = -5 m/s².
+3. F = m · a
+4. F = 1000 kg · (-5 m/s²) = -5000 N.
+
+Respuesta: 5000 N hacia la izquierda (fuerza opuesta).
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 200 100">
+                    <line x1="0" y1="80" x2="200" y2="80" class="ground"/>
+                    <path d="M40,50 L100,50 L110,70 L30,70 Z" class="obj"/> <circle cx="50" cy="80" r="10" fill="#333"/>
+                    <circle cx="90" cy="80" r="10" fill="#333"/>
+                    
+                    <line x1="120" y1="60" x2="160" y2="60" stroke="blue" stroke-width="2" stroke-dasharray="4"/> <text x="130" y="50" fill="blue">v</text>
+                    <line x1="40" y1="60" x2="10" y2="60" class="force-arrow"/> <text x="10" y="50" fill="red">Frenado</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <span class="tag">3ª LEY + SISTEMAS</span>
+        <div class="question">10. Dos bloques en contacto (A=4kg, B=2kg) son empujados por una fuerza de 12 N sobre A. ¿Cuál es la fuerza de contacto que A ejerce sobre B?</div>
+        <button onclick="toggleAnswer(10)">👁️ Ver Respuesta</button>
+        <div class="answer-container" id="ans-10">
+            <div class="solution-text">
+Este requiere dos pasos:
+1. Aceleración del sistema completo:
+   F_total = m_total · a
+   12 N = (4kg + 2kg) · a
+   12 = 6 · a  →  a = 2 m/s²
+
+2. Analizar solo el bloque B para hallar la fuerza de contacto (Fc):
+   La única fuerza que empuja a B hacia adelante es Fc (la que hace A).
+   F_neta_en_B = m_B · a
+   Fc = 2kg · 2 m/s² = 4 N.
+
+Respuesta: A empuja a B con 4 N.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 250 120">
+                    <line x1="10" y1="100" x2="240" y2="100" class="ground"/>
+                    <rect x="50" y="50" width="50" height="50" fill="#cbd5e1" stroke="#333"/> <text x="65" y="80">A</text>
+                    <rect x="100" y="70" width="30" height="30" fill="#94a3b8" stroke="#333"/> <text x="110" y="90">B</text>
+                    
+                    <line x1="20" y1="75" x2="50" y2="75" class="force-arrow-green"/> <text x="20" y="65">F=12</text>
+                    
+                    <line x1="100" y1="85" x2="130" y2="85" stroke="red" stroke-width="2" marker-end="url(#arrow-red)"/> <text x="115" y="70" fill="red">Fc</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <svg style="display: none;">
+        <defs>
+            <marker id="arrow-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444" />
+            </marker>
+            <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#10b981" />
+            </marker>
+        </defs>
+    </svg>
+
+    <script>
+        function toggleAnswer(id) {
+            const answerDiv = document.getElementById('ans-' + id);
+            const btn = answerDiv.previousElementSibling;
+            
+            if (answerDiv.style.display === 'block') {
+                answerDiv.style.display = 'none';
+                btn.innerText = '👁️ Ver Respuesta';
+                btn.style.backgroundColor = 'var(--primary)';
+            } else {
+                answerDiv.style.display = 'block';
+                btn.innerText = '🙈 Ocultar Respuesta';
+                btn.style.backgroundColor = '#64748b'; // Color gris para indicar "cerrar"
+            }
+        }
+    </script>
+</body>
+</html>

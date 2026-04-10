@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío de 7 Días: MRUA</title>
+    <!-- 1. Cargamos Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Cargamos la fuente Inter (como en tu archivo de potencias) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 3. Cargamos MathJax (como en tu archivo de potencias) -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    
+    <!-- 4. Estilos personalizados -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        /* Estilo para las respuestas correctas */
+        .answer-block {
+            background: rgba(4, 120, 87, 0.1); /* Fondo verde sutil */
+        }
+        /* Estilo para las respuestas pendientes */
+        .pending-block {
+            background: rgba(30, 64, 175, 0.1); /* Fondo azul sutil */
+        }
+        /* Estilos para las expresiones matemáticas (ENUNCIADOS) */
+        .exercise-question {
+            padding: 10px;
+            font-size: 1.125rem; /* text-lg */
+            color: #E5E7EB; /* text-gray-200 */
+            line-height: 1.6;
+        }
+        /* Estilos para las fórmulas MATEMÁTICAS (Respuestas) */
+        .math-container {
+            padding: 10px;
+            background-color: rgba(17, 24, 39, 0.7); /* bg-gray-900/70 */
+            border-radius: 8px;
+            margin: 5px 0;
+            text-align: center;
+        }
+        .katex {
+             font-size: 1.25rem !important;
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen antialiased">
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-4xl mx-auto p-4 sm:p-8">
+
+        <!-- Cabecera -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-white mb-2">Desafío de 7 Días: MRUA</h1>
+            <p class="text-xl text-purple-400">Dominando "El Pedal del Movimiento"</p>
+            <p class="text-gray-400 mt-2">Cada día se desbloquea un nuevo set. Al día siguiente, podrás ver sus respuestas.</p>
+        </header>
+
+        <!-- Contenedor de Ejercicios -->
+        <main id="exercise-container" class="space-y-6">
+            <!-- Los ejercicios se cargarán aquí por JavaScript -->
+        </main>
+
+    </div>
+
+    <!-- Lógica de JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- CONFIGURACIÓN ---
+            // Para demostrar cómo funciona, "fijamos" la fecha de inicio 2 días en el pasado.
+            // Hoy (17 de Nov) se mostrará como el Día 3.
+            // (17 de Nov 2025) - (15 de Nov 2025) = 2 días diff. diffDays + 1 = Día 3.
+            const PROGRAM_START_DATE = new Date('2025-11-17T00:00:00'); 
+
+            // --- BASE DE DATOS DE EJERCICIOS DE MRUA (Corregida) ---
+            const allExerciseData = [
+                {
+                    day: 1,
+                    title: "Día 1: Herramienta 1 (Encontrando $v_f$)",
+                    exercises: [
+                        { q: "Un auto parte del reposo y acelera a $3 m/s^2$ durante 8 segundos. ¿Cuál es su velocidad final?", h: "Usa $v_f = v_0 + at$. 'Reposo' significa $v_0 = 0$.", a: "$$v_f = 0 + (3)(8) = 24 m/s$$" },
+                        { q: "Un ciclista ya se mueve a $5 m/s$ y acelera a $1 m/s^2$ durante 4 segundos. ¿Cuál es su nueva velocidad final?", h: "Usa $v_f = v_0 + at$. Esta vez $v_0$ no es cero.", a: "$$v_f = 5 + (1)(4) = 9 m/s$$" },
+                        { q: "Un auto va a $25 m/s$ y frena, deteniéndose en 5 segundos. ¿Cuál fue su aceleración?", h: "'Detenerse' significa $v_f = 0$. Despeja 'a' de $v_f = v_0 + at$.", a: "$$0 = 25 + a(5) \\rightarrow -25 = 5a \\rightarrow a = -5 m/s^2$$" }
+                    ]
+                },
+                {
+                    day: 2,
+                    title: "Día 2: Herramienta 2 (Distancia desde el Reposo)",
+                    exercises: [
+                        { q: "Dejas caer una piedra desde un puente ($v_0 = 0$). Tarda 4 segundos en golpear el agua. ¿Qué tan alto es el puente? (Usa $g \\approx 9.8 m/s^2$)", h: "Usa $d = v_0t + \\frac{1}{2}at^2$. La aceleración 'a' es 'g'.", a: "$$d = (0)(4) + \\frac{1}{2}(9.8)(4^2) = 0 + (4.9)(16) = 78.4 m$$" },
+                        { q: "Un auto de carreras parte del reposo y acelera a $6 m/s^2$. ¿Cuánto tiempo le toma recorrer 75 metros?", h: "Usa $d = v_0t + \\frac{1}{2}at^2$ y despeja 't'.", a: "$$75 = (0)t + \\frac{1}{2}(6)t^2 \\rightarrow 75 = 3t^2 \\rightarrow t^2 = 25 \\rightarrow t = 5 s$$" },
+                        { q: "Un objeto parte del reposo y recorre 40 metros en 2 segundos. ¿Cuál fue su aceleración?", h: "Usa $d = v_0t + \\frac{1}{2}at^2$ y despeja 'a'.", a: "$$40 = (0)(2) + \\frac{1}{2}a(2^2) \\rightarrow 40 = \\frac{1}{2}a(4) \\rightarrow 40 = 2a \\rightarrow a = 20 m/s^2$$" }
+                    ]
+                },
+                {
+                    day: 3,
+                    title: "Día 3: 'Peras y Manzanas' (Conversiones)",
+                    exercises: [
+                        { q: "Un tren viaja a 108 km/h y frena, deteniéndose en 10 segundos. ¿Cuál es su aceleración en $m/s^2$?", h: "¡Alerta! Primero convierte $108 km/h$ a $m/s$ (divide entre 3.6).", a: "$$v_0 = 108 km/h \\div 3.6 = 30 m/s$$ $$v_f = 0$$ $$a = (v_f - v_0) / t = (0 - 30) / 10 = -3 m/s^2$$" },
+                        { q: "Un cohete acelera a $20 m/s^2$ durante 2 minutos. Si partió del reposo, ¿qué distancia recorrió?", h: "¡Alerta! El tiempo está en minutos. Conviértelo a segundos.", a: "$$t = 2 min \\times 60 = 120 s$$ $$d = v_0t + \\frac{1}{2}at^2 = 0 + \\frac{1}{2}(20)(120^2) = 10 \\times 14400 = 144,000 m$$" },
+                        { q: "Un auto parte del reposo y recorre 1 km en 15 segundos. ¿Cuál fue su aceleración?", h: "¡Alerta! La distancia está en km. Conviértela a metros.", a: "$$d = 1 km = 1000 m$$ $$d = \\frac{1}{2}at^2 \\rightarrow 1000 = \\frac{1}{2}a(15^2) \\rightarrow 1000 = \\frac{1}{2}a(225) \\rightarrow a = 2000 / 225 \\approx 8.89 m/s^2$$" }
+                    ]
+                },
+                {
+                    day: 4,
+                    title: "Día 4: Herramienta 2 (Completa, $v_0 \\neq 0$)",
+                    exercises: [
+                        { q: "Un auto que ya viaja a $10 m/s$ pisa el acelerador ($a=2 m/s^2$) durante 5 segundos. ¿Qué distancia recorre en ESE tiempo?", h: "Usa la fórmula grande completa $d = v_0t + \\frac{1}{2}at^2$.", a: "$$d = (10)(5) + \\frac{1}{2}(2)(5^2) = 50 + (1)(25) = 75 m$$" },
+                        { q: "Un camión a $20 m/s$ pisa el freno ($a = -4 m/s^2$) durante 3 segundos. ¿Qué distancia recorre mientras frena?", h: "La aceleración es negativa, pero la fórmula es la misma.", a: "$$d = (20)(3) + \\frac{1}{2}(-4)(3^2) = 60 - 2(9) = 60 - 18 = 42 m$$" },
+                        { q: "Un objeto es lanzado hacia abajo desde un edificio a $5 m/s$. ¿Qué distancia cae en 3 segundos? (Usa $g=9.8 m/s^2$)", h: "$v_0$ es $5 m/s$ y 'a' es la gravedad ($9.8 m/s^2$).", a: "$$d = (5)(3) + \\frac{1}{2}(9.8)(3^2) = 15 + (4.9)(9) = 15 + 44.1 = 59.1 m$$" }
+                    ]
+                },
+                {
+                    day: 5,
+                    title: "Día 5: Herramienta 3 (El 'Atajo' sin Tiempo)",
+                    exercises: [
+                        { q: "Un auto a $20 m/s$ pisa el freno ($a = -5 m/s^2$). ¿Qué distancia necesita para detenerse por completo?", h: "No sabes el tiempo. Usa $v_f^2 = v_0^2 + 2ad$. 'Detenerse' significa $v_f=0$.", a: "$$(0)^2 = (20)^2 + 2(-5)d \\rightarrow 0 = 400 - 10d \\rightarrow 10d = 400 \\rightarrow d = 40 m$$" },
+                        { q: "Un auto parte del reposo y acelera a $4 m/s^2$ sobre una distancia de 50 metros. ¿Cuál es su velocidad final?", h: "Usa el 'Atajo' $v_f^2 = v_0^2 + 2ad$. 'Reposo' es $v_0=0$.", a: "$$v_f^2 = (0)^2 + 2(4)(50) \\rightarrow v_f^2 = 400 \\rightarrow v_f = \\sqrt{400} = 20 m/s$$" },
+                        { q: "Una bala entra a un bloque de madera a $300 m/s$ y se detiene en 0.15 metros. ¿Cuál fue su aceleración?", h: "Usa el 'Atajo'. $v_0=300$, $v_f=0$, $d=0.15$.", a: "$$(0)^2 = (300)^2 + 2(a)(0.15) \\rightarrow 0 = 90000 + 0.3a \\rightarrow -90000 = 0.3a \\rightarrow a = -300,000 m/s^2$$" }
+                    ]
+                },
+                {
+                    day: 6,
+                    title: "Día 6: Desafíos Conceptuales (El Pedal)",
+                    exercises: [
+                        { q: "Un avión vuela a $900 km/h$ constantes. ¿Cuál es su velocidad y cuál es su aceleración?", h: "Revisa la 'Metáfora del Pedal'. ¿Qué significa 'velocidad constante'?", a: "<p><b>Velocidad:</b> $900 km/h$ (muy alta).</p><p><b>Aceleración:</b> $0 m/s^2$ (cero).</p><p class='mt-2'>Si la velocidad es constante, el 'pedal' no está siendo presionado.</p>" },
+                        { q: "Lanzas una pelota hacia arriba. En el punto más alto, su velocidad es CERO por un instante. ¿Cuál es su aceleración en ESE instante?", h: "¡La trampa! El 'pedal' de la gravedad ($g$) NUNCA se suelta.", a: "<p><b>Velocidad:</b> $0 m/s$.</p><p><b>Aceleración:</b> $-9.8 m/s^2$ (¡NO ES CERO!).</p><p class='mt-2'>Si la aceleración fuera cero, la pelota se quedaría flotando.</p>" },
+                        { q: "¿Podemos usar la fórmula 'grande' $d = v_0t + \\frac{1}{2}at^2$ para resolver un problema de MRU (velocidad constante)?", h: "Recuerda la 'Conexión Maestra'. ¿Cuánto vale 'a' en un MRU?", a: "<p>¡Sí! En MRU, la velocidad es constante, lo que significa $a=0$.</p><p>Si pones $a=0$ en la fórmula:</p>$$d = v_0t + \\frac{1}{2}(0)t^2$$ $$d = v_0t$$ <p class='mt-2'>¡La fórmula grande SE CONVIERTE en la fórmula de MRU!</p>" }
+                    ]
+                },
+                {
+                    day: 7,
+                    title: "Día 7: Desafío Final Combinado",
+                    exercises: [
+                        { q: "Un auto a $30 m/s$ frena ($a=-6 m/s^2$) hasta detenerse. ¿Cuánto tiempo le tomó detenerse?", h: "Paso 1: ¿Qué herramienta relaciona $v_0$, $v_f$, $a$ y $t$?", a: "$$Usa la Herramienta 1: v_f = v_0 + at$$ $$0 = 30 + (-6)t \\rightarrow -30 = -6t \\rightarrow t = 5 s$$" },
+                        { q: "Del problema anterior ($v_0=30$, $a=-6$, $t=5$), ¿qué distancia recorrió para frenar? (Comprueba con DOS fórmulas)", h: "Puedes usar la Herramienta 2 o la Herramienta 3. ¡Deberían dar lo mismo!", a: "<p><b>Con H2:</b> $$d = v_0t + \\frac{1}{2}at^2 = (30)(5) + \\frac{1}{2}(-6)(5^2) = 150 - 3(25) = 150 - 75 = 75 m$$</p><p><b>Con H3:</b> $$v_f^2 = v_0^2 + 2ad \\rightarrow (0)^2 = (30)^2 + 2(-6)d \\rightarrow 0 = 900 - 12d \\rightarrow 12d = 900 \\rightarrow d = 75 m$$</p>" },
+                        { q: "Dejas caer una piedra desde $80 m$ ($v_0=0$, $a=9.8$). ¿Con qué velocidad final ($v_f$) golpea el suelo?", h: "No tienes el tiempo. ¡Usa el 'Atajo' (Herramienta 3)!", a: "$$Usa v_f^2 = v_0^2 + 2ad$$ $$v_f^2 = (0)^2 + 2(9.8)(80) \\rightarrow v_f^2 = 1568 \\rightarrow v_f = \\sqrt{1568} \\approx 39.6 m/s$$" }
+                    ]
+                }
+            ];
+
+            // --- FUNCIONES (Copiadas de tu archivo de potencias) ---
+
+            /**
+             * Calcula el número de días desde la fecha de inicio.
+             */
+            function calculateCurrentDayNumber(startDate, today) {
+                const msPerDay = 1000 * 60 * 60 * 24;
+                const start = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+                const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                const diffTime = end.getTime() - start.getTime();
+                const diffDays = Math.floor(diffTime / msPerDay);
+                return diffDays + 1; // 1-based index (Día 1, Día 2...)
+            }
+
+            /**
+             * Renderiza todos los ejercicios en el contenedor.
+             */
+            function renderExercises() {
+                const container = document.getElementById('exercise-container');
+                if (!container) return;
+                
+                container.innerHTML = ''; // Limpiar contenedor
+                
+                const today = new Date();
+                const currentDayNumber = calculateCurrentDayNumber(PROGRAM_START_DATE, today);
+                const isProgramOver = (currentDayNumber > 7);
+
+                // Iterar por los 7 días
+                for (let i = 1; i <= 7; i++) {
+                    const dayData = allExerciseData.find(d => d.day === i);
+                    if (!dayData) continue;
+
+                    const showAnswers = (i < currentDayNumber) || isProgramOver;
+                    const isLocked = (i > currentDayNumber) && !isProgramOver;
+
+                    if (isLocked) {
+                        // Renderizar tarjeta bloqueada
+                        container.innerHTML += `
+                            <section class="bg-gray-800 rounded-xl shadow-lg p-6 opacity-50 border-2 border-dashed border-gray-700 text-center">
+                                <h2 class="text-2xl font-bold text-gray-500 mb-2">${dayData.title}</h2>
+                                <p class="text-gray-400">Este día se desbloqueará pronto.</p>
+                            </section>
+                        `;
+                    } else {
+                        // Renderizar tarjeta activa (hoy o pasada)
+                        let exercisesHtml = '';
+                        dayData.exercises.forEach(ex => {
+                            
+                            const answerBlock = showAnswers
+                                ? `
+                                <div class="mt-3 answer-block p-3 rounded-lg border border-green-700">
+                                    <span class="font-bold text-green-400">Respuesta: </span>
+                                    <div class="text-gray-100 mt-2">${ex.a}</div>
+                                </div>
+                                `
+                                : `
+                                <div class="mt-3 pending-block p-3 rounded-lg border border-blue-700">
+                                    <p class="text-blue-300 italic">La respuesta estará disponible mañana.</p>
+                                </div>
+                                `;
+
+                            exercisesHtml += `
+                                <article class="bg-gray-700/50 p-4 rounded-lg">
+                                    <p class="exercise-question">${ex.q}</p>
+                                    <p class="text-sm text-gray-400 italic mt-2">${ex.h}</p>
+                                    ${answerBlock}
+                                </article>
+                            `;
+                        });
+
+                        // --- BOTÓN DIARIO AÑADIDO ---
+                        // Cada día desbloqueado (pasado o presente) tendrá su propio botón de envío.
+                        const dailyButtonHtml = `
+                            <div class="mt-6 text-center pt-6 border-t border-gray-700">
+                                <a href="http://alexiscerda.com.mx/asesorias/" target="_blank" rel="noopener noreferrer" class="inline-block bg-purple-600 text-white font-bold py-2 px-5 rounded-lg text-md hover:bg-purple-700 transition duration-300">
+                                    Enviar Ejercicios (Día ${i})
+                                </a>
+                            </div>
+                        `;
+
+                        container.innerHTML += `
+                            <section class="bg-gray-800 rounded-xl shadow-lg p-6 transition-all duration-300">
+                                <h2 class="text-2xl font-bold text-purple-400 mb-4">${dayData.title}</h2>
+                                <div class="space-y-4">
+                                    ${exercisesHtml}
+                                </div>
+                                ${dailyButtonHtml}
+                            </section>
+                        `;
+                    }
+                }
+                
+                // --- BOTÓN SOLICITADO ---
+                // Se elimina el bloque 'if (isProgramOver)' que mostraba el botón solo al final.
+                
+                // Reprocesar MathJax después de agregar contenido
+                if (window.MathJax) {
+                    window.MathJax.typesetPromise();
+                }
+            }
+
+            // --- INICIALIZACIÓN ---
+            renderExercises();
+
+        });
+    </script>
+</body>
+</html>

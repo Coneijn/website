@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Ejercicios: Caída Libre y Tiro Vertical</title>
+
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. KaTeX (CSS y JS) para Fórmulas Matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* Configuración de la fuente Inter y el fondo */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e; /* Fondo oscuro */
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #212540; /* Contenedor más claro */
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            border-bottom: 3px solid #fca5a5;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .ejercicio-card {
+            background-color: #3b3f66;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .ejercicio-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .solution-button {
+            background-color: #a5b4fc;
+            color: #1a1a2e;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: none;
+        }
+
+        .solution-button:hover {
+            background-color: #c4b5fd;
+        }
+
+        .solution-content {
+            background-color: #212540;
+            border-left: 5px solid #4ade80;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+            display: none; /* Oculto por defecto */
+            font-family: monospace;
+            white-space: pre-wrap;
+            color: #4ade80; /* Texto de solución verde */
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="text-4xl font-extrabold text-a5b4fc">Práctica: Caída Libre y Tiro Vertical</h1>
+            <p class="text-gray-300 mt-2">Aplica las fórmulas del MRUA adaptadas a la gravedad. Usa $g = 9.8 \\, m/s^2$.</p>
+        </header>
+
+        <!-- EJERCICIO 1: Caída Libre - Tiempo -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-yellow-300">1. Caída Libre:</span> Se deja caer una piedra desde un acantilado y tarda $4$ segundos en tocar el agua. ¿Cuál es la velocidad de la piedra justo antes de impactar?</p>
+            <button class="solution-button" onclick="toggleSolution('sol1')">Ver Solución</button>
+            <div id="sol1" class="solution-content">
+                // Datos:
+                // $v_0 = 0 \\, m/s$ (Caída Libre)
+                // $t = 4 \\, s$
+                // $g = 9.8 \\, m/s^2$
+                // Fórmula: $v_f = v_0 + gt$
+                // $v_f = 0 + (9.8 \\, m/s^2) \times (4 \\, s)$
+                // $v_f = 39.2 \\, m/s$
+                
+                Respuesta: $39.2 \\, m/s$
+            </div>
+        </div>
+
+        <!-- EJERCICIO 2: Caída Libre - Altura -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-yellow-300">2. Caída Libre:</span> ¿Desde qué altura se soltó un objeto que impacta el suelo con una velocidad de $50 \\, m/s$?</p>
+            <button class="solution-button" onclick="toggleSolution('sol2')">Ver Solución</button>
+            <div id="sol2" class="solution-content">
+                // Datos:
+                // $v_0 = 0 \\, m/s$
+                // $v_f = 50 \\, m/s$
+                // $g = 9.8 \\, m/s^2$
+                // Fórmula: $v_f^2 = v_0^2 + 2gh$ (usamos $+g$ porque va bajando)
+                // $50^2 = 0^2 + 2(9.8)h$
+                // $2500 = 19.6h$
+                // $h = 2500 / 19.6$
+                
+                Respuesta: Aproximadamente $127.55 \\, m$
+            </div>
+        </div>
+
+        <!-- EJERCICIO 3: Tiro Vertical - Altura Máxima -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-red-300">3. Tiro Vertical:</span> Se lanza una pelota verticalmente hacia arriba con una velocidad inicial de $30 \\, m/s$. ¿Cuál es la altura máxima que alcanza?</p>
+            <button class="solution-button" onclick="toggleSolution('sol3')">Ver Solución</button>
+            <div id="sol3" class="solution-content">
+                // Datos:
+                // $v_0 = 30 \\, m/s$
+                // $v_f = 0 \\, m/s$ (En el punto más alto)
+                // $g = 9.8 \\, m/s^2$
+                // Fórmula: $v_f^2 = v_0^2 - 2gh$ (usamos $-g$ porque va subiendo)
+                // $0^2 = 30^2 - 2(9.8)h$
+                // $0 = 900 - 19.6h$
+                // $19.6h = 900$
+                // $h = 900 / 19.6$
+                
+                Respuesta: Aproximadamente $45.92 \\, m$
+            </div>
+        </div>
+
+        <!-- EJERCICIO 4: Tiro Vertical - Tiempo de Subida -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-red-300">4. Tiro Vertical:</span> Usando los datos del ejercicio anterior ($v_0 = 30 \\, m/s$), ¿cuánto tiempo tarda la pelota en alcanzar su altura máxima?</p>
+            <button class="solution-button" onclick="toggleSolution('sol4')">Ver Solución</button>
+            <div id="sol4" class="solution-content">
+                // Datos:
+                // $v_0 = 30 \\, m/s$
+                // $v_f = 0 \\, m/s$
+                // $g = 9.8 \\, m/s^2$
+                // Fórmula: $v_f = v_0 - gt$ (usamos $-g$ porque va subiendo)
+                // $0 = 30 - 9.8t$
+                // $9.8t = 30$
+                // $t = 30 / 9.8$
+                
+                Respuesta: Aproximadamente $3.06 \\, s$ (Tiempo de subida)
+            </div>
+        </div>
+
+        <!-- EJERCICIO 5: Velocidad a cierta altura -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-yellow-300">5. Combinado:</span> Una persona lanza una moneda hacia arriba con $v_0 = 20 \\, m/s$. ¿Qué velocidad tendrá la moneda cuando haya subido $15 \\, m$?</p>
+            <button class="solution-button" onclick="toggleSolution('sol5')">Ver Solución</button>
+            <div id="sol5" class="solution-content">
+                // Datos:
+                // $v_0 = 20 \\, m/s$
+                // $h = 15 \\, m$
+                // $g = 9.8 \\, m/s^2$
+                // Fórmula: $v_f^2 = v_0^2 - 2gh$ (Subida: $-g$)
+                // $v_f^2 = 20^2 - 2(9.8)(15)$
+                // $v_f^2 = 400 - 294$
+                // $v_f^2 = 106$
+                // $v_f = \sqrt{106}$
+                
+                Respuesta: Aproximadamente $10.3 \\, m/s$
+            </div>
+        </div>
+
+        <!-- EJERCICIO 6: Velocidad y tiempo totales -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-red-300">6. Simetría:</span> Si la pelota del Ejercicio 4 tardó $3.06 \\, s$ en subir, ¿cuánto tiempo total estará en el aire antes de volver a la mano del lanzador? ¿Y qué velocidad tendrá al regresar a la mano?</p>
+            <button class="solution-button" onclick="toggleSolution('sol6')">Ver Solución</button>
+            <div id="sol6" class="solution-content">
+                // Simetría: Tiempo de Subida = Tiempo de Bajada.
+                // Tiempo total = Tiempo de Subida + Tiempo de Bajada
+                // Tiempo total = $3.06 \\, s + 3.06 \\, s = 6.12 \\, s$
+                // Simetría: Velocidad de Salida = Velocidad de Llegada (en magnitud).
+                // $v_0 = 30 \\, m/s$. Por lo tanto, $v_{llegada} = -30 \\, m/s$ (el signo negativo indica dirección hacia abajo).
+                
+                Respuesta: Tiempo total de $6.12 \\, s$. Velocidad de llegada de $30 \\, m/s$ (hacia abajo).
+            </div>
+        </div>
+
+        <!-- EJERCICIO 7: Conceptual - Signos de la gravedad -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-green-300">7. Conceptual:</span> ¿Por qué en tiro vertical usamos $-g$ para el movimiento de subida y $+g$ para el de bajada? Explica la convención de signos.</p>
+            <button class="solution-button" onclick="toggleSolution('sol7')">Ver Solución</button>
+            <div id="sol7" class="solution-content">
+                // CONVENCIÓN DE SIGNOS:
+                // Generalmente tomamos como positivo el sentido hacia arriba
+                // La gravedad siempre actúa hacia abajo
+                // Por lo tanto:
+                // - En subida: velocidad positiva, aceleración negativa (-g)
+                // - En bajada: velocidad negativa, aceleración negativa (-g)
+                
+                // IMPORTANTE: En caída libre desde reposo, podemos usar +g si 
+                // tomamos como positivo el sentido hacia abajo
+                
+                Respuesta: Depende del sistema de referencia. Lo importante es ser consistente.
+                Si arriba es positivo: g = -9.8 m/s²
+                Si abajo es positivo: g = +9.8 m/s²
+            </div>
+        </div>
+
+        <!-- EJERCICIO 8: Conceptual - Punto de altura máxima -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-green-300">8. Conceptual:</span> ¿Por qué en el punto de altura máxima la velocidad es cero pero la aceleración NO es cero?</p>
+            <button class="solution-button" onclick="toggleSolution('sol8')">Ver Solución</button>
+            <div id="sol8" class="solution-content">
+                // EXPLICACIÓN CONCEPTUAL:
+                // - Velocidad cero: El objeto se detiene momentáneamente antes de cambiar dirección
+                // - Aceleración constante: La gravedad sigue actuando todo el tiempo (9.8 m/s² hacia abajo)
+                // - La aceleración es la razón de cambio de la velocidad
+                // - Aunque la velocidad sea cero, está CAMBIANDO de positiva a negativa
+                
+                // ANALOGÍA: Cuando lanzas una pelota hacia arriba, en el punto más alto:
+                // - Se detiene (v=0)
+                // - Pero inmediatamente empieza a caer (acelerada por la gravedad)
+                
+                Respuesta: La velocidad es cero momentáneamente, pero la gravedad sigue actuando,
+                haciendo que la velocidad cambie de dirección.
+            </div>
+        </div>
+
+        <!-- EJERCICIO 9: Aplicación - Desde altura -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-yellow-300">9. Desde Altura:</span> Se lanza una piedra verticalmente hacia arriba con $v_0 = 15 \\, m/s$ desde un edificio de 20 m de altura. ¿Cuánto tiempo tarda en llegar al suelo?</p>
+            <button class="solution-button" onclick="toggleSolution('sol9')">Ver Solución</button>
+            <div id="sol9" class="solution-content">
+                // Datos:
+                // $v_0 = 15 \\, m/s$ (hacia arriba)
+                // $y_0 = 20 \\, m$
+                // $y_f = 0 \\, m$ (suelo)
+                // $g = 9.8 \\, m/s^2$
+                // Ecuación: $y_f = y_0 + v_0t - \frac{1}{2}gt^2$
+                // $0 = 20 + 15t - 4.9t^2$
+                // Reordenando: $4.9t^2 - 15t - 20 = 0$
+                
+                // Resolviendo la cuadrática:
+                // $t = \frac{15 \pm \sqrt{(-15)^2 - 4(4.9)(-20)}}{2(4.9)}$
+                // $t = \frac{15 \pm \sqrt{225 + 392}}{9.8}$
+                // $t = \frac{15 \pm \sqrt{617}}{9.8}$
+                // $t = \frac{15 \pm 24.84}{9.8}$
+                
+                // Tomamos la solución positiva: $t = \frac{15 + 24.84}{9.8} = 4.07 \\, s$
+                
+                Respuesta: Aproximadamente $4.07 \\, s$
+            </div>
+        </div>
+
+        <!-- EJERCICIO 10: Conceptual - Energía -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-green-300">10. Conceptual (Energía):</span> Usando conservación de energía, explica por qué un objeto lanzado verticalmente hacia arriba regresa con la misma velocidad con que fue lanzado (ignorando resistencia del aire).</p>
+            <button class="solution-button" onclick="toggleSolution('sol10')">Ver Solución</button>
+            <div id="sol10" class="solution-content">
+                // CONSERVACIÓN DE LA ENERGÍA MECÁNICA:
+                // Energía Total = Energía Cinética + Energía Potencial
+                // $E = \frac{1}{2}mv^2 + mgh$
+                
+                // Al lanzar: h = 0, v = v₀
+                // $E_{inicial} = \frac{1}{2}mv_0^2 + 0$
+                
+                // En altura máxima: v = 0, h = h_max
+                // $E_{max} = 0 + mgh_{max}$
+                
+                // Al regresar: h = 0, v = v_final
+                // $E_{final} = \frac{1}{2}mv_{final}^2 + 0$
+                
+                // Por conservación: $E_{inicial} = E_{final}$
+                // $\frac{1}{2}mv_0^2 = \frac{1}{2}mv_{final}^2$
+                // Por lo tanto: $v_0 = v_{final}$ (en magnitud)
+                
+                Respuesta: La energía cinética inicial se convierte en energía potencial
+                en la altura máxima, y luego se reconvierte completamente en energía
+                cinética al regresar al punto de partida.
+            </div>
+        </div>
+
+        <!-- EJERCICIO 11: Aplicación - Dos objetos -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-red-300">11. Dos Objetos:</span> Desde un puente de 45 m de altura, se lanza una piedra hacia arriba con $v_0 = 10 \\, m/s$. Al mismo tiempo, desde el suelo se lanza otra piedra hacia arriba con $v_0 = 25 \\, m/s$. ¿En qué instante se encuentran?</p>
+            <button class="solution-button" onclick="toggleSolution('sol11')">Ver Solución</button>
+            <div id="sol11" class="solution-content">
+                // Piedra A (desde el puente): $y_A = 45 + 10t - 4.9t^2$
+                // Piedra B (desde el suelo): $y_B = 25t - 4.9t^2$
+                
+                // Se encuentran cuando $y_A = y_B$:
+                // $45 + 10t - 4.9t^2 = 25t - 4.9t^2$
+                // $45 + 10t = 25t$
+                // $45 = 15t$
+                // $t = 3 \\, s$
+                
+                Respuesta: Se encuentran a los $3 \\, segundos$
+            </div>
+        </div>
+
+        <!-- EJERCICIO 12: Conceptual - Gravedad diferente -->
+        <div class="ejercicio-card">
+            <p class="question-text"><span class="font-bold text-green-300">12. Conceptual:</span> Si realizáramos estos mismos experimentos en la Luna ($g_{Luna} = 1.62 \\, m/s^2$), ¿cómo cambiarían los resultados? Explica cualitativamente.</p>
+            <button class="solution-button" onclick="toggleSolution('sol12')">Ver Solución</button>
+            <div id="sol12" class="solution-content">
+                // CAMBIOS EN LA LUNA:
+                // 1. Mayor altura máxima (menor aceleración hacia abajo)
+                // 2. Mayor tiempo de vuelo (menor aceleración)
+                // 3. Menor velocidad de impacto
+                // 4. Movimiento más "lento" en general
+                
+                // EJEMPLO CUANTITATIVO:
+                // Tiempo de subida en la Tierra: $t = v_0/g$
+                // Tiempo de subida en la Luna: $t = v_0/1.62$ (mucho mayor)
+                
+                // Altura máxima en la Tierra: $h = v_0^2/(2g)$
+                // Altura máxima en la Luna: $h = v_0^2/(2\times1.62)$ (mucho mayor)
+                
+                Respuesta: En la Luna todos los movimientos serían más lentos y
+                las alturas máximas serían mayores debido a la menor gravedad.
+            </div>
+        </div>
+
+        <div class="p-4 mt-8 bg-pink-900 bg-opacity-30 rounded-lg border border-pink-700">
+            <p class="font-bold text-xl text-pink-300 mb-2">Pista Maestra</p>
+            <p class="text-lg">No hay trucos nuevos. En todos los problemas, solo tienes que elegir la fórmula del MRUA que <span class="text-yellow-300">NO usa la variable que no tienes</span>.</p>
+            <p class="text-lg mt-2">Recuerda: $g = 9.8 \\, m/s^2$ en todos los cálculos.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Función para mostrar/ocultar soluciones
+        function toggleSolution(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === "block") {
+                element.style.display = "none";
+            } else {
+                element.style.display = "block";
+            }
+        }
+
+        // 2. Inicializar KaTeX
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ],
+                throwOnError: false // No detener la página si hay un error de sintaxis
+            });
+        });
+    </script>
+
+</body>
+</html>

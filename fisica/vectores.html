@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vector Dynamics | Aprende Vectores en Física</title>
+    <!-- MathJax -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            animation: moveGrid 20s linear infinite;
+        }
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .logo-icon {
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+        }
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        .card-title .icon {
+            margin-right: 0.8rem;
+            color: var(--accent);
+        }
+        /* Interactive Elements */
+        .vector-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            align-items: center;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        .input-group label {
+            margin-right: 0.5rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+        .input-group input {
+            padding: 0.5rem;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            width: 70px;
+            text-align: center;
+            font-weight: 500;
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(67, 97, 238, 0.2);
+        }
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(67, 97, 238, 0.3);
+        }
+        button .btn-icon {
+            margin-right: 0.5rem;
+        }
+        /* Canvas */
+        canvas {
+            width: 100%;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            background: white;
+            border: 1px solid #e9ecef;
+        }
+        /* Results */
+        .result {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-left: 0.5rem;
+        }
+        /* Problems */
+        .problem {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--success);
+        }
+        .problem p {
+            margin-bottom: 1rem;
+        }
+        .answer {
+            display: none;
+            padding: 1rem;
+            background: white;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            border: 1px dashed var(--success);
+            color: var(--dark);
+        }
+        /* Objetivos */
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+#polarInputs,#cartesianInputs{
+    display:block;
+    width:200px;
+}
+.objective-item {
+  display: flex;
+  gap: 1rem;
+  background: rgba(248, 249, 250, 0.8);
+  padding: 1.2rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary);
+  transition: transform 0.3s ease;
+}
+
+.objective-item:hover {
+  transform: translateY(-3px);
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.objective-icon {
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+.objective-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* Teoría */
+.theory-section {
+  margin: 2rem 0;
+}
+
+.theory-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f1f3f5;
+}
+
+.theory-header h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--dark);
+  font-size: 1.3rem;
+}
+
+.theory-icon {
+  font-size: 1.2rem;
+}
+
+.theory-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.magnitude-type, .representation-method {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+}
+
+.magnitude-type h4, .representation-method h4 {
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  color: var(--secondary);
+}
+
+.type-icon, .method-icon {
+  font-size: 1.1rem;
+}
+
+.math-formula {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.example-tag {
+  background: var(--light);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--gray);
+  border: 1px solid #e9ecef;
+}
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #e9ecef;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">→</span>
+                <span>Vector</span>Dynamics
+            </div>
+            <nav><a href="index.html">
+                <button>
+                    <span class="btn-icon">📚</span> Recursos
+                </button></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Domina los Vectores en Física</h1>
+            <p>Aprende teoría, resuelve problemas interactivos y visualiza conceptos con herramientas diseñadas para educación moderna.</p>
+        </section>
+<section class="card">
+  <h2 class="card-title"><span class="icon">🎯</span> Objetivos de Aprendizaje</h2>
+  <div class="objectives-grid">
+    <div class="objective-item">
+      <div class="objective-icon">🔹</div>
+      <div class="objective-content">
+        <h3>Diferenciar magnitudes</h3>
+        <p>Identificar la diferencia entre magnitudes escalares (solo valor) y vectoriales (valor y dirección).</p>
+      </div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-icon">🔹</div>
+      <div class="objective-content">
+        <h3>Representación vectorial</h3>
+        <p>Expresar vectores en forma gráfica (flechas) y algebraica (componentes).</p>
+      </div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-icon">🔹</div>
+      <div class="objective-content">
+        <h3>Operaciones básicas</h3>
+        <p>Realizar sumas, restas y multiplicaciones por escalares con vectores.</p>
+      </div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-icon">🔹</div>
+      <div class="objective-content">
+        <h3>Cálculos fundamentales</h3>
+        <p>Determinar módulo (magnitud) y dirección (ángulo) de cualquier vector.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="card-title"><span class="icon">📘</span> Fundamentos Teóricos</h2>
+  
+  <div class="theory-section">
+    <div class="theory-header">
+      <span class="theory-icon">🔷</span>
+      <h3>Magnitudes Escalares vs. Vectoriales</h3>
+    </div>
+    <div class="theory-content">
+      <div class="magnitude-type">
+        <h4><span class="type-icon">▫️</span> Escalares</h4>
+        <p>Definidas únicamente por su magnitud (valor numérico).</p>
+        <div class="examples">
+          <span class="example-tag">Masa</span>
+          <span class="example-tag">Tiempo</span>
+          <span class="example-tag">Temperatura</span>
+          <span class="example-tag">Energía</span>
+        </div>
+      </div>
+      <div class="magnitude-type">
+        <h4><span class="type-icon">➡️</span> Vectoriales</h4>
+        <p>Requieren magnitud, dirección y sentido para su definición completa.</p>
+        <div class="examples">
+          <span class="example-tag">Fuerza</span>
+          <span class="example-tag">Velocidad</span>
+          <span class="example-tag">Aceleración</span>
+          <span class="example-tag">Desplazamiento</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="theory-section">
+    <div class="theory-header">
+      <span class="theory-icon">🔶</span>
+      <h3>Representación Matemática</h3>
+    </div>
+    <div class="theory-content">
+      <div class="representation-method">
+        <h4><span class="method-icon">📊</span> Forma Algebraica</h4>
+        <p class="math-formula">\(\vec{A} = (A_x, A_y)\)</p>
+        <p>Donde \(A_x\) y \(A_y\) son las componentes en los ejes x e y respectivamente.</p>
+      </div>
+      <div class="representation-method">
+        <h4><span class="method-icon">📐</span> Forma Polar</h4>
+        <p class="math-formula">\(\vec{A} = (A, \theta)\)</p>
+        <p>Donde \(A\) es el módulo (magnitud) y \(\theta\) el ángulo respecto al eje +x.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+       <section class="card">
+  <h2 class="card-title"><span class="icon">📐</span> Componentes de un Vector</h2>
+  <p>Convierte entre representación polar y cartesiana:</p>
+
+  <div class="toggle-mode">
+    <label><input type="radio" name="mode" value="polar" checked onchange="switchMode()"> Polar</label>
+    <label><input type="radio" name="mode" value="cartesian" onchange="switchMode()"> Cartesiana</label>
+  </div>
+
+  <div class="vector-input" id="polarInputs">
+    <div class="input-group">
+      <label>Módulo:</label>
+      <input type="number" id="magnitude" value="5" min="0">
+    </div>
+    <div class="input-group">
+      <label>Ángulo θ:</label>
+      <input type="number" id="angle" value="37" min="0" max="360"><span>°</span>
+    </div>
+  </div>
+
+  <div class="vector-input" id="cartesianInputs" style="display:none;">
+    <div class="input-group">
+      <label>x:</label>
+      <input type="number" id="xComponent" value="4">
+    </div>
+    <div class="input-group">
+      <label>y:</label>
+      <input type="number" id="yComponent" value="3">
+    </div>
+  </div>
+
+  <button onclick="updateVector2()">
+    <span class="btn-icon">🔄</span> Calcular
+  </button>
+
+  <p>Resultado: <span id="components" class="result">(4.0, 3.0)</span></p>
+  <canvas id="vectorCanvas" width="600" height="300"></canvas>
+</section>
+<section class="card">
+  <h2 class="card-title"><span class="icon">🧮</span> Operaciones con Vectores</h2>
+  
+  <h3 class="card-subtitle">➕ Suma de Vectores</h3>
+  <p>La suma de dos vectores se realiza sumando sus componentes:</p>
+  <p><strong>Fórmula:</strong> \(\vec{A} + \vec{B} = (A_x + B_x, A_y + B_y)\)</p>
+  
+  <div class="vector-input">
+    <div class="input-group">
+      <label>Vector A:</label>
+      <input type="number" id="Ax" value="3" placeholder="x">
+      <input type="number" id="Ay" value="4" placeholder="y">
+    </div>
+    <div class="input-group">
+      <label>Vector B:</label>
+      <input type="number" id="Bx" value="1" placeholder="x">
+      <input type="number" id="By" value="-2" placeholder="y">
+    </div>
+    <button onclick="addVectors()">
+      <span class="btn-icon">⚡</span> Sumar Vectores
+    </button>
+  </div>
+  
+  <p>Vector resultante: <span id="sumResult" class="result">(4, 2)</span></p>
+  <canvas id="sumCanvas" width="600" height="300"></canvas>
+  
+  <h3 class="card-subtitle">✖️ Producto por un Escalar</h3>
+  <p>Multiplica un vector por un escalar para cambiar su magnitud:</p>
+  <p><strong>Fórmula:</strong> \(k \cdot \vec{A} = (k A_x, k A_y)\)</p>
+
+  <div class="vector-input">
+    <div class="input-group">
+      <label>Vector A:</label>
+      <input type="number" id="Ax2" value="2" placeholder="x">
+      <input type="number" id="Ay2" value="3" placeholder="y">
+    </div>
+    <div class="input-group">
+      <label>Escalar k:</label>
+      <input type="number" id="k" value="2">
+    </div>
+    <button onclick="scaleVector()">
+      <span class="btn-icon">🚀</span> Multiplicar
+    </button>
+  </div>
+
+  <p>Vector escalado: <span id="scaleResult" class="result">(4, 6)</span></p>
+  <canvas id="scaleCanvas" width="600" height="300"></canvas>
+</section>
+
+ <section class="card">
+  <h2 class="card-title"><span class="icon">📐</span> Determinar módulo y dirección de un vector</h2>
+  <div class="objectives-grid">
+    <div class="objective-item">
+      <div class="objective-icon">✔️</div>
+      <div class="objective-content">
+        <h3>Cálculo del módulo</h3>
+        <p>El módulo o magnitud de un vector se calcula usando el teorema de Pitágoras:  
+        <br><strong>\(\displaystyle |\mathbf{v}| = \sqrt{x^2 + y^2}\)</strong>,  
+        donde \(x\) y \(y\) son las componentes del vector en los ejes horizontal y vertical.</p>
+      </div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-icon">✔️</div>
+      <div class="objective-content">
+        <h3>Determinación de la dirección</h3>
+        <p>La dirección o ángulo \(\theta\) del vector se encuentra mediante la función tangente inversa:  
+        <br><strong>\(\displaystyle \theta = \arctan\left(\frac{y}{x}\right)\)</strong>,  
+        que indica el ángulo respecto al eje \(x\) positivo, tomando en cuenta el signo de las componentes para ubicar el vector en el cuadrante correcto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <section class="card">
+            <h2 class="card-title"><span class="icon">✏️</span> Problemas de Práctica</h2>
+            
+            <div class="problem">
+                <p>1. Dados \(\vec{A} = (2, 5)\) y \(\vec{B} = (-1, 3)\), calcula \(\vec{A} + \vec{B}\).</p>
+                <button onclick="showAnswer(1)" class="secondary">
+                    <span class="btn-icon">👁️</span> Mostrar Solución
+                </button>
+                <div id="answer1" class="answer">
+                    <p><strong>Solución:</strong> \(\vec{A} + \vec{B} = (2 + (-1), 5 + 3) = (1, 8)\)</p>
+                </div>
+            </div>
+
+            <div class="problem">
+                <p>2. Resta \(\vec{C} = (4, -2)\) y \(\vec{D} = (1, 6)\).</p>
+                <button onclick="showAnswer(2)" class="secondary">
+                    <span class="btn-icon">👁️</span> Mostrar Solución
+                </button>
+                <div id="answer2" class="answer">
+                    <p><strong>Solución:</strong> \(\vec{C} - \vec{D} = (4 - 1, -2 - 6) = (3, -8)\)</p>
+                </div>
+            </div>
+            <!-- Más problemas aquí -->
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Alexis Cerda | Herramientas interactivas para educación STEM</p>
+    </footer>
+
+    <script>
+        // Función para dibujar flechas
+        function drawArrow(ctx, fromX, fromY, toX, toY, color, label = '') {
+            const headLength = 15;
+            const angle = Math.atan2(toY - fromY, toX - fromX);
+            
+            // Línea principal
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            // Punta de flecha
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(
+                toX - headLength * Math.cos(angle - Math.PI / 6),
+                toY - headLength * Math.sin(angle - Math.PI / 6)
+            );
+            ctx.lineTo(
+                toX - headLength * Math.cos(angle + Math.PI / 6),
+                toY - headLength * Math.sin(angle + Math.PI / 6)
+            );
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+            
+            // Etiqueta
+            if (label) {
+                ctx.fillStyle = color;
+                ctx.font = 'bold 14px Montserrat';
+                ctx.fillText(label, toX + 10 * Math.cos(angle), toY + 10 * Math.sin(angle));
+            }
+        }
+function switchMode() {
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  document.getElementById('polarInputs').style.display = mode === 'polar' ? 'block' : 'none';
+  document.getElementById('cartesianInputs').style.display = mode === 'cartesian' ? 'block' : 'none';
+}
+
+function updateVector2() {
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const canvas = document.getElementById("vectorCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let x, y, r, theta;
+
+  if (mode === 'polar') {
+    r = parseFloat(document.getElementById("magnitude").value);
+    theta = parseFloat(document.getElementById("angle").value) * Math.PI / 180;
+    x = r * Math.cos(theta);
+    y = r * Math.sin(theta);
+    document.getElementById("components").textContent = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
+  } else {
+    x = parseFloat(document.getElementById("xComponent").value);
+    y = parseFloat(document.getElementById("yComponent").value);
+    r = Math.sqrt(x * x + y * y);
+    theta = Math.atan2(y, x) * 180 / Math.PI;
+    document.getElementById("components").textContent = `Módulo: ${r.toFixed(2)}, Ángulo: ${theta.toFixed(2)}°`;
+  }
+
+  // Dibujo
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.beginPath();
+  ctx.moveTo(300, 150);
+  ctx.lineTo(300 + x * 20, 150 - y * 20);
+  ctx.strokeStyle = "blue";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Ejes
+  ctx.beginPath();
+  ctx.moveTo(0, 150);
+  ctx.lineTo(600, 150);
+  ctx.moveTo(300, 0);
+  ctx.lineTo(300, 300);
+  ctx.strokeStyle = "gray";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+        // Componentes de un vector
+        function updateVector() {
+            const magnitude = parseFloat(document.getElementById('magnitude').value);
+            const angle = parseFloat(document.getElementById('angle').value) * Math.PI / 180;
+            const Ax = magnitude * Math.cos(angle);
+            const Ay = magnitude * Math.sin(angle);
+            
+            document.getElementById('components').textContent = `(${Ax.toFixed(2)}, ${Ay.toFixed(2)})`;
+            
+            const canvas = document.getElementById('vectorCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Ejes
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Grid
+            ctx.strokeStyle = '#f1f3f5';
+            ctx.lineWidth = 0.5;
+            const gridSize = 30;
+            for (let x = 0; x <= canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y <= canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+            
+            // Vector
+            const scale = 30;
+            drawArrow(
+                ctx,
+                canvas.width / 2,
+                canvas.height / 2,
+                canvas.width / 2 + Ax * scale,
+                canvas.height / 2 - Ay * scale,
+                '#4361ee',
+                'V'
+            );
+            
+            // Proyecciones
+            ctx.setLineDash([5, 3]);
+            ctx.strokeStyle = '#6c757d';
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2 + Ax * scale, canvas.height / 2 - Ay * scale);
+            ctx.lineTo(canvas.width / 2 + Ax * scale, canvas.height / 2);
+            ctx.moveTo(canvas.width / 2 + Ax * scale, canvas.height / 2 - Ay * scale);
+            ctx.lineTo(canvas.width / 2, canvas.height / 2 - Ay * scale);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Etiquetas
+            ctx.fillStyle = '#212529';
+            ctx.font = '12px Roboto';
+            ctx.fillText('+x', canvas.width - 20, canvas.height / 2 - 10);
+            ctx.fillText('+y', canvas.width / 2 + 10, 20);
+            ctx.fillText(`θ = ${document.getElementById('angle').value}°`, canvas.width / 2 + 20, canvas.height / 2 + 20);
+        }
+
+        // Suma de vectores
+        function addVectors() {
+            const Ax = parseFloat(document.getElementById('Ax').value);
+            const Ay = parseFloat(document.getElementById('Ay').value);
+            const Bx = parseFloat(document.getElementById('Bx').value);
+            const By = parseFloat(document.getElementById('By').value);
+            const Rx = Ax + Bx;
+            const Ry = Ay + By;
+            
+            document.getElementById('sumResult').textContent = `(${Rx.toFixed(2)}, ${Ry.toFixed(2)})`;
+            
+            const canvas = document.getElementById('sumCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+           const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const scale = 20;
+
+  // Ejes
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Grid
+            ctx.strokeStyle = '#f1f3f5';
+            ctx.lineWidth = 0.5;
+            const gridSize = 30;
+            for (let x = 0; x <= canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y <= canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+            
+            // Vector A
+            drawArrow(
+                ctx,
+                centerX,
+                centerY,
+                centerX + Ax * scale,
+                centerY - Ay * scale,
+                '#3f37c9',
+                'A'
+            );
+            
+            // Vector B
+            drawArrow(
+                ctx,
+                centerX,
+                centerY,
+                centerX + Bx * scale,
+                centerY - By * scale,
+                '#4cc9f0',
+                'B'
+            );
+            
+            // Método del paralelogramo
+            ctx.setLineDash([5, 3]);
+            ctx.strokeStyle = '#adb5bd';
+            ctx.beginPath();
+            ctx.moveTo(centerX + Ax * scale, centerY - Ay * scale);
+            ctx.lineTo(centerX + (Ax + Bx) * scale, centerY - (Ay + By) * scale);
+            ctx.moveTo(centerX + Bx * scale, centerY - By * scale);
+            ctx.lineTo(centerX + (Ax + Bx) * scale, centerY - (Ay + By) * scale);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Vector resultante
+            drawArrow(
+                ctx,
+                centerX,
+                centerY,
+                centerX + Rx * scale,
+                centerY - Ry * scale,
+                '#f72585',
+                'R'
+            );
+        }
+
+        // Mostrar respuestas
+        function showAnswer(id) {
+            const answer = document.getElementById(`answer${id}`);
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+        }
+
+  function scaleVector() {
+  // Obtener valores de los inputs
+  const Ax = parseFloat(document.getElementById("Ax2").value) || 0;
+  const Ay = parseFloat(document.getElementById("Ay2").value) || 0;
+  const k = parseFloat(document.getElementById("k").value) || 1;
+
+  // Calcular vector escalado
+  const Rx = k * Ax;
+  const Ry = k * Ay;
+
+  // Mostrar resultado
+  document.getElementById("scaleResult").textContent = `(${Rx}, ${Ry})`;
+
+  // Preparar el canvas
+  const canvas = document.getElementById("scaleCanvas");
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const scale = 20;
+
+  // Ejes
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Grid
+            ctx.strokeStyle = '#f1f3f5';
+            ctx.lineWidth = 0.5;
+            const gridSize = 30;
+            for (let x = 0; x <= canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y <= canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+
+  // Dibujar vector escalado (Naranja)
+  drawArrow(
+    ctx,
+    centerX,
+    centerY,
+    centerX + Rx * scale,
+    centerY - Ry * scale,
+    "orange",
+    "k·A"
+  );
+  
+  // Dibujar vector original (Azul)
+  drawArrow(
+    ctx,
+    centerX,
+    centerY,
+    centerX + Ax * scale,
+    centerY - Ay * scale,
+    "blue",
+    "A"
+  );
+}
+
+        // Inicialización
+        window.onload = function() {
+            updateVector();
+            addVectors();
+            scaleVector()
+        };
+    </script>
+</body>
+</html>

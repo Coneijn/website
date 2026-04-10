@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letrero de Apoyo a Titulación - Alexis Vargas</title>
+    <style>
+        /* --- Importación de Fuentes para un Look Profesional --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        /* --- Estilos Generales --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* --- Contenedor Principal (Tu Letrero) --- */
+        .container {
+            width: 800px;
+            max-width: 100%;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #1a237e; /* Un azul oscuro, profesional y académico */
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        strong {
+            font-weight: 700;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #e0e0e0;
+            margin: 30px 0;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #3949ab;
+            margin-bottom: 25px;
+        }
+        
+        /* --- Sección de QR Codes --- */
+        .qr-section {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .qr-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 45%;
+        }
+        
+        .qr-box canvas {
+            border: 5px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 10px;
+            background-color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .qr-label {
+            font-size: 1em;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .qr-link {
+            font-size: 0.8em;
+            color: #777;
+            word-break: break-all;
+        }
+        
+        /* --- Pie de Página (Tu Pitch de Desarrollador) --- */
+        .footer {
+            font-size: 0.9em;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        /* --- Botón para Imprimir (Se oculta al imprimir) --- */
+        .print-button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 1em;
+            background-color: #1a237e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .print-button:hover {
+            background-color: #3949ab;
+        }
+
+        /* --- Estilos específicos para la IMPRESIÓN --- */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+            }
+            .print-button {
+                display: none; /* Oculta el botón al imprimir */
+            }
+            /* Asegura que los QR se vean bien en blanco y negro */
+            .qr-box canvas {
+                border: 2px solid #000;
+            }
+            h1, h2 {
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mi Tesis y el Viaje para Ser Físico-Matemático</h1>
+        
+        <p>
+            ¡Hola! Soy Alexis, tu conductor. Estoy finalizando mi carrera en <strong>Ciencias Físico-Matemáticas</strong>. Conduzco para cubrir los últimos gastos de mi titulación.
+        </p>
+        <p>
+            Mi proyecto de tesis fue un simulador interactivo para enseñar física de una forma divertida. ¡Te invito a probarlo y comandar tu propia nave espacial!
+        </p>
+        
+        <hr>
+
+        <h2>¿Te gustaría Apoyarme en este Sprint Final?</h2>
+
+        <div class="qr-section">
+            <div class="qr-box">
+                <canvas id="qr-academia"></canvas>
+                <div class="qr-label">Conoce mi investigación y prueba mi Simulador Espacial</div>
+                <div class="qr-link">alexiscerda.com.mx/academia</div>
+            </div>
+            <div class="qr-box">
+                <canvas id="qr-kofi"></canvas>
+                <div class="qr-label">Apoya mi Titulación Aquí</div>
+                <div class="qr-link">ko-fi.com/alexiscerda</div>
+            </div>
+        </div>
+        
+        <p>
+            Cualquier ayuda, ya sea tomando un dulce y cooperando con lo que gustes o haciendo un donativo directo, es un impulso gigante para cruzar esta meta. ¡Gracias por ser parte de mi viaje!
+        </p>
+
+        <div class="footer">
+            <strong>P.D. Mi pasión es construir soluciones web.</strong> Si tu empresa necesita un desarrollador, hablemos. En el reverso de este letrero puedes encontrar más de mi trabajo.
+        </div>
+    </div>
+
+    <button class="print-button" onclick="window.print()">Imprimir Letrero</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator/qrcode.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator/qrcode.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Función para generar un QR en un Canvas
+            function generateQR(elementId, url) {
+                try {
+                    // --- CAMBIO CLAVE AQUÍ ---
+                    const typeNumber = 0; // Poner 0 para que la librería auto-detecte el tamaño necesario
+                    const errorCorrectionLevel = 'H'; // Nivel de corrección de errores (Alto)
+                    const qr = qrcode(typeNumber, errorCorrectionLevel);
+                    qr.addData(url);
+                    qr.make();
+                    
+                    const canvas = document.getElementById(elementId);
+                    const context = canvas.getContext('2d');
+                    const boxSize = 256; // Tamaño del canvas
+                    canvas.width = boxSize;
+                    canvas.height = boxSize;
+                    const cellSize = boxSize / qr.getModuleCount();
+
+                    // Dibuja el QR en el canvas
+                    for (let row = 0; row < qr.getModuleCount(); row++) {
+                        for (let col = 0; col < qr.getModuleCount(); col++) {
+                            context.fillStyle = qr.isDark(row, col) ? "#1a237e" : "#ffffff";
+                            context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+                        }
+                    }
+                } catch (e) {
+                    console.error("Error generando QR para " + elementId + ": ", e);
+                    const el = document.getElementById(elementId);
+                    if (el) el.outerHTML = "<p>Error al generar QR. Por favor, recarga la página.</p>";
+                }
+            }
+
+            // --- URLs para los QR Codes ---
+            const academiaURL = "https://alexiscerda.com.mx/academia.html";
+            const kofiURL = "https://ko-fi.com/alexiscerda";
+
+            // --- Generar los QR Codes ---
+            generateQR('qr-academia', academiaURL);
+            generateQR('qr-kofi', kofiURL);
+        });
+    </script>
+
+</body>
+</html>

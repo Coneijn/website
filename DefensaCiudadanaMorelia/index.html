@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defensa Ciudadana - Morelia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .section-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <!-- Header y Navegación -->
+    <header class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center justify-between h-20">
+                <a href="#inicio" class="flex items-center space-x-2">
+                    <svg class="h-8 w-8 text-cyan-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265-4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.036.243c-2.132 0-4.14-.352-6.032-.975m-6.032-.975c-2.132 0-4.14.352-6.032.975a5.988 5.988 0 01-2.036-.243c-.483-.174-.711-.703-.589-1.202L5.25 4.97m6.75 0l-2.62 10.726m0 0l-2.62-10.726" />
+                    </svg>
+                    <span class="text-xl font-bold">Defensa Ciudadana</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#herramientas" class="text-gray-300 hover:text-cyan-400 transition-colors">Herramientas</a>
+                    <a href="#colectivo" class="text-gray-300 hover:text-cyan-400 transition-colors">Únete al Colectivo</a>
+                    <a href="#ley" class="text-gray-300 hover:text-cyan-400 transition-colors">Propuesta de Ley</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Inicio -->
+    <section id="inicio" class="container mx-auto px-4 py-20 md:py-32 flex flex-col items-center justify-center text-center">
+        <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight">¿La Autoridad <span class="text-cyan-400">Abusó de Ti?</span></h1>
+        <h2 class="mt-4 text-xl md:text-2xl font-bold text-gray-300 max-w-3xl">Tu palabra vale. Te enseñamos a defenderte con herramientas gratuitas para que tu queja sea escuchada.</h2>
+        <p class="mt-8 text-lg text-gray-400 max-w-2xl">No estás solo. Hemos creado esta plataforma para que conozcas tus derechos y puedas presentar una queja formal y bien fundamentada.</p>
+        <a href="#herramientas" class="mt-10 bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">Empieza Aquí</a>
+    </section>
+
+    <!-- Sección de Herramientas -->
+    <main id="herramientas" class="container mx-auto px-4 py-20">
+        <div class="text-center mb-16 section-fade-in">
+            <h2 class="text-3xl md:text-4xl font-black">Tu Guía de Defensa en 4 Pasos</h2>
+            <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">Sigue este camino para transformar tu experiencia en un caso sólido y bien documentado.</p>
+        </div>
+
+        <!-- Paso 1: Reúne tu Arsenal -->
+        <section class="mb-20 section-fade-in">
+            <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-8 md:p-12">
+                <span class="text-cyan-400 font-black text-xl">Paso 1</span>
+                <h3 class="text-3xl font-bold mt-2">Reúne tu Arsenal: La Evidencia</h3>
+                <p class="text-gray-400 mt-4 text-lg">Antes de escribir, organiza tus pruebas. Un caso bien preparado es un caso difícil de ignorar. Marca lo que ya tienes:</p>
+                <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                    <li class="bg-gray-800 p-4 rounded-lg flex items-center"><input type="checkbox" class="h-5 w-5 rounded bg-gray-700 border-gray-600 text-cyan-500 focus:ring-cyan-600 mr-3"><label>Documentos Oficiales (multa, resolución, etc.)</label></li>
+                    <li class="bg-gray-800 p-4 rounded-lg flex items-center"><input type="checkbox" class="h-5 w-5 rounded bg-gray-700 border-gray-600 text-cyan-500 focus:ring-cyan-600 mr-3"><label>Certificado Médico de Lesiones</label></li>
+                    <li class="bg-gray-800 p-4 rounded-lg flex items-center"><input type="checkbox" class="h-5 w-5 rounded bg-gray-700 border-gray-600 text-cyan-500 focus:ring-cyan-600 mr-3"><label>Fotos o Videos del Incidente</label></li>
+                    <li class="bg-gray-800 p-4 rounded-lg flex items-center"><input type="checkbox" class="h-5 w-5 rounded bg-gray-700 border-gray-600 text-cyan-500 focus:ring-cyan-600 mr-3"><label>Datos Clave (fecha, hora, lugar, No. de patrulla)</label></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Paso 2: Construye tu Relato con IA -->
+        <section class="mb-20 section-fade-in">
+            <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-8 md:p-12">
+                <span class="text-cyan-400 font-black text-xl">Paso 2</span>
+                <h3 class="text-3xl font-bold mt-2">Construye tu Relato: Asistente con IA</h3>
+                <p class="text-gray-400 mt-4 text-lg">Tu historia es la prueba más importante. Usa una herramienta de Inteligencia Artificial para transformarla en una narrativa clara, formal y contundente.</p>
+                
+                <div class="mt-8 text-left space-y-8">
+                    <!-- Step 2a -->
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">2a. Escribe aquí tu historia (Borrador)</h4>
+                        <p class="text-gray-400 mb-4">Usa este espacio para escribir todo lo que recuerdes, sin preocuparte por el formato. Luego, lo copiaremos a la herramienta de IA.</p>
+                        <textarea id="relato-usuario" rows="8" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-4 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500" placeholder="Ej: 'El policía se me cerró, me amenazó con la grúa, le tomé foto y se enojó...'"></textarea>
+                    </div>
+
+                    <!-- Step 2b -->
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">2b. Elige una Herramienta de IA</h4>
+                        <p class="text-gray-400 mb-4">Abre una de estas plataformas gratuitas en una nueva pestaña. Cualquiera de ellas funcionará.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://gemini.google.com/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir Google Gemini</a>
+                            <a href="https://chat.openai.com/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir ChatGPT</a>
+                            <a href="https://claude.ai/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir Claude</a>
+                        </div>
+                    </div>
+
+                    <!-- Step 2c -->
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">2c. Copia y Pega este Prompt</h4>
+                        <p class="text-gray-400 mb-4">En la herramienta de IA que abriste, pega el siguiente texto. Luego, debajo de él, pega tu historia que escribiste en el paso 2a.</p>
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 relative">
+                            <pre id="prompt-text" class="whitespace-pre-wrap text-gray-300"><code>Actúa como un asistente legal especializado en derechos humanos en México. Tu tarea es reestructurar el siguiente relato de un ciudadano que sufrió un abuso de autoridad. No inventes hechos ni uses lenguaje demasiado complejo. Transforma la historia en un "Relato de Hechos" formal, coherente, bien redactado y en primera persona, listo para ser incluido en una queja oficial. Mantén un tono serio y objetivo. Aquí está el relato del ciudadano:</code></pre>
+                            <button id="btn-copy" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-3 rounded-lg text-sm transition-colors">Copiar</button>
+                        </div>
+                         <p id="copy-feedback" class="text-cyan-400 mt-2 text-sm hidden">¡Prompt copiado al portapapeles!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 3: Arma tu Expediente -->
+        <section class="mb-20 section-fade-in">
+             <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-8 md:p-12">
+                <span class="text-cyan-400 font-black text-xl">Paso 3</span>
+                <h3 class="text-3xl font-bold mt-2">Arma tu Expediente: De la IA al Papel</h3>
+                <p class="text-gray-400 mt-4 text-lg">Ahora que tienes un relato sólido, es hora de usarlo. También te enseñamos a usar la IA para analizar los documentos de la autoridad.</p>
+                
+                <div class="mt-8 text-left space-y-8">
+                    <!-- Step 3a -->
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">3a. Crea tu Queja Inicial Personalizada con IA</h4>
+                        <p class="text-gray-400 mb-4">Una plantilla genérica no es suficiente. Usaremos la IA para crear un documento de queja completo y adaptado a tu caso específico. Sigue estos pasos:</p>
+                        <ol class="list-decimal list-inside text-gray-400 space-y-4 mb-6">
+                            <li><b>Elige una Herramienta de IA:</b> Si la cerraste, abre una de las plataformas de nuevo.
+                                <div class="flex flex-wrap gap-4 mt-2">
+                                    <a href="https://gemini.google.com/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir Google Gemini</a>
+                                    <a href="https://chat.openai.com/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir ChatGPT</a>
+                                    <a href="https://claude.ai/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir Claude</a>
+                                </div>
+                            </li>
+                            <li><b>Copia y Pega este Nuevo Prompt:</b> Este prompt le pedirá a la IA que construya el documento completo.
+                                <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 relative mt-2">
+                                    <pre id="prompt-queja" class="whitespace-pre-wrap text-gray-300"><code>Actúa como un experto en la redacción de quejas ante la Comisión de Derechos Humanos de Michoacán, México. A partir del siguiente "Relato de Hechos" de un ciudadano, genera un documento de "Queja Inicial" completo y formal. El documento debe incluir:
+1.  Encabezado dirigido al "C. PRESIDENTE DE LA COMISIÓN ESTATAL DE LOS DERECHOS HUMANOS DE MICHOACÁN".
+2.  Una sección de presentación del quejoso con placeholders como "[TU NOMBRE COMPLETO]", "[TU DOMICILIO EN MORELIA]", etc.
+3.  La identificación de la autoridad responsable como "ELEMENTOS DE LA COMISIÓN MUNICIPAL DE SEGURIDAD CIUDADANA DE MORELIA".
+4.  La transcripción íntegra y sin cambios del "RELATO DE HECHOS" proporcionado.
+5.  Una sección de "PETITORIOS" bien fundamentada que solicite iniciar la queja, reconocer la calidad de víctima, solicitar medidas cautelares para proteger al quejoso y requerir a la autoridad toda la evidencia, especialmente las grabaciones de las cámaras.
+6.  Un cierre formal con placeholders para la firma y la fecha.
+Aquí está el "Relato de Hechos":</code></pre>
+                                    <button id="btn-copy-queja" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-3 rounded-lg text-sm transition-colors">Copiar</button>
+                                </div>
+                                <p id="copy-feedback-queja" class="text-cyan-400 mt-2 text-sm hidden">¡Prompt de Queja copiado!</p>
+                            </li>
+                            <li><b>Añade tu Relato:</b> Debajo del prompt que acabas de pegar en la IA, pega el "Relato de Hechos" formal que generaste en el Paso 2.</li>
+                            <li><b>Genera y Revisa:</b> La IA creará el documento completo. Léelo con atención, llena tus datos personales y cópialo a un procesador de texto (como Word o Google Docs) para imprimirlo.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Step 3b -->
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">3b. Analiza el Informe de la Autoridad (si ya lo tienes)</h4>
+                        <p class="text-gray-400 mb-4">Si la autoridad ya te entregó su versión (el informe policial o la respuesta de su dirección jurídica), puedes usar la IA para encontrar sus debilidades.</p>
+                        <ol class="list-decimal list-inside text-gray-400 space-y-2 mb-4">
+                            <li>Toma una foto clara y bien iluminada de cada página del documento.</li>
+                            <li>Abre una herramienta de IA que pueda leer imágenes (como Google Gemini o ChatGPT 4).</li>
+                             <div class="flex flex-wrap gap-4 mt-2">
+                                    <a href="https://gemini.google.com/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir Google Gemini</a>
+                                    <a href="https://chat.openai.com/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir ChatGPT</a>
+                                    <a href="https://claude.ai/" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Abrir Claude</a>
+                                </div>
+                            <li>Sube la imagen y pega el siguiente prompt en el chat.</li>
+                        </ol>
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4 relative">
+                            <pre id="prompt-analisis" class="whitespace-pre-wrap text-gray-300"><code>Actúa como un abogado defensor especializado en derechos humanos. A continuación, te proporcionaré la imagen de un informe policial. Tu tarea es:
+1. Transcribir textualmente el contenido del informe.
+2. Analizar la transcripción y señalar, de manera detallada y fundamentada, todas las posibles:
+    - Incongruencias lógicas en la narrativa del oficial.
+    - Inconsistencias con los hechos (si se proporciona una versión alternativa).
+    - Errores de redacción, sintaxis y ortografía que afecten su credibilidad.
+    - Posibles violaciones a derechos humanos basadas en el propio relato del oficial.</code></pre>
+                            <button id="btn-copy-analisis" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-3 rounded-lg text-sm transition-colors">Copiar</button>
+                        </div>
+                         <p id="copy-feedback-analisis" class="text-cyan-400 mt-2 text-sm hidden">¡Prompt de análisis copiado!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Paso 4: Actúa -->
+        <section class="mb-20 section-fade-in">
+            <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-8 md:p-12">
+                <span class="text-cyan-400 font-black text-xl">Paso 4</span>
+                <h3 class="text-3xl font-bold mt-2">Actúa: Presenta tu Queja</h3>
+                <p class="text-gray-400 mt-4 text-lg">Conocer el proceso te da seguridad. Sigue estas instrucciones para que tu queja sea recibida correctamente.</p>
+                <div class="mt-8 text-left bg-gray-800 p-6 rounded-lg">
+                    <p class="mb-4"><strong class="text-white">Dirección:</strong> Comisión Estatal de los Derechos Humanos, Visitaduría Regional de Morelia. <br><strong>Fernando Montes de Oca 108, Chapultepec Nte., 58260 Morelia, Mich.</strong></p>
+                    <p class="mb-4"><strong class="text-white">Instrucciones:</strong></p>
+                    <ol class="list-decimal list-inside text-gray-400 space-y-2">
+                        <li>Imprime tu escrito de queja y todas tus pruebas.</li>
+                        <li>Lleva siempre <b>dos copias</b> de tus escritos. Una para el expediente, una para ti.</li>
+                        <li>Al entregar, exige que <b>sellen tu copia con la fecha y hora de recibido</b>. Este es tu acuse y tu prueba más importante.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del Colectivo -->
+        <section id="colectivo" class="mb-20 text-center section-fade-in">
+             <div class="bg-cyan-900/20 border border-cyan-800 rounded-xl p-8 md:p-12">
+                <h2 class="text-3xl md:text-4xl font-black text-white">Tu Voz Tiene Poder. <span class="text-cyan-400">Juntos, Hacemos un Eco.</span></h2>
+                <p class="mt-4 text-lg text-gray-300 max-w-3xl mx-auto">Una queja individual puede ser ignorada. Un colectivo de ciudadanos organizados exige una respuesta. Al unir nuestros casos, demostramos que el abuso no es un hecho aislado, sino un patrón sistemático que debe detenerse.</p>
+                <a href="https://chat.whatsapp.com/I4wZgalULdoJ5MWrdmXUPP"><button class="mt-8 bg-white hover:bg-gray-200 text-gray-900 font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105">Quiero Unirme al Colectivo</button></a>
+            </div>
+        </section>
+
+        <!-- Propuesta de Ley -->
+        <section id="ley" class="text-center section-fade-in">
+             <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-8 md:p-12">
+                <h2 class="text-3xl md:text-4xl font-black text-white">El Objetivo Final: <span class="text-cyan-400">Cambiar la Ley</span></h2>
+                <p class="mt-4 text-lg text-gray-300 max-w-3xl mx-auto">Nuestra lucha busca una reforma concreta: que la presentación de los videos de las cámaras corporales sea <b>obligatoria</b> en los Juzgados Cívicos. Se acabaron los informes inventados. La evidencia debe ser la única verdad.</p>
+                 <a href="https://alexiscerda.com.mx/DefensaCiudadanaMorelia/propuesta_ley.php" class="mt-8 inline-block text-cyan-400 font-bold hover:text-cyan-300">Conoce más sobre la propuesta →</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="container mx-auto px-4 mt-20 py-10 border-t border-gray-800 text-center text-gray-500">
+        <p>&copy; 2025 Defensa Ciudadana Morelia. Una iniciativa ciudadana para el empoderamiento y la justicia.</p>
+        <p class="mt-2 text-sm">Este sitio ofrece herramientas informativas y no constituye asesoría legal. Consulta a un abogado para tu caso particular.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animación de aparición de secciones al hacer scroll
+            const sections = document.querySelectorAll('.section-fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Funcionalidad para copiar prompts
+            function setupCopyButton(buttonId, textElementId, feedbackElementId) {
+                const btnCopy = document.getElementById(buttonId);
+                const textEl = document.getElementById(textElementId);
+                const feedbackEl = document.getElementById(feedbackElementId);
+
+                if (!btnCopy || !textEl || !feedbackEl) return;
+
+                btnCopy.addEventListener('click', () => {
+                    const textToCopy = textEl.textContent;
+                    const tempTextArea = document.createElement('textarea');
+                    tempTextArea.value = textToCopy;
+                    document.body.appendChild(tempTextArea);
+                    tempTextArea.select();
+                    try {
+                        document.execCommand('copy');
+                        feedbackEl.classList.remove('hidden');
+                        setTimeout(() => {
+                            feedbackEl.classList.add('hidden');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Error al copiar el texto: ', err);
+                        alert('No se pudo copiar el texto. Por favor, selecciónalo y cópialo manualmente.');
+                    }
+                    document.body.removeChild(tempTextArea);
+                });
+            }
+
+            setupCopyButton('btn-copy', 'prompt-text', 'copy-feedback');
+            setupCopyButton('btn-copy-analisis', 'prompt-analisis', 'copy-feedback-analisis');
+            setupCopyButton('btn-copy-queja', 'prompt-queja', 'copy-feedback-queja');
+        });
+    </script>
+</body>
+</html>
+

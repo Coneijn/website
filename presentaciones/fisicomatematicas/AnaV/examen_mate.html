@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso de Matemáticas - Ana Victoria</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 30px;
+        }
+        .tema {
+            font-size: 0.9em;
+            color: #0066cc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .pregunta {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .pasos-container {
+            margin-bottom: 25px;
+            min-height: 150px; /* Para evitar que el botón salte mucho */
+        }
+        .paso {
+            background-color: #eef2f5;
+            padding: 12px 15px;
+            border-left: 4px solid #0066cc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .resultado {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+            font-weight: bold;
+            color: #155724;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0052a3;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .progreso {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="tema" id="tema">Cargando...</div>
+        <div class="pregunta" id="pregunta">Preparando tu sesión de estudio...</div>
+        
+        <div class="pasos-container" id="pasos-container">
+            </div>
+
+        <div class="btn-container">
+            <span class="progreso" id="progreso">0 / 0</span>
+            <button id="btn-accion" onclick="siguienteAccion()">Empezar</button>
+        </div>
+    </div>
+
+    <script>
+        // Aquí está el JSON con TODOS los problemas extraídos de tus exámenes
+        const problemas = [
+            // JERARQUÍA DE OPERACIONES
+            {
+                "tema": "Jerarquía de Operaciones",
+                "pregunta": "¿Para qué sirve la Jerarquía de Operaciones?",
+                "pasos": [
+                    "Sirve para saber en qué orden hay que realizar las operaciones.",
+                    "Garantiza que todos obtengamos siempre el mismo resultado."
+                ]
+            },
+            {
+                "tema": "Jerarquía de Operaciones",
+                "pregunta": "¿Qué es una operación combinada?",
+                "pasos": [
+                    "Es cuando se juntan operaciones diferentes en una misma expresión matemática."
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas",
+                "pregunta": "Resuelve: 3 x 4 - 5",
+                "pasos": [
+                    "Paso 1: Primero se hace la multiplicación (3 x 4 = 12).",
+                    "Paso 2: Luego se hace la resta (12 - 5 = 7).",
+                    "Resultado: 7"
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas",
+                "pregunta": "Resuelve: 6 x 7 - 12",
+                "pasos": [
+                    "Paso 1: Primero la multiplicación (6 x 7 = 42).",
+                    "Paso 2: Luego la resta (42 - 12 = 30).",
+                    "Resultado: 30"
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas",
+                "pregunta": "Resuelve: 9 + 2 x 5",
+                "pasos": [
+                    "Paso 1: Por jerarquía, primero es la multiplicación (2 x 5 = 10).",
+                    "Paso 2: Luego se suma (9 + 10 = 19).",
+                    "Resultado: 19"
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas",
+                "pregunta": "Resuelve: 5 - 6 / 3",
+                "pasos": [
+                    "Paso 1: Primero es la división (6 / 3 = 2).",
+                    "Paso 2: Luego se hace la resta (5 - 2 = 3).",
+                    "Resultado: 3"
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas",
+                "pregunta": "Resuelve: 5 + 6 / 2",
+                "pasos": [
+                    "Paso 1: Primero es la división (6 / 2 = 3).",
+                    "Paso 2: Luego se hace la suma (5 + 3 = 8).",
+                    "Resultado: 8"
+                ]
+            },
+            // COLOCA PARÉNTESIS
+            {
+                "tema": "Uso de Paréntesis",
+                "pregunta": "Coloca los paréntesis para que sea correcta: 10 + (4 x 5) - 14 - 5 = 11",
+                "pasos": [
+                    "Paso 1: Probamos agrupar el producto inicial (4x5).",
+                    "Paso 2: La operación quedaría 10+20 (- 14 - 5).",
+                    "Paso 3: Restamos (30-19 = 11).",
+                    "Resultado: 11"
+                ]
+            },
+            {
+                "tema": "Uso de Paréntesis",
+                "pregunta": "Coloca los paréntesis para que sea correcta: 3 x 6 + 2 = 24",
+                "pasos": [
+                    "Paso 1: Agrupamos la suma para que se haga antes que la multiplicación.",
+                    "Paso 2: (6 + 2) = 8.",
+                    "Paso 3: Multiplicamos 3 x 8 = 24.",
+                    "Resultado: 3 x (6 + 2) = 24"
+                ]
+            },
+            {
+                "tema": "Uso de Paréntesis",
+                "pregunta": "Coloca los paréntesis para que sea correcta: 10 - 5 + 2 = 3",
+                "pasos": [
+                    "Paso 1: Agrupamos la suma para forzarla primero.",
+                    "Paso 2: (5 + 2) = 7.",
+                    "Paso 3: Restamos 10 - 7 = 3.",
+                    "Resultado: 10 - (5 + 2) = 3"
+                ]
+            },
+            {
+                "tema": "Uso de Paréntesis",
+                "pregunta": "Coloca los paréntesis para que sea correcta: 10 - 5 + 2 = 7",
+                "pasos": [
+                    "Paso 1: Agrupamos la resta para hacerla primero.",
+                    "Paso 2: (10 - 5) = 5.",
+                    "Paso 3: Sumamos 5 + 2 = 7.",
+                    "Resultado: (10 - 5) + 2 = 7"
+                ]
+            },
+            {
+                "tema": "Uso de Paréntesis",
+                "pregunta": "Coloca los paréntesis para que sea correcta: 7 x 3 + 4 = 49",
+                "pasos": [
+                    "Paso 1: Agrupamos la suma.",
+                    "Paso 2: (3 + 4) = 7.",
+                    "Paso 3: Multiplicamos 7 x 7 = 49.",
+                    "Resultado: 7 x (3 + 4) = 49"
+                ]
+            },
+            // COMBINADAS AVANZADAS
+            {
+                "tema": "Operaciones Combinadas (Avanzado)",
+                "pregunta": "Resuelve: (25 x 2) - 60 / 3 - 6 x 3 + 1",
+                "pasos": [
+                    "Paso 1: Resolvemos el paréntesis (25 x 2 = 50).",
+                    "Paso 2: Resolvemos división y multiplicación (- 60 / 3 = -20) y (- 6 x 3 = -18).",
+                    "Paso 3: Sustituimos (50 - 20 - 18 + 1).",
+                    "Paso 4: Sumamos y restamos de izquierda a derecha (30 - 18 + 1 = 12 + 1 = 13).",
+                    "Resultado: 13"
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas (Avanzado)",
+                "pregunta": "Resuelve: 21 / 3 x 5 - 6 x 5",
+                "pasos": [
+                    "Paso 1: Divisiones y multiplicaciones de izquierda a derecha (21 / 3 = 7).",
+                    "Paso 2: Multiplicamos el resultado (7 x 5 = 35).",
+                    "Paso 3: La otra multiplicación (6 x 5 = 30).",
+                    "Paso 4: Restamos (35 - 30 = 5).",
+                    "Resultado: 5"
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas (Avanzado)",
+                "pregunta": "Resuelve: 56 / 8 + (6 + 5 x 5)",
+                "pasos": [
+                    "Paso 1: Resolvemos dentro del paréntesis, primero la multiplicación (5 x 5 = 25).",
+                    "Paso 2: Sumamos el paréntesis (6 + 25 = 31).",
+                    "Paso 3: Resolvemos la división de afuera (56 / 8 = 7).",
+                    "Paso 4: Sumamos todo (7 + 31 = 38).",
+                    "Resultado: 38"
+                ]
+            },
+            {
+                "tema": "Operaciones Combinadas (Avanzado)",
+                "pregunta": "Resuelve: 23 - 3 x 4 - (5 x 4 - 11)",
+                "pasos": [
+                    "Paso 1: Resolvemos dentro del paréntesis la multiplicación (5 x 4 = 20).",
+                    "Paso 2: Terminamos el paréntesis (20 - 11 = 9).",
+                    "Paso 3: Multiplicación externa (3 x 4 = 12).",
+                    "Paso 4: Escribimos todo (23 - 12 - 9).",
+                    "Paso 5: Resolvemos de izquierda a derecha (11 - 9 = 2).",
+                    "Resultado: 2"
+                ]
+            },
+            // LENGUAJE ALGEBRAICO
+            {
+                "tema": "Lenguaje Algebraico",
+                "pregunta": "Escribe la expresión: La edad de Carlos dentro de 6 años (C = edad actual)",
+                "pasos": [
+                    "Paso 1: La edad actual es C.",
+                    "Paso 2: 'Dentro de 6 años' significa sumar 6 en el futuro.",
+                    "Resultado: C + 6"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico",
+                "pregunta": "Escribe la expresión: El doble de la suma de dos números distintos (x y y)",
+                "pasos": [
+                    "Paso 1: La suma de dos números distintos es (x + y).",
+                    "Paso 2: 'El doble' significa multiplicar toda esa suma por 2.",
+                    "Resultado: 2(x + y)"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico",
+                "pregunta": "Escribe la expresión: La mitad del dinero de Sofía (S)",
+                "pasos": [
+                    "Paso 1: El dinero de Sofía es S.",
+                    "Paso 2: 'La mitad' significa dividir entre 2.",
+                    "Resultado: S / 2"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico",
+                "pregunta": "Escribe la expresión: Un número menos 9 (n)",
+                "pasos": [
+                    "Paso 1: El número es n.",
+                    "Paso 2: 'Menos 9' es restarle 9.",
+                    "Resultado: n - 9"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico",
+                "pregunta": "Escribe la expresión: El triple de la edad de Ana más 4 (A)",
+                "pasos": [
+                    "Paso 1: El triple de la edad es 3A.",
+                    "Paso 2: 'Más 4' es sumar 4.",
+                    "Resultado: 3A + 4"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico",
+                "pregunta": "Escribe la expresión: La quinta parte de un número más dos unidades (k)",
+                "pasos": [
+                    "Paso 1: La quinta parte del número es k/5.",
+                    "Paso 2: 'Más dos unidades' es sumar 2.",
+                    "Resultado: (k / 5) + 2"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico (Interpretación)",
+                "pregunta": "Explica con palabras: 3x - 5",
+                "pasos": [
+                    "3x es 'El triple de un número' o 'Un número por tres'.",
+                    "-5 es 'menos cinco'.",
+                    "Resultado: Un número por tres menos cinco."
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico (Interpretación)",
+                "pregunta": "Explica con palabras: (m + 8) / 2",
+                "pasos": [
+                    "m + 8 es 'un número más ocho'.",
+                    "Todo está sobre 2, lo que significa 'entre dos' o 'la mitad'.",
+                    "Resultado: Un número más ocho, entre dos."
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico (Interpretación)",
+                "pregunta": "Explica con palabras: 4a + 3",
+                "pasos": [
+                    "4a es 'un número por cuatro' o 'el cuádruple de un número'.",
+                    "+ 3 es 'más tres'.",
+                    "Resultado: Un número por cuatro más tres."
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico (Valor Numérico)",
+                "pregunta": "Si x = -2, calcula el valor de: 2x - 3",
+                "pasos": [
+                    "Paso 1: Sustituimos la x por -2 -> 2(-2) - 3.",
+                    "Paso 2: Multiplicamos 2 por -2 = -4.",
+                    "Paso 3: Restamos -4 - 3 = -7.",
+                    "Resultado: -7"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico (Valor Numérico)",
+                "pregunta": "Si y = 5, calcula el valor de: 3y + 1",
+                "pasos": [
+                    "Paso 1: Sustituimos la y por 5 -> 3(5) + 1.",
+                    "Paso 2: Multiplicamos 3 por 5 = 15.",
+                    "Paso 3: Sumamos 15 + 1 = 16.",
+                    "Resultado: 16"
+                ]
+            },
+            {
+                "tema": "Lenguaje Algebraico (Valor Numérico)",
+                "pregunta": "Si k = 0, calcula el valor de: (k + 12) / 3",
+                "pasos": [
+                    "Paso 1: Sustituimos la k por 0 -> (0 + 12) / 3.",
+                    "Paso 2: Sumamos arriba 0 + 12 = 12.",
+                    "Paso 3: Dividimos 12 / 3 = 4.",
+                    "Resultado: 4"
+                ]
+            },
+            // PROPORCIONALIDAD Y ECUACIONES
+            {
+                "tema": "Proporcionalidad Directa",
+                "pregunta": "Para pintar se mezclan 4 litros de verde por 1 de blanca. Si en total son 5 litros, ¿qué pasa para 10, 20, 30, 90 y 95 litros totales?",
+                "pasos": [
+                    "Constante: Siempre la pintura verde es 4 veces la blanca.",
+                    "Para 10 totales: 8 verde, 2 blanca.",
+                    "Para 20 totales: 16 verde, 4 blanca.",
+                    "Para 30 totales: 24 verde, 6 blanca.",
+                    "Para 90 totales: 72 verde, 18 blanca.",
+                    "Para 95 totales: 76 verde, 19 blanca."
+                ]
+            },
+            {
+                "tema": "Ecuaciones",
+                "pregunta": "Lucía tiene algunas canicas. Perdió 4 y ahora tiene 11. ¿Cuántas tenía al inicio?",
+                "pasos": [
+                    "Paso 1: Ecuación -> x - 4 = 11.",
+                    "Paso 2: Despejamos x pasando el 4 a sumar -> x = 11 + 4.",
+                    "Resultado: 15 canicas."
+                ]
+            },
+            {
+                "tema": "Ecuaciones",
+                "pregunta": "A cada amigo le di 3 caramelos. Repartí todos y eran 24. ¿Cuántos amigos fueron?",
+                "pasos": [
+                    "Paso 1: Ecuación -> 3x = 24.",
+                    "Paso 2: Despejamos x dividiendo -> x = 24 / 3.",
+                    "Resultado: 8 amigos."
+                ]
+            },
+            {
+                "tema": "Ecuaciones",
+                "pregunta": "Ahorro la misma cantidad diaria durante 5 días y junto 30 pesos. ¿Cuánto ahorro cada día?",
+                "pasos": [
+                    "Paso 1: Ecuación -> 5x = 30.",
+                    "Paso 2: Despejamos x dividiendo -> x = 30 / 5.",
+                    "Resultado: 6 pesos al día."
+                ]
+            }
+        ];
+
+        let indexProblema = 0;
+        let indexPaso = 0;
+
+        const elementoTema = document.getElementById("tema");
+        const elementoPregunta = document.getElementById("pregunta");
+        const contenedorPasos = document.getElementById("pasos-container");
+        const botonAccion = document.getElementById("btn-accion");
+        const elementoProgreso = document.getElementById("progreso");
+
+        function cargarProblema() {
+            const problema = problemas[indexProblema];
+            elementoTema.innerText = problema.tema;
+            elementoPregunta.innerText = problema.pregunta;
+            contenedorPasos.innerHTML = "";
+            indexPaso = 0;
+            botonAccion.innerText = "Siguiente Paso";
+            actualizarProgreso();
+        }
+
+        function siguienteAccion() {
+            const problema = problemas[indexProblema];
+
+            // Si hay pasos por mostrar en el problema actual
+            if (indexPaso < problema.pasos.length) {
+                const divPaso = document.createElement("div");
+                divPaso.className = "paso";
+                // Si es el último paso, le damos estilo de resultado
+                if (indexPaso === problema.pasos.length - 1 && problema.pasos[indexPaso].includes("Resultado")) {
+                    divPaso.classList.add("resultado");
+                }
+                divPaso.innerText = problema.pasos[indexPaso];
+                contenedorPasos.appendChild(divPaso);
+                indexPaso++;
+
+                // Si ya mostramos el último paso, cambiamos el texto del botón
+                if (indexPaso === problema.pasos.length) {
+                    botonAccion.innerText = "Siguiente Problema";
+                }
+            } 
+            // Si ya no hay pasos, pasamos al siguiente problema
+            else {
+                indexProblema++;
+                if (indexProblema < problemas.length) {
+                    cargarProblema();
+                } else {
+                    // Fin del estudio
+                    elementoTema.innerText = "¡Felicidades!";
+                    elementoPregunta.innerText = "Has terminado tu sesión de estudio.";
+                    contenedorPasos.innerHTML = "<div class='paso resultado'>¡Estás más que lista para el tercer periodo! 🚀</div>";
+                    botonAccion.innerText = "Finalizado";
+                    botonAccion.disabled = true;
+                    actualizarProgreso();
+                }
+            }
+        }
+
+        function actualizarProgreso() {
+            if (indexProblema < problemas.length) {
+                elementoProgreso.innerText = `Problema ${indexProblema + 1}`;
+            } else {
+                elementoProgreso.innerText = `Completado ${problemas.length} de ${problemas.length}`;
+            }
+        }
+
+        // Cargar el primer problema al iniciar
+        window.onload = () => {
+            cargarProblema();
+        };
+    </script>
+</body>
+</html>

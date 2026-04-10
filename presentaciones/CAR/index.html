@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método CARRR en Bienes Raíces</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <style>
+        /* Estilos base */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #2a4365;
+            --secondary: #f6ad55;
+            --accent: #ecc94b;
+            --dark: #1a202c;
+            --light: #f7fafc;
+            --comparison: #4299e1;
+            --accessibility: #48bb78;
+            --roi: #9f7aea;
+            --risk: #f56565;
+            --rehab: #ed8936;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Decoraciones animadas */
+        .floating-shape {
+            position: absolute;
+            opacity: 0.08;
+            z-index: -1;
+            animation: float 18s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: var(--secondary);
+            top: -150px;
+            left: -150px;
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            background: var(--primary);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-10px, -15px) rotate(2deg); }
+            50% { transform: translate(5px, -20px) rotate(-3deg); }
+            75% { transform: translate(10px, 5px) rotate(1deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Presentador */
+        .presenter {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 35px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .presenter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .presenter img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .presenter-info h4 {
+            font-size: 16px;
+            margin-bottom: 3px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .presenter-info p {
+            font-size: 13px;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        /* Swiper */
+        .swiper-container {
+            width: 100%;
+            height: 100vh;
+        }
+        
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            background-color: white;
+        }
+        
+        /* Slide de título */
+        .title-slide {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b3663 100%);
+            color: white;
+        }
+        
+        .slide-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .title-slide h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        }
+        
+        .title-slide p {
+            font-size: 1.8rem;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: fadeIn 1s ease 0.4s both;
+            margin-bottom: 40px;
+        }
+        
+        /* Slides de sección */
+        .section-slide h2 {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        .section-slide h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            border-radius: 3px;
+        }
+        
+        /* Colores para cada sección CARRR */
+        .comparison-slide h2 { color: var(--comparison); }
+        .comparison-slide h2:after { background: var(--comparison); }
+        
+        .accessibility-slide h2 { color: var(--accessibility); }
+        .accessibility-slide h2:after { background: var(--accessibility); }
+        
+        .roi-slide h2 { color: var(--roi); }
+        .roi-slide h2:after { background: var(--roi); }
+        
+        .risk-slide h2 { color: var(--risk); }
+        .risk-slide h2:after { background: var(--risk); }
+        
+        .rehab-slide h2 { color: var(--rehab); }
+        .rehab-slide h2:after { background: var(--rehab); }
+        
+        /* Animaciones */
+        @keyframes slideInDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.9; }
+        }
+        
+        .content-block {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+            margin-bottom: 25px;
+        }
+        
+        .content-block.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Efecto de máscara */
+        .slide-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 5;
+            transform: scaleY(0);
+            transform-origin: top;
+        }
+        
+        /* Botones de navegación */
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--secondary);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Paginación */
+        .swiper-pagination-bullet {
+            background: #cbd5e0;
+            opacity: 1;
+            width: 10px;
+            height: 10px;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: var(--secondary);
+            width: 12px;
+            height: 12px;
+        }
+        
+        /* Tarjetas de método */
+        .method-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border-top: 5px solid;
+        }
+        
+        .comparison-card { border-color: var(--comparison); }
+        .accessibility-card { border-color: var(--accessibility); }
+        .roi-card { border-color: var(--roi); }
+        .risk-card { border-color: var(--risk); }
+        .rehab-card { border-color: var(--rehab); }
+        
+        .method-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .method-card h3 span {
+            display: inline-flex;
+            width: 30px;
+            height: 30px;
+            background: currentColor;
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        /* Grid de métricas */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .metric-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        
+        .metric-item h4 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .metric-item p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos decorativos -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    
+    <!-- Presentador -->
+    <div class="presenter">
+        <img src="luis-sillhoute.png" alt="Luis Sillhoute">
+        <div class="presenter-info">
+            <h4>Luis Sillhoute</h4>
+            <p>Experto en Análisis Inmobiliario</p>
+        </div>
+    </div>
+    
+    <!-- Swiper Container -->
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Portada -->
+            <div class="swiper-slide title-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h1>Método CARRR</h1>
+                    <p>El sistema completo para evaluar oportunidades inmobiliarias</p>
+                    <div class="content-block" style="transition-delay: 0.6s;">
+                        <button style="background: var(--secondary); color: var(--dark); border: none; padding: 12px 30px; border-radius: 30px; font-size: 1.1rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;">Comenzar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Introducción -->
+            <div class="swiper-slide section-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h2 style="color: var(--primary);">¿Qué es el Método CARRR?</h2>
+                    <div class="content-block">
+                        <p style="font-size: 1.2rem; line-height: 1.6; max-width: 700px; margin: 0 auto 20px;">Un sistema integral de 5 dimensiones para evaluar oportunidades inmobiliarias con precisión.</p>
+                    </div>
+                    <div class="content-block" style="transition-delay: 0.2s;">
+                        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 800px; margin: 0 auto;">
+                            <div style="background: var(--comparison); color: white; padding: 15px 10px; border-radius: 8px; text-align: center; font-weight: 600;">C</div>
+                            <div style="background: var(--accessibility); color: white; padding: 15px 10px; border-radius: 8px; text-align: center; font-weight: 600;">A</div>
+                            <div style="background: var(--roi); color: white; padding: 15px 10px; border-radius: 8px; text-align: center; font-weight: 600;">R</div>
+                            <div style="background: var(--risk); color: white; padding: 15px 10px; border-radius: 8px; text-align: center; font-weight: 600;">R</div>
+                            <div style="background: var(--rehab); color: white; padding: 15px 10px; border-radius: 8px; text-align: center; font-weight: 600;">R</div>
+                            <div style="font-size: 0.8rem; text-align: center;">Comparación</div>
+                            <div style="font-size: 0.8rem; text-align: center;">Accesibilidad</div>
+                            <div style="font-size: 0.8rem; text-align: center;">Rentabilidad</div>
+                            <div style="font-size: 0.8rem; text-align: center;">Riesgo</div>
+                            <div style="font-size: 0.8rem; text-align: center;">Rehabilitación</div>
+                        </div>
+                    </div>
+                    <div class="content-block" style="transition-delay: 0.4s; margin-top: 30px;">
+                        <div style="background: rgba(246, 173, 85, 0.1); padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary); max-width: 700px; margin: 0 auto;">
+                            <p style="margin: 0; font-size: 0.95rem; color: #2d3748;">Cada factor representa un eje crítico de análisis para tomar decisiones inmobiliarias informadas y minimizar riesgos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Comparación -->
+            <div class="swiper-slide section-slide comparison-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h2>Comparación</h2>
+                    <div class="content-block">
+                        <p style="font-size: 1.2rem; margin-bottom: 25px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                            Evaluación de propiedades similares para determinar valores reales de mercado
+                        </p>
+                    </div>
+                    
+                    <div class="content-block" style="transition-delay: 0.2s;">
+                        <div class="method-card comparison-card">
+                            <h3 style="color: var(--comparison);"><span>1</span> Análisis Comparativo</h3>
+                            <p>Identificar y evaluar propiedades similares ("comps") vendidas o rentadas recientemente en la misma zona con características parecidas.</p>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-item" style="border-color: var(--comparison);">
+                                    <h4>Elementos Clave</h4>
+                                    <p>Metraje, habitaciones, baños, año construcción, amenities</p>
+                                </div>
+                                <div class="metric-item" style="border-color: var(--comparison);">
+                                    <h4>Rango de Tiempo</h4>
+                                    <p>Últimos 3-6 meses (mercado activo)</p>
+                                </div>
+                                <div class="metric-item" style="border-color: var(--comparison);">
+                                    <h4>Radio de Búsqueda</h4>
+                                    <p>0.5-1 km en zonas urbanas</p>
+                                </div>
+                                <div class="metric-item" style="border-color: var(--comparison);">
+                                    <h4>Ajustes</h4>
+                                    <p>+/- valor por diferencias significativas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Accesibilidad -->
+            <div class="swiper-slide section-slide accessibility-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h2>Accesibilidad</h2>
+                    <div class="content-block">
+                        <p style="font-size: 1.2rem; margin-bottom: 25px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                            Conexión con vías principales y servicios que determinan plusvalía
+                        </p>
+                    </div>
+                    
+                    <div class="content-block" style="transition-delay: 0.2s;">
+                        <div class="method-card accessibility-card">
+                            <h3 style="color: var(--accessibility);"><span>2</span> Factores de Accesibilidad</h3>
+                            <p>Elementos que afectan la demanda y valor a largo plazo de una propiedad.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px;">
+                                <div style="background: #f0fff4; padding: 15px; border-radius: 8px;">
+                                    <h4 style="margin-top: 0; color: var(--accessibility);">✔ Ventajas</h4>
+                                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                                        <li style="margin-bottom: 5px;">Cercanía a transporte público</li>
+                                        <li style="margin-bottom: 5px;">Vías principales accesibles</li>
+                                        <li style="margin-bottom: 5px;">Centros comerciales cerca</li>
+                                        <li>Parques y áreas verdes</li>
+                                    </ul>
+                                </div>
+                                <div style="background: #fff5f5; padding: 15px; border-radius: 8px;">
+                                    <h4 style="margin-top: 0; color: var(--risk);">✘ Desventajas</h4>
+                                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                                        <li style="margin-bottom: 5px;">Zonas industriales cercanas</li>
+                                        <li style="margin-bottom: 5px;">Accesos complicados</li>
+                                        <li style="margin-bottom: 5px;">Falta de servicios básicos</li>
+                                        <li>Altos niveles de tráfico</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Rentabilidad -->
+            <div class="swiper-slide section-slide roi-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h2>Rentabilidad</h2>
+                    <div class="content-block">
+                        <p style="font-size: 1.2rem; margin-bottom: 25px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                            Métricas financieras para evaluar el retorno de inversión
+                        </p>
+                    </div>
+                    
+                    <div class="content-block" style="transition-delay: 0.2s;">
+                        <div class="method-card roi-card">
+                            <h3 style="color: var(--roi);"><span>3</span> Cálculo de ROI</h3>
+                            <p>Indicadores clave para evaluar el desempeño financiero de la inversión.</p>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-item" style="border-color: var(--roi);">
+                                    <h4>Cap Rate</h4>
+                                    <p>(Ingreso Anual - Gastos) / Precio de Compra × 100</p>
+                                </div>
+                                <div class="metric-item" style="border-color: var(--roi);">
+                                    <h4>Cash Flow</h4>
+                                    <p>Ingresos mensuales - Gastos (incluye hipoteca)</p>
+                                </div>
+                                <div class="metric-item" style="border-color: var(--roi);">
+                                    <h4>ROI Anual</h4>
+                                    <p>(Ganancia Neta / Inversión Total) × 100</p>
+                                </div>
+                                <div class="metric-item" style="border-color: var(--roi);">
+                                    <h4>Valor Futuro</h4>
+                                    <p>Proyección de plusvalía en 5-10 años</p>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #faf5ff; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid var(--roi);">
+                                <h4 style="margin-top: 0; color: var(--roi);">Objetivos Ideales</h4>
+                                <p style="margin-bottom: 0; font-size: 0.9rem;">
+                                    <strong>Cap Rate:</strong> 8%+ (mercados emergentes) / 5-7% (mercados estables)<br>
+                                    <strong>Cash Flow:</strong> Mínimo 10% del ingreso bruto después de gastos<br>
+                                    <strong>ROI:</strong> 15%+ anual considerando apreciación
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6: Riesgo -->
+            <div class="swiper-slide section-slide risk-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h2>Evaluación de Riesgo</h2>
+                    <div class="content-block">
+                        <p style="font-size: 1.2rem; margin-bottom: 25px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                            Identificación y mitigación de factores potencialmente adversos
+                        </p>
+                    </div>
+                    
+                    <div class="content-block" style="transition-delay: 0.2s;">
+                        <div class="method-card risk-card">
+                            <h3 style="color: var(--risk);"><span>4</span> Due Diligence</h3>
+                            <p>Proceso para identificar y cuantificar riesgos potenciales en la inversión.</p>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                                <div>
+                                    <h4 style="color: var(--risk); margin-bottom: 10px;">Factores de Riesgo</h4>
+                                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                                        <li style="margin-bottom: 8px;">Problemas legales (títulos, gravámenes)</li>
+                                        <li style="margin-bottom: 8px;">Zonificación y regulaciones</li>
+                                        <li style="margin-bottom: 8px;">Saturación del mercado</li>
+                                        <li style="margin-bottom: 8px;">Entorno socioeconómico</li>
+                                        <li>Tendencias demográficas</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--accessibility); margin-bottom: 10px;">Mitigación</h4>
+                                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                                        <li style="margin-bottom: 8px;">Inspección profesional</li>
+                                        <li style="margin-bottom: 8px;">Estudio de títulos notarial</li>
+                                        <li style="margin-bottom: 8px;">Análisis de tendencias históricas</li>
+                                        <li style="margin-bottom: 8px;">Seguros adecuados</li>
+                                        <li>Cláusulas protectoras en contrato</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Rehabilitación -->
+            <div class="swiper-slide section-slide rehab-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h2>Rehabilitación</h2>
+                    <div class="content-block">
+                        <p style="font-size: 1.2rem; margin-bottom: 25px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                            Maximizar valor mediante mejoras estratégicas (BRRRR)
+                        </p>
+                    </div>
+                    
+                    <div class="content-block" style="transition-delay: 0.2s;">
+                        <div class="method-card rehab-card">
+                            <h3 style="color: var(--rehab);"><span>5</span> Estrategia BRRRR</h3>
+                            <p>Buy, Rehab, Rent, Refinance, Repeat - El ciclo completo de inversión con rehabilitación.</p>
+                            
+                            <div style="display: flex; overflow-x: auto; gap: 15px; padding-bottom: 10px; margin-top: 20px;">
+                                <div style="flex: 0 0 200px; background: #fffaf0; padding: 15px; border-radius: 8px; border-left: 4px solid var(--rehab);">
+                                    <h4 style="margin-top: 0; color: var(--rehab);">1. Compra</h4>
+                                    <p style="font-size: 0.85rem;">Adquirir por debajo del valor de mercado con margen para mejoras</p>
+                                </div>
+                                <div style="flex: 0 0 200px; background: #fffaf0; padding: 15px; border-radius: 8px; border-left: 4px solid var(--rehab);">
+                                    <h4 style="margin-top: 0; color: var(--rehab);">2. Rehabilitación</h4>
+                                    <p style="font-size: 0.85rem;">Mejoras que maximicen valor (cocina, baños, fachada)</p>
+                                </div>
+                                <div style="flex: 0 0 200px; background: #fffaf0; padding: 15px; border-radius: 8px; border-left: 4px solid var(--rehab);">
+                                    <h4 style="margin-top: 0; color: var(--rehab);">3. Renta</h4>
+                                    <p style="font-size: 0.85rem;">Generar flujo de efectivo con inquilinos calificados</p>
+                                </div>
+                                <div style="flex: 0 0 200px; background: #fffaf0; padding: 15px; border-radius: 8px; border-left: 4px solid var(--rehab);">
+                                    <h4 style="margin-top: 0; color: var(--rehab);">4. Refinanciar</h4>
+                                    <p style="font-size: 0.85rem;">Obtener nuevo financiamiento basado en valor mejorado</p>
+                                </div>
+                                <div style="flex: 0 0 200px; background: #fffaf0; padding: 15px; border-radius: 8px; border-left: 4px solid var(--rehab);">
+                                    <h4 style="margin-top: 0; color: var(--rehab);">5. Repetir</h4>
+                                    <p style="font-size: 0.85rem;">Reinvertir capital en nueva propiedad</p>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #fffaf0; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid var(--rehab);">
+                                <h4 style="margin-top: 0; color: var(--rehab);">Mejoras con Mayor ROI</h4>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;">
+                                    <div style="font-size: 0.8rem; background: white; padding: 8px; border-radius: 5px; text-align: center;">Cocina (75-100%)</div>
+                                    <div style="font-size: 0.8rem; background: white; padding: 8px; border-radius: 5px; text-align: center;">Baños (70-90%)</div>
+                                    <div style="font-size: 0.8rem; background: white; padding: 8px; border-radius: 5px; text-align: center;">Fachada (50-75%)</div>
+                                    <div style="font-size: 0.8rem; background: white; padding: 8px; border-radius: 5px; text-align: center;">Pisos (60-80%)</div>
+                                    <div style="font-size: 0.8rem; background: white; padding: 8px; border-radius: 5px; text-align: center;">Iluminación (40-60%)</div>
+                                    <div style="font-size: 0.8rem; background: white; padding: 8px; border-radius: 5px; text-align: center;">Jardín (30-50%)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 8: Contacto -->
+            <div class="swiper-slide section-slide">
+                <div class="slide-mask"></div>
+                <div class="slide-content">
+                    <h2 style="color: var(--primary);">¿Listo para aplicar el CARRR?</h2>
+                    <div class="content-block">
+                        <p style="font-size: 1.2rem; margin-bottom: 30px;">Toma decisiones inmobiliarias con fundamentos sólidos</p>
+                    </div>
+                   <div class="qr-container">
+        <img src="https://alexiscerda.com.mx/presentaciones/Community/qr.png" alt="Escanea para unirte a FP Network" class="qr-code">
+        <p class="qr-caption">Escanea este código QR<br>para acceder ahora a FPNetwork</p>
+      </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Paginación y navegación -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+    
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Inicializar Swiper
+        const swiper = new Swiper('.swiper-container', {
+            direction: 'vertical',
+            loop: false,
+            speed: 1000,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            mousewheel: true,
+            keyboard: true,
+            effect: 'slide',
+            fadeEffect: {
+                crossFade: false
+            },
+            preloadImages: true,
+            updateOnWindowResize: true,
+            
+            on: {
+                init: function() {
+                    animateSlide(this.slides[this.activeIndex]);
+                },
+                slideChange: function() {
+                    const currentSlide = this.slides[this.activeIndex];
+                    const mask = currentSlide.querySelector('.slide-mask');
+                    
+                    if (mask) {
+                        mask.style.transform = 'scaleY(1)';
+                        mask.style.transition = 'transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1)';
+                        setTimeout(() => {
+                            mask.style.transform = 'scaleY(0)';
+                        }, 100);
+                    }
+                    
+                    setTimeout(() => {
+                        animateSlide(currentSlide);
+                    }, 300);
+                }
+            }
+        });
+        
+        // Función para animar elementos del slide
+        function animateSlide(slide) {
+            const blocks = slide.querySelectorAll('.content-block');
+            
+            blocks.forEach((block, index) => {
+                setTimeout(() => {
+                    block.classList.add('active');
+                }, index * 200);
+            });
+        }
+        
+        // Observador para animaciones al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.content-block').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

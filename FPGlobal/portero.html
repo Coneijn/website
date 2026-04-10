@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Portero - Control de Acceso</title>
+    <!-- Tailwind CSS CDN para estilos rápidos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0; /* Light blue-gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative; /* For logout button positioning */
+        }
+        #reader {
+            width: 100%;
+            max-width: 400px; /* Limit QR scanner width */
+            margin: 0 auto;
+            border: 2px solid #cbd5e0; /* Light gray border */
+            border-radius: 0.5rem;
+            overflow: hidden; /* Ensure video stays within bounds */
+        }
+        .message-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            font-weight: bold;
+        }
+        .message-box.success { background-color: #d1fae5; color: #065f46; } /* Green for success */
+        .message-box.warning { background-color: #fef3c7; color: #92400e; } /* Yellow for warning */
+        .message-box.error { background-color: #fee2e2; color: #991b1b; } /* Red for error */
+        .logout-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: #ef4444; /* Red */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: background-color 0.2s;
+        }
+        .logout-btn:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="logoutBtn" class="logout-btn hidden">Cerrar Sesión</button>
+        <h1 class="text-3xl font-bold text-gray-800 mb-6" id="headerTitle">Panel de Portero</h1>
+
+        <!-- Login Section -->
+        <div id="loginSection">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Iniciar Sesión</h2>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Usuario:</label>
+                    <input type="text" id="username" name="username" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña:</label>
+                    <input type="password" id="password" name="password" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <button type="submit"
+                        class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Ingresar
+                </button>
+            </form>
+            <div id="loginMessage" class="message-box mt-4 hidden"></div>
+        </div>
+
+        <!-- Scanner Section -->
+        <div id="scannerSection" class="hidden">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Escáner QR</h2>
+            <div id="reader"></div>
+            <div id="qrScanMessage" class="message-box mt-4 hidden"></div>
+            <p class="text-sm text-gray-500 mt-2">Escanea el código QR del boleto del invitado.</p>
+        </div>
+    </div>
+
+    <!-- Librería para el escáner QR (html5-qrcode) -->
+    <!-- CAMBIO AQUÍ: Ahora apunta a la versión local -->
+    <script src="js/html5-qrcode.min.js"></script>
+    <script>
+        // portero.js
+        // Lógica para el panel del portero
+
+        // Referencias a elementos del DOM
+        const loginSection = document.getElementById('loginSection');
+        const scannerSection = document.getElementById('scannerSection');
+        const loginForm = document.getElementById('loginForm');
+        const loginMessage = document.getElementById('loginMessage');
+        const qrScanMessage = document.getElementById('qrScanMessage');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const headerTitle = document.getElementById('headerTitle');
+
+        // URL base de tu API PHP
+        const API_BASE_URL = 'api.php';
+
+        let html5QrCodeScanner; // Variable para el escáner QR
+
+        /**
+         * Muestra un mensaje en un elemento específico.
+         * @param {HTMLElement} element El elemento donde se mostrará el mensaje.
+         * @param {string} message El texto del mensaje.
+         * @param {string} typeClass La clase CSS para el tipo de mensaje (success, warning, error).
+         */
+        function showMessage(element, message, typeClass) {
+            element.textContent = message;
+            element.className = `message-box mt-4 ${typeClass}`;
+            element.classList.remove('hidden');
+        }
+
+        /**
+         * Oculta un mensaje.
+         * @param {HTMLElement} element El elemento del mensaje a ocultar.
+         */
+        function hideMessage(element) {
+            element.classList.add('hidden');
+        }
+
+        /**
+         * Inicializa el escáner QR.
+         */
+        function startQrScanner() {
+            // Añadimos una verificación para asegurar que Html5QrcodeScanner esté definido
+            if (typeof Html5QrcodeScanner !== 'undefined') {
+                html5QrCodeScanner = new Html5QrcodeScanner(
+                    "reader",
+                    { fps: 10, qrbox: { width: 250, height: 250 } },
+                    /* verbose= */ false
+                );
+                html5QrCodeScanner.render(onScanSuccess, onScanError);
+                console.log("QR Scanner initialized successfully.");
+            } else {
+                console.error("Html5QrcodeScanner is not defined. Retrying scanner initialization in 100ms...");
+                setTimeout(startQrScanner, 100); // Reintentar la inicialización
+            }
+        }
+
+        /**
+         * Callback para cuando el QR es escaneado exitosamente.
+         * @param {string} decodedText El texto decodificado del QR.
+         */
+        async function onScanSuccess(decodedText) {
+            console.log(`QR code scanned: ${decodedText}`);
+            html5QrCodeScanner.pause(); // Pausar el escáner para evitar múltiples lecturas rápidas
+
+            // Extraer el folio de la URL del QR
+            const url = new URL(decodedText);
+            const folio = url.searchParams.get('folio');
+
+            if (!folio) {
+                showMessage(qrScanMessage, 'QR inválido: No se encontró el folio.', 'error');
+                html5QrCodeScanner.resume(); // Reanudar el escáner
+                return;
+            }
+
+            try {
+                // Enviar el folio al backend para el check-in
+                const response = await fetch(`${API_BASE_URL}/check_in`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ folio: folio })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    if (result.status === 'checked_in') {
+                        showMessage(qrScanMessage, `¡Bienvenido, ${result.nombre_completo}! Acceso concedido.`, 'success');
+                    } else if (result.status === 'already_checked_in') {
+                        showMessage(qrScanMessage, `¡Alerta! ${result.nombre_completo} ya ha ingresado al evento (a las ${result.hora_entrada}).`, 'warning');
+                    }
+                } else {
+                    showMessage(qrScanMessage, `Error: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error al procesar check-in:', error);
+                showMessage(qrScanMessage, 'Error de conexión o del servidor al procesar el check-in.', 'error');
+            } finally {
+                // Reanudar el escáner después de un breve retraso para que el usuario lea el mensaje
+                setTimeout(() => {
+                    html5QrCodeScanner.resume();
+                    hideMessage(qrScanMessage); // Ocultar mensaje después de reanudar
+                }, 3000); // 3 segundos de pausa
+            }
+        }
+
+        /**
+         * Callback para errores de escaneo.
+         * @param {string} errorMessage El mensaje de error.
+         */
+        function onScanError(errorMessage) {
+            // console.warn(`QR Scan Error: ${errorMessage}`); // Descomentar para depuración
+            // Puedes mostrar un mensaje de error si es persistente o grave
+        }
+
+        /**
+         * Maneja el inicio de sesión del portero.
+         */
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessage(loginMessage);
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage(loginMessage, result.message, 'success');
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', result.user.username);
+                    localStorage.setItem('rol', result.user.rol);
+                    checkLoginStatus(); // Actualizar la interfaz
+                } else {
+                    showMessage(loginMessage, result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error en el login:', error);
+                showMessage(loginMessage, 'Error de conexión o del servidor.', 'error');
+            }
+        });
+
+        /**
+         * Maneja el cierre de sesión del portero.
+         */
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/logout`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('rol');
+                    if (html5QrCodeScanner) {
+                        await html5QrCodeScanner.stop(); // Detener el escáner
+                        html5QrCodeScanner = null;
+                    }
+                    checkLoginStatus(); // Actualizar la interfaz
+                    showMessage(loginMessage, 'Sesión cerrada exitosamente.', 'success');
+                } else {
+                    showMessage(loginMessage, result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
+                showMessage(loginMessage, 'Error al intentar cerrar sesión.', 'error');
+            }
+        });
+
+        /**
+         * Verifica el estado de autenticación al cargar la página.
+         */
+        async function checkLoginStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/check_auth_status`);
+                const result = await response.json();
+
+                if (result.authenticated && (result.rol === 'portero' || result.rol === 'admin')) {
+                    loginSection.classList.add('hidden');
+                    scannerSection.classList.remove('hidden');
+                    logoutBtn.classList.remove('hidden');
+                    headerTitle.textContent = `Panel de Portero (${result.user})`;
+                    startQrScanner(); // Iniciar el escáner
+                } else {
+                    loginSection.classList.remove('hidden');
+                    scannerSection.classList.add('hidden');
+                    logoutBtn.classList.add('hidden');
+                    headerTitle.textContent = 'Panel de Portero';
+                    if (html5QrCodeScanner) {
+                        await html5QrCodeScanner.stop(); // Asegurarse de que el escáner esté detenido
+                        html5QrCodeScanner = null;
+                    }
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('rol');
+                }
+            } catch (error) {
+                console.error('Error al verificar estado de autenticación:', error);
+                loginSection.classList.remove('hidden');
+                scannerSection.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                headerTitle.textContent = 'Panel de Portero';
+                if (html5QrCodeScanner) {
+                    await html5QrCodeScanner.stop();
+                    html5QrCodeScanner = null;
+                }
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                localStorage.removeItem('rol');
+                showMessage(loginMessage, 'No se pudo conectar al servidor para verificar la sesión.', 'error');
+            }
+        }
+
+        // Ejecutar la verificación de estado de login al cargar la página
+        document.addEventListener('DOMContentLoaded', checkLoginStatus);
+    </script>
+</body>
+</html>

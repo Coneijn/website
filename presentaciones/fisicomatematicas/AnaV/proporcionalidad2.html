@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso a Paso: Máquina de Bolsas</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1d4ed8;
+            --bg: #eff6ff;
+            --text: #1e293b;
+            --accent: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+            padding: 30px;
+            border-top: 6px solid var(--primary);
+        }
+
+        h1 { color: var(--primary); text-align: center; margin-top: 0; }
+        
+        .problema-caja {
+            background: #f8fafc;
+            padding: 15px;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            background: white;
+            text-align: center;
+        }
+
+        th, td {
+            border: 2px solid #cbd5e1;
+            padding: 12px;
+            font-size: 1.1rem;
+        }
+
+        th { background-color: #f1f5f9; color: #334155; }
+        
+        td.valor { 
+            font-weight: bold; 
+            color: var(--primary);
+            transition: background-color 0.5s ease;
+        }
+
+        .explicacion-caja {
+            min-height: 120px;
+            background: #e0f2fe;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #bae6fd;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .math {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: var(--secondary);
+            border: 1px solid #bae6fd;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover { background: var(--secondary); }
+        button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        .animar-celda { background-color: #bbf7d0 !important; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Resolviendo el problema de las bolsas</h1>
+    
+    <div class="problema-caja">
+        <strong>Problema:</strong> Una máquina produce, en promedio, <span class="highlight">125 bolsas</span> de papel en <span class="highlight">un minuto</span>.
+    </div>
+
+    <table>
+        <tr>
+            <th>Cantidad de bolsas</th>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+            <td>5</td>
+            <td>15</td>
+        </tr>
+        <tr>
+            <th>Tiempo (segundos)</th>
+            <td id="celda-1" class="valor">?</td>
+            <td id="celda-2" class="valor">?</td>
+            <td id="celda-3" class="valor">?</td>
+            <td id="celda-4" class="valor">?</td>
+            <td id="celda-5" class="valor">?</td>
+            <td id="celda-15" class="valor">?</td>
+        </tr>
+    </table>
+
+    <div class="explicacion-caja" id="texto-explicacion">
+        <strong>Paso 0: ¡Cuidado con la trampa!</strong><br><br>
+        El problema nos da el tiempo en <strong>minutos</strong>, pero la tabla nos pide el tiempo en <strong>segundos</strong>.<br>
+        Sabemos que 1 minuto = 60 segundos. Por lo tanto, nuestro dato base es: <br><br>
+        <center><span class="math">125 bolsas = 60 segundos</span></center>
+    </div>
+
+    <button id="btn-siguiente" onclick="siguientePaso()">Empezar cálculos</button>
+</div>
+
+<script>
+    let pasoActual = 0;
+    const btn = document.getElementById('btn-siguiente');
+    const explicacion = document.getElementById('texto-explicacion');
+
+    // Función para actualizar celda con animación
+    function actualizarCelda(id, valor) {
+        const celda = document.getElementById(id);
+        celda.innerText = valor;
+        celda.classList.add('animar-celda');
+        setTimeout(() => celda.classList.remove('animar-celda'), 1000);
+    }
+
+    function siguientePaso() {
+        pasoActual++;
+
+        switch(pasoActual) {
+            case 1:
+                // Paso 1: Encontrar el valor unitario (1 bolsa)
+                explicacion.innerHTML = `
+                    <strong>Paso 1: Calcular 1 bolsa (Valor Unitario)</strong><br><br>
+                    Usamos una regla de 3 con nuestros datos base (125 bolsas = 60 seg):<br>
+                    <span class="math">X = (1 bolsa × 60 seg) ÷ 125 bolsas</span><br>
+                    <span class="math">X = 60 ÷ 125 = 0.48 segundos</span><br><br>
+                    ¡Listo! 1 bolsa tarda <strong>0.48 segundos</strong>. A esto se le llama <em>Valor Unitario</em> o Constante (k).
+                `;
+                actualizarCelda('celda-1', '0.48');
+                btn.innerText = "Siguiente: Calcular 2 bolsas";
+                break;
+            
+            case 2:
+                // Paso 2: Calcular 2 bolsas
+                explicacion.innerHTML = `
+                    <strong>Paso 2: Calcular 2 bolsas</strong><br><br>
+                    Como ya tenemos el Valor Unitario (0.48 seg), ya no necesitamos hacer reglas de 3 largas. Solo multiplicamos la cantidad de bolsas por nuestra constante:<br><br>
+                    <center><span class="math">2 bolsas × 0.48 seg = 0.96 segundos</span></center>
+                `;
+                actualizarCelda('celda-2', '0.96');
+                btn.innerText = "Siguiente: Calcular 3 bolsas";
+                break;
+
+            case 3:
+                explicacion.innerHTML = `
+                    <strong>Paso 3: Calcular 3 bolsas</strong><br><br>
+                    Seguimos aplicando nuestra constante de proporcionalidad (0.48):<br><br>
+                    <center><span class="math">3 bolsas × 0.48 seg = 1.44 segundos</span></center>
+                `;
+                actualizarCelda('celda-3', '1.44');
+                btn.innerText = "Siguiente: Calcular 4 bolsas";
+                break;
+
+            case 4:
+                explicacion.innerHTML = `
+                    <strong>Paso 4: Calcular 4 bolsas</strong><br><br>
+                    Multiplicamos:<br><br>
+                    <center><span class="math">4 bolsas × 0.48 seg = 1.92 segundos</span></center>
+                `;
+                actualizarCelda('celda-4', '1.92');
+                btn.innerText = "Siguiente: Calcular 5 bolsas";
+                break;
+
+            case 5:
+                explicacion.innerHTML = `
+                    <strong>Paso 5: Calcular 5 bolsas</strong><br><br>
+                    Multiplicamos:<br><br>
+                    <center><span class="math">5 bolsas × 0.48 seg = 2.40 segundos</span></center>
+                `;
+                actualizarCelda('celda-5', '2.4');
+                btn.innerText = "Siguiente: Calcular 15 bolsas";
+                break;
+
+            case 6:
+                // Paso final: Calcular 15 bolsas y responder inciso B
+                explicacion.innerHTML = `
+                    <strong>Paso final: Calcular 15 bolsas</strong><br><br>
+                    Incluso si el número salta a 15, la regla es la misma:<br>
+                    <center><span class="math">15 bolsas × 0.48 seg = 7.20 segundos</span></center><br>
+                    <hr>
+                    <strong>Respuesta al inciso b):</strong> ¿Cuál es el valor unitario? <br>
+                    <strong>Respuesta: 0.48 segundos</strong> (es el tiempo que toma hacer la unidad, es decir, 1 sola bolsa).
+                `;
+                actualizarCelda('celda-15', '7.2');
+                btn.innerText = "¡Ejercicio Completado!";
+                btn.disabled = true;
+                break;
+        }
+    }
+</script>
+
+</body>
+</html>

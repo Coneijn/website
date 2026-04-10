@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Movimiento Rectilíneo Uniforme (MRU)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AÑADIDO: Cargamos MathJax para renderizar fórmulas LaTeX (SOLO para las soluciones) -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script"></script>
+    
+    <!-- Estilos CSS personalizados para la paleta de colores, las animaciones y la apariencia --><style>
+        /* Paleta de colores "Juguetona" */
+        :root {
+            --bg-dark: #111827; /* Gris oscuro (slate-900) */
+            --text-light: #F3F4F6; /* Gris claro (gray-100) */
+            --primary: #3B82F6; /* Azul (blue-500) */
+            --secondary: #EC4899; /* Rosa (pink-500) */
+            --accent: #F59E0B; /* Ámbar (amber-500) */
+            --canvas-bg: #1F2937; /* gray-800 para canvas */
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden; /* Evita el scroll horizontal causado por las animaciones */
+        }
+
+        /* Contenedor para las animaciones de fondo */
+        #background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Formas geométricas animadas */
+        .shape {
+            position: absolute;
+            opacity: 0.1; /* Un poco menos opacas pero más grandes */
+            animation: mru-move linear infinite;
+            bottom: -200px; /* ¡CORREGIDO! Empezar fuera de la pantalla */
+        }
+
+        .shape.circle {
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        .shape.square {
+            background-color: var(--secondary);
+            transform: rotate(45deg);
+        }
+
+        .shape.triangle {
+            width: 0;
+            height: 0;
+            border-left: 0 solid transparent; /* Se definirá en JS */
+            border-right: 0 solid transparent; /* Se definirá en JS */
+            border-bottom: 0 solid var(--accent); /* Se definirá en JS */
+        }
+        
+        /* Diferentes "velocidades" (duraciones de animación) */
+        .shape:nth-child(1) { left: 5%; animation-duration: 25s; animation-delay: -2s; width: 120px; height: 120px;}
+        .shape:nth-child(2) { left: 15%; animation-duration: 18s; animation-delay: -5s; width: 90px; height: 90px;}
+        .shape:nth-child(3) { left: 25%; animation-duration: 30s; animation-delay: -1s; width: 150px; height: 150px;}
+        .shape:nth-child(4) { left: 35%; animation-duration: 22s; animation-delay: -8s; width: 110px; height: 110px;}
+        .shape:nth-child(5) { left: 45%; animation-duration: 28s; animation-delay: -3s; width: 130px; height: 130px;}
+        .shape:nth-child(6) { left: 55%; animation-duration: 16s;  animation-delay: -10s; width: 80px; height: 80px;}
+        .shape:nth-child(7) { left: 65%; animation-duration: 24s; animation-delay: -4s; width: 100px; height: 100px;}
+        .shape:nth-child(8) { left: 75%; animation-duration: 20s; animation-delay: -6s; width: 140px; height: 140px;}
+        .shape:nth-child(9) { left: 85%; animation-duration: 27s; animation-delay: -12s; width: 115px; height: 115px;}
+        .shape:nth-child(10) { left: 95%; animation-duration: 23s; animation-delay: -7s; width: 95px; height: 95px;}
+
+
+        /* Animación MRU (movimiento "uniforme") */
+        @keyframes mru-move {
+            from {
+                /* Empezar desde la posición 'bottom' definida, sin transform vertical */
+                transform: translateY(0) rotate(0deg);
+            }
+            to {
+                /* Mover hacia arriba 150% de la altura de la pantalla + la posición inicial */
+                transform: translateY(-160vh) rotate(360deg);
+            }
+        }
+
+        /* Estilo para las secciones de la presentación */
+        section {
+            background-color: rgba(31, 41, 55, 0.8); /* gray-800 con transparencia */
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem; /* rounded-3xl */
+            padding: 2.5rem; /* p-10 */
+            margin-bottom: 2.5rem; /* mb-10 */
+            border: 1px solid rgba(75, 85, 99, 0.5); /* gray-600 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        h1 {
+            color: var(--text-light);
+            font-size: 3rem; /* text-5xl */
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 15px var(--primary);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2.25rem; /* text-3xl */
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            font-size: 1.5rem; /* text-xl */
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Estilos para el canvas */
+        canvas {
+            background-color: var(--canvas-bg); /* gray-800 */
+            border-radius: 0.75rem; /* rounded-xl */
+            width: 100%;
+            border: 1px solid var(--primary);
+        }
+        
+        /* Estilos para controles interactivos */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+            background-color: rgba(17, 24, 39, 0.7); /* gray-900 */
+            padding: 1rem;
+            border-radius: 0.75rem;
+        }
+        
+        .controls label {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 500;
+        }
+        
+        .controls input[type="range"] {
+            accent-color: var(--secondary);
+            flex-grow: 1;
+            min-width: 150px;
+        }
+        
+        .controls span {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 80px;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2563EB; /* blue-600 */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        .btn-secondary:hover {
+            background-color: #D946EF; /* pink-600 */
+            box-shadow: 0 4px 10px rgba(236, 72, 153, 0.4);
+        }
+        
+        /* AÑADIDO: Botón más pequeño para revelar pasos */
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem; /* text-sm */
+        }
+        
+        /* AÑADIDO: Clase 'hidden' de Tailwind (aunque JS la usará, es bueno tenerla) */
+        .hidden {
+            display: none;
+        }
+
+        /* Estilo para el código y fórmulas */
+        code { /* Se sigue usando para código no-matemático */
+            background-color: #374151; /* gray-700 */
+            color: var(--accent);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem; /* rounded-md */
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+
+        .formula-box {
+            background-color: rgba(17, 24, 39, 0.5); /* gray-900 */
+            padding: 1rem;
+            border-radius: 0.75rem; /* rounded-xl */
+            border-left: 4px solid var(--secondary);
+            font-size: 1.25rem; /* text-xl */
+            font-family: 'Courier New', Courier, monospace; /* <-- REVERTIDO */
+            text-align: center;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        
+        .triangle-magic {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            padding: 1rem;
+        }
+        .triangle-d {
+            color: var(--accent);
+        }
+        .triangle-v {
+            color: var(--primary);
+        }
+        .triangle-t {
+            color: var(--secondary);
+        }
+        
+        /* AÑADIDO: Estilo para los pasos de la solución */
+        .solution-step {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #374151; /* gray-700 */
+        }
+        .solution-step:last-child {
+            border-bottom: none;
+        }
+        .solution-step p {
+            margin-bottom: 0.5rem;
+        }
+        
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Contenedor de las animaciones de fondo --><div id="background-animation">
+        <div class="shape circle" style="--size: 120px; --color: var(--primary);"></div>
+        <div class="shape square" style="--size: 90px; --color: var(--secondary);"></div>
+        <div class="shape triangle" style="--size: 150px; --color: var(--accent);"></div>
+        <div class="shape circle" style="--size: 110px; --color: var(--primary);"></div>
+        <div class="shape square" style="--size: 130px; --color: var(--secondary);"></div>
+        <div class="shape triangle" style="--size: 80px; --color: var(--accent);"></div>
+        <div class="shape circle" style="--size: 100px; --color: var(--primary);"></div>
+        <div class="shape square" style="--size: 140px; --color: var(--secondary);"></div>
+        <div class="shape triangle" style="--size: 115px; --color: var(--accent);"></div>
+        <div class="shape circle" style="--size: 95px; --color: var(--primary);"></div>
+        <div class="shape square" style="--size: 125px; --color: var(--secondary);"></div>
+        <div class="shape triangle" style="--size: 105px; --color: var(--accent);"></div>
+    </div>
+
+    <!-- Contenedor principal de la presentación --><main class="max-w-5xl mx-auto relative z-10">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-6xl font-bold">
+                Movimiento Rectilíneo Uniforme (MRU)
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mt-4">Una presentación interactiva de Cinemática</p>
+        </header>
+
+        <!-- 1. Definición --><section id="definicion">
+            <h2>1. ¿Qué es el MRU?</h2>
+            <p class="text-lg">
+                El Movimiento Rectilíneo Uniforme (MRU) es el movimiento más simple de todos. Lo definen tres características clave:
+            </p>
+            <ul class="list-disc list-inside text-lg space-y-2 my-4 pl-4">
+                <li><strong>Movimiento:</strong> Un objeto cambia su posición a lo largo del tiempo.</li>
+                <li><strong>Rectilíneo:</strong> El camino que sigue el objeto es una <strong class="text-pink-400">línea recta</strong>. No hay curvas.</li>
+                <li><strong>Uniforme:</strong> La velocidad del objeto <strong class="text-pink-400">es constante</strong>. No acelera ni frena.</li>
+            </ul>
+            <div class="bg-gray-900 p-6 rounded-xl border-l-4 border-primary mt-6">
+                <p class="text-xl font-medium text-blue-300">
+                    Consecuencia Principal: En un MRU, el objeto recorre <strong class="text-white">distancias iguales</strong> en <strong class="text-white">tiempos iguales</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. Teoría y Fórmulas --><section id="teoria">
+            <h2>2. Teoría y Fórmulas</h2>
+            
+            <h3>A. Las 3 Fórmulas del MRU</h3>
+            <p>Todo el MRU se describe con tres variables: Distancia (d), Velocidad (v) y Tiempo (t).</p>
+            <div class="formula-box">
+                <!-- REVERTIDO -->
+                Velocidad = Distancia / Tiempo &nbsp;&nbsp; ( <code>v = d / t</code> )
+            </div>
+            
+            <p class="text-lg my-4">Para despejar fácilmente, usamos el "Triángulo Mágico":</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="triangle-magic bg-gray-900 rounded-xl p-6">
+                    <div class="triangle-d">d</div>
+                    <div class="border-t-4 border-gray-400 w-1/2 mx-auto my-2"></div>
+                    <span class="triangle-v">v</span> &times; <span class="triangle-t">t</span>
+                </div>
+                <ul class="list-none space-y-4 text-xl">
+                    <!-- REVERTIDO -->
+                    <li><strong class="text-accent">Calcular Distancia (d):</strong> <code>d = v &times; t</code></li>
+                    <li><strong class="text-primary">Calcular Velocidad (v):</strong> <code>v = d / t</code></li>
+                    <li><strong class="text-secondary">Calcular Tiempo (t):</strong> <code>t = d / v</code></li>
+                </ul>
+            </div>
+
+            <h3>B. Conocimiento Previo Requerido</h3>
+            <p>Para resolver problemas complejos, necesitamos estas herramientas:</p>
+            <ul class="list-disc list-inside space-y-2 my-4 pl-4 text-lg">
+                <li>
+                    <strong>Prefijos del SI:</strong>
+                    <!-- REVERTIDO -->
+                    <code>kilo (k) = 10<sup>3</sup></code>,
+                    <code>Mega (M) = 10<sup>6</sup></code>,
+                    <code>mili (m) = 10<sup>-3</sup></code>,
+                    <code>micro (&mu;) = 10<sup>-6</sup></code>.
+                </li>
+                <li>
+                    <strong>Notación Científica:</strong> Para escribir números muy grandes o pequeños.
+                    <!-- REVERTIDO -->
+                    Ej: <code>5,400,000</code> se escribe <code>5.4 &times; 10<sup>6</sup></code>.
+                </li>
+                <li>
+                    <strong>Conversión de Unidades:</strong> ¡Esencial! No podemos mezclar km/h con segundos.
+                    <br>
+                    <!-- REVERTIDO -->
+                    Factor clave: <code>1 m/s = 3.6 km/h</code>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 3. Ejercicios Resueltos --><section id="ejercicios">
+            <h2>3. Ejercicios Resueltos</h2>
+
+            <!-- AÑADIDO: Botón y estructura de pasos ocultos -->
+            <h3>Ejercicio 1: Calcular Distancia</h3>
+            <p class="text-lg font-medium">
+                <!-- REVERTIDO -->
+                La velocidad de la luz es <code>3 &times; 10<sup>8</sup> m/s</code>. ¿Cuántos <strong class="text-accent">kilómetros (km)</strong> recorrerá en 50 <strong class="text-accent">microsegundos (&mu;s)</strong>?
+            </p>
+            <button class="btn btn-secondary btn-sm mt-4 reveal-btn" data-exercise="ex1">Mostrar Siguiente Paso</button>
+            
+            <div class="bg-gray-900 p-4 mt-4 rounded-lg">
+                <!-- MANTENIDO: Pasos ocultos CON MathJax -->
+                <div class="solution-step hidden" data-exercise="ex1">
+                    <p><strong>1. Datos:</strong></p>
+                    $$v = 3 \times 10^8 \text{ m/s}$$
+                    $$t = 50 \ \mu\text{s}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex1">
+                    <p><strong>2. Conversión:</strong> Convertimos el tiempo a segundos.</p>
+                    $$t = 50 \times 10^{-6} \text{ s} = 5.0 \times 10^{-5} \text{ s}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex1">
+                    <p><strong>3. Fórmula:</strong></p>
+                    $$d = v \times t$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex1">
+                    <p><strong>4. Resolver:</strong></p>
+                    $$d = (3 \times 10^8 \text{ m/s}) \times (5.0 \times 10^{-5} \text{ s})$$
+                    $$d = 15 \times 10^{(8-5)} \text{ m} = 15 \times 10^3 \text{ m} = 15,000 \text{ m}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex1">
+                    <p><strong>5. Respuesta:</strong> Convertimos a kilómetros (1 km = 1000 m).</p>
+                    <p class="text-xl font-bold text-accent">$$d = 15 \text{ km}$$</p>
+                </div>
+            </div>
+
+            <!-- AÑADIDO: Botón y estructura de pasos ocultos -->
+            <h3 class="mt-8">Ejercicio 2: Calcular Velocidad</h3>
+            <p class="text-lg font-medium">
+                <!-- REVERTIDO -->
+                Un satélite recorre <code>2.4</code> <strong class="text-accent">Megámetros (Mm)</strong> en <code>5</code> minutos. Calcula su velocidad en <strong class="text-accent">m/s</strong>.
+            </p>
+            <button class="btn btn-secondary btn-sm mt-4 reveal-btn" data-exercise="ex2">Mostrar Siguiente Paso</button>
+            
+            <div class="bg-gray-900 p-4 mt-4 rounded-lg">
+                <!-- MANTENIDO: Pasos ocultos CON MathJax -->
+                <div class="solution-step hidden" data-exercise="ex2">
+                    <p><strong>1. Datos:</strong></p>
+                    $$d = 2.4 \text{ Mm}$$
+                    $$t = 5 \text{ min}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex2">
+                    <p><strong>2. Conversión:</strong> (¡Ambos datos deben convertirse!)</p>
+                    $$d = 2.4 \times 10^6 \text{ m}$$
+                    $$t = 5 \text{ min} \times \frac{60 \text{ s}}{1 \text{ min}} = 300 \text{ s } (ó \ 3 \times 10^2 \text{ s})$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex2">
+                    <p><strong>3. Fórmula:</strong></p>
+                    $$v = \frac{d}{t}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex2">
+                    <p><strong>4. Resolver:</strong></p>
+                    $$v = \frac{2.4 \times 10^6 \text{ m}}{300 \text{ s}}$$
+                    $$v = 8,000 \text{ m/s}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex2">
+                    <p><strong>5. Respuesta:</strong></p>
+                    <p class="text-xl font-bold text-primary">$$v = 8,000 \text{ m/s (ó } 8 \times 10^3 \text{ m/s)}$$</p>
+                </div>
+            </div>
+            
+            <!-- AÑADIDO: Botón y estructura de pasos ocultos -->
+            <h3 class="mt-8">Ejercicio 3: Calcular Tiempo</h3>
+            <p class="text-lg font-medium">
+                <!-- REVERTIDO -->
+                Un tren bala viaja a <code>324 km/h</code>. ¿Cuántos <strong class="text-accent">milisegundos (ms)</strong> tarda en atravesar un túnel de <code>4.5 km</code>?
+            </p>
+            <button class="btn btn-secondary btn-sm mt-4 reveal-btn" data-exercise="ex3">Mostrar Siguiente Paso</button>
+            
+            <div class="bg-gray-900 p-4 mt-4 rounded-lg">
+                <!-- MANTENIDO: Pasos ocultos CON MathJax -->
+                <div class="solution-step hidden" data-exercise="ex3">
+                    <p><strong>1. Datos:</strong></p>
+                    $$v = 324 \text{ km/h}$$
+                    $$d = 4.5 \text{ km}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex3">
+                    <p><strong>2. Conversión:</strong> Convertimos todo a metros y segundos.</p>
+                    $$v = 324 \text{ km/h} \div 3.6 = 90 \text{ m/s}$$
+                    $$d = 4.5 \text{ km} \times 1000 = 4500 \text{ m}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex3">
+                    <p><strong>3. Fórmula:</strong></p>
+                    $$t = \frac{d}{v}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex3">
+                    <p><strong>4. Resolver:</strong></p>
+                    $$t = \frac{4500 \text{ m}}{90 \text{ m/s}}$$
+                    $$t = 50 \text{ s}$$
+                </div>
+                <div class="solution-step hidden" data-exercise="ex3">
+                    <p><strong>5. Respuesta:</strong> Convertimos a milisegundos ($1 \text{ s} = 1000 \text{ ms}$).</p>
+                    <p class="text-xl font-bold text-secondary">$$t = 50,000 \text{ ms (ó } 5 \times 10^4 \text{ ms)}$$</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. y 5. Gráficas e Interpretación --><section id="graficas">
+            <h2>4. y 5. Gráficas del MRU y su Interpretación</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Gráfica 1: Posición vs. Tiempo (Canvas) --><div>
+                    <h3>Gráfica: Posición vs. Tiempo (d vs. t)</h3>
+                    <canvas id="dVsTCanvas" height="300"></canvas>
+                    <p class="mt-2 text-lg text-center">Siempre es una <strong class="text-primary">línea recta diagonal</strong>.</p>
+                    <h4 class="text-lg text-secondary font-semibold mt-4">Interpretación:</h4>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li>La <strong class="text-accent">PENDIENTE</strong> (inclinación) de la recta <strong class="text-accent">ES LA VELOCIDAD</strong>.</li>
+                        <li>Más inclinación = Más velocidad.</li>
+                        <li>Línea horizontal = Velocidad 0 (en reposo).</li>
+                    </ul>
+                </div>
+                
+                <!-- Gráfica 2: Velocidad vs. Tiempo (Canvas) --><div>
+                    <h3>Gráfica: Velocidad vs. Tiempo (v vs. t)</h3>
+                    <canvas id="vVsTCanvas" height="300"></canvas>
+                    <p class="mt-2 text-lg text-center">Siempre es una <strong class="text-secondary">línea recta horizontal</strong>.</p>
+                    <h4 class="text-lg text-secondary font-semibold mt-4">Interpretación:</h4>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li>La línea es horizontal porque la velocidad es <strong class="text-accent">constante</strong>.</li>
+                        <li>El <strong class="text-accent">ÁREA BAJO LA RECTA</strong> (el rectángulo) <strong class="text-accent">ES LA DISTANCIA</strong> recorrida.</li>
+                        <!-- REVERTIDO -->
+                        <li>Área = base &times; altura = <code>t &times; v = d</code></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Canvas 1: Simulador de Velocidad --><section id="interactivo-velocidad">
+            <h2>Canvas Interactivo 1: Simulador de Velocidad</h2>
+            <p class="text-lg mb-4">
+                <!-- REVERTIDO -->
+                ¡Interactúa con el MRU! Usa el deslizador para cambiar la velocidad (<code>v</code>) del objeto. Observa cómo una mayor velocidad hace que recorra la misma distancia en menos tiempo.
+            </p>
+            <canvas id="simuladorVelocidadCanvas" height="150"></canvas>
+            <div class="controls">
+                <label for="velocidadSlider">Velocidad:</label>
+                <input type="range" id="velocidadSlider" min="1" max="50" value="10">
+                <span id="velocidadValor">10 px/s</span>
+                <button id="resetVelocidad" class="btn btn-secondary">Reset</button>
+            </div>
+        </section>
+
+        <!-- Canvas 2: Gráfica del Ejercicio 3 --><section id="interactivo-grafica">
+            <h2>Canvas Interactivo 2: Gráfica Animada (Ejercicio 3)</h2>
+            <p class="text-lg mb-4">
+                <!-- REVERTIDO -->
+                Visualicemos el Ejercicio 3 (<code>v = 90 m/s</code>, <code>d = 4500 m</code>, <code>t = 50 s</code>).
+                Presiona "Iniciar" para ver cómo se dibuja la gráfica (d vs. t) en tiempo real, mostrando la relación uniforme entre la distancia y el tiempo.
+            </p>
+            <canvas id="animacionGraficaCanvas" height="400"></canvas>
+            <div class="controls">
+                <button id="iniciarGrafica" class="btn">Iniciar Animación del Gráfico</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript para los Canvas Interactivos --><script type="module">
+        // --- Variables de color CSS ---
+        const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+        const secondaryColor = getComputedStyle(document.documentElement).getPropertyValue('--secondary').trim();
+        const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-light').trim();
+        const canvasBg = getComputedStyle(document.documentElement).getPropertyValue('--canvas-bg').trim();
+
+        // --- Funciones de utilidad para Canvas ---
+        function setupCanvas(canvas) {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = canvas.height || 300; // Usar altura predefinida o 300px
+            return canvas.getContext('2d');
+        }
+
+        function drawAxes(ctx, W, H, padding, xLabel, yLabel, xMax, yMax, xUnit, yUnit) {
+            ctx.clearRect(0, 0, W, H);
+            
+            // Fondo del canvas
+            ctx.fillStyle = canvasBg;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = textColor;
+            ctx.strokeStyle = textColor;
+            ctx.lineWidth = 2;
+            ctx.font = '14px Arial';
+
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(padding, padding / 2);
+            ctx.lineTo(padding, H - padding);
+            ctx.stroke();
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(padding, H - padding);
+            ctx.lineTo(W - padding / 2, H - padding);
+            ctx.stroke();
+
+            // Flechas de los ejes
+            ctx.lineTo(W - padding / 2 - 10, H - padding - 5);
+            ctx.moveTo(W - padding / 2, H - padding);
+            ctx.lineTo(W - padding / 2 - 10, H - padding + 5);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(padding, padding / 2);
+            ctx.lineTo(padding - 5, padding / 2 + 10);
+            ctx.moveTo(padding, padding / 2);
+            ctx.lineTo(padding + 5, padding / 2 + 10);
+            ctx.stroke();
+
+
+            // Etiquetas de Ejes
+            ctx.save();
+            ctx.translate(padding / 3, H / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.textAlign = 'center';
+            ctx.fillText(yLabel, 0, 0);
+            ctx.restore();
+            
+            ctx.textAlign = 'center';
+            ctx.fillText(xLabel, W / 2, H - padding / 3);
+
+            // Etiquetas de valores (ejemplo simplificado)
+            ctx.textAlign = 'right';
+            ctx.fillText(yMax + yUnit, padding - 10, (padding / 2) + 10); // Ajuste de posición
+            ctx.fillText('0', padding - 10, H - padding + 5);
+            
+            ctx.textAlign = 'center';
+            ctx.fillText('0', padding, H - padding + 20);
+            ctx.fillText(xMax + xUnit, W - padding, H - padding + 20);
+        }
+
+        // --- Lógica para Gráfica 1: Posición vs. Tiempo (d vs. t) ---
+        const dVsTCanvas = document.getElementById('dVsTCanvas');
+        let ctxDVsT; // Declarar fuera
+        const dVsTPadding = 50;
+
+        function drawDVsTGraph() {
+            if (!dVsTCanvas) return;
+            ctxDVsT = setupCanvas(dVsTCanvas); // Asignar al re-dibujar
+            let W = dVsTCanvas.width;
+            let H = dVsTCanvas.height;
+            drawAxes(ctxDVsT, W, H, dVsTPadding, 'Tiempo (s)', 'Posición (m)', '10', '100', 's', 'm');
+
+            // Dibujar la línea de Posición vs Tiempo (ejemplo)
+            ctxDVsT.beginPath();
+            ctxDVsT.moveTo(dVsTPadding, H - dVsTPadding); // Origen (0,0)
+            ctxDVsT.lineTo(W - dVsTPadding, dVsTPadding); // Final (10s, 100m)
+            ctxDVsT.strokeStyle = primaryColor;
+            ctxDVsT.lineWidth = 3;
+            ctxDVsT.stroke();
+
+            ctxDVsT.fillStyle = primaryColor;
+            ctxDVsT.font = '16px Arial';
+            ctxDVsT.textAlign = 'left';
+            ctxDVsT.fillText('Pendiente = Velocidad', dVsTPadding + 10, dVsTPadding + 20);
+        }
+        
+        // --- Lógica para Gráfica 2: Velocidad vs. Tiempo (v vs. t) ---
+        const vVsTCanvas = document.getElementById('vVsTCanvas');
+        let ctxVVsT; // Declarar fuera
+        const vVsTPadding = 50;
+
+        // Helper para obtener Y pixel en VvsT
+        function getYPixelV(velocidad, H_local, padding_local) {
+            const V_MAX_DISPLAY = 10; // Valor máximo para la escala de velocidad
+            return (H_local - padding_local) - (velocidad / V_MAX_DISPLAY) * (H_local - 2 * padding_local);
+        }
+
+        function drawVVsTGraph() {
+            if (!vVsTCanvas) return;
+            ctxVVsT = setupCanvas(vVsTCanvas); // Asignar al re-dibujar
+            let W = vVsTCanvas.width;
+            let H = vVsTCanvas.height;
+            drawAxes(ctxVVsT, W, H, vVsTPadding, 'Tiempo (s)', 'Velocidad (m/s)', '10', '10', 's', 'm/s');
+
+            // Dibujar la línea de Velocidad vs Tiempo (ejemplo)
+            let v_constante_y = getYPixelV(5, H, vVsTPadding);
+            ctxVVsT.beginPath();
+            ctxVVsT.moveTo(vVsTPadding, v_constante_y); // Velocidad constante de 5 m/s
+            ctxVVsT.lineTo(W - vVsTPadding, v_constante_y); 
+            ctxVVsT.strokeStyle = secondaryColor;
+            ctxVVsT.lineWidth = 3;
+            ctxVVsT.stroke();
+
+            // Rellenar el área bajo la curva (distancia)
+            ctxVVsT.fillStyle = 'rgba(236, 72, 153, 0.2)'; /* secondary color con opacidad */
+            ctxVVsT.fillRect(vVsTPadding, v_constante_y, W - 2 * vVsTPadding, (H - vVsTPadding) - v_constante_y);
+
+            ctxVVsT.fillStyle = secondaryColor;
+            ctxVVsT.font = '16px Arial';
+            ctxVVsT.textAlign = 'left';
+            ctxVVsT.fillText('Área = Distancia', vVsTPadding + 10, v_constante_y - 10);
+        }
+
+        // Eventos de redimensionamiento para las gráficas estáticas
+        window.addEventListener('resize', () => {
+            drawDVsTGraph();
+            drawVVsTGraph();
+        });
+
+        // Dibujar las gráficas iniciales
+        // Usar un pequeño retraso para asegurar que el layout esté estable
+        setTimeout(() => {
+            drawDVsTGraph();
+            drawVVsTGraph();
+        }, 100);
+
+
+        // --- Lógica para el Canvas Interactivo 1: Simulador de Velocidad ---
+        
+        const simuladorVelocidadCanvas = document.getElementById('simuladorVelocidadCanvas');
+        const ctxSimulador = simuladorVelocidadCanvas.getContext('2d');
+        const slider = document.getElementById('velocidadSlider');
+        const valorSpan = document.getElementById('velocidadValor');
+        const resetBtn = document.getElementById('resetVelocidad');
+
+        let velocidadSim = parseFloat(slider.value); // Usar parseFloat
+        let posicionSim = 0;
+        let lastTimeSim = 0;
+        
+        function resizeSimuladorCanvas() {
+            const rect = simuladorVelocidadCanvas.getBoundingClientRect();
+            simuladorVelocidadCanvas.width = rect.width;
+            // altura se mantiene fija (definida en el HTML)
+        }
+        
+        function drawSimulador(timestamp) {
+            if (!lastTimeSim) lastTimeSim = timestamp;
+            const deltaTime = (timestamp - lastTimeSim) / 1000; // tiempo en segundos
+            lastTimeSim = timestamp;
+
+            // Limpiar canvas
+            ctxSimulador.clearRect(0, 0, simuladorVelocidadCanvas.width, simuladorVelocidadCanvas.height);
+            ctxSimulador.fillStyle = canvasBg;
+            ctxSimulador.fillRect(0, 0, simuladorVelocidadCanvas.width, simuladorVelocidadCanvas.height);
+
+            // Dibujar "pista"
+            ctxSimulador.fillStyle = '#4B5563'; // gray-600
+            ctxSimulador.fillRect(0, simuladorVelocidadCanvas.height / 2 - 5, simuladorVelocidadCanvas.width, 10);
+            
+            // Dibujar "meta"
+            ctxSimulador.fillStyle = textColor;
+            ctxSimulador.fillRect(simuladorVelocidadCanvas.width - 20, simuladorVelocidadCanvas.height / 2 - 20, 10, 40);
+            ctxSimulador.fillRect(simuladorVelocidadCanvas.width - 40, simuladorVelocidadCanvas.height / 2 - 20, 10, 40);
+
+            // Actualizar posición
+            // Multiplicamos por 10 para que la velocidad en px/s sea más visible
+            posicionSim += (velocidadSim * 10) * deltaTime; 
+            
+            // Si llega al final, reiniciar
+            if (posicionSim > simuladorVelocidadCanvas.width) {
+                posicionSim = 0;
+            }
+
+            // Dibujar objeto
+            ctxSimulador.fillStyle = secondaryColor;
+            ctxSimulador.beginPath();
+            ctxSimulador.arc(posicionSim, simuladorVelocidadCanvas.height / 2, 20, 0, Math.PI * 2);
+            ctxSimulador.fill();
+            
+            requestAnimationFrame(drawSimulador);
+        }
+
+        // Event Listeners para Canvas 1
+        slider.addEventListener('input', (e) => {
+            velocidadSim = parseFloat(e.target.value);
+            valorSpan.textContent = `${velocidadSim} px/s`;
+        });
+
+        resetBtn.addEventListener('click', () => {
+            posicionSim = 0;
+        });
+
+        window.addEventListener('resize', resizeSimuladorCanvas);
+        resizeSimuladorCanvas();
+        requestAnimationFrame(drawSimulador);
+
+        
+        // --- Lógica para el Canvas Interactivo 2: Gráfica Animada ---
+
+        const animacionGraficaCanvas = document.getElementById('animacionGraficaCanvas');
+        const ctxAnimacionGrafica = animacionGraficaCanvas.getContext('2d');
+        const iniciarBtn = document.getElementById('iniciarGrafica');
+
+        // Constantes del problema
+        const V_TREN = 90;    // m/s
+        const D_TUNEL = 4500; // m
+        const T_TOTAL = 50;   // s
+
+        let tiempoActualAnim = 0;
+        let animacionGraficaID;
+        let runningAnim = false;
+        
+        // Configuración de la gráfica (padding, etc.)
+        const paddingAnim = 60;
+        let W_Anim, H_Anim;
+        
+        function resizeAnimacionGrafica() {
+            const rect = animacionGraficaCanvas.getBoundingClientRect();
+            animacionGraficaCanvas.width = rect.width;
+            animacionGraficaCanvas.height = 400; // Altura fija
+            W_Anim = animacionGraficaCanvas.width;
+            H_Anim = animacionGraficaCanvas.height;
+            // Volver a dibujar la gráfica base si no está corriendo
+            drawAnimacionGraficaBase(); // Siempre redibujar base
+            if (runningAnim) {
+                // Si estaba corriendo, solo dibujamos el estado actual sin reiniciar
+                drawProgresoAnimacion(tiempoActualAnim);
+            }
+        }
+
+        // Funciones para mapear valores a píxeles
+        function getXPixelAnim(tiempo) {
+            return paddingAnim + (tiempo / T_TOTAL) * (W_Anim - 2 * paddingAnim);
+        }
+
+        function getYPixelAnim(distancia) {
+            return (H_Anim - paddingAnim) - (distancia / D_TUNEL) * (H_Anim - 2 * paddingAnim);
+        }
+        
+        // Dibuja solo el progreso (línea y punto)
+        function drawProgresoAnimacion(tiempo) {
+            let distancia = V_TREN * tiempo;
+            
+            // Dibujar la línea de progreso
+            ctxAnimacionGrafica.beginPath();
+            ctxAnimacionGrafica.moveTo(getXPixelAnim(0), getYPixelAnim(0));
+            ctxAnimacionGrafica.lineTo(getXPixelAnim(tiempo), getYPixelAnim(distancia));
+            ctxAnimacionGrafica.strokeStyle = primaryColor;
+            ctxAnimacionGrafica.lineWidth = 4;
+            ctxAnimacionGrafica.stroke();
+            
+            // Dibujar el punto actual
+            ctxAnimacionGrafica.beginPath();
+            ctxAnimacionGrafica.arc(getXPixelAnim(tiempo), getYPixelAnim(distancia), 6, 0, Math.PI * 2);
+            ctxAnimacionGrafica.fillStyle = secondaryColor;
+            ctxAnimacionGrafica.fill();
+            
+            // Mostrar valores actuales
+            ctxAnimacionGrafica.fillStyle = accentColor;
+            ctxAnimacionGrafica.font = '16px Arial';
+            ctxAnimacionGrafica.textAlign = 'left';
+            ctxAnimacionGrafica.fillText(`t = ${tiempo.toFixed(1)} s`, paddingAnim + 10, paddingAnim);
+            ctxAnimacionGrafica.fillText(`d = ${distancia.toFixed(0)} m`, paddingAnim + 10, paddingAnim + 25);
+        }
+
+        // Dibuja los ejes y etiquetas
+        function drawAnimacionGraficaBase() {
+            ctxAnimacionGrafica.clearRect(0, 0, W_Anim, H_Anim);
+            ctxAnimacionGrafica.fillStyle = textColor;
+            ctxAnimacionGrafica.strokeStyle = textColor;
+            ctxAnimacionGrafica.lineWidth = 2;
+            ctxAnimacionGrafica.font = '14px Arial';
+
+            // Fondo del canvas
+            ctxAnimacionGrafica.fillStyle = canvasBg;
+            ctxAnimacionGrafica.fillRect(0, 0, W_Anim, H_Anim);
+
+            // Eje Y (Distancia)
+            ctxAnimacionGrafica.beginPath();
+            ctxAnimacionGrafica.moveTo(paddingAnim, paddingAnim / 2);
+            ctxAnimacionGrafica.lineTo(paddingAnim, H_Anim - paddingAnim);
+            ctxAnimacionGrafica.stroke();
+            
+            // Eje X (Tiempo)
+            ctxAnimacionGrafica.beginPath();
+            ctxAnimacionGrafica.moveTo(paddingAnim, H_Anim - paddingAnim);
+            ctxAnimacionGrafica.lineTo(W_Anim - paddingAnim / 2, H_Anim - paddingAnim);
+            ctxAnimacionGrafica.stroke();
+
+            // Flechas de los ejes
+            ctxAnimacionGrafica.lineTo(W_Anim - paddingAnim / 2 - 10, H_Anim - paddingAnim - 5);
+            ctxAnimacionGrafica.moveTo(W_Anim - paddingAnim / 2, H_Anim - paddingAnim);
+            ctxAnimacionGrafica.lineTo(W_Anim - paddingAnim / 2 - 10, H_Anim - paddingAnim + 5);
+            ctxAnimacionGrafica.stroke();
+
+            ctxAnimacionGrafica.beginPath();
+            ctxAnimacionGrafica.moveTo(paddingAnim, paddingAnim / 2);
+            ctxAnimacionGrafica.lineTo(paddingAnim - 5, paddingAnim / 2 + 10);
+            ctxAnimacionGrafica.moveTo(paddingAnim, paddingAnim / 2);
+            ctxAnimacionGrafica.lineTo(paddingAnim + 5, paddingAnim / 2 + 10);
+            ctxAnimacionGrafica.stroke();
+
+
+            // Etiquetas de Ejes
+            ctxAnimacionGrafica.save();
+            ctxAnimacionGrafica.translate(paddingAnim / 3, H_Anim / 2);
+            ctxAnimacionGrafica.rotate(-Math.PI / 2);
+            ctxAnimacionGrafica.textAlign = 'center';
+            ctxAnimacionGrafica.fillText('Distancia (m)', 0, 0);
+            ctxAnimacionGrafica.restore();
+            
+            ctxAnimacionGrafica.textAlign = 'center';
+            ctxAnimacionGrafica.fillText('Tiempo (s)', W_Anim / 2, H_Anim - paddingAnim / 3);
+
+            // Etiquetas de valores
+            ctxAnimacionGrafica.textAlign = 'right';
+            ctxAnimacionGrafica.fillText(D_TUNEL, paddingAnim - 10, getYPixelAnim(D_TUNEL) + 5);
+            ctxAnimacionGrafica.fillText('0', paddingAnim - 10, getYPixelAnim(0) + 5);
+            
+            ctxAnimacionGrafica.textAlign = 'center';
+            ctxAnimacionGrafica.fillText('0', getXPixelAnim(0), H_Anim - paddingAnim + 20);
+            ctxAnimacionGrafica.fillText(T_TOTAL, getXPixelAnim(T_TOTAL), H_Anim - paddingAnim + 20);
+        }
+        
+        let lastTimeAnimGraf = 0;
+
+        function animateGrafica(timestamp) {
+            if (!lastTimeAnimGraf) lastTimeAnimGraf = timestamp;
+            const deltaTime = (timestamp - lastTimeAnimGraf) / 1000; // en segundos
+            lastTimeAnimGraf = timestamp;
+
+            // Incrementar tiempo
+            tiempoActualAnim += deltaTime * 2; // *2 para que la anim sea más rápida
+            
+            if (tiempoActualAnim > T_TOTAL) {
+                tiempoActualAnim = T_TOTAL;
+                runningAnim = false;
+            }
+
+            // Dibujar todo
+            drawAnimacionGraficaBase();
+            drawProgresoAnimacion(tiempoActualAnim);
+            
+
+            if (runningAnim) {
+                animacionGraficaID = requestAnimationFrame(animateGrafica);
+            }
+        }
+
+        iniciarBtn.addEventListener('click', () => {
+            if (runningAnim) {
+                cancelAnimationFrame(animacionGraficaID);
+                runningAnim = false;
+                iniciarBtn.textContent = "Iniciar Animación del Gráfico";
+            } else {
+                runningAnim = true;
+                tiempoActualAnim = 0;
+                lastTimeAnimGraf = 0; // Resetear el tiempo para deltaTime
+                animacionGraficaID = requestAnimationFrame(animateGrafica);
+                iniciarBtn.textContent = "Reiniciar Animación";
+            }
+        });
+        
+        window.addEventListener('resize', resizeAnimacionGrafica);
+        
+        // Dibujo inicial con retraso
+        setTimeout(() => {
+            resizeAnimacionGrafica();
+        }, 100);
+
+        // --- Lógica para las formas de fondo (triangle) ---
+        document.querySelectorAll('.shape.triangle').forEach(triangle => {
+            // Leer el --size de la regla CSS específica, no del inline style
+            const sizeStyle = getComputedStyle(triangle).getPropertyValue('width');
+            const size = parseInt(sizeStyle) || 100; // Tamaño base si falla
+            
+            // Usar el --color del inline style
+            const color = getComputedStyle(triangle).getPropertyValue('--color') || accentColor;
+
+            // Ajustar estilos de borde para dibujar un triángulo equilátero
+            triangle.style.borderLeft = `${size / 2}px solid transparent`;
+            triangle.style.borderRight = `${size / 2}px solid transparent`;
+            triangle.style.borderBottom = `${size * (Math.sqrt(3)/2)}px solid ${color}`; // Altura del equilátero
+            triangle.style.width = '0'; // Forzar width/height a 0 para que los bordes creen la forma
+            triangle.style.height = '0';
+        });
+        
+        // --- AÑADIDO: Lógica para botones de revelar pasos ---
+        function setupExerciseButtons() {
+            const exerciseContainers = document.querySelectorAll('#ejercicios');
+            
+            // --- REVERTIDO ---
+            // Ya no renderizamos NADA al inicio.
+            // MathJax se llamará SOLO al hacer clic.
+
+            exerciseContainers.forEach(container => {
+                const buttons = container.querySelectorAll('.reveal-btn');
+                
+                buttons.forEach(btn => {
+                    const exerciseId = btn.dataset.exercise;
+                    const steps = container.querySelectorAll(`.solution-step[data-exercise='${exerciseId}']`);
+                    let currentStep = 0;
+
+                    // Ocultar todos los pasos al inicio
+                    steps.forEach(step => step.classList.add('hidden'));
+
+                    btn.addEventListener('click', () => {
+                        if (currentStep < steps.length) {
+                            // Mostrar el siguiente paso
+                            steps[currentStep].classList.remove('hidden');
+                            
+                            // --- ¡IMPORTANTE! ---
+                            // Renderizar MathJax SOLO para el paso que acabamos de mostrar
+                            if (window.MathJax) {
+                                window.MathJax.typesetPromise([steps[currentStep]]);
+                            }
+                            
+                            currentStep++;
+                            btn.textContent = 'Mostrar Siguiente Paso';
+                            if (currentStep === steps.length) {
+                                btn.textContent = 'Ocultar Pasos';
+                            }
+                        } else {
+                            // Ocultar todos los pasos
+                            steps.forEach(step => step.classList.add('hidden'));
+                            currentStep = 0;
+                            btn.textContent = 'Mostrar Siguiente Paso';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // Llamar a la nueva función
+        setupExerciseButtons();
+        
+    </script>
+
+</body>
+</html>
+

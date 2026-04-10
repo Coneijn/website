@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Deck: Abarrotes Vistas</title>
+    
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Estilos Generales y de Tema --- */
+        :root {
+            --color-background: #FDF8F0;
+            --color-text-dark: #4A2E2A;
+            --color-primary: #E87A3E;
+            --color-secondary: #5A8B48;
+            --color-text-light: #FDF8F0;
+        }
+
+        html, body {
+            position: relative;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+        }
+
+        /* --- Estructura de Swiper --- */
+        .swiper-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        /* --- Estilos de Contenido de Diapositivas --- */
+        .slide-content {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--color-primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--color-text-dark);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--color-secondary);
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        p, li {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            line-height: 1.7;
+        }
+        
+        strong {
+            color: var(--color-primary);
+        }
+
+        /* --- Elementos Específicos de Diapositivas --- */
+        .slide-intro h3 {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--color-text-dark);
+            font-weight: 400;
+        }
+        .slide-intro p {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+        }
+
+        .table-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .table-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            text-align: left;
+            border-left: 5px solid var(--color-secondary);
+        }
+        .table-card h4 {
+            margin-top: 0;
+            color: var(--color-secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-top: 40px;
+        }
+        .feature-item h4 {
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .roadmap {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+        .roadmap li {
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .team-slide img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .ask-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        .ask-table td, .ask-table th {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        .ask-table th {
+            background-color: var(--color-secondary);
+            color: white;
+        }
+        .ask-table .check {
+            color: var(--color-secondary);
+        }
+        
+        /* --- Elementos Decorativos --- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(50px);
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            opacity: 0.15;
+            filter: blur(60px);
+        }
+
+        /* --- Botón de Música --- */
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-text-dark);
+            color: var(--color-text-light);
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+        #music-control:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Estilos para la Demo de Gemini --- */
+        .gemini-demo-container {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border: 1px solid rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        .gemini-demo-container h4 {
+            text-align: center;
+            color: var(--color-primary);
+            margin-top: 0;
+        }
+        .gemini-button {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 12px 25px;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .gemini-button:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .gemini-results {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .combo-card {
+            background: var(--color-background);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--color-secondary);
+        }
+        .combo-card h5 {
+            margin: 0 0 5px 0;
+            color: var(--color-text-dark);
+        }
+        .combo-card p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--color-primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Contenedor Principal de Swiper -->
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            
+            <!-- Diapositiva 1: Portada -->
+            <div class="swiper-slide slide-intro">
+                <div class="slide-content">
+                    <h1>Abarrotes Vistas</h1>
+                    <h3>Tu tiendita de la esquina, ahora en tu puerta.</h3>
+                    <p><strong>Calidad local, entregada en minutos.</strong></p>
+                    <br>
+                    <p>Presentado por: Alexis Armando Vargas Cerda<br>Julio, 2025</p>
+                </div>
+            </div>
+
+            <!-- Diapositiva 2: El Problema -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2>El Problema</h2>
+                    <h3>Para los vecinos de "Vistas", comprar abarrotes es una molestia.</h3>
+                    <div class="table-container">
+                        <div class="table-card">
+                            <h4>Distancia e Inconveniencia</h4>
+                            <p>Las tiendas grandes están a +5 km. Esto significa <strong>30 minutos de viaje</strong> solo por un antojo.</p>
+                        </div>
+                        <div class="table-card">
+                            <h4>Oferta Limitada</h4>
+                            <p>Las tienditas del fraccionamiento tienen un surtido básico, horarios impredecibles y rara vez productos frescos.</p>
+                        </div>
+                        <div class="table-card">
+                            <h4>Servicio Impersonal</h4>
+                            <p>Las apps de delivery son lentas, caras, y el dinero se va a corporaciones, no a nuestra comunidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 3: Nuestra Solución -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2>Nuestra Solución</h2>
+                    <h3>Comercio local, inteligente y a un clic de distancia.</h3>
+                    <p>Somos una <strong>plataforma 100% en línea</strong> diseñada exclusivamente para nuestro fraccionamiento, enfocada en:</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><h4>Conveniencia Máxima</h4><p>Pedidos desde tu celular, entregados en tu puerta en <strong>menos de 20 minutos.</strong></p></div>
+                        <div class="feature-item"><h4>Calidad Garantizada</h4><p>Una <strong>selección curada</strong> de productos frescos y de los mejores proveedores locales.</p></div>
+                        <div class="feature-item"><h4>Comunidad Integrada</h4><p>No solo vendemos, construimos. Nuestros clientes tienen <strong>voz y voto</strong> en lo que ofrecemos.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 4: Nuestra Magia (CON DEMO GEMINI) -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2>Nuestra Magia</h2>
+                    <h3>No somos solo un delivery, somos una plataforma de comercio comunitario.</h3>
+                     <div class="features-grid">
+                        <div class="feature-item"><h4>Comunidad Co-Creadora</h4><p>Nuestros vecinos deciden qué vendemos a través de campañas semanales como el <strong>"Proveedor Challenge"</strong>.</p></div>
+                        <div class="feature-item"><h4>Curación con Conciencia</h4><p>Contamos la historia detrás de cada producto y fomentamos el <strong>consumo responsable</strong> y local.</p></div>
+                        <div class="feature-item">
+                            <h4>Tecnología con Propósito</h4>
+                            <p>Mi experiencia como desarrollador nos permite crear un <strong>sistema predictivo</strong> para optimizar el inventario y reducir el desperdicio.</p>
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 5: Oportunidad de Mercado -->
+            <div class="swiper-slide">
+                 <div class="slide-content">
+                    <h2>La Oportunidad</h2>
+                    <h3>Un mercado cautivo, listo para una solución mejor.</h3>
+                     <div class="features-grid">
+                        <div class="feature-item"><h4>Mercado Inicial</h4><p><strong>Fraccionamiento Vistas de la Huerta:</strong> 600 casas con un perfil demográfico ideal (Millennials y Gen X).</p></div>
+                        <div class="feature-item"><h4>Perfil del Cliente</h4><p>Valoran la calidad, la conveniencia y las historias auténticas. Tienen un poder adquisitivo medio-alto.</p></div>
+                        <div class="feature-item"><h4>Potencial de Expansión</h4><p>Nuestro modelo es una "franquicia" replicable para otros fraccionamientos en Morelia y el resto del país.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 6: Modelo de Negocio -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2>Modelo de Negocio</h2>
+                    <h3>Múltiples flujos de ingreso para un crecimiento sostenible.</h3>
+                     <div class="table-container">
+                        <div class="table-card"><h4>Venta Directa (80%)</h4><p>Margen de ganancia saludable sobre cada producto, optimizado por una operación de bajo costo.</p></div>
+                        <div class="table-card"><h4>Suscripción</h4><p>Lanzaremos "Kits Esenciales" semanales o quincenales para asegurar un flujo de caja predecible.</p></div>
+                        <div class="table-card"><h4>Publicidad Curada</h4><p>A futuro, ofreceremos espacios a marcas locales de alto valor que quieran llegar a nuestra comunidad.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 7: Roadmap -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2>Nuestro Plan (Roadmap a 1 Año)</h2>
+                    <ul class="roadmap">
+                        <li><strong>FASE 1 (Mes 1-3): Lanzamiento y Validación</strong><br>Lanzar MVP, validar demanda y recolectar feedback de los primeros 50 clientes.</li>
+                        <li><strong>FASE 2 (Mes 4-6): Optimización y Delegación</strong><br>Refinar catálogo, contratar al primer "Operador/Rider" y alcanzar punto de equilibrio.</li>
+                        <li><strong>FASE 3 (Mes 7-9): Automatización y Escalamiento</strong><br>Implementar chatbot, dashboard y preparar la operación para mi gestión remota.</li>
+                        <li><strong>FASE 4 (Mes 10-12): Dirección Remota y Expansión</strong><br>Consolidar mi rol como Director Remoto y planear expansión a "Vistas de Altozano".</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Diapositiva 8: El Equipo -->
+            <div class="swiper-slide team-slide">
+                <div class="slide-content">
+                    <h2>El Equipo Fundador</h2>
+                    <img src="https://placehold.co/300x300/E87A3E/FFFFFF?text=AV" alt="Foto del fundador">
+                    <h3>Alexis Armando Vargas Cerda</h3>
+                    <p><strong>Fundador y Desarrollador</strong></p>
+                    <p>Aficionado de la programación desde los 8 años. Residente de Vistas de la Huerta: conozco el problema, a la comunidad y a los proveedores de primera mano. Apasionado por usar la tecnología para fortalecer comunidades.</p>
+                    <p><strong>Tengo la visión de negocio y las habilidades técnicas para ejecutarla.</strong></p>
+                </div>
+            </div>
+
+            <!-- Diapositiva 9: La Petición -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2>La Petición (The Ask)</h2>
+                    <h3>Buscamos una ronda semilla desde <strong>$72,000</strong> hasta <strong>$131,500 MXN</strong>.</h3>
+                    <p>Ofrecemos una <strong>Nota Convertible</strong> que premia la confianza de nuestros primeros creyentes con un <strong>20% de descuento</strong> en la próxima ronda de inversión.</p>
+                     <table class="ask-table">
+                        <thead>
+                            <tr>
+                                <th>Logros</th>
+                                <th>Meta Esencial ($72k)</th>
+                                <th>Meta Óptima ($131.5k)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Lanzar y validar operación</td><td class="check">✅</td><td class="check">✅</td></tr>
+                            <tr><td>Contratar 1 empleado</td><td>6 meses</td><td class="check">12 meses</td></tr>
+                            <tr><td>Implementar Chatbot y Dashboard</td><td>❌</td><td class="check">✅</td></tr>
+                            <tr><td>Consolidar gestión remota</td><td>❌</td><td class="check">✅</td></tr>
+                            <tr><td>Preparar expansión</td><td>❌</td><td class="check">✅</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Diapositiva 10: Contacto -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h1>Gracias.</h1>
+                    <h3>Juntos, vamos a reinventar la tiendita de la esquina.</h3>
+                    <br>
+                    <p><strong>Alexis Armando Vargas Cerda</strong></p>
+                    <p>Fundador</p>
+                    <p>33 4656 9642</p>
+                    <p>pokemapler@gmail.com</p>
+                    <p><strong>abarrotesvistas.com</strong></p>
+                </div>
+            </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination"></div>
+        <!-- Add Navigation -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <!-- Botón de Control de Música -->
+    <button id="music-control">
+        <i class="fas fa-play"></i>
+    </button>
+
+    <!-- Swiper.js -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <!-- Tone.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+    <script>
+        // --- Inicialización de Swiper ---
+        var swiper = new Swiper('.swiper-container', {
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            keyboard: { enabled: true },
+            mousewheel: true,
+        });
+
+        // --- Lógica de Música con Tone.js ---
+        const musicControlButton = document.getElementById('music-control');
+        const musicIcon = musicControlButton.querySelector('i');
+        let hasInteracted = false;
+
+        // 1. Composición de la Música: Armonía Serena y Poderosa
+        const padSynth = new Tone.PolySynth(Tone.FMSynth, {
+            harmonicity: 1,
+            modulationIndex: 10,
+            envelope: { attack: 0.2, decay: 0.1, sustain: 0.5, release: 1.5 },
+            modulation: { type: "sine" },
+            modulationEnvelope: { attack: 0.3, decay: 0.01, sustain: 1, release: 0.5 }
+        }).toDestination();
+        padSynth.volume.value = -12;
+
+        const bassSynth = new Tone.MonoSynth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.05, release: 0.8 }
+        }).toDestination();
+        bassSynth.volume.value = -6;
+
+        // Progresión de acordes (serena y optimista)
+        // FIX: Replaced chord names (strings) with arrays of notes.
+        const chords = [
+            { time: '0:0', chord: ['C4', 'E4', 'G4', 'B4'], bass: 'C2' },
+            { time: '0:2', chord: ['G3', 'B3', 'D4', 'F#4'], bass: 'G1' },
+            { time: '1:0', chord: ['A3', 'C4', 'E4', 'G4'], bass: 'A1' },
+            { time: '1:2', chord: ['F3', 'A3', 'C4', 'E4'], bass: 'F1' }
+        ];
+
+        // Secuencia que reproduce la armonía
+        const part = new Tone.Part((time, value) => {
+            // PolySynth's triggerAttackRelease expects an array of notes.
+            padSynth.triggerAttackRelease(value.chord, '2n', time);
+            bassSynth.triggerAttackRelease(value.bass, '2n', time);
+        }, chords).start(0);
+        part.loop = true;
+        part.loopEnd = '2m'; // El bucle dura 2 compases
+
+        Tone.Transport.bpm.value = 75; // Un tempo más lento y relajado
+
+        // 2. Control de Reproducción (Autoplay en la primera interacción)
+        const startAudio = async () => {
+            if (hasInteracted) return;
+            hasInteracted = true;
+            
+            await Tone.start();
+            Tone.Transport.start();
+            
+            musicIcon.classList.remove('fa-play');
+            musicIcon.classList.add('fa-pause');
+            console.log('Audio context started and music playing.');
+        };
+        
+        document.body.addEventListener('click', startAudio, { once: true });
+
+        musicControlButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!hasInteracted) {
+                startAudio();
+            } else {
+                if (Tone.Transport.state === 'started') {
+                    Tone.Transport.pause();
+                    musicIcon.classList.remove('fa-pause');
+                    musicIcon.classList.add('fa-play');
+                } else {
+                    Tone.Transport.start();
+                    musicIcon.classList.remove('fa-play');
+                    musicIcon.classList.add('fa-pause');
+                }
+            }
+        });
+
+        // --- Lógica de la Demo con Gemini API ---
+        const generateIdeasButton = document.getElementById('generateIdeasButton');
+        const geminiResultsContainer = document.getElementById('gemini-results');
+
+        generateIdeasButton.addEventListener('click', async () => {
+            // Mostrar un indicador de carga
+            geminiResultsContainer.innerHTML = '<div class="loader"></div>';
+
+            const prompt = `Eres el estratega de marketing de 'Abarrotes Vistas', una tienda de abarrotes hiper-local en un fraccionamiento residencial en Morelia, México. La fecha es Sábado, 19 de Julio de 2025. El clima es cálido. Sugiere 3 combos de productos creativos y temáticos para vender este fin de semana. Para cada combo, dale un nombre divertido, lista los productos y escribe una breve y atractiva descripción para promocionarlo en WhatsApp.`;
+            
+            let chatHistory = [];
+            chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+
+            const payload = {
+              contents: chatHistory,
+              generationConfig: {
+                  responseMimeType: "application/json",
+                  responseSchema: {
+                      type: "OBJECT",
+                      properties: {
+                          "combos": {
+                              type: "ARRAY",
+                              items: {
+                                  type: "OBJECT",
+                                  properties: {
+                                      "nombre": { "type": "STRING" },
+                                      "productos": { "type": "ARRAY", "items": { "type": "STRING" } },
+                                      "descripcion": { "type": "STRING" }
+                                  },
+                                  required: ["nombre", "productos", "descripcion"]
+                              }
+                          }
+                      }
+                  }
+              }
+            };
+
+            const apiKey = ""; // Dejar vacío, Canvas lo gestiona
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Error en la API: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                
+                geminiResultsContainer.innerHTML = ''; // Limpiar el loader
+
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    
+                    const jsonText = result.candidates[0].content.parts[0].text;
+                    const data = JSON.parse(jsonText);
+
+                    if (data.combos && data.combos.length > 0) {
+                       data.combos.forEach(combo => {
+                            const card = document.createElement('div');
+                            card.className = 'combo-card';
+                            card.innerHTML = `
+                                <h5>${combo.nombre}</h5>
+                                <p><strong>Productos:</strong> ${combo.productos.join(', ')}</p>
+                                <p><strong>Promoción:</strong> ${combo.descripcion}</p>
+                            `;
+                            geminiResultsContainer.appendChild(card);
+                        });
+                    } else {
+                         geminiResultsContainer.innerHTML = '<p>No se pudieron generar ideas en este momento. Intenta de nuevo.</p>';
+                    }
+                } else {
+                    throw new Error('La respuesta de la API no tuvo el formato esperado.');
+                }
+            } catch (error) {
+                console.error('Error al llamar a la API de Gemini:', error);
+                geminiResultsContainer.innerHTML = `<p>Ocurrió un error al generar las ideas. Por favor, revisa la consola para más detalles.</p>`;
+            }
+        });
+
+    </script>
+</body>
+</html>

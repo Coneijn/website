@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio Matemático - Ana Victoria</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .subject-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .level-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        
+        /* Scroll personalizado */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    
+    <!-- Header Principal -->
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full shadow-lg mb-4">
+                <span class="text-2xl font-bold gradient-text bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">AV</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">Repositorio Matemático</h1>
+            <p class="text-xl text-white/80 mb-2">Ana Victoria - Asesorías Personalizadas</p>
+            <div class="flex justify-center gap-2 mt-4">
+                <span class="subject-badge bg-white/20 text-white">Álgebra</span>
+                <span class="subject-badge bg-white/20 text-white">Aritmética</span>
+                <span class="subject-badge bg-white/20 text-white">Geometría</span>
+            </div>
+        </header>
+
+        <!-- Barra de Búsqueda y Filtros -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="flex-1 w-full">
+                    <input type="text" placeholder="Buscar recursos, temas, ejercicios..." 
+                           class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/40">
+                </div>
+            
+            </div>
+        </div>
+
+      
+
+        <!-- Sección Principal de Recursos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
+
+            <!-- PEMDAS -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="h-2 bg-gradient-to-r from-orange-500 to-red-500"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Orden de Operaciones PEMDAS</h3>
+                        <span class="level-indicator bg-yellow-500" title="Nivel Intermedio"></span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Aprende el orden correcto de operaciones combinando potencias y operaciones básicas.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="subject-badge bg-orange-100 text-orange-800">Paréntesis</span>
+                        <span class="subject-badge bg-red-100 text-red-800">Exponentes</span>
+                        <span class="subject-badge bg-yellow-100 text-yellow-800">Operaciones</span>
+                    </div>
+                    <div class="space-y-2">
+                        <a href="pemdas.html" class="block w-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-center py-3 rounded-xl font-semibold hover:from-orange-600 hover:to-red-600 transition">
+                            Acceder al Recurso
+                        </a>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>⏱️ 40-60 min</span>
+                            <span>📊 10 ejercicios</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESARROLLO DE POTENCIAS -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="h-2 bg-gradient-to-r from-green-500 to-teal-500"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Desarrollo de Potencias</h3>
+                        <span class="level-indicator bg-green-500" title="Nivel Básico"></span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Reescribe potencias en forma expandida y calcula sus valores paso a paso.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="subject-badge bg-green-100 text-green-800">Expansión</span>
+                        <span class="subject-badge bg-teal-100 text-teal-800">Cálculo</span>
+                        <span class="subject-badge bg-emerald-100 text-emerald-800">Práctica</span>
+                    </div>
+                    <div class="space-y-2">
+                        <a href="desarrollo_potencias.html" class="block w-full bg-gradient-to-r from-green-500 to-teal-500 text-white text-center py-3 rounded-xl font-semibold hover:from-green-600 hover:to-teal-600 transition">
+                            Acceder al Recurso
+                        </a>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>⏱️ 25-40 min</span>
+                            <span>📊 10 ejercicios</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- POTENCIAS -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="h-2 bg-gradient-to-r from-purple-500 to-blue-500"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Propiedades de Potencias</h3>
+                        <span class="level-indicator bg-green-500" title="Nivel Básico"></span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Domina las reglas fundamentales de los exponentes con ejercicios interactivos.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="subject-badge bg-purple-100 text-purple-800">Exponentes</span>
+                        <span class="subject-badge bg-blue-100 text-blue-800">Multiplicación</span>
+                        <span class="subject-badge bg-green-100 text-green-800">División</span>
+                    </div>
+                    <div class="space-y-2">
+                        <a href="potencias.html" class="block w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white text-center py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-blue-600 transition">
+                            Acceder al Recurso
+                        </a>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>⏱️ 30-45 min</span>
+                            <span>📊 10 ejercicios</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+       
+        <!-- Footer -->
+        <footer class="text-center text-white/70 py-6 border-t border-white/20">
+            <p>Repositorio Matemático Personalizado - Ana Victoria © 2025</p>
+            <p class="text-sm mt-2">Diseñado para el crecimiento continuo en matemáticas</p>
+        </footer>
+    </div>
+
+    <script>
+        // Funcionalidad básica de búsqueda
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('input[type="text"]');
+            const cards = document.querySelectorAll('.bg-white.rounded-2xl');
+            
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                
+                cards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    const tags = Array.from(card.querySelectorAll('.subject-badge')).map(tag => tag.textContent.toLowerCase());
+                    
+                    const matches = title.includes(searchTerm) || 
+                                   description.includes(searchTerm) || 
+                                   tags.some(tag => tag.includes(searchTerm));
+                    
+                    card.style.display = matches ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

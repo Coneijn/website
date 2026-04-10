@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armar tu Hamburguesa</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #d35400;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .menu-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #e67e22;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .option-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-card:hover {
+            border-color: #e67e22;
+            background-color: #fff8f0;
+        }
+        
+        .option-card.selected {
+            border-color: #e67e22;
+            background-color: #fdebd0;
+        }
+        
+        .option-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .option-price {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .extras-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .extra-checkbox {
+            display: none;
+        }
+        
+        .extra-label {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #ecf0f1;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .extra-checkbox:checked + .extra-label {
+            background-color: #d5f5e3;
+            color: #27ae60;
+        }
+        
+        button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #d35400;
+        }
+        
+        #order-summary {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        #order-summary h2 {
+            color: #f39c12;
+            border-bottom-color: #f39c12;
+        }
+        
+        #total-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f1c40f;
+            text-align: right;
+            margin-top: 15px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .summary-item-name {
+            font-weight: bold;
+        }
+        
+        .multi-select {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>✨ Arma tu Hamburguesa ✨</h1>
+    
+    <div class="menu-section">
+        <h2>1. Elige tu Base</h2>
+        <div class="options-grid" id="base-options">
+            <div class="option-card" data-price="0" data-name="Pan Brioche Clásico">
+                <div class="option-title">Pan Brioche Clásico</div>
+                <div class="option-price">Incluido</div>
+            </div>
+            <div class="option-card" data-price="10" data-name="Pan de Queso & Hierbas">
+                <div class="option-title">Pan de Queso & Hierbas</div>
+                <div class="option-price">+$10</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="menu-section">
+        <h2>2. Elige tu Proteína</h2>
+        <div class="options-grid" id="protein-options">
+            <div class="option-card" data-price="60" data-name="Res (Hamburguesa)">
+                <div class="option-title">Res (Hamburguesa)</div>
+                <div class="option-price">$60</div>
+            </div>
+            <div class="option-card" data-price="55" data-name="Pollo (Hamburguesa)">
+                <div class="option-title">Pollo (Hamburguesa)</div>
+                <div class="option-price">$55</div>
+            </div>
+            <div class="option-card" data-price="50" data-name="Vegetariana (Hamburguesa)">
+                <div class="option-title">Vegetariana (Hamburguesa)</div>
+                <div class="option-price">$50</div>
+            </div>
+            <div class="option-card" data-price="50" data-name="Res (Hot Dog)">
+                <div class="option-title">Res (Hot Dog)</div>
+                <div class="option-price">$50</div>
+            </div>
+            <div class="option-card" data-price="45" data-name="Pollo (Hot Dog)">
+                <div class="option-title">Pollo (Hot Dog)</div>
+                <div class="option-price">$45</div>
+            </div>
+            <div class="option-card" data-price="40" data-name="Vegetariana (Hot Dog)">
+                <div class="option-title">Vegetariana (Hot Dog)</div>
+                <div class="option-price">$40</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="menu-section">
+        <h2>3. Salsa para tu Proteína</h2>
+        <div class="options-grid" id="sauce-options">
+            <div class="option-card" data-price="0" data-name="Simple">
+                <div class="option-title">Simple</div>
+                <div class="option-price">Incluido</div>
+            </div>
+            <div class="option-card" data-price="12" data-name="Bañada en BBQ">
+                <div class="option-title">Bañada en BBQ</div>
+                <div class="option-price">+$12</div>
+            </div>
+            <div class="option-card" data-price="12" data-name="Salsa Chipotle">
+                <div class="option-title">Salsa Chipotle</div>
+                <div class="option-price">+$12</div>
+            </div>
+            <div class="option-card" data-price="14" data-name="Gravy">
+                <div class="option-title">Gravy</div>
+                <div class="option-price">+$14</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="menu-section">
+        <h2>4. Quesos (Elige todos los que quieras)</h2>
+        <div class="multi-select">
+            <div class="extras-container" id="cheese-options">
+                <input type="checkbox" id="manchego" class="extra-checkbox" data-price="15" data-name="Manchego">
+                <label for="manchego" class="extra-label">Manchego (+$15)</label>
+                
+                <input type="checkbox" id="oaxaca" class="extra-checkbox" data-price="12" data-name="Oaxaca">
+                <label for="oaxaca" class="extra-label">Oaxaca (+$12)</label>
+                
+                <input type="checkbox" id="gouda" class="extra-checkbox" data-price="15" data-name="Gouda">
+                <label for="gouda" class="extra-label">Gouda (+$15)</label>
+                
+                <input type="checkbox" id="cheddar" class="extra-checkbox" data-price="12" data-name="Cheddar">
+                <label for="cheddar" class="extra-label">Cheddar (+$12)</label>
+                
+                <input type="checkbox" id="chihuahua" class="extra-checkbox" data-price="12" data-name="Chihuahua">
+                <label for="chihuahua" class="extra-label">Chihuahua (+$12)</label>
+            </div>
+        </div>
+    </div>
+    
+    <div class="menu-section">
+        <h2>5. Aderezos Clásicos</h2>
+        <div class="extras-container">
+            <input type="checkbox" id="ketchup" class="extra-checkbox" data-name="Ketchup">
+            <label for="ketchup" class="extra-label">Ketchup</label>
+            
+            <input type="checkbox" id="mayo" class="extra-checkbox" data-name="Mayonesa">
+            <label for="mayo" class="extra-label">Mayonesa</label>
+            
+            <input type="checkbox" id="mustard" class="extra-checkbox" data-name="Mostaza">
+            <label for="mustard" class="extra-label">Mostaza</label>
+        </div>
+    </div>
+    
+    <div class="menu-section">
+        <h2>6. Toppings Gratis</h2>
+        <div class="extras-container">
+            <input type="checkbox" id="lettuce" class="extra-checkbox" checked data-name="Lechuga">
+            <label for="lettuce" class="extra-label">Lechuga</label>
+            
+            <input type="checkbox" id="tomato" class="extra-checkbox" checked data-name="Tomate">
+            <label for="tomato" class="extra-label">Tomate</label>
+            
+            <input type="checkbox" id="purple-onion" class="extra-checkbox" checked data-name="Cebolla morada">
+            <label for="purple-onion" class="extra-label">Cebolla morada</label>
+            
+            <input type="checkbox" id="caramelized-onion" class="extra-checkbox" checked data-name="Cebolla caramelizada">
+            <label for="caramelized-onion" class="extra-label">Cebolla caramelizada</label>
+            
+            <input type="checkbox" id="pickles" class="extra-checkbox" checked data-name="Pepinillos">
+            <label for="pickles" class="extra-label">Pepinillos</label>
+            
+            <input type="checkbox" id="jalapenos" class="extra-checkbox" checked data-name="Jalapeños">
+            <label for="jalapenos" class="extra-label">Jalapeños</label>
+        </div>
+    </div>
+    
+    <div class="menu-section">
+        <h2>7. Extras Premium</h2>
+        <div class="extras-container">
+            <input type="checkbox" id="bacon" class="extra-checkbox" data-price="15" data-name="Tocino">
+            <label for="bacon" class="extra-label">Tocino (+$15)</label>
+            
+            <input type="checkbox" id="pineapple" class="extra-checkbox" data-price="12" data-name="Piña">
+            <label for="pineapple" class="extra-label">Piña (+$12)</label>
+            
+            <input type="checkbox" id="guacamole" class="extra-checkbox" data-price="18" data-name="Guacamole">
+            <label for="guacamole" class="extra-label">Guacamole (+$18)</label>
+            
+            <input type="checkbox" id="mushrooms" class="extra-checkbox" data-price="14" data-name="Champiñones">
+            <label for="mushrooms" class="extra-label">Champiñones (+$14)</label>
+        </div>
+    </div>
+    
+    <div class="menu-section">
+        <h2>8. Papas</h2>
+        <div class="options-grid" id="fries-options">
+            <div class="option-card" data-price="35" data-name="Papas Gajos">
+                <div class="option-title">Papas Gajos</div>
+                <div class="option-price">$35</div>
+            </div>
+            <div class="option-card" data-price="30" data-name="Papas Rectas">
+                <div class="option-title">Papas Rectas</div>
+                <div class="option-price">$30</div>
+            </div>
+            <div class="option-card" data-price="40" data-name="Papas Curly">
+                <div class="option-title">Papas Curly</div>
+                <div class="option-price">$40</div>
+            </div>
+        </div>
+        
+        <h3 style="margin-top: 20px;">Toppings para Papas</h3>
+        <div class="extras-container">
+            <!-- Quesos -->
+            <input type="checkbox" id="fries-manchego" class="extra-checkbox" data-price="15" data-name="Manchego (Papas)">
+            <label for="fries-manchego" class="extra-label">Manchego (+$15)</label>
+            
+            <input type="checkbox" id="fries-oaxaca" class="extra-checkbox" data-price="12" data-name="Oaxaca (Papas)">
+            <label for="fries-oaxaca" class="extra-label">Oaxaca (+$12)</label>
+            
+            <input type="checkbox" id="fries-gouda" class="extra-checkbox" data-price="15" data-name="Gouda (Papas)">
+            <label for="fries-gouda" class="extra-label">Gouda (+$15)</label>
+            
+            <input type="checkbox" id="fries-cheddar" class="extra-checkbox" data-price="12" data-name="Cheddar (Papas)">
+            <label for="fries-cheddar" class="extra-label">Cheddar (+$12)</label>
+            
+            <input type="checkbox" id="fries-chihuahua" class="extra-checkbox" data-price="12" data-name="Chihuahua (Papas)">
+            <label for="fries-chihuahua" class="extra-label">Chihuahua (+$12)</label>
+            
+            <!-- Otros toppings -->
+            <input type="checkbox" id="fries-guacamole" class="extra-checkbox" data-price="18" data-name="Guacamole (Papas)">
+            <label for="fries-guacamole" class="extra-label">Guacamole (+$18)</label>
+            
+            <input type="checkbox" id="fries-bacon" class="extra-checkbox" data-price="15" data-name="Tocino (Papas)">
+            <label for="fries-bacon" class="extra-label">Tocino (+$15)</label>
+            
+            <input type="checkbox" id="fries-mushrooms" class="extra-checkbox" data-price="14" data-name="Champiñones (Papas)">
+            <label for="fries-mushrooms" class="extra-label">Champiñones (+$14)</label>
+            
+            <!-- Salsas -->
+            <input type="checkbox" id="fries-bbq" class="extra-checkbox" data-price="8" data-name="BBQ (Papas)">
+            <label for="fries-bbq" class="extra-label">BBQ (+$8)</label>
+            
+            <input type="checkbox" id="fries-chipotle" class="extra-checkbox" data-price="8" data-name="Chipotle (Papas)">
+            <label for="fries-chipotle" class="extra-label">Chipotle (+$8)</label>
+            
+            <input type="checkbox" id="fries-gravy" class="extra-checkbox" data-price="8" data-name="Gravy (Papas)">
+            <label for="fries-gravy" class="extra-label">Gravy (+$8)</label>
+        </div>
+    </div>
+    
+    <button id="add-to-order">Añadir a mi pedido</button>
+    
+    <div id="order-summary">
+        <h2>Resumen de tu Pedido</h2>
+        <div id="order-items"></div>
+        <div id="total-price">Total: $0</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variables para almacenar las selecciones
+            let currentOrder = {
+                base: null,
+                protein: null,
+                sauce: null,
+                cheeses: [],
+                condiments: [],
+                toppings: [],
+                extras: [],
+                fries: null,
+                friesToppings: []
+            };
+            
+            let totalPrice = 0;
+            let orderItems = [];
+            
+            // Selección de opciones (base, proteína, etc.)
+            const optionGroups = ['base', 'protein', 'sauce', 'fries'];
+            
+            optionGroups.forEach(group => {
+                const options = document.querySelectorAll(`#${group}-options .option-card`);
+                
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remover selección previa en este grupo
+                        options.forEach(opt => opt.classList.remove('selected'));
+                        
+                        // Añadir selección actual
+                        this.classList.add('selected');
+                        
+                        // Guardar la selección
+                        currentOrder[group] = {
+                            name: this.getAttribute('data-name'),
+                            price: parseInt(this.getAttribute('data-price'))
+                        };
+                        
+                        updateOrderSummary();
+                    });
+                });
+            });
+            
+            // Quesos (selección múltiple)
+            const cheeseOptions = [
+                'manchego', 'oaxaca', 'gouda', 'cheddar', 'chihuahua'
+            ];
+            
+            cheeseOptions.forEach(cheese => {
+                document.getElementById(cheese).addEventListener('change', function() {
+                    updateCheeses();
+                    updateOrderSummary();
+                });
+            });
+            
+            function updateCheeses() {
+                currentOrder.cheeses = [];
+                cheeseOptions.forEach(cheese => {
+                    const checkbox = document.getElementById(cheese);
+                    if (checkbox.checked) {
+                        currentOrder.cheeses.push({
+                            name: checkbox.getAttribute('data-name'),
+                            price: parseInt(checkbox.getAttribute('data-price'))
+                        });
+                    }
+                });
+            }
+            
+            // Aderezos clásicos
+            const condimentOptions = ['ketchup', 'mayo', 'mustard'];
+            
+            condimentOptions.forEach(condiment => {
+                document.getElementById(condiment).addEventListener('change', function() {
+                    updateCondiments();
+                    updateOrderSummary();
+                });
+            });
+            
+            function updateCondiments() {
+                currentOrder.condiments = [];
+                condimentOptions.forEach(condiment => {
+                    if (document.getElementById(condiment).checked) {
+                        currentOrder.condiments.push(
+                            document.querySelector(`label[for=${condiment}]`).textContent
+                        );
+                    }
+                });
+            }
+            
+            // Toppings gratis
+            const freeToppings = [
+                'lettuce', 'tomato', 'purple-onion', 
+                'caramelized-onion', 'pickles', 'jalapenos'
+            ];
+            
+            freeToppings.forEach(topping => {
+                document.getElementById(topping).addEventListener('change', function() {
+                    updateFreeToppings();
+                    updateOrderSummary();
+                });
+            });
+            
+            function updateFreeToppings() {
+                currentOrder.toppings = [];
+                freeToppings.forEach(topping => {
+                    if (document.getElementById(topping).checked) {
+                        currentOrder.toppings.push(
+                            document.querySelector(`label[for=${topping}]`).textContent
+                                .replace(' (+$15)', '')
+                                .replace(' (+$12)', '')
+                                .replace(' (+$18)', '')
+                                .replace(' (+$14)', '')
+                        );
+                    }
+                });
+            }
+            
+            // Extras premium
+            const premiumExtras = ['bacon', 'pineapple', 'guacamole', 'mushrooms'];
+            
+            premiumExtras.forEach(extra => {
+                document.getElementById(extra).addEventListener('change', function() {
+                    updatePremiumExtras();
+                    updateOrderSummary();
+                });
+            });
+            
+            function updatePremiumExtras() {
+                currentOrder.extras = [];
+                premiumExtras.forEach(extra => {
+                    const checkbox = document.getElementById(extra);
+                    if (checkbox.checked) {
+                        currentOrder.extras.push({
+                            name: checkbox.getAttribute('data-name'),
+                            price: parseInt(checkbox.getAttribute('data-price'))
+                        });
+                    }
+                });
+            }
+            
+            // Toppings para papas
+            const friesToppings = [
+                'fries-manchego', 'fries-oaxaca', 'fries-gouda', 'fries-cheddar', 'fries-chihuahua',
+                'fries-guacamole', 'fries-bacon', 'fries-mushrooms',
+                'fries-bbq', 'fries-chipotle', 'fries-gravy'
+            ];
+            
+            friesToppings.forEach(topping => {
+                document.getElementById(topping).addEventListener('change', function() {
+                    updateFriesToppings();
+                    updateOrderSummary();
+                });
+            });
+            
+            function updateFriesToppings() {
+                currentOrder.friesToppings = [];
+                friesToppings.forEach(topping => {
+                    const checkbox = document.getElementById(topping);
+                    if (checkbox.checked) {
+                        currentOrder.friesToppings.push({
+                            name: checkbox.getAttribute('data-name'),
+                            price: parseInt(checkbox.getAttribute('data-price'))
+                        });
+                    }
+                });
+            }
+            
+            // Actualizar resumen del pedido
+            function updateOrderSummary() {
+                orderItems = [];
+                totalPrice = 0;
+                
+                // Base
+                if (currentOrder.base) {
+                    orderItems.push({
+                        name: currentOrder.base.name,
+                        price: currentOrder.base.price
+                    });
+                    totalPrice += currentOrder.base.price;
+                }
+                
+                // Proteína
+                if (currentOrder.protein) {
+                    orderItems.push({
+                        name: currentOrder.protein.name,
+                        price: currentOrder.protein.price
+                    });
+                    totalPrice += currentOrder.protein.price;
+                }
+                
+                // Salsa
+                if (currentOrder.sauce && currentOrder.sauce.price > 0) {
+                    orderItems.push({
+                        name: currentOrder.sauce.name,
+                        price: currentOrder.sauce.price
+                    });
+                    totalPrice += currentOrder.sauce.price;
+                }
+                
+                // Quesos
+                currentOrder.cheeses.forEach(cheese => {
+                    orderItems.push({
+                        name: cheese.name,
+                        price: cheese.price
+                    });
+                    totalPrice += cheese.price;
+                });
+                
+                // Aderezos clásicos
+                if (currentOrder.condiments.length > 0) {
+                    orderItems.push({
+                        name: 'Aderezos: ' + currentOrder.condiments.join(', '),
+                        price: 0
+                    });
+                }
+                
+                // Toppings gratis (no afectan precio)
+                if (currentOrder.toppings.length > 0) {
+                    orderItems.push({
+                        name: 'Toppings: ' + currentOrder.toppings.join(', '),
+                        price: 0
+                    });
+                }
+                
+                // Extras premium
+                currentOrder.extras.forEach(extra => {
+                    orderItems.push({
+                        name: extra.name,
+                        price: extra.price
+                    });
+                    totalPrice += extra.price;
+                });
+                
+                // Papas
+                if (currentOrder.fries) {
+                    orderItems.push({
+                        name: currentOrder.fries.name,
+                        price: currentOrder.fries.price
+                    });
+                    totalPrice += currentOrder.fries.price;
+                    
+                    // Toppings de papas
+                    currentOrder.friesToppings.forEach(topping => {
+                        orderItems.push({
+                            name: topping.name,
+                            price: topping.price
+                        });
+                        totalPrice += topping.price;
+                    });
+                }
+                
+                // Mostrar en pantalla
+                const orderItemsElement = document.getElementById('order-items');
+                orderItemsElement.innerHTML = '';
+                
+                orderItems.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'summary-item';
+                    
+                    const nameElement = document.createElement('span');
+                    nameElement.className = 'summary-item-name';
+                    nameElement.textContent = item.name;
+                    
+                    const priceElement = document.createElement('span');
+                    priceElement.textContent = item.price > 0 ? `$${item.price}` : 'Incluido';
+                    
+                    itemElement.appendChild(nameElement);
+                    itemElement.appendChild(priceElement);
+                    orderItemsElement.appendChild(itemElement);
+                });
+                
+                document.getElementById('total-price').textContent = `Total: $${totalPrice}`;
+            }
+            
+            // Botón para añadir al pedido
+            document.getElementById('add-to-order').addEventListener('click', function() {
+                if (!currentOrder.base || !currentOrder.protein) {
+                    alert('Por favor selecciona al menos una base y una proteína');
+                    return;
+                }
+                
+                // Aquí podrías enviar el pedido a tu sistema
+                alert('Pedido añadido correctamente. Total: $' + totalPrice);
+                console.log('Pedido:', currentOrder);
+                console.log('Total:', totalPrice);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Primer Sueldo: Lo que Nadie te Dice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #ff9800;
+            --accent: #e53935;
+            --light: #f5f5f5;
+            --dark: #212121;
+            --success: #4caf50;
+            --warning: #ffeb3b;
+        }
+        
+        * {
+            margin: 10;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a192f;
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, #283593 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 span {
+            color: var(--secondary);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .tab-btn.active {
+            background: var(--secondary);
+            color: var(--dark);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.8s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h2 i {
+            background: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .section-content {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .highlight {
+            background: rgba(255, 152, 0, 0.2);
+            border-left: 5px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 25px 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        /* Paycheck Visualizer */
+        .paycheck-visualizer {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .salary-input {
+            margin-bottom: 25px;
+        }
+        
+        .salary-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .salary-slider {
+            width: 100%;
+            height: 12px;
+            -webkit-appearance: none;
+            background: linear-gradient(to right, #e53935, #ff9800, #4caf50);
+            border-radius: 10px;
+            outline: none;
+        }
+        
+        .salary-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--light);
+            cursor: pointer;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .salary-value {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            color: var(--secondary);
+        }
+        
+        .deductions-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .deduction-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+            border-top: 5px solid;
+        }
+        
+        .deduction-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .imss-card {
+            border-color: #4caf50;
+        }
+        
+        .infonavit-card {
+            border-color: #2196f3;
+        }
+        
+        .afore-card {
+            border-color: #ff9800;
+        }
+        
+        .deduction-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .deduction-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        /* Afore Casino Visualization */
+        .casino-visualization {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+        
+        .piggy-bank {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .piggy-body {
+            width: 180px;
+            height: 160px;
+            background: linear-gradient(135deg, #ff80ab 0%, #f50057 100%);
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .piggy-coin {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #ffd600, #ffab00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #5d4037;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            animation: coinFloat 4s infinite ease-in-out;
+        }
+        
+        @keyframes coinFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .casino-table {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            border-radius: 10px;
+            margin-top: 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Action Steps */
+        .action-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .action-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .action-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-10px);
+        }
+        
+        .action-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 30px 30px 0 0;
+            border-top: 2px solid rgba(255, 152, 0, 0.3);
+        }
+        
+        .call-to-action {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+        
+        .hashtag {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .content-section {
+                padding: 25px;
+            }
+            
+            .deductions-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tu Primer Sueldo: <span>Lo que Nadie te Dice</span></h1>
+            <p class="subtitle">(Y por qué tu "ahorro" para la vejez ya te lo está robando un sistema raro)</p>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-target="intro">
+                    <i class="fas fa-bomb"></i> La Gran Mentira
+                </button>
+                <button class="tab-btn" data-target="nomina">
+                    <i class="fas fa-file-invoice-dollar"></i> El Recibo Secreto
+                </button>
+                <button class="tab-btn" data-target="afore">
+                    <i class="fas fa-piggy-bank"></i> La Alcancía Tramposa
+                </button>
+                <button class="tab-btn" data-target="soluciones">
+                    <i class="fas fa-user-shield"></i> Toma el Control
+                </button>
+                <button class="tab-btn" data-target="cierre">
+                    <i class="fas fa-bullhorn"></i> ¡Exige Cambios!
+                </button>
+            </div>
+        </header>
+        
+        <!-- Sección 1: Introducción / La Gran Mentira -->
+        <section id="intro" class="content-section active">
+            <h2><i class="fas fa-bomb"></i> La Gran Mentira Adulta</h2>
+            <div class="section-content">
+                <p>Cuando teníamos su edad, creíamos que los adultos lo tenían todo bajo control. Pensábamos que al crecer, de alguna manera mágica entenderíamos todo: impuestos, préstamos, seguros, pensiones...</p>
+                
+                <div class="highlight">
+                    SPOILER: Es una farsa. <br>
+                    Nadie nace sabiendo esto y la mayoría llega a los 40 sin entender cómo funciona su propio dinero.
+                </div>
+                
+                <p>Hoy les voy a dar un <strong>hack para la vida adulta</strong>: entender qué demonios pasa con el dinero que les descuentan desde su <strong>primer pinche sueldo</strong>.</p>
+                <p>Para que ustedes no lleguen a los 65 años diciendo: <em>"¿Y ahora quién me mantiene?"</em></p>
+            </div>
+            
+            <div class="paycheck-visualizer">
+                <h3 style="color: var(--secondary); margin-bottom: 20px;">¿Cuánto crees que ganarás en tu primer trabajo?</h3>
+                <div class="salary-input">
+                    <label class="salary-label">Ajusta tu salario mensual:</label>
+                    <input type="range" min="5000" max="50000" value="12000" class="salary-slider" id="salarySlider">
+                    <div class="salary-value">$<span id="salaryAmount">12,000</span> MXN</div>
+                </div>
+                
+                <p style="margin-top: 20px; text-align: center; font-size: 1.1rem;">
+                    Con este sueldo, cada mes te descontarán aproximadamente <strong id="totalDeduction">$2,400</strong> para IMSS, Infonavit y AFORE.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Sección 2: El Recibo Secreto -->
+        <section id="nomina" class="content-section">
+            <h2><i class="fas fa-file-invoice-dollar"></i> El Recibo de Nómina es un Código Secreto</h2>
+            <div class="section-content">
+                <p>¿Ven esta columna de "deducciones" en un recibo de nómina? Es como el desglose de una multa. Les voy a traducir las 3 más importantes:</p>
+            </div>
+            
+            <div class="deductions-breakdown">
+                <div class="deduction-card imss-card">
+                    <h3 class="deduction-title"><i class="fas fa-heartbeat"></i> IMSS (Seguro Social)</h3>
+                    <p>Esto es como un <strong>Netflix de la salud y las prestaciones</strong>. Lo pagas para que si te enfermas, te accidentas en el trabajo, o necesitas medicinas, tengas derecho a atención médica.</p>
+                    <div class="deduction-amount" id="imssAmount">$720</div>
+                    <p><strong>Ventaja:</strong> No es un gasto, es un seguro. Te cubre a ti y a tu familia.</p>
+                </div>
+                
+                <div class="deduction-card infonavit-card">
+                    <h3 class="deduction-title"><i class="fas fa-home"></i> Infonavit</h3>
+                    <p>¡Este es el bueno! Es <strong>tu lana guardada</strong> para que, en el futuro, el banco y el gobierno te ayuden a comprar <strong>tu depa</strong> (o a pagar la renta).</p>
+                    <div class="deduction-amount" id="infonavitAmount">$480</div>
+                    <p><strong>Importante:</strong> No es un impuesto, es tu dinero acumulando para una casa propia.</p>
+                </div>
+                
+                <div class="deduction-card afore-card">
+                    <h3 class="deduction-title"><i class="fas fa-piggy-bank"></i> AFORE (Cesantía y Vejez)</h3>
+                    <p>Y este... este es el tema del día. Este dinero NO va a un fondo mágico del gobierno. Va a <strong>tu cuenta personal</strong> en una empresa llamada AFORE.</p>
+                    <div class="deduction-amount" id="aforeAmount">$1,200</div>
+                    <p>Suena bien, ¿no? Pues <strong>agárrense...</strong></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección 3: La Alcancía Tramposa -->
+        <section id="afore" class="content-section">
+            <h2><i class="fas fa-piggy-bank"></i> La Alcancía de Vidrio (AFORE)</h2>
+            <div class="section-content">
+                <p>Su AFORE es como una <strong>alcancía de vidrio que les ata el gobierno a la pierna</strong>. Cada mes, ustedes, su patrón y el gobierno le echan monedas.</p>
+                
+                <div class="casino-visualization">
+                    <div class="piggy-bank">
+                        <div class="piggy-body">
+                            <!-- Monedas animadas -->
+                            <div class="piggy-coin" style="top: 30px; left: 40px; animation-delay: 0s;">$</div>
+                            <div class="piggy-coin" style="top: 60px; left: 80px; animation-delay: 0.5s;">$</div>
+                            <div class="piggy-coin" style="top: 40px; left: 120px; animation-delay: 1s;">$</div>
+                            <div class="piggy-coin" style="top: 80px; left: 50px; animation-delay: 1.5s;">$</div>
+                            <div class="piggy-coin" style="top: 100px; left: 100px; animation-delay: 2s;">$</div>
+                        </div>
+                    </div>
+                    
+                    <p style="text-align: center; max-width: 600px; font-size: 1.3rem; margin-bottom: 20px;">
+                        Pero un señor llamado <strong>"Gestor de Inversiones"</strong> agarra esa alcancía, la mete a un casino (la bolsa de valores) y <strong>apuesta con sus monedas</strong>.
+                    </p>
+                    
+                    <div class="casino-table">
+                        <div>
+                            <i class="fas fa-dice" style="font-size: 2.5rem; margin-bottom: 10px; display: block;"></i>
+                            <strong>EL CASINO DE LA BOLSA</strong><br>
+                            "Apostando con el futuro de tu vejez"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight" style="margin-top: 40px;">
+                    <strong>El Saldo Fantasma:</strong> El número que ven en la app de su AFORE <strong>NO es dinero contante y sonante</strong>. Es el valor <em>imaginario</em> de sus monedas apostadas. Puede subir o bajar.
+                </div>
+                
+                <h3 style="margin-top: 40px; color: var(--accent);">El Final Triste (La Pensión)</h3>
+                <p>Y aquí está el truco macabro: si apostaron muy poquito (o les fue mal en el casino), ese dinero <strong>NO les alcanzará</strong> para una pensión digna.</p>
+                
+                <div style="background: rgba(229, 57, 53, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h4 style="color: var(--accent); margin-bottom: 10px;">Les darán dos opciones malas:</h4>
+                    <ul style="padding-left: 20px; font-size: 1.1rem;">
+                        <li><strong>Retiros programados:</strong> Que se les acabe el dinero antes de morir</li>
+                        <li><strong>Renta vitalicia:</strong> Venderle todo su saldo a una aseguradora por una mensualidad baja</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>El estado solo les garantiza un salario mínimo si ahorraron muy poco.</strong></p>
+                </div>
+                
+                <p style="font-size: 1.3rem; text-align: center; margin-top: 30px;">
+                    <strong>¿Suena justo después de 40 años de trabajo?</strong>
+                </p>
+            </div>
+        </section>
+        
+        <!-- Sección 4: Toma el Control -->
+        <section id="soluciones" class="content-section">
+            <h2><i class="fas fa-user-shield"></i> Toma el Control de tu Futuro</h2>
+            <div class="section-content">
+                <p>No es "sálvese quien pueda", es <strong>"toma el control"</strong>. Aquí está tu plan de acción:</p>
+            </div>
+            
+            <div class="action-steps">
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3>1. Revisa tu AFORE</h3>
+                    <p>A los 18 ya pueden tener una. Busquen en la página de la <strong>CONSAR</strong> cuál les cobra menos comisiones. Es SU dinero, elijan bien quién lo "apuesta".</p>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>2. El Superpoder: Aportaciones Voluntarias</h3>
+                    <p>¿Quieren hackear el sistema? Cuando tengan trabajo, échenle <strong>$100 pesos extras al mes</strong> a esa alcancía. En 40 años con rendimientos, serán <strong>MUCHO más</strong>.</p>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-egg"></i>
+                    </div>
+                    <h3>3. No pongan todos los huevos en una canasta</h3>
+                    <p>Su pensión no puede depender solo de la AFORE. Piensen en <strong>aprender una habilidad</strong>, en un negocio, en invertir. <strong>¡Diversifiquen!</strong></p>
+                </div>
+            </div>
+            
+            <div class="highlight" style="margin-top: 40px;">
+                <p>Les conté esto no para asustarlos, sino para <strong>armarlos</strong>. Para que cuando vean su primer descuento, no solo digan <em>"ah, me robaron"</em>, sino <strong><em>"ah, esto es para mi casa, esto es para mi salud, y esto es para mi vejez, y voy a vigilarlo"</em></strong>.</p>
+            </div>
+        </section>
+        
+        <!-- Sección 5: Cierre / Exige Cambios -->
+        <section id="cierre" class="content-section">
+            <h2><i class="fas fa-bullhorn"></i> ¡Exige Cambios!</h2>
+            <div class="section-content">
+                <p>Por último, una lección de ciudadanía: <strong>este sistema se inventó en una dictadura (Chile, Pinochet) y se copió aquí</strong>.</p>
+                
+                <div style="background: rgba(26, 35, 126, 0.2); padding: 25px; border-radius: 15px; margin: 25px 0; border-left: 5px solid var(--primary);">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">En otros países funciona mejor:</h3>
+                    <p><strong>Canadá, Países Bajos, Dinamarca</strong> tienen sistemas de pensiones que SÍ funcionan porque:</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>El estado garantiza una <strong>pensión básica universal</strong></li>
+                        <li>Hay un <strong>segundo pilar de capitalización colectiva</strong></li>
+                        <li>Y un <strong>tercer pilar de ahorro voluntario</strong></li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>La clave:</strong> El Estado no se lava las manos. Garantiza el piso mínimo.</p>
+                </div>
+                
+                <p>Si a ustedes les parece injusto llegar a viejo y ser pobre después de trabajar toda la vida:</p>
+                
+                <div class="highlight" style="background: rgba(255, 235, 59, 0.2); border-left-color: var(--warning);">
+                    <p style="font-size: 1.4rem; text-align: center;">
+                        <strong>EXIJAN, VOTEN, PREGUNTEN, ORGANÍCENSE.</strong><br>
+                        No normalicen la idea de que llegar a viejo y ser pobre es "normal".
+                    </p>
+                </div>
+                
+                <p style="text-align: center; font-size: 1.5rem; margin-top: 40px; color: var(--secondary);">
+                    <strong>Ustedes pueden ser la generación que cambie las pensiones en México.</strong>
+                </p>
+            </div>
+        </section>
+        
+        <footer>
+            <p class="call-to-action">¿Listos para tomar control de su futuro financiero?</p>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Comparte esta información con tus amigos. El conocimiento es poder.</p>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; margin: 30px 0; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <i class="fas fa-globe-americas" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px; display: block;"></i>
+                    <div>Consulta la CONSAR</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-balance-scale" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px; display: block;"></i>
+                    <div>Compara tu AFORE</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-users" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px; display: block;"></i>
+                    <div>Habla con tus padres</div>
+                </div>
+            </div>
+            
+            <p class="hashtag">#TuPrimerSueldo #AFORENoEsAhorro #GeneraciónConPensión</p>
+            <p style="margin-top: 30px; color: rgba(255, 255, 255, 0.7);">Charla creada por Alexis - Educación Financiera sin rollo © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navegación entre pestañas
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remover clase active de todos los botones
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Agregar clase active al botón clickeado
+                button.classList.add('active');
+                
+                // Ocultar todas las secciones
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Mostrar la sección correspondiente
+                const targetId = button.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Calculadora de deducciones
+        const salarySlider = document.getElementById('salarySlider');
+        const salaryAmount = document.getElementById('salaryAmount');
+        const totalDeduction = document.getElementById('totalDeduction');
+        const imssAmount = document.getElementById('imssAmount');
+        const infonavitAmount = document.getElementById('infonavitAmount');
+        const aforeAmount = document.getElementById('aforeAmount');
+        
+        function formatCurrency(amount) {
+            return amount.toLocaleString('es-MX');
+        }
+        
+        function calculateDeductions(salary) {
+            // Cálculos aproximados (simplificados para la demostración)
+            const imss = salary * 0.06; // Aprox 6% para IMSS
+            const infonavit = salary * 0.04; // Aprox 4% para Infonavit
+            const afore = salary * 0.10; // Aprox 10% para AFORE (incluye patrón y gobierno)
+            
+            return {
+                imss: Math.round(imss),
+                infonavit: Math.round(infonavit),
+                afore: Math.round(afore),
+                total: Math.round(imss + infonavit + afore)
+            };
+        }
+        
+        function updateCalculations() {
+            const salary = parseInt(salarySlider.value);
+            salaryAmount.textContent = formatCurrency(salary);
+            
+            const deductions = calculateDeductions(salary);
+            
+            imssAmount.textContent = '$' + formatCurrency(deductions.imss);
+            infonavitAmount.textContent = '$' + formatCurrency(deductions.infonavit);
+            aforeAmount.textContent = '$' + formatCurrency(deductions.afore);
+            totalDeduction.textContent = '$' + formatCurrency(deductions.total);
+        }
+        
+        salarySlider.addEventListener('input', updateCalculations);
+        
+        // Inicializar cálculos
+        updateCalculations();
+        
+        // Efecto de scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Aplicar a las secciones de contenido
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+        
+        // Efecto para las tarjetas de acción
+        document.querySelectorAll('.action-card, .deduction-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

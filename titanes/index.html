@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanes de la Humanidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        /* Estilos para la línea de la cronología */
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #374151; /* bg-gray-700 */
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            z-index: -1;
+        }
+        .timeline-item-dot::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: -8px;
+            background-color: #111827;
+            border: 4px solid #f59e0b; /* border-amber-500 */
+            top: 19px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        /* CORRECCIÓN APLICADA: Se quitó el espacio para que el selector funcione */
+        .timeline-item-dot.timeline-item-right::after {
+            left: calc(100% - 8px);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <div class="container mx-auto px-6 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-black text-white tracking-tight">Titanes de la Humanidad</h1>
+            <p class="text-lg text-gray-400 mt-2">Un recorrido por las mentes y líderes que forjaron nuestro mundo.</p>
+        </header>
+
+        <!-- Contenedor de la Cronología -->
+        <div class="relative timeline-container max-w-4xl mx-auto">
+
+            <!-- Generador de items de la cronología -->
+            <div id="timeline" class="space-y-8">
+                <!-- Los items se insertarán aquí dinámicamente -->
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal para Biografías -->
+    <div id="bioModal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div id="modalContent" class="modal-content bg-gray-800 rounded-lg shadow-2xl w-full max-w-2xl p-8 relative transform scale-95">
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl">&times;</button>
+            <h2 id="modalName" class="text-4xl font-bold text-amber-500 mb-2"></h2>
+            <p id="modalDetails" class="text-sm text-gray-400 mb-4 italic"></p>
+            <div id="modalBio" class="text-gray-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-4">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const timelineData = [
+            { name: "Imhotep", era: "c. 2667–2600 a.C.", culture: "Antiguo Egipto", discipline: "Arquitectura y Medicina", bio: "Considerado el primer arquitecto, ingeniero y médico de la historia conocido por su nombre. Diseñó la Pirámide Escalonada de Zoser en Saqqara, la primera estructura monumental de piedra del mundo. Sus escritos médicos, aunque perdidos, lo establecen como un fundador de la medicina egipcia, tratando dolencias de manera empírica y no solo mágica." },
+            { name: "Hammurabi", era: "c. 1810-1750 a.C.", culture: "Babilonia", discipline: "Derecho", bio: "Sexto rey de la primera dinastía de Babilonia, es mundialmente conocido por el Código de Hammurabi, uno de los conjuntos de leyes escritas más antiguos y mejor conservados. Este código establecía un sistema de justicia con castigos específicos para cada crimen, basándose en el principio de la 'ley del talión'." },
+            { name: "Zoroastro", era: "c. 1500-1000 a.C.", culture: "Antiguo Irán", discipline: "Filosofía y Religión", bio: "Profeta y fundador del zoroastrismo, una de las religiones monoteístas más antiguas del mundo. Introdujo conceptos revolucionarios como el dualismo cósmico entre el bien (Ahura Mazda) y el mal (Angra Mainyu), el juicio final y el libre albedrío, ideas que influirían profundamente en el judaísmo, el cristianismo y el islam." },
+            { name: "Buda (Siddhartha)", era: "c. 563-483 a.C.", culture: "Antigua India", discipline: "Filosofía y Espiritualidad", bio: "Líder espiritual y fundador del budismo. Sus enseñanzas se centran en el cese del sufrimiento a través del 'Nirvana', alcanzado mediante el 'Noble camino óctuple'. Su filosofía ha influido a miles de millones de personas, promoviendo la compasión, la atención plena y el desapego." },
+            { name: "Confucio", era: "551-479 a.C.", culture: "China", discipline: "Filosofía Social y Ética", bio: "Filósofo chino cuyas enseñanzas y filosofía han moldeado profundamente la cultura y el pensamiento de Asia Oriental. El confucianismo se centra en la moral personal y gubernamental, la corrección de las relaciones sociales, la justicia y la sinceridad. Su influencia es comparable a la de Sócrates en Occidente." },
+            { name: "Hipócrates", era: "c. 460-370 a.C.", culture: "Antigua Grecia", discipline: "Medicina", bio: "Médico de la Antigua Grecia considerado el 'Padre de la Medicina'. Revolucionó la práctica médica al postular que las enfermedades tenían causas naturales y no eran castigos de los dioses. El Juramento Hipocrático, un código de ética médica, sigue siendo un pilar fundamental de la medicina moderna." },
+            { name: "Aristóteles", era: "384-322 a.C.", culture: "Antigua Grecia", discipline: "Filosofía y Ciencia", bio: "Filósofo y polímata de la Antigua Grecia. Sus escritos abarcan una vasta gama de disciplinas y constituyen el primer sistema integral de la filosofía occidental. Fundó la lógica formal, sentó las bases del método empírico y realizó contribuciones fundamentales a la biología, la política y la ética." },
+            { name: "Alejandro Magno", era: "356-323 a.C.", culture: "Macedonia", discipline: "Liderazgo y Conquista", bio: "Rey de Macedonia y uno de los líderes militares más exitosos de la historia. En poco más de una década, creó uno de los imperios más grandes del mundo antiguo. Su principal legado fue la difusión de la cultura griega (helenismo) por todo el mundo conocido, fusionando tradiciones orientales y occidentales." },
+            { name: "Julio César", era: "100-44 a.C.", culture: "Roma", discipline: "Política y Estrategia", bio: "Líder militar y político romano cuyas acciones condujeron al fin de la República Romana y al nacimiento del Imperio Romano. Fue un estratega brillante y un político carismático que expandió enormemente el territorio romano. Su vida y asesinato han sido objeto de innumerables obras de arte y literatura." },
+            { name: "Jesús de Nazaret", era: "c. 4 a.C. - 30 d.C.", culture: "Judea (Imp. Romano)", discipline: "Religión y Ética", bio: "Figura central del cristianismo, una de las religiones más grandes del mundo. Sus enseñanzas, centradas en el amor, el perdón, la compasión y la salvación, se recogen en el Nuevo Testamento y han tenido una influencia incalculable en la historia, la cultura, la ley y la ética de la civilización occidental y más allá." },
+            { name: "Cai Lun", era: "c. 50-121 d.C.", culture: "China", discipline: "Ingeniería", bio: "Eunuco de la corte de la dinastía Han a quien se le atribuye la invención del papel en su forma moderna. Su innovación, utilizando materiales como corteza de morera, cáñamo y trapos, permitió la creación de un medio de escritura barato y eficaz, revolucionando la comunicación y la difusión del conocimiento en todo el mundo." },
+            { name: "Aryabhata", era: "476-550", culture: "India", discipline: "Matemáticas y Astronomía", bio: "Matemático y astrónomo indio de la era clásica. En su obra 'Aryabhatiya', propuso un sistema numérico posicional, sentó las bases de la trigonometría y formuló un modelo heliocéntrico en el que la Tierra giraba sobre su propio eje, ideas muy avanzadas para su tiempo." },
+            { name: "Mahoma", era: "c. 570-632 d.C.", culture: "Arabia", discipline: "Religión y Liderazgo", bio: "Profeta y fundador del islam. Según la tradición islámica, recibió revelaciones de Dios (Alá) que fueron transcritas en el Corán. Logró unificar las tribus de Arabia bajo una sola fe y su mensaje ha crecido hasta convertirse en la segunda religión más grande del mundo." },
+            { name: "Al-Juarismi", era: "c. 780-850", culture: "Persia", discipline: "Matemáticas", bio: "Matemático, astrónomo y geógrafo persa. Su libro 'Compendio de cálculo por compleción y equilibrio' introdujo el álgebra como una disciplina matemática independiente. La latinización de su nombre dio origen a la palabra 'algoritmo', y sus trabajos introdujeron los números arábigos y el sistema decimal en Europa." },
+            { name: "Ibn Sina (Avicena)", era: "c. 980-1037", culture: "Persia", discipline: "Medicina", bio: "Polímata persa, considerado uno de los médicos y filósofos más importantes de la Edad de Oro del Islam. Su enciclopedia 'El Canon de Medicina' fue una obra monumental que se convirtió en el texto médico estándar en universidades islámicas y europeas durante más de 500 años." },
+            { name: "Shen Kuo", era: "1031-1095", culture: "China", discipline: "Ciencia y Geología", bio: "Científico y estadista chino. En sus 'Ensayos del Estanque de los Sueños', describió por primera vez la brújula de aguja magnética, la imprenta de tipos móviles y formuló teorías geológicas sobre la formación de la tierra (geomorfología), adelantándose a ideas similares en Europa por siglos." },
+            { name: "Gengis Kan", era: "c. 1162-1227", culture: "Imperio Mongol", discipline: "Estrategia y Liderazgo", bio: "Fundador y Gran Kan del Imperio Mongol. Unificó las tribus nómadas de Mongolia y, a través de una brillante estrategia militar y una organización disciplinada, creó el imperio de tierras contiguas más extenso de la historia. Su legado es complejo, marcado tanto por la brutalidad de sus conquistas como por la unificación de vastos territorios." },
+            { name: "Mansa Musa", era: "c. 1280-1337", culture: "Imperio de Malí", discipline: "Economía y Educación", bio: "Emperador del Imperio de Malí, es conocido por haber sido una de las personas más ricas de la historia. Su famoso peregrinaje a La Meca, en el que gastó y regaló cantidades ingentes de oro, puso a Malí en el mapa medieval. Fomentó la educación y la arquitectura, convirtiendo a Tombuctú en un centro de aprendizaje de renombre mundial." },
+            { name: "Ibn Jaldún", era: "1332-1406", culture: "Norte de África", discipline: "Sociología e Historia", bio: "Historiador, sociólogo y filósofo árabe. Es considerado uno de los padres fundadores de la historiografía moderna, la sociología y la economía. En su obra 'Muqaddimah', introdujo un enfoque científico al estudio de la historia, analizando el ascenso y la caída de las civilizaciones en términos de cohesión social ('Asabiyyah')." },
+            { name: "Johannes Gutenberg", era: "c. 1400-1468", culture: "Sacro Imperio Romano", discipline: "Tecnología", bio: "Inventor alemán que introdujo la imprenta de tipos móviles en Europa. Su invención no fue la primera del mundo, pero su sistema de impresión revolucionó la comunicación, permitiendo la producción masiva de libros. Esto desencadenó la Reforma Protestante, el Renacimiento y la era de la Ilustración, democratizando el conocimiento como nunca antes." },
+            { name: "Nezahualcóyotl", era: "1402-1472", culture: "Mesoamérica", discipline: "Ingeniería y Filosofía", bio: "Monarca (tlatoani) de la ciudad-estado de Texcoco en el México antiguo. Fue un brillante poeta, filósofo y, sobre todo, un ingeniero excepcional. Diseñó un complejo sistema de diques y acueductos que protegían y abastecían a la gran ciudad de Tenochtitlan, demostrando un profundo conocimiento de la hidráulica y la ecología." },
+            { name: "Cristóbal Colón", era: "1451-1506", culture: "Génova/España", discipline: "Exploración", bio: "Navegante y explorador cuyo viaje transatlántico en 1492, financiado por los Reyes Católicos de España, marcó el inicio del contacto permanente entre Europa y América. Aunque no fue el primer europeo en llegar al continente, su expedición desencadenó la era de la exploración y la colonización europea, cambiando irrevocablemente la historia del mundo." },
+            { name: "Leonardo da Vinci", era: "1452-1519", culture: "Florencia", discipline: "Arte y Ciencia", bio: "Leonardo da Vinci es el arquetipo del 'Hombre del Renacimiento', un genio polifacético cuya curiosidad insaciable lo llevó a explorar prácticamente todos los campos del conocimiento. Como pintor, creó obras maestras icónicas como la 'Mona Lisa' y 'La Última Cena', revolucionando la técnica con su uso del sfumato y la composición psicológica. Como científico, llenó miles de páginas de cuadernos con estudios detallados sobre anatomía humana, botánica, geología e hidráulica. Sus diseños de máquinas voladoras, tanques y dispositivos mecánicos estaban siglos adelantados a su tiempo. Su habilidad para fusionar el arte y la ciencia representa una de las cumbres del ingenio humano." },
+            { name: "Nicolás Maquiavelo", era: "1469-1527", culture: "Florencia", discipline: "Filosofía Política", bio: "Diplomático y filósofo político florentino, autor de 'El Príncipe'. Su obra marcó una ruptura radical con la filosofía política medieval al separar la política de la moral y la religión. Introdujo un análisis pragmático y a menudo cínico del poder, argumentando que los gobernantes deben estar dispuestos a actuar de manera inmoral para mantener el estado, fundando así la ciencia política moderna." },
+            { name: "Nicolás Copérnico", era: "1473-1543", culture: "Polonia", discipline: "Astronomía", bio: "Astrónomo del Renacimiento que formuló un modelo heliocéntrico del universo, postulando que la Tierra y los demás planetas giraban alrededor del Sol. Su obra 'De revolutionibus orbium coelestium' ('Sobre las revoluciones de las esferas celestes') es considerada el punto de partida de la astronomía moderna y el inicio de la Revolución Científica." },
+            { name: "Galileo Galilei", era: "1564-1642", culture: "Pisa", discipline: "Astronomía y Física", bio: "Astrónomo, físico e ingeniero italiano, considerado el 'Padre de la ciencia moderna'. Fue pionero en el uso del telescopio para la observación astronómica, descubriendo las lunas de Júpiter y las fases de Venus, lo que apoyaba el modelo de Copérnico. Su defensa del heliocentrismo lo llevó a un famoso conflicto con la Inquisición." },
+            { name: "William Shakespeare", era: "1564-1616", culture: "Inglaterra", discipline: "Literatura", bio: "Dramaturgo, poeta y actor inglés, ampliamente considerado como el más grande escritor en lengua inglesa y uno de los más grandes de la literatura universal. Obras como 'Hamlet', 'Romeo y Julieta' y 'Macbeth' exploran las profundidades de la condición humana con una maestría del lenguaje y una complejidad psicológica que siguen siendo inigualables." },
+            { name: "John Locke", era: "1632-1704", culture: "Inglaterra", discipline: "Filosofía Política", bio: "Filósofo y médico inglés, considerado uno de los pensadores más influyentes de la Ilustración y el 'Padre del Liberalismo Clásico'. Su teoría de los derechos naturales (vida, libertad y propiedad) y su idea del gobierno como un contrato social para proteger esos derechos fueron fundamentales para la Declaración de Independencia de los Estados Unidos y la Revolución Francesa." },
+            { name: "Isaac Newton", era: "1643-1727", culture: "Inglaterra", discipline: "Física y Matemáticas", bio: "Físico, matemático y astrónomo inglés, una de las figuras más importantes de la historia de la ciencia. En su obra 'Philosophiæ Naturalis Principia Mathematica', formuló las leyes del movimiento y la ley de la gravitación universal. También desarrolló el cálculo y realizó descubrimientos fundamentales sobre la naturaleza de la luz y el color." },
+            { name: "Sor Juana Inés de la Cruz", era: "1648-1695", culture: "Nueva España (México)", discipline: "Literatura y Filosofía", bio: "Monja jerónima y escritora novohispana. Fue una de las mentes más brillantes de su siglo, destacando en la poesía, el teatro y la filosofía. Su obra más famosa, 'Respuesta a Sor Filotea de la Cruz', es una apasionada defensa del derecho de las mujeres a la educación y al conocimiento, un manifiesto feminista adelantado a su tiempo." },
+            { name: "Jean-Jacques Rousseau", era: "1712-1778", culture: "Suiza/Francia", discipline: "Filosofía Política", bio: "Filósofo, escritor y compositor ginebrino. Sus ideas políticas, expuestas en 'El contrato social', influyeron en la Revolución Francesa y el desarrollo del pensamiento liberal y socialista. Argumentaba que la soberanía reside en el pueblo y que el gobierno debe ser una expresión de la 'voluntad general'." },
+            { name: "Adam Smith", era: "1723-1790", culture: "Escocia", discipline: "Economía", bio: "Economista y filósofo escocés, considerado el padre de la economía moderna. En 'La riqueza de las naciones', sentó las bases del capitalismo de libre mercado, introduciendo conceptos como la 'mano invisible', la división del trabajo y el interés propio como motor del progreso económico." },
+            { name: "James Hutton", era: "1726-1797", culture: "Escocia", discipline: "Geología", bio: "Geólogo, médico y naturalista escocés. Es considerado el 'Padre de la geología moderna'. Propuso el principio del uniformitarianismo, la idea de que los procesos geológicos que actúan hoy son los mismos que actuaron en el pasado, y el concepto del 'tiempo profundo', revelando que la Tierra era inmensamente más antigua de lo que se pensaba." },
+            { name: "Antoine Lavoisier", era: "1743-1794", culture: "Francia", discipline: "Química", bio: "Químico francés, considerado el 'Padre de la química moderna'. Estableció la ley de la conservación de la masa, identificó y nombró el oxígeno y el hidrógeno, y ayudó a construir el sistema métrico. Su enfoque en la medición cuantitativa transformó la química de una ciencia cualitativa a una cuantitativa." },
+            { name: "W. A. Mozart", era: "1756-1791", culture: "Salzburgo", discipline: "Música", bio: "Compositor y pianista prodigio del Clasicismo. A pesar de su corta vida, compuso más de 600 obras, incluyendo sinfonías, conciertos, óperas y música de cámara de una belleza y complejidad extraordinarias. Es considerado uno de los músicos más importantes e influyentes de la historia." },
+            { name: "Charles Darwin", era: "1809-1882", culture: "Inglaterra", discipline: "Biología", bio: "Naturalista inglés que revolucionó la biología con su teoría de la evolución por selección natural. En 'El origen de las especies', presentó una abrumadora cantidad de evidencia de que toda la vida desciende de ancestros comunes y que la diversidad biológica es el resultado de un proceso de adaptación a lo largo de millones de años." },
+            { name: "Karl Marx", era: "1818-1883", culture: "Prusia/Inglaterra", discipline: "Filosofía y Economía", bio: "Filósofo, economista y teórico social. Su análisis crítico del capitalismo, expuesto en obras como 'El Manifiesto Comunista' y 'El Capital', ha sido una de las fuerzas intelectuales más influyentes de la historia moderna. Sus ideas sobre la lucha de clases, la alienación y el materialismo histórico han inspirado revoluciones y movimientos sociales en todo el mundo." },
+            { name: "Gregor Mendel", era: "1822-1884", culture: "Austria", discipline: "Genética", bio: "Monje agustino y naturalista. A través de sus meticulosos experimentos con plantas de guisantes, descubrió las leyes fundamentales de la herencia, sentando las bases de la ciencia de la genética. Su trabajo fue ignorado durante su vida, pero redescubierto a principios del siglo XX, convirtiéndose en el pilar de la biología moderna." },
+            { name: "Sigmund Freud", era: "1856-1939", culture: "Austria", discipline: "Psicología", bio: "Médico neurólogo y padre del psicoanálisis. Revolucionó la forma en que entendemos la mente humana al proponer la existencia del inconsciente, la importancia de las experiencias infantiles y el desarrollo de un método terapéutico para explorar los conflictos internos. Sus ideas han tenido un profundo impacto en la psicología, la psiquiatría, el arte y la cultura del siglo XX." },
+            { name: "Marie Curie", era: "1867-1934", culture: "Polonia/Francia", discipline: "Física y Química", bio: "Marie Curie fue una física y química pionera cuya determinación y brillantez rompieron barreras en un mundo científico dominado por hombres. Fue la primera mujer en ganar un Premio Nobel, la primera persona en ganar dos Premios Nobel en diferentes campos científicos (Física en 1903 y Química en 1911) y la primera mujer en ser profesora en la Universidad de París. Sus investigaciones sobre la radiactividad, un término que ella misma acuñó, llevaron al descubrimiento de dos nuevos elementos, el polonio y el radio. Durante la Primera Guerra Mundial, desarrolló unidades de rayos X móviles, conocidas como 'petites Curies', que ayudaron a salvar a innumerables soldados. Su legado es una inspiración de perseverancia y dedicación a la ciencia." },
+            { name: "Mahatma Gandhi", era: "1869-1948", culture: "India", discipline: "Liderazgo y Derechos Civiles", bio: "Líder del movimiento de independencia de la India contra el dominio británico. Fue el pionero de la 'Satyagraha', una filosofía de resistencia no violenta. Su enfoque en la desobediencia civil y la no violencia ha inspirado a líderes de derechos civiles en todo el mundo, demostrando que el cambio social profundo puede lograrse sin recurrir a las armas." },
+            { name: "Albert Einstein", era: "1879-1955", culture: "Alemania/EE.UU.", discipline: "Física", bio: "Físico teórico que desarrolló la teoría de la relatividad, uno de los dos pilares de la física moderna. Su ecuación E=mc², que expresa la equivalencia entre masa y energía, es la más famosa del mundo. Sus trabajos también sentaron las bases para la teoría cuántica. Se convirtió en un icono mundial de la ciencia y el genio." },
+            { name: "Pablo Picasso", era: "1881-1973", culture: "España/Francia", discipline: "Arte", bio: "Pintor y escultor español, uno de los artistas más influyentes del siglo XX. Fue cofundador del cubismo, un movimiento que revolucionó la pintura y la escultura europeas. Su vasta producción artística y su capacidad para reinventarse constantemente lo convierten en un titán del arte moderno. Su obra 'Guernica' es un poderoso símbolo contra la guerra." },
+            { name: "Alan Turing", era: "1912-1954", culture: "Inglaterra", discipline: "Computación", bio: "Matemático, lógico e informático teórico, considerado el padre de la computación moderna y la inteligencia artificial. Formalizó los conceptos de algoritmo y computación con la 'máquina de Turing'. Su trabajo para descifrar el código Enigma de los nazis durante la Segunda Guerra Mundial fue crucial para la victoria aliada. Trágicamente, fue perseguido por su homosexualidad." },
+            { name: "Nelson Mandela", era: "1918-2013", culture: "Sudáfrica", discipline: "Derechos Civiles", bio: "Revolucionario anti-apartheid y político sudafricano que pasó 27 años en prisión por su lucha contra el régimen de segregación racial. Tras su liberación, se convirtió en el primer presidente negro de Sudáfrica y en un símbolo mundial de sacrificio, reconciliación y la lucha por la libertad y la igualdad." },
+            { name: "Rosalind Franklin", era: "1920-1958", culture: "Inglaterra", discipline: "Biología Molecular", bio: "Química y cristalógrafa de rayos X cuyo trabajo fue fundamental para la comprensión de las estructuras moleculares del ADN, el ARN, los virus, el carbón y el grafito. Su 'Fotografía 51' fue la pieza clave de evidencia que permitió a Watson y Crick deducir la estructura de doble hélice del ADN. Su contribución crucial a menudo ha sido subestimada." },
+            { name: "Martin Luther King Jr.", era: "1929-1968", culture: "EE.UU.", discipline: "Derechos Civiles", bio: "Ministro baptista y activista que se convirtió en el líder más visible del movimiento por los derechos civiles en Estados Unidos. Inspirado por Gandhi, abogó por la desobediencia civil no violenta para luchar contra la segregación racial. Su discurso 'Tengo un sueño' es uno de los más icónicos de la historia y su lucha fue fundamental para la promulgación de leyes de derechos civiles en EE.UU." },
+        ];
+
+        const timelineEl = document.getElementById('timeline');
+        const modalEl = document.getElementById('bioModal');
+        const modalContentEl = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalNameEl = document.getElementById('modalName');
+        const modalDetailsEl = document.getElementById('modalDetails');
+        const modalBioEl = document.getElementById('modalBio');
+
+        function createTimelineItem(person, index) {
+            const isRight = index % 2 !== 0;
+            const itemContainer = document.createElement('div');
+            itemContainer.className = `flex items-center w-full ${isRight ? 'flex-row-reverse' : ''}`;
+
+            const contentWrapper = document.createElement('div');
+            // La lógica de padding se ajusta correctamente según la posición
+            contentWrapper.className = `w-1/2 ${isRight ? 'pl-8' : 'pr-8'}`;
+            
+            const content = document.createElement('div');
+            content.className = 'bg-gray-800 rounded-lg p-4 shadow-lg';
+            
+            const name = document.createElement('h3');
+            name.className = 'text-xl font-bold text-amber-500';
+            name.textContent = person.name;
+
+            const era = document.createElement('p');
+            era.className = 'text-sm text-gray-400 mb-2';
+            era.textContent = person.era;
+
+            const button = document.createElement('button');
+            button.className = 'text-sm text-amber-400 hover:text-amber-300 font-semibold';
+            button.textContent = 'Ver Biografía →';
+            button.onclick = () => openModal(person);
+
+            content.appendChild(name);
+            content.appendChild(era);
+            content.appendChild(button);
+            contentWrapper.appendChild(content);
+            
+            const dotContainer = document.createElement('div');
+            // Se aplican ambas clases al mismo elemento
+            dotContainer.className = `w-1/2 relative timeline-item-dot ${isRight ? 'timeline-item-right' : ''}`;
+            
+            itemContainer.appendChild(contentWrapper);
+            itemContainer.appendChild(dotContainer);
+            
+            return itemContainer;
+        }
+
+        function openModal(person) {
+            modalNameEl.textContent = person.name;
+            modalDetailsEl.innerHTML = `<strong>Época:</strong> ${person.era} &bull; <strong>Región:</strong> ${person.culture} &bull; <strong>Disciplina:</strong> ${person.discipline}`;
+            modalBioEl.textContent = person.bio;
+            modalEl.classList.remove('opacity-0', '<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanes de la Humanidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        /* Estilos para la línea de la cronología */
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #374151; /* bg-gray-700 */
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            z-index: -1;
+        }
+        .timeline-item-dot::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: -8px;
+            background-color: #111827;
+            border: 4px solid #f59e0b; /* border-amber-500 */
+            top: 19px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        /* CORRECCIÓN APLICADA: Se quitó el espacio para que el selector funcione */
+        .timeline-item-dot.timeline-item-right::after {
+            left: calc(100% - 8px);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <div class="container mx-auto px-6 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-black text-white tracking-tight">Titanes de la Humanidad</h1>
+            <p class="text-lg text-gray-400 mt-2">Un recorrido por las mentes y líderes que forjaron nuestro mundo.</p>
+        </header>
+
+        <!-- Contenedor de la Cronología -->
+        <div class="relative timeline-container max-w-4xl mx-auto">
+
+            <!-- Generador de items de la cronología -->
+            <div id="timeline" class="space-y-8">
+                <!-- Los items se insertarán aquí dinámicamente -->
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal para Biografías -->
+    <div id="bioModal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div id="modalContent" class="modal-content bg-gray-800 rounded-lg shadow-2xl w-full max-w-2xl p-8 relative transform scale-95">
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl">&times;</button>
+            <h2 id="modalName" class="text-4xl font-bold text-amber-500 mb-2"></h2>
+            <p id="modalDetails" class="text-sm text-gray-400 mb-4 italic"></p>
+            <div id="modalBio" class="text-gray-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-4">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const timelineData = [
+            { name: "Imhotep", era: "c. 2667–2600 a.C.", culture: "Antiguo Egipto", discipline: "Arquitectura y Medicina", bio: "Considerado el primer arquitecto, ingeniero y médico de la historia conocido por su nombre. Diseñó la Pirámide Escalonada de Zoser en Saqqara, la primera estructura monumental de piedra del mundo. Sus escritos médicos, aunque perdidos, lo establecen como un fundador de la medicina egipcia, tratando dolencias de manera empírica y no solo mágica." },
+            { name: "Hammurabi", era: "c. 1810-1750 a.C.", culture: "Babilonia", discipline: "Derecho", bio: "Sexto rey de la primera dinastía de Babilonia, es mundialmente conocido por el Código de Hammurabi, uno de los conjuntos de leyes escritas más antiguos y mejor conservados. Este código establecía un sistema de justicia con castigos específicos para cada crimen, basándose en el principio de la 'ley del talión'." },
+            { name: "Zoroastro", era: "c. 1500-1000 a.C.", culture: "Antiguo Irán", discipline: "Filosofía y Religión", bio: "Profeta y fundador del zoroastrismo, una de las religiones monoteístas más antiguas del mundo. Introdujo conceptos revolucionarios como el dualismo cósmico entre el bien (Ahura Mazda) y el mal (Angra Mainyu), el juicio final y el libre albedrío, ideas que influirían profundamente en el judaísmo, el cristianismo y el islam." },
+            { name: "Buda (Siddhartha)", era: "c. 563-483 a.C.", culture: "Antigua India", discipline: "Filosofía y Espiritualidad", bio: "Líder espiritual y fundador del budismo. Sus enseñanzas se centran en el cese del sufrimiento a través del 'Nirvana', alcanzado mediante el 'Noble camino óctuple'. Su filosofía ha influido a miles de millones de personas, promoviendo la compasión, la atención plena y el desapego." },
+            { name: "Confucio", era: "551-479 a.C.", culture: "China", discipline: "Filosofía Social y Ética", bio: "Filósofo chino cuyas enseñanzas y filosofía han moldeado profundamente la cultura y el pensamiento de Asia Oriental. El confucianismo se centra en la moral personal y gubernamental, la corrección de las relaciones sociales, la justicia y la sinceridad. Su influencia es comparable a la de Sócrates en Occidente." },
+            { name: "Hipócrates", era: "c. 460-370 a.C.", culture: "Antigua Grecia", discipline: "Medicina", bio: "Médico de la Antigua Grecia considerado el 'Padre de la Medicina'. Revolucionó la práctica médica al postular que las enfermedades tenían causas naturales y no eran castigos de los dioses. El Juramento Hipocrático, un código de ética médica, sigue siendo un pilar fundamental de la medicina moderna." },
+            { name: "Aristóteles", era: "384-322 a.C.", culture: "Antigua Grecia", discipline: "Filosofía y Ciencia", bio: "Filósofo y polímata de la Antigua Grecia. Sus escritos abarcan una vasta gama de disciplinas y constituyen el primer sistema integral de la filosofía occidental. Fundó la lógica formal, sentó las bases del método empírico y realizó contribuciones fundamentales a la biología, la política y la ética." },
+            { name: "Alejandro Magno", era: "356-323 a.C.", culture: "Macedonia", discipline: "Liderazgo y Conquista", bio: "Rey de Macedonia y uno de los líderes militares más exitosos de la historia. En poco más de una década, creó uno de los imperios más grandes del mundo antiguo. Su principal legado fue la difusión de la cultura griega (helenismo) por todo el mundo conocido, fusionando tradiciones orientales y occidentales." },
+            { name: "Julio César", era: "100-44 a.C.", culture: "Roma", discipline: "Política y Estrategia", bio: "Líder militar y político romano cuyas acciones condujeron al fin de la República Romana y al nacimiento del Imperio Romano. Fue un estratega brillante y un político carismático que expandió enormemente el territorio romano. Su vida y asesinato han sido objeto de innumerables obras de arte y literatura." },
+            { name: "Jesús de Nazaret", era: "c. 4 a.C. - 30 d.C.", culture: "Judea (Imp. Romano)", discipline: "Religión y Ética", bio: "Figura central del cristianismo, una de las religiones más grandes del mundo. Sus enseñanzas, centradas en el amor, el perdón, la compasión y la salvación, se recogen en el Nuevo Testamento y han tenido una influencia incalculable en la historia, la cultura, la ley y la ética de la civilización occidental y más allá." },
+            { name: "Cai Lun", era: "c. 50-121 d.C.", culture: "China", discipline: "Ingeniería", bio: "Eunuco de la corte de la dinastía Han a quien se le atribuye la invención del papel en su forma moderna. Su innovación, utilizando materiales como corteza de morera, cáñamo y trapos, permitió la creación de un medio de escritura barato y eficaz, revolucionando la comunicación y la difusión del conocimiento en todo el mundo." },
+            { name: "Aryabhata", era: "476-550", culture: "India", discipline: "Matemáticas y Astronomía", bio: "Matemático y astrónomo indio de la era clásica. En su obra 'Aryabhatiya', propuso un sistema numérico posicional, sentó las bases de la trigonometría y formuló un modelo heliocéntrico en el que la Tierra giraba sobre su propio eje, ideas muy avanzadas para su tiempo." },
+            { name: "Mahoma", era: "c. 570-632 d.C.", culture: "Arabia", discipline: "Religión y Liderazgo", bio: "Profeta y fundador del islam. Según la tradición islámica, recibió revelaciones de Dios (Alá) que fueron transcritas en el Corán. Logró unificar las tribus de Arabia bajo una sola fe y su mensaje ha crecido hasta convertirse en la segunda religión más grande del mundo." },
+            { name: "Al-Juarismi", era: "c. 780-850", culture: "Persia", discipline: "Matemáticas", bio: "Matemático, astrónomo y geógrafo persa. Su libro 'Compendio de cálculo por compleción y equilibrio' introdujo el álgebra como una disciplina matemática independiente. La latinización de su nombre dio origen a la palabra 'algoritmo', y sus trabajos introdujeron los números arábigos y el sistema decimal en Europa." },
+            { name: "Ibn Sina (Avicena)", era: "c. 980-1037", culture: "Persia", discipline: "Medicina", bio: "Polímata persa, considerado uno de los médicos y filósofos más importantes de la Edad de Oro del Islam. Su enciclopedia 'El Canon de Medicina' fue una obra monumental que se convirtió en el texto médico estándar en universidades islámicas y europeas durante más de 500 años." },
+            { name: "Shen Kuo", era: "1031-1095", culture: "China", discipline: "Ciencia y Geología", bio: "Científico y estadista chino. En sus 'Ensayos del Estanque de los Sueños', describió por primera vez la brújula de aguja magnética, la imprenta de tipos móviles y formuló teorías geológicas sobre la formación de la tierra (geomorfología), adelantándose a ideas similares en Europa por siglos." },
+            { name: "Gengis Kan", era: "c. 1162-1227", culture: "Imperio Mongol", discipline: "Estrategia y Liderazgo", bio: "Fundador y Gran Kan del Imperio Mongol. Unificó las tribus nómadas de Mongolia y, a través de una brillante estrategia militar y una organización disciplinada, creó el imperio de tierras contiguas más extenso de la historia. Su legado es complejo, marcado tanto por la brutalidad de sus conquistas como por la unificación de vastos territorios." },
+            { name: "Mansa Musa", era: "c. 1280-1337", culture: "Imperio de Malí", discipline: "Economía y Educación", bio: "Emperador del Imperio de Malí, es conocido por haber sido una de las personas más ricas de la historia. Su famoso peregrinaje a La Meca, en el que gastó y regaló cantidades ingentes de oro, puso a Malí en el mapa medieval. Fomentó la educación y la arquitectura, convirtiendo a Tombuctú en un centro de aprendizaje de renombre mundial." },
+            { name: "Ibn Jaldún", era: "1332-1406", culture: "Norte de África", discipline: "Sociología e Historia", bio: "Historiador, sociólogo y filósofo árabe. Es considerado uno de los padres fundadores de la historiografía moderna, la sociología y la economía. En su obra 'Muqaddimah', introdujo un enfoque científico al estudio de la historia, analizando el ascenso y la caída de las civilizaciones en términos de cohesión social ('Asabiyyah')." },
+            { name: "Johannes Gutenberg", era: "c. 1400-1468", culture: "Sacro Imperio Romano", discipline: "Tecnología", bio: "Inventor alemán que introdujo la imprenta de tipos móviles en Europa. Su invención no fue la primera del mundo, pero su sistema de impresión revolucionó la comunicación, permitiendo la producción masiva de libros. Esto desencadenó la Reforma Protestante, el Renacimiento y la era de la Ilustración, democratizando el conocimiento como nunca antes." },
+            { name: "Nezahualcóyotl", era: "1402-1472", culture: "Mesoamérica", discipline: "Ingeniería y Filosofía", bio: "Monarca (tlatoani) de la ciudad-estado de Texcoco en el México antiguo. Fue un brillante poeta, filósofo y, sobre todo, un ingeniero excepcional. Diseñó un complejo sistema de diques y acueductos que protegían y abastecían a la gran ciudad de Tenochtitlan, demostrando un profundo conocimiento de la hidráulica y la ecología." },
+            { name: "Cristóbal Colón", era: "1451-1506", culture: "Génova/España", discipline: "Exploración", bio: "Navegante y explorador cuyo viaje transatlántico en 1492, financiado por los Reyes Católicos de España, marcó el inicio del contacto permanente entre Europa y América. Aunque no fue el primer europeo en llegar al continente, su expedición desencadenó la era de la exploración y la colonización europea, cambiando irrevocablemente la historia del mundo." },
+            { name: "Leonardo da Vinci", era: "1452-1519", culture: "Florencia", discipline: "Arte y Ciencia", bio: "Leonardo da Vinci es el arquetipo del 'Hombre del Renacimiento', un genio polifacético cuya curiosidad insaciable lo llevó a explorar prácticamente todos los campos del conocimiento. Como pintor, creó obras maestras icónicas como la 'Mona Lisa' y 'La Última Cena', revolucionando la técnica con su uso del sfumato y la composición psicológica. Como científico, llenó miles de páginas de cuadernos con estudios detallados sobre anatomía humana, botánica, geología e hidráulica. Sus diseños de máquinas voladoras, tanques y dispositivos mecánicos estaban siglos adelantados a su tiempo. Su habilidad para fusionar el arte y la ciencia representa una de las cumbres del ingenio humano." },
+            { name: "Nicolás Maquiavelo", era: "1469-1527", culture: "Florencia", discipline: "Filosofía Política", bio: "Diplomático y filósofo político florentino, autor de 'El Príncipe'. Su obra marcó una ruptura radical con la filosofía política medieval al separar la política de la moral y la religión. Introdujo un análisis pragmático y a menudo cínico del poder, argumentando que los gobernantes deben estar dispuestos a actuar de manera inmoral para mantener el estado, fundando así la ciencia política moderna." },
+            { name: "Nicolás Copérnico", era: "1473-1543", culture: "Polonia", discipline: "Astronomía", bio: "Astrónomo del Renacimiento que formuló un modelo heliocéntrico del universo, postulando que la Tierra y los demás planetas giraban alrededor del Sol. Su obra 'De revolutionibus orbium coelestium' ('Sobre las revoluciones de las esferas celestes') es considerada el punto de partida de la astronomía moderna y el inicio de la Revolución Científica." },
+            { name: "Galileo Galilei", era: "1564-1642", culture: "Pisa", discipline: "Astronomía y Física", bio: "Astrónomo, físico e ingeniero italiano, considerado el 'Padre de la ciencia moderna'. Fue pionero en el uso del telescopio para la observación astronómica, descubriendo las lunas de Júpiter y las fases de Venus, lo que apoyaba el modelo de Copérnico. Su defensa del heliocentrismo lo llevó a un famoso conflicto con la Inquisición." },
+            { name: "William Shakespeare", era: "1564-1616", culture: "Inglaterra", discipline: "Literatura", bio: "Dramaturgo, poeta y actor inglés, ampliamente considerado como el más grande escritor en lengua inglesa y uno de los más grandes de la literatura universal. Obras como 'Hamlet', 'Romeo y Julieta' y 'Macbeth' exploran las profundidades de la condición humana con una maestría del lenguaje y una complejidad psicológica que siguen siendo inigualables." },
+            { name: "John Locke", era: "1632-1704", culture: "Inglaterra", discipline: "Filosofía Política", bio: "Filósofo y médico inglés, considerado uno de los pensadores más influyentes de la Ilustración y el 'Padre del Liberalismo Clásico'. Su teoría de los derechos naturales (vida, libertad y propiedad) y su idea del gobierno como un contrato social para proteger esos derechos fueron fundamentales para la Declaración de Independencia de los Estados Unidos y la Revolución Francesa." },
+            { name: "Isaac Newton", era: "1643-1727", culture: "Inglaterra", discipline: "Física y Matemáticas", bio: "Físico, matemático y astrónomo inglés, una de las figuras más importantes de la historia de la ciencia. En su obra 'Philosophiæ Naturalis Principia Mathematica', formuló las leyes del movimiento y la ley de la gravitación universal. También desarrolló el cálculo y realizó descubrimientos fundamentales sobre la naturaleza de la luz y el color." },
+            { name: "Sor Juana Inés de la Cruz", era: "1648-1695", culture: "Nueva España (México)", discipline: "Literatura y Filosofía", bio: "Monja jerónima y escritora novohispana. Fue una de las mentes más brillantes de su siglo, destacando en la poesía, el teatro y la filosofía. Su obra más famosa, 'Respuesta a Sor Filotea de la Cruz', es una apasionada defensa del derecho de las mujeres a la educación y al conocimiento, un manifiesto feminista adelantado a su tiempo." },
+            { name: "Jean-Jacques Rousseau", era: "1712-1778", culture: "Suiza/Francia", discipline: "Filosofía Política", bio: "Filósofo, escritor y compositor ginebrino. Sus ideas políticas, expuestas en 'El contrato social', influyeron en la Revolución Francesa y el desarrollo del pensamiento liberal y socialista. Argumentaba que la soberanía reside en el pueblo y que el gobierno debe ser una expresión de la 'voluntad general'." },
+            { name: "Adam Smith", era: "1723-1790", culture: "Escocia", discipline: "Economía", bio: "Economista y filósofo escocés, considerado el padre de la economía moderna. En 'La riqueza de las naciones', sentó las bases del capitalismo de libre mercado, introduciendo conceptos como la 'mano invisible', la división del trabajo y el interés propio como motor del progreso económico." },
+            { name: "James Hutton", era: "1726-1797", culture: "Escocia", discipline: "Geología", bio: "Geólogo, médico y naturalista escocés. Es considerado el 'Padre de la geología moderna'. Propuso el principio del uniformitarianismo, la idea de que los procesos geológicos que actúan hoy son los mismos que actuaron en el pasado, y el concepto del 'tiempo profundo', revelando que la Tierra era inmensamente más antigua de lo que se pensaba." },
+            { name: "Antoine Lavoisier", era: "1743-1794", culture: "Francia", discipline: "Química", bio: "Químico francés, considerado el 'Padre de la química moderna'. Estableció la ley de la conservación de la masa, identificó y nombró el oxígeno y el hidrógeno, y ayudó a construir el sistema métrico. Su enfoque en la medición cuantitativa transformó la química de una ciencia cualitativa a una cuantitativa." },
+            { name: "W. A. Mozart", era: "1756-1791", culture: "Salzburgo", discipline: "Música", bio: "Compositor y pianista prodigio del Clasicismo. A pesar de su corta vida, compuso más de 600 obras, incluyendo sinfonías, conciertos, óperas y música de cámara de una belleza y complejidad extraordinarias. Es considerado uno de los músicos más importantes e influyentes de la historia." },
+            { name: "Charles Darwin", era: "1809-1882", culture: "Inglaterra", discipline: "Biología", bio: "Naturalista inglés que revolucionó la biología con su teoría de la evolución por selección natural. En 'El origen de las especies', presentó una abrumadora cantidad de evidencia de que toda la vida desciende de ancestros comunes y que la diversidad biológica es el resultado de un proceso de adaptación a lo largo de millones de años." },
+            { name: "Karl Marx", era: "1818-1883", culture: "Prusia/Inglaterra", discipline: "Filosofía y Economía", bio: "Filósofo, economista y teórico social. Su análisis crítico del capitalismo, expuesto en obras como 'El Manifiesto Comunista' y 'El Capital', ha sido una de las fuerzas intelectuales más influyentes de la historia moderna. Sus ideas sobre la lucha de clases, la alienación y el materialismo histórico han inspirado revoluciones y movimientos sociales en todo el mundo." },
+            { name: "Gregor Mendel", era: "1822-1884", culture: "Austria", discipline: "Genética", bio: "Monje agustino y naturalista. A través de sus meticulosos experimentos con plantas de guisantes, descubrió las leyes fundamentales de la herencia, sentando las bases de la ciencia de la genética. Su trabajo fue ignorado durante su vida, pero redescubierto a principios del siglo XX, convirtiéndose en el pilar de la biología moderna." },
+            { name: "Sigmund Freud", era: "1856-1939", culture: "Austria", discipline: "Psicología", bio: "Médico neurólogo y padre del psicoanálisis. Revolucionó la forma en que entendemos la mente humana al proponer la existencia del inconsciente, la importancia de las experiencias infantiles y el desarrollo de un método terapéutico para explorar los conflictos internos. Sus ideas han tenido un profundo impacto en la psicología, la psiquiatría, el arte y la cultura del siglo XX." },
+            { name: "Marie Curie", era: "1867-1934", culture: "Polonia/Francia", discipline: "Física y Química", bio: "Marie Curie fue una física y química pionera cuya determinación y brillantez rompieron barreras en un mundo científico dominado por hombres. Fue la primera mujer en ganar un Premio Nobel, la primera persona en ganar dos Premios Nobel en diferentes campos científicos (Física en 1903 y Química en 1911) y la primera mujer en ser profesora en la Universidad de París. Sus investigaciones sobre la radiactividad, un término que ella misma acuñó, llevaron al descubrimiento de dos nuevos elementos, el polonio y el radio. Durante la Primera Guerra Mundial, desarrolló unidades de rayos X móviles, conocidas como 'petites Curies', que ayudaron a salvar a innumerables soldados. Su legado es una inspiración de perseverancia y dedicación a la ciencia." },
+            { name: "Mahatma Gandhi", era: "1869-1948", culture: "India", discipline: "Liderazgo y Derechos Civiles", bio: "Líder del movimiento de independencia de la India contra el dominio británico. Fue el pionero de la 'Satyagraha', una filosofía de resistencia no violenta. Su enfoque en la desobediencia civil y la no violencia ha inspirado a líderes de derechos civiles en todo el mundo, demostrando que el cambio social profundo puede lograrse sin recurrir a las armas." },
+            { name: "Albert Einstein", era: "1879-1955", culture: "Alemania/EE.UU.", discipline: "Física", bio: "Físico teórico que desarrolló la teoría de la relatividad, uno de los dos pilares de la física moderna. Su ecuación E=mc², que expresa la equivalencia entre masa y energía, es la más famosa del mundo. Sus trabajos también sentaron las bases para la teoría cuántica. Se convirtió en un icono mundial de la ciencia y el genio." },
+            { name: "Pablo Picasso", era: "1881-1973", culture: "España/Francia", discipline: "Arte", bio: "Pintor y escultor español, uno de los artistas más influyentes del siglo XX. Fue cofundador del cubismo, un movimiento que revolucionó la pintura y la escultura europeas. Su vasta producción artística y su capacidad para reinventarse constantemente lo convierten en un titán del arte moderno. Su obra 'Guernica' es un poderoso símbolo contra la guerra." },
+            { name: "Alan Turing", era: "1912-1954", culture: "Inglaterra", discipline: "Computación", bio: "Matemático, lógico e informático teórico, considerado el padre de la computación moderna y la inteligencia artificial. Formalizó los conceptos de algoritmo y computación con la 'máquina de Turing'. Su trabajo para descifrar el código Enigma de los nazis durante la Segunda Guerra Mundial fue crucial para la victoria aliada. Trágicamente, fue perseguido por su homosexualidad." },
+            { name: "Nelson Mandela", era: "1918-2013", culture: "Sudáfrica", discipline: "Derechos Civiles", bio: "Revolucionario anti-apartheid y político sudafricano que pasó 27 años en prisión por su lucha contra el régimen de segregación racial. Tras su liberación, se convirtió en el primer presidente negro de Sudáfrica y en un símbolo mundial de sacrificio, reconciliación y la lucha por la libertad y la igualdad." },
+            { name: "Rosalind Franklin", era: "1920-1958", culture: "Inglaterra", discipline: "Biología Molecular", bio: "Química y cristalógrafa de rayos X cuyo trabajo fue fundamental para la comprensión de las estructuras moleculares del ADN, el ARN, los virus, el carbón y el grafito. Su 'Fotografía 51' fue la pieza clave de evidencia que permitió a Watson y Crick deducir la estructura de doble hélice del ADN. Su contribución crucial a menudo ha sido subestimada." },
+            { name: "Martin Luther King Jr.", era: "1929-1968", culture: "EE.UU.", discipline: "Derechos Civiles", bio: "Ministro baptista y activista que se convirtió en el líder más visible del movimiento por los derechos civiles en Estados Unidos. Inspirado por Gandhi, abogó por la desobediencia civil no violenta para luchar contra la segregación racial. Su discurso 'Tengo un sueño' es uno de los más icónicos de la historia y su lucha fue fundamental para la promulgación de leyes de derechos civiles en EE.UU." },
+        ];
+
+        const timelineEl = document.getElementById('timeline');
+        const modalEl = document.getElementById('bioModal');
+        const modalContentEl = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalNameEl = document.getElementById('modalName');
+        const modalDetailsEl = document.getElementById('modalDetails');
+        const modalBioEl = document.getElementById('modalBio');
+
+        function createTimelineItem(person, index) {
+            const isRight = index % 2 !== 0;
+            const itemContainer = document.createElement('div');
+            itemContainer.className = `flex items-center w-full ${isRight ? 'flex-row-reverse' : ''}`;
+
+            const contentWrapper = document.createElement('div');
+            // La lógica de padding se ajusta correctamente según la posición
+            contentWrapper.className = `w-1/2 ${isRight ? 'pl-8' : 'pr-8'}`;
+            
+            const content = document.createElement('div');
+            content.className = 'bg-gray-800 rounded-lg p-4 shadow-lg';
+            
+            const name = document.createElement('h3');
+            name.className = 'text-xl font-bold text-amber-500';
+            name.textContent = person.name;
+
+            const era = document.createElement('p');
+            era.className = 'text-sm text-gray-400 mb-2';
+            era.textContent = person.era;
+
+            const button = document.createElement('button');
+            button.className = 'text-sm text-amber-400 hover:text-amber-300 font-semibold';
+            button.textContent = 'Ver Biografía →';
+            button.onclick = () => openModal(person);
+
+            content.appendChild(name);
+            content.appendChild(era);
+            content.appendChild(button);
+            contentWrapper.appendChild(content);
+            
+            const dotContainer = document.createElement('div');
+            // Se aplican ambas clases al mismo elemento
+            dotContainer.className = `w-1/2 relative timeline-item-dot ${isRight ? 'timeline-item-right' : ''}`;
+            
+            itemContainer.appendChild(contentWrapper);
+            itemContainer.appendChild(dotContainer);
+            
+            return itemContainer;
+        }
+
+        function openModal(person) {
+            modalNameEl.textContent = person.name;
+            modalDetailsEl.innerHTML = `<strong>Época:</strong> ${person.era} &bull; <strong>Región:</strong> ${person.culture} &bull; <strong>Disciplina:</strong> ${person.discipline}`;
+            modalBioEl.textContent = person.bio;
+            modalEl.classList.remove('opacity-0', 'pointer-events-none');
+            modalContentEl.classList.remove('scale-95');
+        }
+
+        function closeModal() {
+            modalEl.classList.add('opacity-0', 'pointer-events-none');
+            modalContentEl.classList.add('scale-95');
+        }
+
+        // Poblar la cronología
+        timelineData.forEach((person, index) => {
+            timelineEl.appendChild(createTimelineItem(person, index));
+        });
+
+        // Event Listeners
+        closeModalBtn.addEventListener('click', closeModal);
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
+    </script>
+</body>
+</html>
+
